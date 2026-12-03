@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+# Working data: raw corpora, staged API metadata and the canonical store are
+# regenerable or large; commit manifests and small redistributable fixtures only.
+var/
+data/staged/
+.env

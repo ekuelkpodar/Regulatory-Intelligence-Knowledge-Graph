@@ -1,0 +1,19 @@
+# Sample SPARQL for data/graph.ttl. Relationships are reified rdf:Statement resources,
+# so scope and review status always travel with the claim.
+PREFIX regkg: <https://example.org/regkg/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?industry ?instrument ?scope ?status
+WHERE {
+  ?stmt a rdf:Statement ;
+        rdf:subject ?i ;
+        rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+        rdf:object ?inst ;
+        regkg:reviewStatus ?status .
+  OPTIONAL { ?stmt regkg:scope ?scope }
+  ?i rdfs:label ?industry .
+  ?inst rdfs:label ?instrument .
+  FILTER (?industry = "Medical devices")
+}
+ORDER BY ?instrument

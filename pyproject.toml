@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "regkg"
+version = "0.2.0.dev0"
+description = "Applied Insight Regulatory Intelligence Knowledge Graph (research prototype; not legal advice)"
+requires-python = ">=3.9"
+dependencies = []  # the core pipeline is standard-library only
+
+[project.optional-dependencies]
+semantic = ["rdflib>=7", "pyshacl>=0.26"]   # SHACL validation of RDF exports
+dev = ["pytest>=7", "jsonschema>=4", "rdflib>=7", "pyshacl>=0.26"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+regkg = ["schemas/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "scripts"]
+addopts = "-q"

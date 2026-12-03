@@ -1,0 +1,53 @@
+{
+ "_comment": "Pinned to one exact seed. If data/seed.psv changes, exact counts no longer apply: tests fall back to structural invariants until this fixture is regenerated deliberately.",
+ "explorer_sha256": "40966808c09d250062ede3ebdb250cbac21a14317d584de9771aa50011264177",
+ "export_sha256": {
+  "edges.csv": "d5f67cb11e5635a96de2bbdc1fc896b76ef25bb7b197092bdaa8a0e56b935e5d",
+  "graph.json": "ebc44b7438186acf2956a45cbfe4c90967d3afa7d9fcfa23892fab335ebcf978",
+  "graph.ttl": "af3fc658ddf6c320d0583dd8396b838dbea7d235df270f22ebf45c5b3d981285",
+  "industry_obligations.csv": "f8b9ae7196f51957d99b500980cc697c0c9f147bb386e01ce5b18e9e98775260",
+  "nodes.csv": "02249fa22877e14ac5ed2228f4773664025dc799b4d7195ff574a584910cc7b5",
+  "summary.json": "bfcc98c6c8591f86c5e8b70de72df9435da279a897f506c2264c3d4384f6fd94"
+ },
+ "handoff_documented_counts": {
+  "HAS_SOURCE": 63,
+  "edges": 409,
+  "nodes": 361,
+  "note": "Counts stated in the handoff for the original archive. The archive was not supplied; 3 Source nodes and 6 HAS_SOURCE edges could not be reconstructed. See docs/BASELINE_AUDIT.md.",
+  "source_nodes": 72
+ },
+ "seed_sha256": "5df5e5b4eac393384e13d47ece29311d8215556070ee35e5d69ca8bdbbc8d80a",
+ "sources_catalog_sha256": "93b82479a1fc13ade2f1c3623604b405f552f367d510be8538ff49449a17234e",
+ "summary": {
+  "disclaimer": "Curated research seed. Potential applicability only; not legal advice.",
+  "edges": 403,
+  "edges_by_predicate": {
+   "ADDRESSES_RISK": 57,
+   "HAS_SOURCE": 57,
+   "HAS_SUMMARY": 59,
+   "IN_JURISDICTION": 57,
+   "OVERSEES_OR_PUBLISHES": 57,
+   "POTENTIALLY_SUBJECT_TO": 59,
+   "SUGGESTED_EVIDENCE": 57
+  },
+  "industry_instrument_mappings": 59,
+  "jurisdiction": "United States",
+  "mappings_by_review_status": {
+   "part_level_pointer_unverified": 49,
+   "source_family_checked": 10
+  },
+  "nodes": 358,
+  "nodes_by_type": {
+   "Authority": 34,
+   "EvidenceExample": 55,
+   "Industry": 45,
+   "Instrument": 57,
+   "Jurisdiction": 1,
+   "ObligationSummary": 57,
+   "Risk": 40,
+   "Source": 69
+  },
+  "release": "0.1",
+  "release_date": "2026-12-03"
+ }
+}

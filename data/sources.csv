@@ -1,0 +1,14 @@
+name,url,purpose,status
+eCFR,https://www.ecfr.gov/,Current CFR hierarchy and provision text; editorial compilation - account for currency and legal status,to_verify
+GovInfo bulk data,https://www.govinfo.gov/bulkdata/,Bulk legal XML and published CFR editions; preserve edition and package IDs,to_verify
+Federal Register API,https://www.federalregister.gov/developers/api/v1,"Publication metadata, notices, proposed and final rules; reconcile to effective text",to_verify
+Regulations.gov API,https://open.gsa.gov/api/regulationsgov/,Dockets and public comments; public input is not law,to_verify
+Congress.gov,https://www.congress.gov/,Legislation and bill status; distinguish bills from enacted statutes,to_verify
+Census NAICS,https://www.census.gov/naics/,"Industry hierarchy, official codes and vintages",to_verify
+QuantGov,https://www.quantgov.org/csv-download,Research measures of regulatory restrictions and sector relevance; not legal obligations,to_verify
+CISA,https://www.cisa.gov/,Critical infrastructure sector taxonomy,to_verify
+SEC EDGAR,https://www.sec.gov/edgar/search/,Public company filings and CIK identifiers; observe access rules,to_verify
+EPA ECHO,https://echo.epa.gov/,Environmental compliance and enforcement records,to_verify
+FDA recalls and safety alerts,https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts,Recalls and safety alerts; a recall is not an adjudicated violation,to_verify
+NIST,https://www.nist.gov/,Standards and frameworks; verify binding mechanism before treating as required,to_verify
+FedRAMP,https://www.fedramp.gov/,Federal cloud authorization program context; verify binding mechanism,to_verify

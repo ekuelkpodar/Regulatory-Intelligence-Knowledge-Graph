@@ -1,0 +1,3661 @@
+@prefix regkg: <https://example.org/regkg/> .
+@prefix ent: <https://example.org/regkg/entity/> .
+@prefix stmt: <https://example.org/regkg/statement/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ent:ind_8ddc5bc17e10 a regkg:Industry ;
+    rdfs:label "Accounting and auditing" ;
+    regkg:naics_hint "5412" .
+ent:ind_642baf94078c a regkg:Industry ;
+    rdfs:label "Agriculture" ;
+    regkg:naics_hint "11" .
+ent:ind_c9c84778d53e a regkg:Industry ;
+    rdfs:label "Alcohol manufacturing" ;
+    regkg:naics_hint "3121" .
+ent:ind_b529ad1de6d2 a regkg:Industry ;
+    rdfs:label "Artificial intelligence" ;
+    regkg:naics_hint "5415" .
+ent:ind_97389167884f a regkg:Industry ;
+    rdfs:label "Automotive manufacturing" ;
+    regkg:naics_hint "3361" .
+ent:ind_320e0fbb3624 a regkg:Industry ;
+    rdfs:label "Aviation" ;
+    regkg:naics_hint "481" .
+ent:ind_7b7595b35f4a a regkg:Industry ;
+    rdfs:label "Banking" ;
+    regkg:naics_hint "5221" .
+ent:ind_956345c41fb6 a regkg:Industry ;
+    rdfs:label "Biotechnology and genomics" ;
+    regkg:naics_hint "541714" .
+ent:ind_e609eb962786 a regkg:Industry ;
+    rdfs:label "Cannabis" ;
+    regkg:naics_hint "1114" .
+ent:ind_1637f176adbf a regkg:Industry ;
+    rdfs:label "Chemical manufacturing" ;
+    regkg:naics_hint "325" .
+ent:ind_cc6e32a04cde a regkg:Industry ;
+    rdfs:label "Clinical laboratories" ;
+    regkg:naics_hint "6215" .
+ent:ind_e4f040b73589 a regkg:Industry ;
+    rdfs:label "Clinical research organizations" ;
+    regkg:naics_hint "5417" .
+ent:ind_445c4f828f7a a regkg:Industry ;
+    rdfs:label "Cloud computing" ;
+    regkg:naics_hint "5182" .
+ent:ind_7b7afa6caa7a a regkg:Industry ;
+    rdfs:label "Construction and engineering" ;
+    regkg:naics_hint "23" .
+ent:ind_ab69a5c08c7a a regkg:Industry ;
+    rdfs:label "Consumer electronics" ;
+    regkg:naics_hint "334" .
+ent:ind_a5d19c2021e3 a regkg:Industry ;
+    rdfs:label "Cybersecurity services" ;
+    regkg:naics_hint "5415" .
+ent:ind_529edcf3531e a regkg:Industry ;
+    rdfs:label "Data brokers and advertising technology" ;
+    regkg:naics_hint "5418" .
+ent:ind_30ec3fa3b8e7 a regkg:Industry ;
+    rdfs:label "Defense contracting" ;
+    regkg:naics_hint "3364" .
+ent:ind_f5e72bd01dd8 a regkg:Industry ;
+    rdfs:label "Digital assets" ;
+    regkg:naics_hint "5223" .
+ent:ind_17beefaf3d5a a regkg:Industry ;
+    rdfs:label "Education" ;
+    regkg:naics_hint "61" .
+ent:ind_acbf321f6581 a regkg:Industry ;
+    rdfs:label "Electric utilities" ;
+    regkg:naics_hint "2211" .
+ent:ind_dec3429de3b6 a regkg:Industry ;
+    rdfs:label "Fintech and payments" ;
+    regkg:naics_hint "5223" .
+ent:ind_161f42559b87 a regkg:Industry ;
+    rdfs:label "Firearms manufacturing" ;
+    regkg:naics_hint "3329" .
+ent:ind_39004c48a076 a regkg:Industry ;
+    rdfs:label "Food and beverage" ;
+    regkg:naics_hint "311" .
+ent:ind_f018c30cbece a regkg:Industry ;
+    rdfs:label "Gambling and casinos" ;
+    regkg:naics_hint "7132" .
+ent:ind_b36987ef7e51 a regkg:Industry ;
+    rdfs:label "Healthcare" ;
+    regkg:naics_hint "62" .
+ent:ind_908962ddb8df a regkg:Industry ;
+    rdfs:label "Insurance" ;
+    regkg:naics_hint "524" .
+ent:ind_2c88ba2e8029 a regkg:Industry ;
+    rdfs:label "Legal services" ;
+    regkg:naics_hint "5411" .
+ent:ind_e36a37651d66 a regkg:Industry ;
+    rdfs:label "Maritime shipping" ;
+    regkg:naics_hint "483" .
+ent:ind_49f648bbbb67 a regkg:Industry ;
+    rdfs:label "Medical devices" ;
+    regkg:naics_hint "3391" .
+ent:ind_5afc10aac27e a regkg:Industry ;
+    rdfs:label "Mining" ;
+    regkg:naics_hint "21" .
+ent:ind_a451b407b827 a regkg:Industry ;
+    rdfs:label "Nuclear energy" ;
+    regkg:naics_hint "221113" .
+ent:ind_ef73b93100f4 a regkg:Industry ;
+    rdfs:label "Oil and gas" ;
+    regkg:naics_hint "211" .
+ent:ind_59babce151c5 a regkg:Industry ;
+    rdfs:label "Pharmaceuticals" ;
+    regkg:naics_hint "3254" .
+ent:ind_9b08161a71e3 a regkg:Industry ;
+    rdfs:label "Railroads" ;
+    regkg:naics_hint "482" .
+ent:ind_86889f4c8681 a regkg:Industry ;
+    rdfs:label "Real estate and mortgage lending" ;
+    regkg:naics_hint "5222" .
+ent:ind_6d74a6db59d6 a regkg:Industry ;
+    rdfs:label "Robotics and autonomous systems" ;
+    regkg:naics_hint "3339" .
+ent:ind_6af53e28ebf9 a regkg:Industry ;
+    rdfs:label "Securities" ;
+    regkg:naics_hint "523" .
+ent:ind_f9a6388315e4 a regkg:Industry ;
+    rdfs:label "Semiconductors" ;
+    regkg:naics_hint "3344" .
+ent:ind_b34bbaa8511d a regkg:Industry ;
+    rdfs:label "Space and satellites" ;
+    regkg:naics_hint "5174" .
+ent:ind_646c2e75d020 a regkg:Industry ;
+    rdfs:label "Telecommunications" ;
+    regkg:naics_hint "517" .
+ent:ind_9370e5ba8815 a regkg:Industry ;
+    rdfs:label "Tobacco" ;
+    regkg:naics_hint "3122" .
+ent:ind_a9ef82197df0 a regkg:Industry ;
+    rdfs:label "Trucking and logistics" ;
+    regkg:naics_hint "484" .
+ent:ind_114993fbf584 a regkg:Industry ;
+    rdfs:label "Waste management" ;
+    regkg:naics_hint "562" .
+ent:ind_6dd20da8ffe4 a regkg:Industry ;
+    rdfs:label "Water and wastewater" ;
+    regkg:naics_hint "2213" .
+ent:auth_d3f507702b29 a regkg:Authority ;
+    rdfs:label "ATF" ;
+    regkg:role "oversight_organization" .
+ent:auth_37d5e6c76fa6 a regkg:Authority ;
+    rdfs:label "BIS" ;
+    regkg:role "oversight_organization" .
+ent:auth_eb1024c7937b a regkg:Authority ;
+    rdfs:label "BSEE" ;
+    regkg:role "oversight_organization" .
+ent:auth_eac2d1ad95a2 a regkg:Authority ;
+    rdfs:label "CFPB" ;
+    regkg:role "oversight_organization" .
+ent:auth_1e5a53cf78fd a regkg:Authority ;
+    rdfs:label "DDTC" ;
+    regkg:role "oversight_organization" .
+ent:auth_1313d6d0b46e a regkg:Authority ;
+    rdfs:label "DEA" ;
+    regkg:role "oversight_organization" .
+ent:auth_68803e1f3c26 a regkg:Authority ;
+    rdfs:label "DoD" ;
+    regkg:role "oversight_organization" .
+ent:auth_f3ef13496ca1 a regkg:Authority ;
+    rdfs:label "ED" ;
+    regkg:role "oversight_organization" .
+ent:auth_3255bffb11a4 a regkg:Authority ;
+    rdfs:label "EPA" ;
+    regkg:role "oversight_organization" .
+ent:auth_ca3c2bceb03d a regkg:Authority ;
+    rdfs:label "FAA" ;
+    regkg:role "oversight_organization" .
+ent:auth_5bf683ca2a48 a regkg:Authority ;
+    rdfs:label "FCC" ;
+    regkg:role "oversight_organization" .
+ent:auth_a0af19f9e159 a regkg:Authority ;
+    rdfs:label "FDA" ;
+    regkg:role "oversight_organization" .
+ent:auth_0199d648ef15 a regkg:Authority ;
+    rdfs:label "FERC" ;
+    regkg:role "oversight_organization" .
+ent:auth_7a898ad29aed a regkg:Authority ;
+    rdfs:label "FMCSA" ;
+    regkg:role "oversight_organization" .
+ent:auth_6e6482310876 a regkg:Authority ;
+    rdfs:label "FRA" ;
+    regkg:role "oversight_organization" .
+ent:auth_f859b6b53585 a regkg:Authority ;
+    rdfs:label "FTC" ;
+    regkg:role "oversight_organization" .
+ent:auth_f8493d7ddd68 a regkg:Authority ;
+    rdfs:label "FinCEN" ;
+    regkg:role "oversight_organization" .
+ent:auth_98ed29418f1d a regkg:Authority ;
+    rdfs:label "GSA" ;
+    regkg:role "program_administrator" .
+ent:auth_8a30bd2d7ce0 a regkg:Authority ;
+    rdfs:label "HHS CMS" ;
+    regkg:role "oversight_organization" .
+ent:auth_e9d8feafe2d3 a regkg:Authority ;
+    rdfs:label "HHS OCR" ;
+    regkg:role "oversight_organization" .
+ent:auth_4c89e8477ce6 a regkg:Authority ;
+    rdfs:label "MSHA" ;
+    regkg:role "oversight_organization" .
+ent:auth_1bd9e308ee3b a regkg:Authority ;
+    rdfs:label "NERC" ;
+    regkg:role "standards_developer" .
+ent:auth_a2a4f82d8057 a regkg:Authority ;
+    rdfs:label "NHTSA" ;
+    regkg:role "oversight_organization" .
+ent:auth_63b231e2ae69 a regkg:Authority ;
+    rdfs:label "NIST" ;
+    regkg:role "standards_developer" .
+ent:auth_1728ca5bd562 a regkg:Authority ;
+    rdfs:label "NRC" ;
+    regkg:role "oversight_organization" .
+ent:auth_785eb6461f25 a regkg:Authority ;
+    rdfs:label "OCC" ;
+    regkg:role "oversight_organization" .
+ent:auth_80c48e48090f a regkg:Authority ;
+    rdfs:label "OSHA" ;
+    regkg:role "oversight_organization" .
+ent:auth_b3637f15e66f a regkg:Authority ;
+    rdfs:label "PCAOB" ;
+    regkg:role "standards_developer" .
+ent:auth_72ae95a17c4a a regkg:Authority ;
+    rdfs:label "PHMSA" ;
+    regkg:role "oversight_organization" .
+ent:auth_8969f861b8e2 a regkg:Authority ;
+    rdfs:label "SEC" ;
+    regkg:role "oversight_organization" .
+ent:auth_7844c5f35d40 a regkg:Authority ;
+    rdfs:label "State bars" ;
+    regkg:role "oversight_organization" .
+ent:auth_46ea9993fee4 a regkg:Authority ;
+    rdfs:label "TTB" ;
+    regkg:role "oversight_organization" .
+ent:auth_851d7abed123 a regkg:Authority ;
+    rdfs:label "USCG" ;
+    regkg:role "oversight_organization" .
+ent:auth_40bcc1fd2ecb a regkg:Authority ;
+    rdfs:label "USDA FSIS" ;
+    regkg:role "oversight_organization" .
+ent:inst_da14b722460c a regkg:Instrument ;
+    rdfs:label "Air carrier operating requirements" ;
+    regkg:kind "regulation" ;
+    regkg:reference "14 CFR 121" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_5564e27a2fe9 a regkg:Instrument ;
+    rdfs:label "Aircraft maintenance and alterations" ;
+    regkg:kind "regulation" ;
+    regkg:reference "14 CFR 43" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_bd8c91358977 a regkg:Instrument ;
+    rdfs:label "Auditing standards" ;
+    regkg:kind "mandatory_standard" ;
+    regkg:reference "PCAOB AS" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_da7bcc80fc04 a regkg:Instrument ;
+    rdfs:label "Bank Secrecy Act implementing rules" ;
+    regkg:kind "regulation" ;
+    regkg:reference "31 CFR 1020" ;
+    regkg:review_status "source_family_checked" .
+ent:inst_ec6321fe1306 a regkg:Instrument ;
+    rdfs:label "Bank safety and soundness standards" ;
+    regkg:kind "regulation" ;
+    regkg:reference "12 CFR 30" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_3eeee44b2f11 a regkg:Instrument ;
+    rdfs:label "Casino and card club rules" ;
+    regkg:kind "regulation" ;
+    regkg:reference "31 CFR 1021" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_c5f4d8726c11 a regkg:Instrument ;
+    rdfs:label "Chemical risk management programs" ;
+    regkg:kind "regulation" ;
+    regkg:reference "40 CFR 68" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_f8350b51d71c a regkg:Instrument ;
+    rdfs:label "Children's Online Privacy Protection Rule" ;
+    regkg:kind "regulation" ;
+    regkg:reference "16 CFR 312" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_982b3ca9de78 a regkg:Instrument ;
+    rdfs:label "Clinical laboratory improvement amendments rules" ;
+    regkg:kind "regulation" ;
+    regkg:reference "42 CFR 493" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_a8ea86d11ec1 a regkg:Instrument ;
+    rdfs:label "Commerce in firearms and ammunition" ;
+    regkg:kind "regulation" ;
+    regkg:reference "27 CFR 478" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_844ae3174b89 a regkg:Instrument ;
+    rdfs:label "Construction safety standards" ;
+    regkg:kind "regulation" ;
+    regkg:reference "29 CFR 1926" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_61137a3b0ffd a regkg:Instrument ;
+    rdfs:label "Controlled substances schedules" ;
+    regkg:kind "regulation" ;
+    regkg:reference "21 CFR 1308" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_054044a03961 a regkg:Instrument ;
+    rdfs:label "Critical Infrastructure Protection standards" ;
+    regkg:kind "mandatory_standard" ;
+    regkg:reference "NERC CIP" ;
+    regkg:review_status "source_family_checked" .
+ent:inst_99120304c846 a regkg:Instrument ;
+    rdfs:label "Customer proprietary network information rules" ;
+    regkg:kind "regulation" ;
+    regkg:reference "47 CFR 64" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_101490f5bc19 a regkg:Instrument ;
+    rdfs:label "Cybersecurity Maturity Model Certification program" ;
+    regkg:kind "regulation" ;
+    regkg:reference "32 CFR 170" ;
+    regkg:review_status "source_family_checked" .
+ent:inst_336750c3ebf9 a regkg:Instrument ;
+    rdfs:label "DFARS safeguarding covered defense information" ;
+    regkg:kind "contract_clause" ;
+    regkg:reference "DFARS 252.204-7012" ;
+    regkg:review_status "source_family_checked" .
+ent:inst_794298cb115e a regkg:Instrument ;
+    rdfs:label "Domestic licensing of production and utilization facilities" ;
+    regkg:kind "regulation" ;
+    regkg:reference "10 CFR 50" ;
+    regkg:review_status "source_family_checked" .
+ent:inst_ceb13b969010 a regkg:Instrument ;
+    rdfs:label "Electric reliability standards rules" ;
+    regkg:kind "regulation" ;
+    regkg:reference "18 CFR 39" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_306233bdbdf1 a regkg:Instrument ;
+    rdfs:label "Electronic records and signatures" ;
+    regkg:kind "regulation" ;
+    regkg:reference "21 CFR 11" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_0c9aec2bd262 a regkg:Instrument ;
+    rdfs:label "Exchange Act reporting rules" ;
+    regkg:kind "regulation" ;
+    regkg:reference "17 CFR 240" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_94b564192543 a regkg:Instrument ;
+    rdfs:label "Export Administration Regulations control list" ;
+    regkg:kind "regulation" ;
+    regkg:reference "15 CFR 774" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_e9305275d3fe a regkg:Instrument ;
+    rdfs:label "Family Educational Rights and Privacy Act rules" ;
+    regkg:kind "regulation" ;
+    regkg:reference "34 CFR 99" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_cc89d3346072 a regkg:Instrument ;
+    rdfs:label "FedRAMP authorization program" ;
+    regkg:kind "government_program" ;
+    regkg:reference "FedRAMP" ;
+    regkg:review_status "source_family_checked" .
+ent:inst_73198dd5175c a regkg:Instrument ;
+    rdfs:label "Federal motor vehicle safety standards" ;
+    regkg:kind "regulation" ;
+    regkg:reference "49 CFR 571" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_3dd20a6de92c a regkg:Instrument ;
+    rdfs:label "Finished pharmaceutical CGMP" ;
+    regkg:kind "regulation" ;
+    regkg:reference "21 CFR 211" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_df24965f66c6 a regkg:Instrument ;
+    rdfs:label "Food preventive controls" ;
+    regkg:kind "regulation" ;
+    regkg:reference "21 CFR 117" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_6949ae6ed50b a regkg:Instrument ;
+    rdfs:label "General industry safety standards" ;
+    regkg:kind "regulation" ;
+    regkg:reference "29 CFR 1910" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_7dd2b835dc99 a regkg:Instrument ;
+    rdfs:label "HIPAA Privacy Rule" ;
+    regkg:kind "regulation" ;
+    regkg:reference "45 CFR 164" ;
+    regkg:review_status "source_family_checked" .
+ent:inst_fe8db1aeb77d a regkg:Instrument ;
+    rdfs:label "HIPAA Security Rule" ;
+    regkg:kind "regulation" ;
+    regkg:reference "45 CFR 164" ;
+    regkg:review_status "source_family_checked" .
+ent:inst_6e9ea78b8b5c a regkg:Instrument ;
+    rdfs:label "Hazard analysis and critical control point systems" ;
+    regkg:kind "regulation" ;
+    regkg:reference "9 CFR 417" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_a429d56a98d3 a regkg:Instrument ;
+    rdfs:label "Hazardous waste generator standards" ;
+    regkg:kind "regulation" ;
+    regkg:reference "40 CFR 262" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_3975902b840b a regkg:Instrument ;
+    rdfs:label "Health insurance issuer standards" ;
+    regkg:kind "regulation" ;
+    regkg:reference "45 CFR 147" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_7513c11cbfe6 a regkg:Instrument ;
+    rdfs:label "Hospital conditions of participation" ;
+    regkg:kind "regulation" ;
+    regkg:reference "42 CFR 482" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_6084788c0976 a regkg:Instrument ;
+    rdfs:label "Hours of service of drivers" ;
+    regkg:kind "regulation" ;
+    regkg:reference "49 CFR 395" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_20e09c1c9593 a regkg:Instrument ;
+    rdfs:label "International Traffic in Arms Regulations" ;
+    regkg:kind "regulation" ;
+    regkg:reference "22 CFR 120" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_be4255a7eeb1 a regkg:Instrument ;
+    rdfs:label "Investigational new drug rules" ;
+    regkg:kind "regulation" ;
+    regkg:reference "21 CFR 312" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_c22381e66e52 a regkg:Instrument ;
+    rdfs:label "Investment adviser rules" ;
+    regkg:kind "regulation" ;
+    regkg:reference "17 CFR 275" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_6ce89c9c4062 a regkg:Instrument ;
+    rdfs:label "Marine transportation security facilities" ;
+    regkg:kind "regulation" ;
+    regkg:reference "33 CFR 105" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_f6b99bbc7b5f a regkg:Instrument ;
+    rdfs:label "Medical device reporting" ;
+    regkg:kind "regulation" ;
+    regkg:reference "21 CFR 803" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_880f25f9c397 a regkg:Instrument ;
+    rdfs:label "Money services business rules" ;
+    regkg:kind "regulation" ;
+    regkg:reference "31 CFR 1022" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_4427f35d584d a regkg:Instrument ;
+    rdfs:label "National pollutant discharge elimination system" ;
+    regkg:kind "regulation" ;
+    regkg:reference "40 CFR 122" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_d214e1c72f07 a regkg:Instrument ;
+    rdfs:label "National primary drinking water regulations" ;
+    regkg:kind "regulation" ;
+    regkg:reference "40 CFR 141" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_9b76c6c240a1 a regkg:Instrument ;
+    rdfs:label "Oil and gas operations on the outer continental shelf" ;
+    regkg:kind "regulation" ;
+    regkg:reference "30 CFR 250" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_d57dbfdf12ec a regkg:Instrument ;
+    rdfs:label "Pesticide worker protection standard" ;
+    regkg:kind "regulation" ;
+    regkg:reference "40 CFR 170" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_f6e5526a220a a regkg:Instrument ;
+    rdfs:label "Protection of human subjects" ;
+    regkg:kind "regulation" ;
+    regkg:reference "21 CFR 50" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_ef15aea450ba a regkg:Instrument ;
+    rdfs:label "Quality Management System Regulation" ;
+    regkg:kind "regulation" ;
+    regkg:reference "21 CFR 820" ;
+    regkg:review_status "source_family_checked" .
+ent:inst_fbc90c1f6415 a regkg:Instrument ;
+    rdfs:label "Radio frequency devices" ;
+    regkg:kind "regulation" ;
+    regkg:reference "47 CFR 15" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_03e53f01d04b a regkg:Instrument ;
+    rdfs:label "Real Estate Settlement Procedures Act rules" ;
+    regkg:kind "regulation" ;
+    regkg:reference "12 CFR 1024" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_a27818822ad9 a regkg:Instrument ;
+    rdfs:label "Satellite communications rules" ;
+    regkg:kind "regulation" ;
+    regkg:reference "47 CFR 25" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_c3ba02e1115e a regkg:Instrument ;
+    rdfs:label "Security and privacy controls for information systems" ;
+    regkg:kind "voluntary_framework" ;
+    regkg:reference "NIST SP 800-53" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_62c1c373508a a regkg:Instrument ;
+    rdfs:label "Standards for safeguarding customer information" ;
+    regkg:kind "regulation" ;
+    regkg:reference "16 CFR 314" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_0ebaeea0187f a regkg:Instrument ;
+    rdfs:label "State professional conduct rules" ;
+    regkg:kind "state_rule_family" ;
+    regkg:reference "State-specific" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_113f79ea6457 a regkg:Instrument ;
+    rdfs:label "Surface metal and nonmetal mine safety" ;
+    regkg:kind "regulation" ;
+    regkg:reference "30 CFR 56" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_71a4642f0ec2 a regkg:Instrument ;
+    rdfs:label "Tobacco product restrictions" ;
+    regkg:kind "regulation" ;
+    regkg:reference "21 CFR 1140" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_3fcd497e22cb a regkg:Instrument ;
+    rdfs:label "Track safety standards" ;
+    regkg:kind "regulation" ;
+    regkg:reference "49 CFR 213" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_05e7c5e0a156 a regkg:Instrument ;
+    rdfs:label "Transportation of hazardous liquids by pipeline" ;
+    regkg:kind "regulation" ;
+    regkg:reference "49 CFR 195" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:inst_e6434deae4fa a regkg:Instrument ;
+    rdfs:label "Wine labeling and advertising" ;
+    regkg:kind "regulation" ;
+    regkg:reference "27 CFR 4" ;
+    regkg:review_status "part_level_pointer_unverified" .
+ent:obl_1f45c6428748 a regkg:ObligationSummary ;
+    rdfs:label "Apply relevant audit standards" .
+ent:obl_879ce5bc108b a regkg:ObligationSummary ;
+    rdfs:label "Assess defense article and service jurisdiction under ITAR" .
+ent:obl_ccfbc4a4f178 a regkg:ObligationSummary ;
+    rdfs:label "Classify items and assess applicable export controls" .
+ent:obl_322f9eb3b674 a regkg:ObligationSummary ;
+    rdfs:label "Comply with applicable approved reliability standards" .
+ent:obl_101598bc39ce a regkg:ObligationSummary ;
+    rdfs:label "Comply with applicable confidentiality and conflict rules" .
+ent:obl_46d48aae090b a regkg:ObligationSummary ;
+    rdfs:label "Comply with applicable health insurance market requirements" .
+ent:obl_2972fde4c1a4 a regkg:ObligationSummary ;
+    rdfs:label "Comply with applicable mortgage settlement and servicing requirements" .
+ent:obl_90bd487a1c1a a regkg:ObligationSummary ;
+    rdfs:label "Determine current federal scheduling and applicable restrictions before activity" .
+ent:obl_4c1bc9f795a7 a regkg:ObligationSummary ;
+    rdfs:label "Identify and manage hazardous waste under applicable generator rules" .
+ent:obl_628d9f47e710 a regkg:ObligationSummary ;
+    rdfs:label "Implement applicable bulk electric system cybersecurity controls" .
+ent:obl_f5dbbaa179a9 a regkg:ObligationSummary ;
+    rdfs:label "Implement applicable food safety controls" .
+ent:obl_fe892521a66d a regkg:ObligationSummary ;
+    rdfs:label "Implement applicable workplace safety and machine guarding controls" .
+ent:obl_d275d72cb803 a regkg:ObligationSummary ;
+    rdfs:label "Implement applicable workplace safety requirements" .
+ent:obl_109dc12b8e7a a regkg:ObligationSummary ;
+    rdfs:label "Inspect and maintain track to applicable standards" .
+ent:obl_40ec8dc8973f a regkg:ObligationSummary ;
+    rdfs:label "Limit uses and disclosures of protected health information as applicable" .
+ent:obl_7c3896eba7ed a regkg:ObligationSummary ;
+    rdfs:label "Maintain a compliant device quality management system" .
+ent:obl_67a8feed58ff a regkg:ObligationSummary ;
+    rdfs:label "Maintain applicable AML and reporting controls" .
+ent:obl_4ac12d804f80 a regkg:ObligationSummary ;
+    rdfs:label "Maintain applicable AML program and reporting controls" .
+ent:obl_4e3cfd600702 a regkg:ObligationSummary ;
+    rdfs:label "Maintain applicable HACCP systems" .
+ent:obl_3ab96a418d1a a regkg:ObligationSummary ;
+    rdfs:label "Maintain applicable accident prevention and response programs" .
+ent:obl_36247b0b158e a regkg:ObligationSummary ;
+    rdfs:label "Maintain applicable facility security plans and controls" .
+ent:obl_09e53db9f0db a regkg:ObligationSummary ;
+    rdfs:label "Maintain applicable hospital participation standards" .
+ent:obl_4aa0e2517af5 a regkg:ObligationSummary ;
+    rdfs:label "Maintain applicable laboratory certification and testing quality" .
+ent:obl_e3f274f3440d a regkg:ObligationSummary ;
+    rdfs:label "Maintain applicable licensing and safety programs" .
+ent:obl_069dcd6703fc a regkg:ObligationSummary ;
+    rdfs:label "Maintain applicable licensing and transaction records" .
+ent:obl_86a683ab5b82 a regkg:ObligationSummary ;
+    rdfs:label "Maintain applicable mine safety practices" .
+ent:obl_a15f5952153d a regkg:ObligationSummary ;
+    rdfs:label "Maintain applicable offshore operational safety controls" .
+ent:obl_24872133a640 a regkg:ObligationSummary ;
+    rdfs:label "Maintain applicable pipeline integrity and operational safety" .
+ent:obl_0bdb1c439967 a regkg:ObligationSummary ;
+    rdfs:label "Maintain applicable safety and soundness controls" .
+ent:obl_3348ba539af5 a regkg:ObligationSummary ;
+    rdfs:label "Maintain applicable trustworthy electronic records and signatures" .
+ent:obl_c0ac5b063a11 a regkg:ObligationSummary ;
+    rdfs:label "Maintain manufacturing quality and batch documentation" .
+ent:obl_da6900699112 a regkg:ObligationSummary ;
+    rdfs:label "Maintain required operating and safety procedures" .
+ent:obl_36ca4d19959f a regkg:ObligationSummary ;
+    rdfs:label "Meet applicable AML and reporting requirements" .
+ent:obl_6cd656f7b4dd a regkg:ObligationSummary ;
+    rdfs:label "Meet applicable CMMC status and assessment requirements" .
+ent:obl_6bdec7a117a1 a regkg:ObligationSummary ;
+    rdfs:label "Meet applicable adviser compliance requirements" .
+ent:obl_feb80f4b7a1a a regkg:ObligationSummary ;
+    rdfs:label "Meet applicable children's data collection and consent requirements" .
+ent:obl_ddbd10988bde a regkg:ObligationSummary ;
+    rdfs:label "Meet applicable discharge permitting requirements" .
+ent:obl_a0eaeb1d459d a regkg:ObligationSummary ;
+    rdfs:label "Meet applicable federal cloud authorization requirements" .
+ent:obl_573f7db5e8c5 a regkg:ObligationSummary ;
+    rdfs:label "Meet applicable investigational drug study requirements" .
+ent:obl_78a86347f8e9 a regkg:ObligationSummary ;
+    rdfs:label "Meet applicable radiofrequency equipment requirements" .
+ent:obl_8b87905288a0 a regkg:ObligationSummary ;
+    rdfs:label "Meet applicable sales and distribution restrictions" .
+ent:obl_99e3fd0071ac a regkg:ObligationSummary ;
+    rdfs:label "Meet applicable securities reporting and conduct requirements" .
+ent:obl_932e48bc02ae a regkg:ObligationSummary ;
+    rdfs:label "Meet applicable vehicle and equipment safety standards" .
+ent:obl_303bbbb8c9e8 a regkg:ObligationSummary ;
+    rdfs:label "Meet applicable wine labeling requirements" .
+ent:obl_cd20cf676279 a regkg:ObligationSummary ;
+    rdfs:label "Monitor and comply with applicable driver duty limits" .
+ent:obl_d4414eca8455 a regkg:ObligationSummary ;
+    rdfs:label "Monitor drinking water and meet applicable standards" .
+ent:obl_fb735a335e65 a regkg:ObligationSummary ;
+    rdfs:label "Obtain and document applicable informed consent protections" .
+ent:obl_daf4f34f756c a regkg:ObligationSummary ;
+    rdfs:label "Obtain applicable authorizations and meet technical requirements" .
+ent:obl_46e72e43701a a regkg:ObligationSummary ;
+    rdfs:label "Perform and document applicable aircraft maintenance" .
+ent:obl_198112e91454 a regkg:ObligationSummary ;
+    rdfs:label "Protect applicable customer network information" .
+ent:obl_2a0cd97b15ab a regkg:ObligationSummary ;
+    rdfs:label "Protect covered agricultural workers and handlers" .
+ent:obl_778152ae9a74 a regkg:ObligationSummary ;
+    rdfs:label "Protect covered customer information when AI is used in covered workflows" .
+ent:obl_83a8538a2b7c a regkg:ObligationSummary ;
+    rdfs:label "Protect electronic protected health information using applicable safeguards" .
+ent:obl_3eace9efd9a4 a regkg:ObligationSummary ;
+    rdfs:label "Protect student education records and applicable access rights" .
+ent:obl_f7cb833a68b2 a regkg:ObligationSummary ;
+    rdfs:label "Report qualifying device adverse events" .
+ent:obl_9a6613307c30 a regkg:ObligationSummary ;
+    rdfs:label "Safeguard covered defense information and report qualifying cyber incidents" .
+ent:obl_a63c48ee3692 a regkg:ObligationSummary ;
+    rdfs:label "Select and implement relevant security controls" .
+ent:risk_884b5c894914 a regkg:Risk ;
+    rdfs:label "Aircraft accident" .
+ent:risk_20b749a5912a a regkg:Risk ;
+    rdfs:label "Bank failure" .
+ent:risk_352adcfe6200 a regkg:Risk ;
+    rdfs:label "Chemical release" .
+ent:risk_0008c37d34f7 a regkg:Risk ;
+    rdfs:label "Child privacy breach" .
+ent:risk_18c605f19a7b a regkg:Risk ;
+    rdfs:label "Client confidentiality breach" .
+ent:risk_43a922cce11b a regkg:Risk ;
+    rdfs:label "Consumer harm" .
+ent:risk_4bfe7e12f89f a regkg:Risk ;
+    rdfs:label "Customer privacy breach" .
+ent:risk_2c80bd01c02d a regkg:Risk ;
+    rdfs:label "Data exposure" .
+ent:risk_da24af367d09 a regkg:Risk ;
+    rdfs:label "Data integrity failure" .
+ent:risk_1e53f1161b1c a regkg:Risk ;
+    rdfs:label "Defense information compromise" .
+ent:risk_9514942cb629 a regkg:Risk ;
+    rdfs:label "Derailment" .
+ent:risk_16e4424df2c8 a regkg:Risk ;
+    rdfs:label "Device failure" .
+ent:risk_2118e6609b0b a regkg:Risk ;
+    rdfs:label "Diagnostic error" .
+ent:risk_2ddda0dae4fb a regkg:Risk ;
+    rdfs:label "Diversion of firearms" .
+ent:risk_214a03d6ab7c a regkg:Risk ;
+    rdfs:label "Environmental contamination" .
+ent:risk_ec337d14f0b6 a regkg:Risk ;
+    rdfs:label "Fatigue-related crash" .
+ent:risk_6bfae9824e3f a regkg:Risk ;
+    rdfs:label "Federal data compromise" .
+ent:risk_ee1278cc090a a regkg:Risk ;
+    rdfs:label "Financial misstatement" .
+ent:risk_96133be7a8c0 a regkg:Risk ;
+    rdfs:label "Foodborne illness" .
+ent:risk_3f0ab009367a a regkg:Risk ;
+    rdfs:label "Grid disruption" .
+ent:risk_2751f689af5b a regkg:Risk ;
+    rdfs:label "Market abuse" .
+ent:risk_1609bbda67e4 a regkg:Risk ;
+    rdfs:label "Mislabeling" .
+ent:risk_9c96aa00b8d2 a regkg:Risk ;
+    rdfs:label "Money laundering" .
+ent:risk_fd62669968b6 a regkg:Risk ;
+    rdfs:label "Patient harm" .
+ent:risk_bb7a4e22e0c3 a regkg:Risk ;
+    rdfs:label "Pesticide exposure" .
+ent:risk_61225766ef89 a regkg:Risk ;
+    rdfs:label "Port security incident" .
+ent:risk_f07f13bbe1e0 a regkg:Risk ;
+    rdfs:label "Privacy breach" .
+ent:risk_54f2a299e145 a regkg:Risk ;
+    rdfs:label "Product contamination" .
+ent:risk_64880488dae1 a regkg:Risk ;
+    rdfs:label "Radio interference" .
+ent:risk_4e41c260c8bb a regkg:Risk ;
+    rdfs:label "Radiological release" .
+ent:risk_97074586bd59 a regkg:Risk ;
+    rdfs:label "Research participant harm" .
+ent:risk_1b97cecb0537 a regkg:Risk ;
+    rdfs:label "Security compromise" .
+ent:risk_9313a66c37b3 a regkg:Risk ;
+    rdfs:label "Spill or explosion" .
+ent:risk_ab6697cf8ef3 a regkg:Risk ;
+    rdfs:label "Student privacy breach" .
+ent:risk_5c0d49f3370e a regkg:Risk ;
+    rdfs:label "Unauthorized controlled substance activity" .
+ent:risk_155c866a3b27 a regkg:Risk ;
+    rdfs:label "Unauthorized export" .
+ent:risk_6bb65057b936 a regkg:Risk ;
+    rdfs:label "Vehicle crash" .
+ent:risk_7a4146c6ef24 a regkg:Risk ;
+    rdfs:label "Water contamination" .
+ent:risk_8d3c05992d8d a regkg:Risk ;
+    rdfs:label "Worker injury" .
+ent:risk_b457dea296f2 a regkg:Risk ;
+    rdfs:label "Youth access" .
+ent:evid_f3ec836c93c6 a regkg:EvidenceExample ;
+    rdfs:label "AML program and filing records" .
+ent:evid_b0305da234c8 a regkg:EvidenceExample ;
+    rdfs:label "Access and disclosure records" .
+ent:evid_6315c32d7f7c a regkg:EvidenceExample ;
+    rdfs:label "Adverse event reports" .
+ent:evid_7ec072e72e86 a regkg:EvidenceExample ;
+    rdfs:label "Assessment and certification records" .
+ent:evid_754c1b3ac05f a regkg:EvidenceExample ;
+    rdfs:label "Audit workpapers" .
+ent:evid_46595b4eecee a regkg:EvidenceExample ;
+    rdfs:label "Authorization package" .
+ent:evid_024e94690f87 a regkg:EvidenceExample ;
+    rdfs:label "Authorization records" .
+ent:evid_5d3f684cd78a a regkg:EvidenceExample ;
+    rdfs:label "Batch and quality records" .
+ent:evid_2b4713e651e6 a regkg:EvidenceExample ;
+    rdfs:label "Classification and license records" .
+ent:evid_11363112add6 a regkg:EvidenceExample ;
+    rdfs:label "Compliance policies" .
+ent:evid_745be5261c8f a regkg:EvidenceExample ;
+    rdfs:label "Conflict checks and client records" .
+ent:evid_2a7d37d161a0 a regkg:EvidenceExample ;
+    rdfs:label "Consent and data handling records" .
+ent:evid_df821366c084 a regkg:EvidenceExample ;
+    rdfs:label "Consent and disclosure records" .
+ent:evid_050a25849b24 a regkg:EvidenceExample ;
+    rdfs:label "Consent documentation" .
+ent:evid_bdca6e1728dd a regkg:EvidenceExample ;
+    rdfs:label "Control assessment records" .
+ent:evid_e7d4b3e55579 a regkg:EvidenceExample ;
+    rdfs:label "Cybersecurity compliance evidence" .
+ent:evid_5c757f399a0b a regkg:EvidenceExample ;
+    rdfs:label "Discharge permit and monitoring records" .
+ent:evid_5d51f6a01acd a regkg:EvidenceExample ;
+    rdfs:label "Disclosures and servicing records" .
+ent:evid_9f0626fc54fd a regkg:EvidenceExample ;
+    rdfs:label "Driver logs" .
+ent:evid_e775e598b43e a regkg:EvidenceExample ;
+    rdfs:label "Equipment authorization and test reports" .
+ent:evid_9b0fcdc8a42e a regkg:EvidenceExample ;
+    rdfs:label "Facility security plan" .
+ent:evid_dc9b7cf11994 a regkg:EvidenceExample ;
+    rdfs:label "Filings and supervision records" .
+ent:evid_3221da105bf5 a regkg:EvidenceExample ;
+    rdfs:label "Food safety plan" .
+ent:evid_aa8255f5f045 a regkg:EvidenceExample ;
+    rdfs:label "HACCP plan and records" .
+ent:evid_3d7ecf0de094 a regkg:EvidenceExample ;
+    rdfs:label "IND and study records" .
+ent:evid_0ecc66cf8546 a regkg:EvidenceExample ;
+    rdfs:label "Inspection and training records" .
+ent:evid_dd5f3cdcf8c8 a regkg:EvidenceExample ;
+    rdfs:label "Integrity and inspection records" .
+ent:evid_93c3ff1e1742 a regkg:EvidenceExample ;
+    rdfs:label "Jurisdiction and authorization records" .
+ent:evid_52072490543a a regkg:EvidenceExample ;
+    rdfs:label "Label approvals and records" .
+ent:evid_9852aaf4c50a a regkg:EvidenceExample ;
+    rdfs:label "License and safety records" .
+ent:evid_0acfe9466ead a regkg:EvidenceExample ;
+    rdfs:label "License and transaction records" .
+ent:evid_a910923c67aa a regkg:EvidenceExample ;
+    rdfs:label "Licenses and legal review" .
+ent:evid_405584f0310e a regkg:EvidenceExample ;
+    rdfs:label "Machine safety assessment" .
+ent:evid_fd5d5d02bd9f a regkg:EvidenceExample ;
+    rdfs:label "Maintenance records" .
+ent:evid_1b2367b3e537 a regkg:EvidenceExample ;
+    rdfs:label "Monitoring results" .
+ent:evid_e74568a479a4 a regkg:EvidenceExample ;
+    rdfs:label "Operations manuals and records" .
+ent:evid_cfc731b27eae a regkg:EvidenceExample ;
+    rdfs:label "Policy and market compliance records" .
+ent:evid_85333b54fdbc a regkg:EvidenceExample ;
+    rdfs:label "Privacy policies and disclosure records" .
+ent:evid_d2cb19bd513a a regkg:EvidenceExample ;
+    rdfs:label "Quality control records" .
+ent:evid_845d91f89ce0 a regkg:EvidenceExample ;
+    rdfs:label "Quality management records" .
+ent:evid_2f9ff3638ece a regkg:EvidenceExample ;
+    rdfs:label "Reliability compliance records" .
+ent:evid_bcc9890b7376 a regkg:EvidenceExample ;
+    rdfs:label "Risk analysis and security policies" .
+ent:evid_b973c41c8ae4 a regkg:EvidenceExample ;
+    rdfs:label "Risk and control records" .
+ent:evid_1c7cfec6f3e6 a regkg:EvidenceExample ;
+    rdfs:label "Risk management plan" .
+ent:evid_9ceca3f7e8c1 a regkg:EvidenceExample ;
+    rdfs:label "Safety and inspection records" .
+ent:evid_4b66b2649741 a regkg:EvidenceExample ;
+    rdfs:label "Safety and training records" .
+ent:evid_f29f39f198ca a regkg:EvidenceExample ;
+    rdfs:label "Sales compliance records" .
+ent:evid_156ae5fb9c06 a regkg:EvidenceExample ;
+    rdfs:label "Security program" .
+ent:evid_978499c77e06 a regkg:EvidenceExample ;
+    rdfs:label "Survey and quality records" .
+ent:evid_0847ad697d31 a regkg:EvidenceExample ;
+    rdfs:label "System security plan and incident records" .
+ent:evid_b0ac263977de a regkg:EvidenceExample ;
+    rdfs:label "Test and certification records" .
+ent:evid_f18c9c58281d a regkg:EvidenceExample ;
+    rdfs:label "Track inspection records" .
+ent:evid_8922195c69e4 a regkg:EvidenceExample ;
+    rdfs:label "Training and application records" .
+ent:evid_b8acab519aee a regkg:EvidenceExample ;
+    rdfs:label "Validation and audit trails" .
+ent:evid_6aac5d75d770 a regkg:EvidenceExample ;
+    rdfs:label "Waste manifests and records" .
+ent:jur_6ddf99ca8eab a regkg:Jurisdiction ;
+    rdfs:label "United States" ;
+    regkg:level "national" .
+ent:src_eeabf26dcde5 a regkg:Source ;
+    rdfs:label "CISA" ;
+    regkg:purpose "Critical infrastructure sector taxonomy" ;
+    regkg:role "expansion_catalog" ;
+    regkg:url "https://www.cisa.gov/" .
+ent:src_4bbdce8d05d1 a regkg:Source ;
+    rdfs:label "Census NAICS" ;
+    regkg:purpose "Industry hierarchy, official codes and vintages" ;
+    regkg:role "expansion_catalog" ;
+    regkg:url "https://www.census.gov/naics/" .
+ent:src_6d2105981532 a regkg:Source ;
+    rdfs:label "Congress.gov" ;
+    regkg:purpose "Legislation and bill status; distinguish bills from enacted statutes" ;
+    regkg:role "expansion_catalog" ;
+    regkg:url "https://www.congress.gov/" .
+ent:src_d894c4ec51e9 a regkg:Source ;
+    rdfs:label "EPA ECHO" ;
+    regkg:purpose "Environmental compliance and enforcement records" ;
+    regkg:role "expansion_catalog" ;
+    regkg:url "https://echo.epa.gov/" .
+ent:src_5e94ec07670c a regkg:Source ;
+    rdfs:label "FDA recalls and safety alerts" ;
+    regkg:purpose "Recalls and safety alerts; a recall is not an adjudicated violation" ;
+    regkg:role "expansion_catalog" ;
+    regkg:url "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts" .
+ent:src_90d59ae58a5a a regkg:Source ;
+    rdfs:label "FedRAMP" ;
+    regkg:purpose "Federal cloud authorization program context; verify binding mechanism" ;
+    regkg:role "expansion_catalog" ;
+    regkg:url "https://www.fedramp.gov/" .
+ent:src_5768b5f709fb a regkg:Source ;
+    rdfs:label "Federal Register API" ;
+    regkg:purpose "Publication metadata, notices, proposed and final rules; reconcile to effective text" ;
+    regkg:role "expansion_catalog" ;
+    regkg:url "https://www.federalregister.gov/developers/api/v1" .
+ent:src_d7a47f995c5a a regkg:Source ;
+    rdfs:label "GovInfo bulk data" ;
+    regkg:purpose "Bulk legal XML and published CFR editions; preserve edition and package IDs" ;
+    regkg:role "expansion_catalog" ;
+    regkg:url "https://www.govinfo.gov/bulkdata/" .
+ent:src_477248a7cfeb a regkg:Source ;
+    rdfs:label "NIST" ;
+    regkg:purpose "Standards and frameworks; verify binding mechanism before treating as required" ;
+    regkg:role "expansion_catalog" ;
+    regkg:url "https://www.nist.gov/" .
+ent:src_01b87a91f4e2 a regkg:Source ;
+    rdfs:label "QuantGov" ;
+    regkg:purpose "Research measures of regulatory restrictions and sector relevance; not legal obligations" ;
+    regkg:role "expansion_catalog" ;
+    regkg:url "https://www.quantgov.org/csv-download" .
+ent:src_7308674913f6 a regkg:Source ;
+    rdfs:label "Regulations.gov API" ;
+    regkg:purpose "Dockets and public comments; public input is not law" ;
+    regkg:role "expansion_catalog" ;
+    regkg:url "https://open.gsa.gov/api/regulationsgov/" .
+ent:src_1622199f9918 a regkg:Source ;
+    rdfs:label "SEC EDGAR" ;
+    regkg:purpose "Public company filings and CIK identifiers; observe access rules" ;
+    regkg:role "expansion_catalog" ;
+    regkg:url "https://www.sec.gov/edgar/search/" .
+ent:src_1d63df1697a6 a regkg:Source ;
+    rdfs:label "eCFR" ;
+    regkg:purpose "Current CFR hierarchy and provision text; editorial compilation - account for currency and legal status" ;
+    regkg:role "expansion_catalog" ;
+    regkg:url "https://www.ecfr.gov/" .
+ent:src_138b922826cd a regkg:Source ;
+    rdfs:label "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final" .
+ent:src_4341cfe63555 a regkg:Source ;
+    rdfs:label "https://pcaobus.org/oversight/standards/auditing-standards" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://pcaobus.org/oversight/standards/auditing-standards" .
+ent:src_8ace0367e9fc a regkg:Source ;
+    rdfs:label "https://www.acquisition.gov/dfars/252.204-7012-safeguarding-covered-defense-information-and-cyber-incident-reporting." ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.acquisition.gov/dfars/252.204-7012-safeguarding-covered-defense-information-and-cyber-incident-reporting." .
+ent:src_335bc28ec9fb a regkg:Source ;
+    rdfs:label "https://www.americanbar.org/groups/professional_responsibility/resources/links_of_interest/" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.americanbar.org/groups/professional_responsibility/resources/links_of_interest/" .
+ent:src_c3b9d6ae3ba3 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-10/part-50" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-10/part-50" .
+ent:src_72f83a2d21bb a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-12/part-1024" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-12/part-1024" .
+ent:src_11a54c697d07 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-12/part-30" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-12/part-30" .
+ent:src_4796e6d1e75c a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-14/part-121" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-14/part-121" .
+ent:src_bbc2183ab0a2 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-14/part-43" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-14/part-43" .
+ent:src_f2afa63a030c a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-15/part-774" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-15/part-774" .
+ent:src_622e8089bdd4 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-16/part-312" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-16/part-312" .
+ent:src_34d1726fc21d a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-16/part-314" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-16/part-314" .
+ent:src_43d02a3def46 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-17/part-240" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-17/part-240" .
+ent:src_958c04825c31 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-17/part-275" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-17/part-275" .
+ent:src_96ca03b13daa a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-18/part-39" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-18/part-39" .
+ent:src_db6c16d8fd0d a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-21/part-11" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-21/part-11" .
+ent:src_17c2cda7c1a7 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-21/part-1140" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-21/part-1140" .
+ent:src_291276dd3ddd a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-21/part-117" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-21/part-117" .
+ent:src_c89d85ec77e4 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-21/part-1308" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-21/part-1308" .
+ent:src_7987f4f417e0 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-21/part-211" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-21/part-211" .
+ent:src_348949c1c7b1 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-21/part-312" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-21/part-312" .
+ent:src_670d5720c3e6 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-21/part-50" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-21/part-50" .
+ent:src_4e6a154f3f36 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-21/part-803" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-21/part-803" .
+ent:src_01a852a54b3d a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-21/part-820" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-21/part-820" .
+ent:src_dade5f074166 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-22/part-120" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-22/part-120" .
+ent:src_4fba5701c7af a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-27/part-4" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-27/part-4" .
+ent:src_b5df0edba76c a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-27/part-478" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-27/part-478" .
+ent:src_336e6fee2c52 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-29/part-1910" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-29/part-1910" .
+ent:src_7a7097e67fa7 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-29/part-1926" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-29/part-1926" .
+ent:src_ac28e1366dcc a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-30/part-250" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-30/part-250" .
+ent:src_68c7cea5e239 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-30/part-56" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-30/part-56" .
+ent:src_d9f9e81f7cfe a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-31/part-1020" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-31/part-1020" .
+ent:src_88f80c134672 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-31/part-1021" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-31/part-1021" .
+ent:src_1df7422a4c82 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-31/part-1022" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-31/part-1022" .
+ent:src_32cc65f2677c a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-32/part-170" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-32/part-170" .
+ent:src_3053c2d1672c a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-33/part-105" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-33/part-105" .
+ent:src_88eb50c904b7 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-34/part-99" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-34/part-99" .
+ent:src_52e9dd63c934 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-40/part-122" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-40/part-122" .
+ent:src_14d4467a8ee4 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-40/part-141" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-40/part-141" .
+ent:src_3ff62ae9bae6 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-40/part-170" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-40/part-170" .
+ent:src_0f9cb93e3b23 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-40/part-262" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-40/part-262" .
+ent:src_ca6ca1745214 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-40/part-68" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-40/part-68" .
+ent:src_257d2f5b0486 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-42/part-482" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-42/part-482" .
+ent:src_6179498127ba a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-42/part-493" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-42/part-493" .
+ent:src_327adb5c83a3 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-45/part-147" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-45/part-147" .
+ent:src_e726a898c201 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-45/part-164" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-45/part-164" .
+ent:src_a16b9c11e749 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-47/part-15" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-47/part-15" .
+ent:src_a15040e36c18 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-47/part-25" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-47/part-25" .
+ent:src_09e4b7f7eaf0 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-47/part-64" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-47/part-64" .
+ent:src_ab0e606b85f2 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-49/part-195" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-49/part-195" .
+ent:src_d40236e7c943 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-49/part-213" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-49/part-213" .
+ent:src_9aca271de1e0 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-49/part-395" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-49/part-395" .
+ent:src_b4cb8ae08395 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-49/part-571" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-49/part-571" .
+ent:src_a7088a68c962 a regkg:Source ;
+    rdfs:label "https://www.ecfr.gov/current/title-9/part-417" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.ecfr.gov/current/title-9/part-417" .
+ent:src_80ee044fd27b a regkg:Source ;
+    rdfs:label "https://www.fedramp.gov/2026/authority/m-24-15/scope/" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.fedramp.gov/2026/authority/m-24-15/scope/" .
+ent:src_ed095525a468 a regkg:Source ;
+    rdfs:label "https://www.nerc.com/standards/reliability-standards/cip" ;
+    regkg:role "instrument_reference" ;
+    regkg:url "https://www.nerc.com/standards/reliability-standards/cip" .
+
+stmt:edge_1dc2b7932e42 a rdf:Statement ;
+    rdf:subject ent:inst_03e53f01d04b ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_43a922cce11b ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_f093c17fc90d a rdf:Statement ;
+    rdf:subject ent:inst_054044a03961 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_3f0ab009367a ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_93e0a80f725f a rdf:Statement ;
+    rdf:subject ent:inst_05e7c5e0a156 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_9313a66c37b3 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_8cda1585b096 a rdf:Statement ;
+    rdf:subject ent:inst_0c9aec2bd262 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_2751f689af5b ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_7b1dea7cb63c a rdf:Statement ;
+    rdf:subject ent:inst_0ebaeea0187f ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_18c605f19a7b ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_01f693968e2e a rdf:Statement ;
+    rdf:subject ent:inst_101490f5bc19 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_1e53f1161b1c ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_655a09f0015b a rdf:Statement ;
+    rdf:subject ent:inst_113f79ea6457 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_8d3c05992d8d ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_3b6fe031a32e a rdf:Statement ;
+    rdf:subject ent:inst_20e09c1c9593 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_155c866a3b27 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_343e6983da47 a rdf:Statement ;
+    rdf:subject ent:inst_306233bdbdf1 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_da24af367d09 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_6956d89feca2 a rdf:Statement ;
+    rdf:subject ent:inst_336750c3ebf9 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_1e53f1161b1c ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_2ad5981e60ef a rdf:Statement ;
+    rdf:subject ent:inst_3975902b840b ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_43a922cce11b ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_afda6f613a3d a rdf:Statement ;
+    rdf:subject ent:inst_3dd20a6de92c ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_54f2a299e145 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_5dd00486037a a rdf:Statement ;
+    rdf:subject ent:inst_3eeee44b2f11 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_9c96aa00b8d2 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_2e0ebae73891 a rdf:Statement ;
+    rdf:subject ent:inst_3fcd497e22cb ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_9514942cb629 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_68b62bab4cf1 a rdf:Statement ;
+    rdf:subject ent:inst_4427f35d584d ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_7a4146c6ef24 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_7c8ce38df550 a rdf:Statement ;
+    rdf:subject ent:inst_5564e27a2fe9 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_884b5c894914 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_ac10ff700005 a rdf:Statement ;
+    rdf:subject ent:inst_6084788c0976 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_ec337d14f0b6 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_6970cea3040a a rdf:Statement ;
+    rdf:subject ent:inst_61137a3b0ffd ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_5c0d49f3370e ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_f923cecf0c30 a rdf:Statement ;
+    rdf:subject ent:inst_62c1c373508a ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_2c80bd01c02d ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_e53d524d0419 a rdf:Statement ;
+    rdf:subject ent:inst_6949ae6ed50b ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_8d3c05992d8d ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_7aa835690977 a rdf:Statement ;
+    rdf:subject ent:inst_6ce89c9c4062 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_61225766ef89 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_7cabfe88e134 a rdf:Statement ;
+    rdf:subject ent:inst_6e9ea78b8b5c ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_96133be7a8c0 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_0e1a351ae5ff a rdf:Statement ;
+    rdf:subject ent:inst_71a4642f0ec2 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_b457dea296f2 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_14e535bb3416 a rdf:Statement ;
+    rdf:subject ent:inst_73198dd5175c ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_6bb65057b936 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_398c486cff33 a rdf:Statement ;
+    rdf:subject ent:inst_7513c11cbfe6 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_fd62669968b6 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_3215d83ab0ac a rdf:Statement ;
+    rdf:subject ent:inst_794298cb115e ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_4e41c260c8bb ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_4c903d3d1404 a rdf:Statement ;
+    rdf:subject ent:inst_7dd2b835dc99 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_f07f13bbe1e0 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_4c4b8cae04df a rdf:Statement ;
+    rdf:subject ent:inst_844ae3174b89 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_8d3c05992d8d ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_0305316052ca a rdf:Statement ;
+    rdf:subject ent:inst_880f25f9c397 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_9c96aa00b8d2 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_a406dc2c629f a rdf:Statement ;
+    rdf:subject ent:inst_94b564192543 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_155c866a3b27 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_a2273b45da0d a rdf:Statement ;
+    rdf:subject ent:inst_982b3ca9de78 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_2118e6609b0b ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_9dee1c39dc13 a rdf:Statement ;
+    rdf:subject ent:inst_99120304c846 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_4bfe7e12f89f ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_7c25c5523b3e a rdf:Statement ;
+    rdf:subject ent:inst_9b76c6c240a1 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_9313a66c37b3 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_33a283dcea03 a rdf:Statement ;
+    rdf:subject ent:inst_a27818822ad9 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_64880488dae1 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_f4131713eb97 a rdf:Statement ;
+    rdf:subject ent:inst_a429d56a98d3 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_214a03d6ab7c ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_0fd13b0ad97c a rdf:Statement ;
+    rdf:subject ent:inst_a8ea86d11ec1 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_2ddda0dae4fb ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_da52a9dd4657 a rdf:Statement ;
+    rdf:subject ent:inst_bd8c91358977 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_ee1278cc090a ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_59843b09b3a2 a rdf:Statement ;
+    rdf:subject ent:inst_be4255a7eeb1 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_97074586bd59 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_a5e7c2ff08d2 a rdf:Statement ;
+    rdf:subject ent:inst_c22381e66e52 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_43a922cce11b ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_d9fe2673dd5d a rdf:Statement ;
+    rdf:subject ent:inst_c3ba02e1115e ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_1b97cecb0537 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_54bc851a7edf a rdf:Statement ;
+    rdf:subject ent:inst_c5f4d8726c11 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_352adcfe6200 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_2073ec0b0458 a rdf:Statement ;
+    rdf:subject ent:inst_cc89d3346072 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_6bfae9824e3f ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_cbe5ca0aba46 a rdf:Statement ;
+    rdf:subject ent:inst_ceb13b969010 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_3f0ab009367a ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_4eb527b465a8 a rdf:Statement ;
+    rdf:subject ent:inst_d214e1c72f07 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_7a4146c6ef24 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_65cbc11a2655 a rdf:Statement ;
+    rdf:subject ent:inst_d57dbfdf12ec ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_bb7a4e22e0c3 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_43c75763448a a rdf:Statement ;
+    rdf:subject ent:inst_da14b722460c ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_884b5c894914 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_92fa00e1676f a rdf:Statement ;
+    rdf:subject ent:inst_da7bcc80fc04 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_9c96aa00b8d2 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_56b6dcb25604 a rdf:Statement ;
+    rdf:subject ent:inst_df24965f66c6 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_96133be7a8c0 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_8d69bba9fecf a rdf:Statement ;
+    rdf:subject ent:inst_e6434deae4fa ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_1609bbda67e4 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_4533ab25a624 a rdf:Statement ;
+    rdf:subject ent:inst_e9305275d3fe ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_ab6697cf8ef3 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_a2b78946cbbe a rdf:Statement ;
+    rdf:subject ent:inst_ec6321fe1306 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_20b749a5912a ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_ff34f4989055 a rdf:Statement ;
+    rdf:subject ent:inst_ef15aea450ba ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_16e4424df2c8 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_e25cded5ca84 a rdf:Statement ;
+    rdf:subject ent:inst_f6b99bbc7b5f ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_16e4424df2c8 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_70921b66b8c6 a rdf:Statement ;
+    rdf:subject ent:inst_f6e5526a220a ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_97074586bd59 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_1cd316d70392 a rdf:Statement ;
+    rdf:subject ent:inst_f8350b51d71c ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_0008c37d34f7 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_e1dd0ad04c79 a rdf:Statement ;
+    rdf:subject ent:inst_fbc90c1f6415 ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_64880488dae1 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_85b6679a25cd a rdf:Statement ;
+    rdf:subject ent:inst_fe8db1aeb77d ;
+    rdf:predicate regkg:ADDRESSES_RISK ;
+    rdf:object ent:risk_f07f13bbe1e0 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_07f9b2045e78 a rdf:Statement ;
+    rdf:subject ent:inst_03e53f01d04b ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_72f83a2d21bb ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_2e2a1918856c a rdf:Statement ;
+    rdf:subject ent:inst_054044a03961 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_ed095525a468 ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_5338319c5637 a rdf:Statement ;
+    rdf:subject ent:inst_05e7c5e0a156 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_ab0e606b85f2 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_d94feae74646 a rdf:Statement ;
+    rdf:subject ent:inst_0c9aec2bd262 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_43d02a3def46 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_bf51982c2854 a rdf:Statement ;
+    rdf:subject ent:inst_0ebaeea0187f ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_335bc28ec9fb ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_157821909eaf a rdf:Statement ;
+    rdf:subject ent:inst_101490f5bc19 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_32cc65f2677c ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_d2f802831c77 a rdf:Statement ;
+    rdf:subject ent:inst_113f79ea6457 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_68c7cea5e239 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_e2d4fe8cd8cc a rdf:Statement ;
+    rdf:subject ent:inst_20e09c1c9593 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_dade5f074166 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_86c93fbb6cb1 a rdf:Statement ;
+    rdf:subject ent:inst_306233bdbdf1 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_db6c16d8fd0d ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_eae826208442 a rdf:Statement ;
+    rdf:subject ent:inst_336750c3ebf9 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_8ace0367e9fc ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_153ed818a4c6 a rdf:Statement ;
+    rdf:subject ent:inst_3975902b840b ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_327adb5c83a3 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_399defaab57a a rdf:Statement ;
+    rdf:subject ent:inst_3dd20a6de92c ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_7987f4f417e0 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_79cae0d6e18f a rdf:Statement ;
+    rdf:subject ent:inst_3eeee44b2f11 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_88f80c134672 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_9138ac7d9165 a rdf:Statement ;
+    rdf:subject ent:inst_3fcd497e22cb ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_d40236e7c943 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_b69b0513bee7 a rdf:Statement ;
+    rdf:subject ent:inst_4427f35d584d ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_52e9dd63c934 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_818e52e15a4c a rdf:Statement ;
+    rdf:subject ent:inst_5564e27a2fe9 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_bbc2183ab0a2 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_7d97c538b1c5 a rdf:Statement ;
+    rdf:subject ent:inst_6084788c0976 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_9aca271de1e0 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_54052683ac30 a rdf:Statement ;
+    rdf:subject ent:inst_61137a3b0ffd ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_c89d85ec77e4 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_84ae8f9fde6a a rdf:Statement ;
+    rdf:subject ent:inst_62c1c373508a ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_34d1726fc21d ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_c3dbf50105df a rdf:Statement ;
+    rdf:subject ent:inst_6949ae6ed50b ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_336e6fee2c52 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_6cd0bae6c86b a rdf:Statement ;
+    rdf:subject ent:inst_6ce89c9c4062 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_3053c2d1672c ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_0715381d9989 a rdf:Statement ;
+    rdf:subject ent:inst_6e9ea78b8b5c ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_a7088a68c962 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_be2b7f69c637 a rdf:Statement ;
+    rdf:subject ent:inst_71a4642f0ec2 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_17c2cda7c1a7 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_4d5354ba5321 a rdf:Statement ;
+    rdf:subject ent:inst_73198dd5175c ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_b4cb8ae08395 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_3e198049d027 a rdf:Statement ;
+    rdf:subject ent:inst_7513c11cbfe6 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_257d2f5b0486 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_6276e6cdbc01 a rdf:Statement ;
+    rdf:subject ent:inst_794298cb115e ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_c3b9d6ae3ba3 ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_db576f61d154 a rdf:Statement ;
+    rdf:subject ent:inst_7dd2b835dc99 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_e726a898c201 ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_c944229708aa a rdf:Statement ;
+    rdf:subject ent:inst_844ae3174b89 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_7a7097e67fa7 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_abc598d13f4e a rdf:Statement ;
+    rdf:subject ent:inst_880f25f9c397 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_1df7422a4c82 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_e96534b4d85a a rdf:Statement ;
+    rdf:subject ent:inst_94b564192543 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_f2afa63a030c ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_110378ff9509 a rdf:Statement ;
+    rdf:subject ent:inst_982b3ca9de78 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_6179498127ba ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_7cdf98b7ed60 a rdf:Statement ;
+    rdf:subject ent:inst_99120304c846 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_09e4b7f7eaf0 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_432a4efc0fcf a rdf:Statement ;
+    rdf:subject ent:inst_9b76c6c240a1 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_ac28e1366dcc ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_73ba86c4a209 a rdf:Statement ;
+    rdf:subject ent:inst_a27818822ad9 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_a15040e36c18 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_a7fd9d993ba5 a rdf:Statement ;
+    rdf:subject ent:inst_a429d56a98d3 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_0f9cb93e3b23 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_bd21a580fbe1 a rdf:Statement ;
+    rdf:subject ent:inst_a8ea86d11ec1 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_b5df0edba76c ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_fb9b25a66d0a a rdf:Statement ;
+    rdf:subject ent:inst_bd8c91358977 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_4341cfe63555 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_f3a5b68c2861 a rdf:Statement ;
+    rdf:subject ent:inst_be4255a7eeb1 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_348949c1c7b1 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_ad5f14e27c9a a rdf:Statement ;
+    rdf:subject ent:inst_c22381e66e52 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_958c04825c31 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_3db9427019bb a rdf:Statement ;
+    rdf:subject ent:inst_c3ba02e1115e ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_138b922826cd ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_794f932d6c49 a rdf:Statement ;
+    rdf:subject ent:inst_c5f4d8726c11 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_ca6ca1745214 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_98dfcf8b9578 a rdf:Statement ;
+    rdf:subject ent:inst_cc89d3346072 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_80ee044fd27b ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_fd7b24b52c08 a rdf:Statement ;
+    rdf:subject ent:inst_ceb13b969010 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_96ca03b13daa ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_fa892d222fd4 a rdf:Statement ;
+    rdf:subject ent:inst_d214e1c72f07 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_14d4467a8ee4 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_5f94fbdcf75d a rdf:Statement ;
+    rdf:subject ent:inst_d57dbfdf12ec ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_3ff62ae9bae6 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_b8f103e39c4d a rdf:Statement ;
+    rdf:subject ent:inst_da14b722460c ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_4796e6d1e75c ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_4adfb7660e21 a rdf:Statement ;
+    rdf:subject ent:inst_da7bcc80fc04 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_d9f9e81f7cfe ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_fbeb76c536a4 a rdf:Statement ;
+    rdf:subject ent:inst_df24965f66c6 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_291276dd3ddd ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_d23b5019f5cd a rdf:Statement ;
+    rdf:subject ent:inst_e6434deae4fa ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_4fba5701c7af ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_e4419bbd16ea a rdf:Statement ;
+    rdf:subject ent:inst_e9305275d3fe ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_88eb50c904b7 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_032d015b5486 a rdf:Statement ;
+    rdf:subject ent:inst_ec6321fe1306 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_11a54c697d07 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_8df6cfe07904 a rdf:Statement ;
+    rdf:subject ent:inst_ef15aea450ba ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_01a852a54b3d ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_667f57c36ad2 a rdf:Statement ;
+    rdf:subject ent:inst_f6b99bbc7b5f ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_4e6a154f3f36 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_5fb8c75c55b0 a rdf:Statement ;
+    rdf:subject ent:inst_f6e5526a220a ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_670d5720c3e6 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_af113d08a5a4 a rdf:Statement ;
+    rdf:subject ent:inst_f8350b51d71c ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_622e8089bdd4 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_de76dfa4754a a rdf:Statement ;
+    rdf:subject ent:inst_fbc90c1f6415 ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_a16b9c11e749 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_af132f4466d3 a rdf:Statement ;
+    rdf:subject ent:inst_fe8db1aeb77d ;
+    rdf:predicate regkg:HAS_SOURCE ;
+    rdf:object ent:src_e726a898c201 ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_b1f30c724104 a rdf:Statement ;
+    rdf:subject ent:inst_03e53f01d04b ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_2972fde4c1a4 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered mortgage transactions and service providers" .
+stmt:edge_9634b63db54e a rdf:Statement ;
+    rdf:subject ent:inst_054044a03961 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_628d9f47e710 ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Registered entities and assets within applicable CIP scope" .
+stmt:edge_439a1d915ad7 a rdf:Statement ;
+    rdf:subject ent:inst_05e7c5e0a156 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_24872133a640 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered hazardous liquid pipeline operators; activity-specific NAICS may differ" .
+stmt:edge_f89b11cd40c7 a rdf:Statement ;
+    rdf:subject ent:inst_0c9aec2bd262 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_99e3fd0071ac ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Entities and activities subject to relevant Part 240 provisions" .
+stmt:edge_a8396d3106a6 a rdf:Statement ;
+    rdf:subject ent:inst_0ebaeea0187f ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_101598bc39ce ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Attorneys licensed in relevant jurisdictions; individual state rules not loaded" .
+stmt:edge_4443aa53b42a a rdf:Statement ;
+    rdf:subject ent:inst_101490f5bc19 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_6cd656f7b4dd ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Contractors where CMMC requirements apply; phase and contract dependent" .
+stmt:edge_18f7cccdbc07 a rdf:Statement ;
+    rdf:subject ent:inst_113f79ea6457 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_86a683ab5b82 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Surface metal and nonmetal mines covered by Part 56" .
+stmt:edge_41de76db6c61 a rdf:Statement ;
+    rdf:subject ent:inst_20e09c1c9593 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_879ce5bc108b ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered defense trade activities; substantive duties in related parts" .
+stmt:edge_ebe9ddbacb95 a rdf:Statement ;
+    rdf:subject ent:inst_306233bdbdf1 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_3348ba539af5 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Electronic records or signatures within Part 11 scope" .
+stmt:edge_dd006cf32ff3 a rdf:Statement ;
+    rdf:subject ent:inst_336750c3ebf9 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_9a6613307c30 ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Contracts containing this clause, as applicable" .
+stmt:edge_454736f55cb1 a rdf:Statement ;
+    rdf:subject ent:inst_3975902b840b ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_46d48aae090b ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Health insurance issuers within applicable market scope; state regulation not included" .
+stmt:edge_1c16e8e58b72 a rdf:Statement ;
+    rdf:subject ent:inst_3dd20a6de92c ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_c0ac5b063a11 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Finished drug manufacturers subject to Part 211" .
+stmt:edge_8a6bf88d34b3 a rdf:Statement ;
+    rdf:subject ent:inst_3eeee44b2f11 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_67a8feed58ff ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Casinos and card clubs meeting federal coverage criteria" .
+stmt:edge_912fb77757db a rdf:Statement ;
+    rdf:subject ent:inst_3fcd497e22cb ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_109dc12b8e7a ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Railroads and track covered by Part 213" .
+stmt:edge_aefdfd8ae663 a rdf:Statement ;
+    rdf:subject ent:inst_4427f35d584d ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_ddbd10988bde ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered pollutant discharges; delegated state programs may apply" .
+stmt:edge_575040d90f29 a rdf:Statement ;
+    rdf:subject ent:inst_5564e27a2fe9 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_46e72e43701a ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Persons and aircraft subject to Part 43" .
+stmt:edge_2ee016fa0fae a rdf:Statement ;
+    rdf:subject ent:inst_6084788c0976 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_cd20cf676279 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered commercial motor vehicle operations, subject to exceptions" .
+stmt:edge_ad3d93f1e525 a rdf:Statement ;
+    rdf:subject ent:inst_61137a3b0ffd ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_90bd487a1c1a ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Substances and activities within federal controlled substance rules; state law separate" .
+stmt:edge_1583f0c0c060 a rdf:Statement ;
+    rdf:subject ent:inst_62c1c373508a ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_778152ae9a74 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Only financial institutions within FTC rule scope; not a general AI law" .
+stmt:edge_d819d08c7d2d a rdf:Statement ;
+    rdf:subject ent:inst_6949ae6ed50b ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_fe892521a66d ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered workplaces and machinery; not a standalone robotics regime" .
+stmt:edge_de8e83fa1f44 a rdf:Statement ;
+    rdf:subject ent:inst_6ce89c9c4062 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_36247b0b158e ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Facilities subject to Part 105" .
+stmt:edge_5316ba12a0a1 a rdf:Statement ;
+    rdf:subject ent:inst_6e9ea78b8b5c ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_4e3cfd600702 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered meat and poultry establishments" .
+stmt:edge_a33f7632adad a rdf:Statement ;
+    rdf:subject ent:inst_71a4642f0ec2 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_8b87905288a0 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered tobacco products and businesses" .
+stmt:edge_2ca972ee0940 a rdf:Statement ;
+    rdf:subject ent:inst_73198dd5175c ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_932e48bc02ae ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Manufacturers and products subject to applicable FMVSS" .
+stmt:edge_5e416b35854a a rdf:Statement ;
+    rdf:subject ent:inst_7513c11cbfe6 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_09e53db9f0db ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Hospitals participating in Medicare subject to Part 482" .
+stmt:edge_05f8cfe0124b a rdf:Statement ;
+    rdf:subject ent:inst_794298cb115e ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_e3f274f3440d ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Facilities licensed under Part 50" .
+stmt:edge_ed61fab13f2c a rdf:Statement ;
+    rdf:subject ent:inst_7dd2b835dc99 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_40ec8dc8973f ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered entities and relevant business associates" .
+stmt:edge_f1dfa1777b6a a rdf:Statement ;
+    rdf:subject ent:inst_844ae3174b89 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_d275d72cb803 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Employers performing covered construction work" .
+stmt:edge_adaa3e85282b a rdf:Statement ;
+    rdf:subject ent:inst_880f25f9c397 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_36ca4d19959f ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Digital asset businesses qualifying as covered money services businesses" .
+stmt:edge_cfaf6c351850 a rdf:Statement ;
+    rdf:subject ent:inst_880f25f9c397 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_36ca4d19959f ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Payment businesses qualifying as covered money services businesses" .
+stmt:edge_f7e5f3775a5e a rdf:Statement ;
+    rdf:subject ent:inst_94b564192543 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_ccfbc4a4f178 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Items subject to EAR; licensing depends on classification, destination and end use" .
+stmt:edge_c68f34e52b55 a rdf:Statement ;
+    rdf:subject ent:inst_982b3ca9de78 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_4aa0e2517af5 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Laboratories testing human specimens within CLIA scope" .
+stmt:edge_afd2dd7f1fc6 a rdf:Statement ;
+    rdf:subject ent:inst_99120304c846 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_198112e91454 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Carriers and other providers covered by relevant subpart" .
+stmt:edge_66195a00c54a a rdf:Statement ;
+    rdf:subject ent:inst_9b76c6c240a1 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_a15f5952153d ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered outer continental shelf operators" .
+stmt:edge_2f811b290b91 a rdf:Statement ;
+    rdf:subject ent:inst_a27818822ad9 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_daf4f34f756c ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered satellite communications operators" .
+stmt:edge_d2cd652be334 a rdf:Statement ;
+    rdf:subject ent:inst_a429d56a98d3 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_4c1bc9f795a7 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Hazardous waste generators subject to Part 262" .
+stmt:edge_50876dd4dafe a rdf:Statement ;
+    rdf:subject ent:inst_a8ea86d11ec1 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_069dcd6703fc ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered firearms businesses" .
+stmt:edge_fd2abcb5dc73 a rdf:Statement ;
+    rdf:subject ent:inst_bd8c91358977 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_1f45c6428748 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Registered firms performing audits within PCAOB jurisdiction" .
+stmt:edge_569671c85ac0 a rdf:Statement ;
+    rdf:subject ent:inst_be4255a7eeb1 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_573f7db5e8c5 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Sponsors and investigators of covered IND studies" .
+stmt:edge_39825f20979b a rdf:Statement ;
+    rdf:subject ent:inst_c22381e66e52 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_6bdec7a117a1 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Investment advisers subject to relevant SEC rules" .
+stmt:edge_1f1f80ad7bb1 a rdf:Statement ;
+    rdf:subject ent:inst_c3ba02e1115e ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_a63c48ee3692 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "When adopted by policy, contract or applicable federal requirements; not universal law" .
+stmt:edge_b3d304a827c3 a rdf:Statement ;
+    rdf:subject ent:inst_c5f4d8726c11 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_3ab96a418d1a ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Stationary sources with regulated substances above thresholds" .
+stmt:edge_d5ffc5947753 a rdf:Statement ;
+    rdf:subject ent:inst_cc89d3346072 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_a0eaeb1d459d ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Cloud services within federal agency FedRAMP scope" .
+stmt:edge_2e4bc1e208b7 a rdf:Statement ;
+    rdf:subject ent:inst_ceb13b969010 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_322f9eb3b674 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Entities subject to applicable reliability standards" .
+stmt:edge_40e6303ca4a0 a rdf:Statement ;
+    rdf:subject ent:inst_d214e1c72f07 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_d4414eca8455 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Public water systems subject to relevant provisions; wastewater rules separate" .
+stmt:edge_9532f840e0e6 a rdf:Statement ;
+    rdf:subject ent:inst_d57dbfdf12ec ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_2a0cd97b15ab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Agricultural establishments and handlers within scope" .
+stmt:edge_6a884681dbbe a rdf:Statement ;
+    rdf:subject ent:inst_da14b722460c ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_da6900699112 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Operators subject to Part 121" .
+stmt:edge_9271efb950c1 a rdf:Statement ;
+    rdf:subject ent:inst_da7bcc80fc04 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_4ac12d804f80 ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Banks covered by Part 1020" .
+stmt:edge_8d77b0a075f1 a rdf:Statement ;
+    rdf:subject ent:inst_df24965f66c6 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_f5dbbaa179a9 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered human food facilities, subject to exemptions" .
+stmt:edge_763231611a8c a rdf:Statement ;
+    rdf:subject ent:inst_e6434deae4fa ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_303bbbb8c9e8 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Wine products covered by Part 4; other beverage types have separate rules" .
+stmt:edge_e357eb2878e9 a rdf:Statement ;
+    rdf:subject ent:inst_e9305275d3fe ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_3eace9efd9a4 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Educational agencies and institutions receiving covered federal funds" .
+stmt:edge_2541c5753a44 a rdf:Statement ;
+    rdf:subject ent:inst_ec6321fe1306 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_0bdb1c439967 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "OCC-regulated institutions within scope" .
+stmt:edge_4723f8140105 a rdf:Statement ;
+    rdf:subject ent:inst_ef15aea450ba ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_7c3896eba7ed ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Device manufacturers subject to Part 820" .
+stmt:edge_adfe76a95e3a a rdf:Statement ;
+    rdf:subject ent:inst_f6b99bbc7b5f ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_f7cb833a68b2 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Manufacturers, importers and device user facilities as applicable" .
+stmt:edge_65ae1dd32d2d a rdf:Statement ;
+    rdf:subject ent:inst_f6e5526a220a ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_fb735a335e65 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "FDA-regulated clinical investigations within scope" .
+stmt:edge_91680f67383f a rdf:Statement ;
+    rdf:subject ent:inst_f8350b51d71c ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_feb80f4b7a1a ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered online service operators with relevant knowledge or child-directed services" .
+stmt:edge_3c542697e64d a rdf:Statement ;
+    rdf:subject ent:inst_fbc90c1f6415 ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_78a86347f8e9 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Devices within Part 15 scope" .
+stmt:edge_4df5ea49a692 a rdf:Statement ;
+    rdf:subject ent:inst_fe8db1aeb77d ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_83a8538a2b7c ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Cloud providers acting as business associates or otherwise covered entities" .
+stmt:edge_7643cb20a8df a rdf:Statement ;
+    rdf:subject ent:inst_fe8db1aeb77d ;
+    rdf:predicate regkg:HAS_SUMMARY ;
+    rdf:object ent:obl_83a8538a2b7c ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered entities and business associates subject to the Security Rule" .
+stmt:edge_7acab4e6f2cf a rdf:Statement ;
+    rdf:subject ent:inst_03e53f01d04b ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_4e8c0c0b5c2f a rdf:Statement ;
+    rdf:subject ent:inst_054044a03961 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_762a1b15ecf4 a rdf:Statement ;
+    rdf:subject ent:inst_05e7c5e0a156 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_f9b0376c64da a rdf:Statement ;
+    rdf:subject ent:inst_0c9aec2bd262 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_7c6591a1e011 a rdf:Statement ;
+    rdf:subject ent:inst_0ebaeea0187f ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_d7e31d560898 a rdf:Statement ;
+    rdf:subject ent:inst_101490f5bc19 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_7d97418a9781 a rdf:Statement ;
+    rdf:subject ent:inst_113f79ea6457 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_65f9108e6ca8 a rdf:Statement ;
+    rdf:subject ent:inst_20e09c1c9593 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_c6e57511df0f a rdf:Statement ;
+    rdf:subject ent:inst_306233bdbdf1 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_35155b4a9574 a rdf:Statement ;
+    rdf:subject ent:inst_336750c3ebf9 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_3c88b820980b a rdf:Statement ;
+    rdf:subject ent:inst_3975902b840b ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_85a8343aeaa2 a rdf:Statement ;
+    rdf:subject ent:inst_3dd20a6de92c ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_67066830f0b8 a rdf:Statement ;
+    rdf:subject ent:inst_3eeee44b2f11 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_09b5eeb2d134 a rdf:Statement ;
+    rdf:subject ent:inst_3fcd497e22cb ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_42f0227b9879 a rdf:Statement ;
+    rdf:subject ent:inst_4427f35d584d ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_b2e5552178a7 a rdf:Statement ;
+    rdf:subject ent:inst_5564e27a2fe9 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_de92bfb2f2cf a rdf:Statement ;
+    rdf:subject ent:inst_6084788c0976 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_246e76d71704 a rdf:Statement ;
+    rdf:subject ent:inst_61137a3b0ffd ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_5b584f6dda68 a rdf:Statement ;
+    rdf:subject ent:inst_62c1c373508a ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_0bf77a2b99a4 a rdf:Statement ;
+    rdf:subject ent:inst_6949ae6ed50b ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_ec4376925d8d a rdf:Statement ;
+    rdf:subject ent:inst_6ce89c9c4062 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_df8f640f3aeb a rdf:Statement ;
+    rdf:subject ent:inst_6e9ea78b8b5c ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_08aee17aebed a rdf:Statement ;
+    rdf:subject ent:inst_71a4642f0ec2 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_a0d979ac2b46 a rdf:Statement ;
+    rdf:subject ent:inst_73198dd5175c ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_5fcf2d341003 a rdf:Statement ;
+    rdf:subject ent:inst_7513c11cbfe6 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_387b48181de1 a rdf:Statement ;
+    rdf:subject ent:inst_794298cb115e ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_c1b7e54741ef a rdf:Statement ;
+    rdf:subject ent:inst_7dd2b835dc99 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_d0e02df183bd a rdf:Statement ;
+    rdf:subject ent:inst_844ae3174b89 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_5a3dabbfc50e a rdf:Statement ;
+    rdf:subject ent:inst_880f25f9c397 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_c27db39f9bac a rdf:Statement ;
+    rdf:subject ent:inst_94b564192543 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_3d6f7bfd8a5f a rdf:Statement ;
+    rdf:subject ent:inst_982b3ca9de78 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_a919b40a1bb9 a rdf:Statement ;
+    rdf:subject ent:inst_99120304c846 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_9cfd1332dc86 a rdf:Statement ;
+    rdf:subject ent:inst_9b76c6c240a1 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_5e9bba297b6d a rdf:Statement ;
+    rdf:subject ent:inst_a27818822ad9 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_51830abea0aa a rdf:Statement ;
+    rdf:subject ent:inst_a429d56a98d3 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_0410e587a18c a rdf:Statement ;
+    rdf:subject ent:inst_a8ea86d11ec1 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_efc3100aa544 a rdf:Statement ;
+    rdf:subject ent:inst_bd8c91358977 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_11abdcf02d08 a rdf:Statement ;
+    rdf:subject ent:inst_be4255a7eeb1 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_49548ab699f6 a rdf:Statement ;
+    rdf:subject ent:inst_c22381e66e52 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_e48fe7d5a033 a rdf:Statement ;
+    rdf:subject ent:inst_c3ba02e1115e ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_aae5b4dfb05a a rdf:Statement ;
+    rdf:subject ent:inst_c5f4d8726c11 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_92f198b5b721 a rdf:Statement ;
+    rdf:subject ent:inst_cc89d3346072 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_ca30ce54d3b0 a rdf:Statement ;
+    rdf:subject ent:inst_ceb13b969010 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_5459b665a516 a rdf:Statement ;
+    rdf:subject ent:inst_d214e1c72f07 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_df1bd6a73d16 a rdf:Statement ;
+    rdf:subject ent:inst_d57dbfdf12ec ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_5cbf9f2a46ab a rdf:Statement ;
+    rdf:subject ent:inst_da14b722460c ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_6015efcbf6ce a rdf:Statement ;
+    rdf:subject ent:inst_da7bcc80fc04 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_f55815231dcd a rdf:Statement ;
+    rdf:subject ent:inst_df24965f66c6 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_ecfbfb442235 a rdf:Statement ;
+    rdf:subject ent:inst_e6434deae4fa ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_3466f8c9afa1 a rdf:Statement ;
+    rdf:subject ent:inst_e9305275d3fe ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_21d29faf3eae a rdf:Statement ;
+    rdf:subject ent:inst_ec6321fe1306 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_1b068e084238 a rdf:Statement ;
+    rdf:subject ent:inst_ef15aea450ba ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_7bead6c6c2d4 a rdf:Statement ;
+    rdf:subject ent:inst_f6b99bbc7b5f ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_e7e3e29253f6 a rdf:Statement ;
+    rdf:subject ent:inst_f6e5526a220a ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_65a927e7585d a rdf:Statement ;
+    rdf:subject ent:inst_f8350b51d71c ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_4962d062f5a8 a rdf:Statement ;
+    rdf:subject ent:inst_fbc90c1f6415 ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_5592bad7af36 a rdf:Statement ;
+    rdf:subject ent:inst_fe8db1aeb77d ;
+    rdf:predicate regkg:IN_JURISDICTION ;
+    rdf:object ent:jur_6ddf99ca8eab ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_375ee80601ab a rdf:Statement ;
+    rdf:subject ent:auth_0199d648ef15 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_ceb13b969010 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_6fa8454ef8d6 a rdf:Statement ;
+    rdf:subject ent:auth_1313d6d0b46e ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_61137a3b0ffd ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_52c2d1c152d6 a rdf:Statement ;
+    rdf:subject ent:auth_1728ca5bd562 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_794298cb115e ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_ac7ed91855d4 a rdf:Statement ;
+    rdf:subject ent:auth_1bd9e308ee3b ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_054044a03961 ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_ebf9faa13353 a rdf:Statement ;
+    rdf:subject ent:auth_1e5a53cf78fd ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_20e09c1c9593 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_538a35dd9c6c a rdf:Statement ;
+    rdf:subject ent:auth_3255bffb11a4 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_4427f35d584d ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_7fb736cadfd1 a rdf:Statement ;
+    rdf:subject ent:auth_3255bffb11a4 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_a429d56a98d3 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_f9ef21bc5b9a a rdf:Statement ;
+    rdf:subject ent:auth_3255bffb11a4 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_c5f4d8726c11 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_162a4187cfc0 a rdf:Statement ;
+    rdf:subject ent:auth_3255bffb11a4 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_d214e1c72f07 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_495d0e45f779 a rdf:Statement ;
+    rdf:subject ent:auth_3255bffb11a4 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_d57dbfdf12ec ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_5c8aaccf45d1 a rdf:Statement ;
+    rdf:subject ent:auth_37d5e6c76fa6 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_94b564192543 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_7791e10b7f64 a rdf:Statement ;
+    rdf:subject ent:auth_40bcc1fd2ecb ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_6e9ea78b8b5c ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_00097bdab877 a rdf:Statement ;
+    rdf:subject ent:auth_46ea9993fee4 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_e6434deae4fa ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_2cf6a8a1b223 a rdf:Statement ;
+    rdf:subject ent:auth_4c89e8477ce6 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_113f79ea6457 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_78ec63b7e7c8 a rdf:Statement ;
+    rdf:subject ent:auth_5bf683ca2a48 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_99120304c846 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_0f6ec1b31a77 a rdf:Statement ;
+    rdf:subject ent:auth_5bf683ca2a48 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_a27818822ad9 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_ce52161fcfc3 a rdf:Statement ;
+    rdf:subject ent:auth_5bf683ca2a48 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_fbc90c1f6415 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_293e9e90be06 a rdf:Statement ;
+    rdf:subject ent:auth_63b231e2ae69 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_c3ba02e1115e ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_2d1b09d672d4 a rdf:Statement ;
+    rdf:subject ent:auth_68803e1f3c26 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_101490f5bc19 ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_d7eefbd533da a rdf:Statement ;
+    rdf:subject ent:auth_68803e1f3c26 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_336750c3ebf9 ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_a6ca31ef59b3 a rdf:Statement ;
+    rdf:subject ent:auth_6e6482310876 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_3fcd497e22cb ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_474f75da4854 a rdf:Statement ;
+    rdf:subject ent:auth_72ae95a17c4a ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_05e7c5e0a156 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_cd0634e6d516 a rdf:Statement ;
+    rdf:subject ent:auth_7844c5f35d40 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_0ebaeea0187f ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_210db2cadc5a a rdf:Statement ;
+    rdf:subject ent:auth_785eb6461f25 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_ec6321fe1306 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_5fae6781ec91 a rdf:Statement ;
+    rdf:subject ent:auth_7a898ad29aed ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_6084788c0976 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_7b545f33fc71 a rdf:Statement ;
+    rdf:subject ent:auth_80c48e48090f ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_6949ae6ed50b ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_7782b2350ca5 a rdf:Statement ;
+    rdf:subject ent:auth_80c48e48090f ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_844ae3174b89 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_e1e3bd575c68 a rdf:Statement ;
+    rdf:subject ent:auth_851d7abed123 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_6ce89c9c4062 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_aefa50bf3e25 a rdf:Statement ;
+    rdf:subject ent:auth_8969f861b8e2 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_0c9aec2bd262 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_66fddcd02c41 a rdf:Statement ;
+    rdf:subject ent:auth_8969f861b8e2 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_c22381e66e52 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_6cde95bdfd7d a rdf:Statement ;
+    rdf:subject ent:auth_8a30bd2d7ce0 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_3975902b840b ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_5e31b356226f a rdf:Statement ;
+    rdf:subject ent:auth_8a30bd2d7ce0 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_7513c11cbfe6 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_23f288996190 a rdf:Statement ;
+    rdf:subject ent:auth_8a30bd2d7ce0 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_982b3ca9de78 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_4640640da5f7 a rdf:Statement ;
+    rdf:subject ent:auth_98ed29418f1d ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_cc89d3346072 ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_80cf82b26672 a rdf:Statement ;
+    rdf:subject ent:auth_a0af19f9e159 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_306233bdbdf1 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_7d638e93b270 a rdf:Statement ;
+    rdf:subject ent:auth_a0af19f9e159 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_3dd20a6de92c ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_4aafae0eb754 a rdf:Statement ;
+    rdf:subject ent:auth_a0af19f9e159 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_71a4642f0ec2 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_d9488791ee3f a rdf:Statement ;
+    rdf:subject ent:auth_a0af19f9e159 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_be4255a7eeb1 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_704760dd3550 a rdf:Statement ;
+    rdf:subject ent:auth_a0af19f9e159 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_df24965f66c6 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_0c6a4c1292b8 a rdf:Statement ;
+    rdf:subject ent:auth_a0af19f9e159 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_ef15aea450ba ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_4b57c440aacf a rdf:Statement ;
+    rdf:subject ent:auth_a0af19f9e159 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_f6b99bbc7b5f ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_ed8753bd8d33 a rdf:Statement ;
+    rdf:subject ent:auth_a0af19f9e159 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_f6e5526a220a ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_43244d1cfdab a rdf:Statement ;
+    rdf:subject ent:auth_a2a4f82d8057 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_73198dd5175c ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_4f4309c70d51 a rdf:Statement ;
+    rdf:subject ent:auth_b3637f15e66f ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_bd8c91358977 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_7fa28ea70f9f a rdf:Statement ;
+    rdf:subject ent:auth_ca3c2bceb03d ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_5564e27a2fe9 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_bd692c8d8ec0 a rdf:Statement ;
+    rdf:subject ent:auth_ca3c2bceb03d ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_da14b722460c ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_29ae9b032ade a rdf:Statement ;
+    rdf:subject ent:auth_d3f507702b29 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_a8ea86d11ec1 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_2bddd56e5496 a rdf:Statement ;
+    rdf:subject ent:auth_e9d8feafe2d3 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_7dd2b835dc99 ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_4c43d21e31c2 a rdf:Statement ;
+    rdf:subject ent:auth_e9d8feafe2d3 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_fe8db1aeb77d ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_47c34f8d43e1 a rdf:Statement ;
+    rdf:subject ent:auth_eac2d1ad95a2 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_03e53f01d04b ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_adf1980bbdfa a rdf:Statement ;
+    rdf:subject ent:auth_eb1024c7937b ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_9b76c6c240a1 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_45a10bfc94b0 a rdf:Statement ;
+    rdf:subject ent:auth_f3ef13496ca1 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_e9305275d3fe ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_86ede77df228 a rdf:Statement ;
+    rdf:subject ent:auth_f8493d7ddd68 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_3eeee44b2f11 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_10f9edb1ef79 a rdf:Statement ;
+    rdf:subject ent:auth_f8493d7ddd68 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_880f25f9c397 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_1c67dceb8cde a rdf:Statement ;
+    rdf:subject ent:auth_f8493d7ddd68 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_da7bcc80fc04 ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" .
+stmt:edge_d13bbaabd734 a rdf:Statement ;
+    rdf:subject ent:auth_f859b6b53585 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_62c1c373508a ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_db96ceab8716 a rdf:Statement ;
+    rdf:subject ent:auth_f859b6b53585 ;
+    rdf:predicate regkg:OVERSEES_OR_PUBLISHES ;
+    rdf:object ent:inst_f8350b51d71c ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" .
+stmt:edge_6e66e92a37bf a rdf:Statement ;
+    rdf:subject ent:ind_114993fbf584 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_a429d56a98d3 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Hazardous waste generators subject to Part 262" .
+stmt:edge_20fcd9160eae a rdf:Statement ;
+    rdf:subject ent:ind_161f42559b87 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_a8ea86d11ec1 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered firearms businesses" .
+stmt:edge_7e42389f22ca a rdf:Statement ;
+    rdf:subject ent:ind_1637f176adbf ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_c5f4d8726c11 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Stationary sources with regulated substances above thresholds" .
+stmt:edge_b571c109850e a rdf:Statement ;
+    rdf:subject ent:ind_17beefaf3d5a ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_e9305275d3fe ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Educational agencies and institutions receiving covered federal funds" .
+stmt:edge_8a015c7fb78e a rdf:Statement ;
+    rdf:subject ent:ind_2c88ba2e8029 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_0ebaeea0187f ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Attorneys licensed in relevant jurisdictions; individual state rules not loaded" .
+stmt:edge_4305d5812fa5 a rdf:Statement ;
+    rdf:subject ent:ind_30ec3fa3b8e7 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_101490f5bc19 ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Contractors where CMMC requirements apply; phase and contract dependent" .
+stmt:edge_7ce41d3aa600 a rdf:Statement ;
+    rdf:subject ent:ind_30ec3fa3b8e7 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_20e09c1c9593 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered defense trade activities; substantive duties in related parts" .
+stmt:edge_f655b40833dc a rdf:Statement ;
+    rdf:subject ent:ind_30ec3fa3b8e7 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_336750c3ebf9 ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Contracts containing this clause, as applicable" .
+stmt:edge_75a524d07388 a rdf:Statement ;
+    rdf:subject ent:ind_320e0fbb3624 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_5564e27a2fe9 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Persons and aircraft subject to Part 43" .
+stmt:edge_6b5f7a8f511e a rdf:Statement ;
+    rdf:subject ent:ind_320e0fbb3624 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_da14b722460c ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Operators subject to Part 121" .
+stmt:edge_f94a4bc4776a a rdf:Statement ;
+    rdf:subject ent:ind_39004c48a076 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_6e9ea78b8b5c ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered meat and poultry establishments" .
+stmt:edge_df85a5a75a1c a rdf:Statement ;
+    rdf:subject ent:ind_39004c48a076 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_df24965f66c6 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered human food facilities, subject to exemptions" .
+stmt:edge_84f8d5a5657a a rdf:Statement ;
+    rdf:subject ent:ind_445c4f828f7a ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_cc89d3346072 ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Cloud services within federal agency FedRAMP scope" .
+stmt:edge_8a240aea3e30 a rdf:Statement ;
+    rdf:subject ent:ind_445c4f828f7a ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_fe8db1aeb77d ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Cloud providers acting as business associates or otherwise covered entities" .
+stmt:edge_525124e15562 a rdf:Statement ;
+    rdf:subject ent:ind_49f648bbbb67 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_ef15aea450ba ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Device manufacturers subject to Part 820" .
+stmt:edge_fefdf83852a4 a rdf:Statement ;
+    rdf:subject ent:ind_49f648bbbb67 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_f6b99bbc7b5f ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Manufacturers, importers and device user facilities as applicable" .
+stmt:edge_e25a05ff624f a rdf:Statement ;
+    rdf:subject ent:ind_529edcf3531e ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_f8350b51d71c ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered online service operators with relevant knowledge or child-directed services" .
+stmt:edge_d6041741b130 a rdf:Statement ;
+    rdf:subject ent:ind_59babce151c5 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_306233bdbdf1 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Electronic records or signatures within Part 11 scope" .
+stmt:edge_acc69266a21e a rdf:Statement ;
+    rdf:subject ent:ind_59babce151c5 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_3dd20a6de92c ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Finished drug manufacturers subject to Part 211" .
+stmt:edge_f21c21beb94f a rdf:Statement ;
+    rdf:subject ent:ind_5afc10aac27e ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_113f79ea6457 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Surface metal and nonmetal mines covered by Part 56" .
+stmt:edge_71e6afaa8005 a rdf:Statement ;
+    rdf:subject ent:ind_642baf94078c ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_d57dbfdf12ec ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Agricultural establishments and handlers within scope" .
+stmt:edge_d11a9ee5bb21 a rdf:Statement ;
+    rdf:subject ent:ind_646c2e75d020 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_99120304c846 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Carriers and other providers covered by relevant subpart" .
+stmt:edge_9db239ae0139 a rdf:Statement ;
+    rdf:subject ent:ind_6af53e28ebf9 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_0c9aec2bd262 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Entities and activities subject to relevant Part 240 provisions" .
+stmt:edge_c4ac69705e64 a rdf:Statement ;
+    rdf:subject ent:ind_6af53e28ebf9 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_c22381e66e52 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Investment advisers subject to relevant SEC rules" .
+stmt:edge_3c0a8fa542d3 a rdf:Statement ;
+    rdf:subject ent:ind_6d74a6db59d6 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_6949ae6ed50b ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered workplaces and machinery; not a standalone robotics regime" .
+stmt:edge_553102d8d39b a rdf:Statement ;
+    rdf:subject ent:ind_6dd20da8ffe4 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_4427f35d584d ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered pollutant discharges; delegated state programs may apply" .
+stmt:edge_94fda78f8a0a a rdf:Statement ;
+    rdf:subject ent:ind_6dd20da8ffe4 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_d214e1c72f07 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Public water systems subject to relevant provisions; wastewater rules separate" .
+stmt:edge_63ad3c259eca a rdf:Statement ;
+    rdf:subject ent:ind_7b7595b35f4a ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_da7bcc80fc04 ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Banks covered by Part 1020" .
+stmt:edge_9ba4d4101d01 a rdf:Statement ;
+    rdf:subject ent:ind_7b7595b35f4a ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_ec6321fe1306 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "OCC-regulated institutions within scope" .
+stmt:edge_9ca066f3671b a rdf:Statement ;
+    rdf:subject ent:ind_7b7afa6caa7a ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_844ae3174b89 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Employers performing covered construction work" .
+stmt:edge_e04559da6882 a rdf:Statement ;
+    rdf:subject ent:ind_86889f4c8681 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_03e53f01d04b ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered mortgage transactions and service providers" .
+stmt:edge_9be2f9bd376f a rdf:Statement ;
+    rdf:subject ent:ind_8ddc5bc17e10 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_bd8c91358977 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Registered firms performing audits within PCAOB jurisdiction" .
+stmt:edge_f1e40a6c1216 a rdf:Statement ;
+    rdf:subject ent:ind_908962ddb8df ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_3975902b840b ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Health insurance issuers within applicable market scope; state regulation not included" .
+stmt:edge_3ce299cdb5be a rdf:Statement ;
+    rdf:subject ent:ind_9370e5ba8815 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_71a4642f0ec2 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered tobacco products and businesses" .
+stmt:edge_872fd39f7da5 a rdf:Statement ;
+    rdf:subject ent:ind_956345c41fb6 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_be4255a7eeb1 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Sponsors and investigators of covered IND studies" .
+stmt:edge_a9bb2b79bd61 a rdf:Statement ;
+    rdf:subject ent:ind_97389167884f ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_73198dd5175c ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Manufacturers and products subject to applicable FMVSS" .
+stmt:edge_fe11075646f8 a rdf:Statement ;
+    rdf:subject ent:ind_9b08161a71e3 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_3fcd497e22cb ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Railroads and track covered by Part 213" .
+stmt:edge_dcb252d3428e a rdf:Statement ;
+    rdf:subject ent:ind_a451b407b827 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_794298cb115e ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Facilities licensed under Part 50" .
+stmt:edge_bd729d9d7002 a rdf:Statement ;
+    rdf:subject ent:ind_a5d19c2021e3 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_c3ba02e1115e ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "When adopted by policy, contract or applicable federal requirements; not universal law" .
+stmt:edge_92dd19fba72f a rdf:Statement ;
+    rdf:subject ent:ind_a9ef82197df0 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_6084788c0976 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered commercial motor vehicle operations, subject to exceptions" .
+stmt:edge_53bdc5e4905b a rdf:Statement ;
+    rdf:subject ent:ind_ab69a5c08c7a ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_fbc90c1f6415 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Devices within Part 15 scope" .
+stmt:edge_d3bff1188e65 a rdf:Statement ;
+    rdf:subject ent:ind_acbf321f6581 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_054044a03961 ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Registered entities and assets within applicable CIP scope" .
+stmt:edge_631927bf6346 a rdf:Statement ;
+    rdf:subject ent:ind_acbf321f6581 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_ceb13b969010 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Entities subject to applicable reliability standards" .
+stmt:edge_b6db7355f898 a rdf:Statement ;
+    rdf:subject ent:ind_b34bbaa8511d ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_a27818822ad9 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered satellite communications operators" .
+stmt:edge_d85a1cb6cc09 a rdf:Statement ;
+    rdf:subject ent:ind_b36987ef7e51 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_7513c11cbfe6 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Hospitals participating in Medicare subject to Part 482" .
+stmt:edge_924ad936fd26 a rdf:Statement ;
+    rdf:subject ent:ind_b36987ef7e51 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_7dd2b835dc99 ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered entities and relevant business associates" .
+stmt:edge_9b17d39c3d09 a rdf:Statement ;
+    rdf:subject ent:ind_b36987ef7e51 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_fe8db1aeb77d ;
+    regkg:reviewStatus "source_family_checked" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered entities and business associates subject to the Security Rule" .
+stmt:edge_00a4a1195557 a rdf:Statement ;
+    rdf:subject ent:ind_b529ad1de6d2 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_62c1c373508a ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Only financial institutions within FTC rule scope; not a general AI law" .
+stmt:edge_cc8d732debdb a rdf:Statement ;
+    rdf:subject ent:ind_c9c84778d53e ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_e6434deae4fa ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Wine products covered by Part 4; other beverage types have separate rules" .
+stmt:edge_b51f353d3ce4 a rdf:Statement ;
+    rdf:subject ent:ind_cc6e32a04cde ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_982b3ca9de78 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Laboratories testing human specimens within CLIA scope" .
+stmt:edge_fdcc80a47d81 a rdf:Statement ;
+    rdf:subject ent:ind_dec3429de3b6 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_880f25f9c397 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Payment businesses qualifying as covered money services businesses" .
+stmt:edge_6717a22c2adb a rdf:Statement ;
+    rdf:subject ent:ind_e36a37651d66 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_6ce89c9c4062 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Facilities subject to Part 105" .
+stmt:edge_c86af648b8f0 a rdf:Statement ;
+    rdf:subject ent:ind_e4f040b73589 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_f6e5526a220a ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "FDA-regulated clinical investigations within scope" .
+stmt:edge_0ba9d052cfa3 a rdf:Statement ;
+    rdf:subject ent:ind_e609eb962786 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_61137a3b0ffd ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Substances and activities within federal controlled substance rules; state law separate" .
+stmt:edge_f2de6cf763b3 a rdf:Statement ;
+    rdf:subject ent:ind_ef73b93100f4 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_05e7c5e0a156 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered hazardous liquid pipeline operators; activity-specific NAICS may differ" .
+stmt:edge_55b3317a56e8 a rdf:Statement ;
+    rdf:subject ent:ind_ef73b93100f4 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_9b76c6c240a1 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Covered outer continental shelf operators" .
+stmt:edge_c46d8bd4706e a rdf:Statement ;
+    rdf:subject ent:ind_f018c30cbece ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_3eeee44b2f11 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Casinos and card clubs meeting federal coverage criteria" .
+stmt:edge_de3121564339 a rdf:Statement ;
+    rdf:subject ent:ind_f5e72bd01dd8 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_880f25f9c397 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Digital asset businesses qualifying as covered money services businesses" .
+stmt:edge_72f0ba35b5bd a rdf:Statement ;
+    rdf:subject ent:ind_f9a6388315e4 ;
+    rdf:predicate regkg:POTENTIALLY_SUBJECT_TO ;
+    rdf:object ent:inst_94b564192543 ;
+    regkg:reviewStatus "part_level_pointer_unverified" ;
+    regkg:basis "curated_seed" ;
+    regkg:scope "Items subject to EAR; licensing depends on classification, destination and end use" .
+stmt:edge_8e1e31845a72 a rdf:Statement ;
+    rdf:subject ent:inst_03e53f01d04b ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_5d51f6a01acd ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_4231d3d5b2aa a rdf:Statement ;
+    rdf:subject ent:inst_054044a03961 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_e7d4b3e55579 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_45afd82a9394 a rdf:Statement ;
+    rdf:subject ent:inst_05e7c5e0a156 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_dd5f3cdcf8c8 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_7cf04a99cbf3 a rdf:Statement ;
+    rdf:subject ent:inst_0c9aec2bd262 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_dc9b7cf11994 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_aaf6427673f7 a rdf:Statement ;
+    rdf:subject ent:inst_0ebaeea0187f ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_745be5261c8f ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_2e19408b769d a rdf:Statement ;
+    rdf:subject ent:inst_101490f5bc19 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_7ec072e72e86 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_6878977a6222 a rdf:Statement ;
+    rdf:subject ent:inst_113f79ea6457 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_0ecc66cf8546 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_36e7995ec1df a rdf:Statement ;
+    rdf:subject ent:inst_20e09c1c9593 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_93c3ff1e1742 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_1ac1d1ec0ed4 a rdf:Statement ;
+    rdf:subject ent:inst_306233bdbdf1 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_b8acab519aee ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_b5d36ea960d7 a rdf:Statement ;
+    rdf:subject ent:inst_336750c3ebf9 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_0847ad697d31 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_884356d0a1cf a rdf:Statement ;
+    rdf:subject ent:inst_3975902b840b ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_cfc731b27eae ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_956fa0ce4570 a rdf:Statement ;
+    rdf:subject ent:inst_3dd20a6de92c ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_5d3f684cd78a ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_43ea5c977030 a rdf:Statement ;
+    rdf:subject ent:inst_3eeee44b2f11 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_f3ec836c93c6 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_05473b68941f a rdf:Statement ;
+    rdf:subject ent:inst_3fcd497e22cb ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_f18c9c58281d ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_a7d6e04bdca2 a rdf:Statement ;
+    rdf:subject ent:inst_4427f35d584d ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_5c757f399a0b ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_e2f8b814a59e a rdf:Statement ;
+    rdf:subject ent:inst_5564e27a2fe9 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_fd5d5d02bd9f ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_777ae93d5d1c a rdf:Statement ;
+    rdf:subject ent:inst_6084788c0976 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_9f0626fc54fd ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_1dd70e37a589 a rdf:Statement ;
+    rdf:subject ent:inst_61137a3b0ffd ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_a910923c67aa ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_d7ae208c54b2 a rdf:Statement ;
+    rdf:subject ent:inst_62c1c373508a ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_156ae5fb9c06 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_8e9d35264243 a rdf:Statement ;
+    rdf:subject ent:inst_6949ae6ed50b ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_405584f0310e ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_dcbb0348603d a rdf:Statement ;
+    rdf:subject ent:inst_6ce89c9c4062 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_9b0fcdc8a42e ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_5a7a0921e934 a rdf:Statement ;
+    rdf:subject ent:inst_6e9ea78b8b5c ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_aa8255f5f045 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_0b167efb0a52 a rdf:Statement ;
+    rdf:subject ent:inst_71a4642f0ec2 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_f29f39f198ca ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_e331da3761ce a rdf:Statement ;
+    rdf:subject ent:inst_73198dd5175c ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_b0ac263977de ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_75a74fd070df a rdf:Statement ;
+    rdf:subject ent:inst_7513c11cbfe6 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_978499c77e06 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_2b4c9100cea8 a rdf:Statement ;
+    rdf:subject ent:inst_794298cb115e ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_9852aaf4c50a ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_815a571e29bd a rdf:Statement ;
+    rdf:subject ent:inst_7dd2b835dc99 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_85333b54fdbc ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_0d5c384244f8 a rdf:Statement ;
+    rdf:subject ent:inst_844ae3174b89 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_4b66b2649741 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_350b141cecaa a rdf:Statement ;
+    rdf:subject ent:inst_880f25f9c397 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_f3ec836c93c6 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_3fa268df677d a rdf:Statement ;
+    rdf:subject ent:inst_94b564192543 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_2b4713e651e6 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_a9a7a68e1671 a rdf:Statement ;
+    rdf:subject ent:inst_982b3ca9de78 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_d2cb19bd513a ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_7a073db6249e a rdf:Statement ;
+    rdf:subject ent:inst_99120304c846 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_b0305da234c8 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_223907d630d1 a rdf:Statement ;
+    rdf:subject ent:inst_9b76c6c240a1 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_9ceca3f7e8c1 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_68591123c68d a rdf:Statement ;
+    rdf:subject ent:inst_a27818822ad9 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_024e94690f87 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_354fd552dea9 a rdf:Statement ;
+    rdf:subject ent:inst_a429d56a98d3 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_6aac5d75d770 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_56d632612d99 a rdf:Statement ;
+    rdf:subject ent:inst_a8ea86d11ec1 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_0acfe9466ead ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_652ab64033a0 a rdf:Statement ;
+    rdf:subject ent:inst_bd8c91358977 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_754c1b3ac05f ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_eccbb3c8dc54 a rdf:Statement ;
+    rdf:subject ent:inst_be4255a7eeb1 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_3d7ecf0de094 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_f4cf29f78673 a rdf:Statement ;
+    rdf:subject ent:inst_c22381e66e52 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_11363112add6 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_b2d7ced1e150 a rdf:Statement ;
+    rdf:subject ent:inst_c3ba02e1115e ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_bdca6e1728dd ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_e6045fbf31c9 a rdf:Statement ;
+    rdf:subject ent:inst_c5f4d8726c11 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_1c7cfec6f3e6 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_bb44aba5c421 a rdf:Statement ;
+    rdf:subject ent:inst_cc89d3346072 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_46595b4eecee ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_716c3bd0b45b a rdf:Statement ;
+    rdf:subject ent:inst_ceb13b969010 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_2f9ff3638ece ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_1e6854a7c7d5 a rdf:Statement ;
+    rdf:subject ent:inst_d214e1c72f07 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_1b2367b3e537 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_e5251bd04be7 a rdf:Statement ;
+    rdf:subject ent:inst_d57dbfdf12ec ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_8922195c69e4 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_b6a178b3b448 a rdf:Statement ;
+    rdf:subject ent:inst_da14b722460c ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_e74568a479a4 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_1021642ce93d a rdf:Statement ;
+    rdf:subject ent:inst_da7bcc80fc04 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_f3ec836c93c6 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_e03b918bb563 a rdf:Statement ;
+    rdf:subject ent:inst_df24965f66c6 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_3221da105bf5 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_a73369b382bb a rdf:Statement ;
+    rdf:subject ent:inst_e6434deae4fa ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_52072490543a ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_72e224030382 a rdf:Statement ;
+    rdf:subject ent:inst_e9305275d3fe ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_df821366c084 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_5f095abd27bf a rdf:Statement ;
+    rdf:subject ent:inst_ec6321fe1306 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_b973c41c8ae4 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_742f5a794bd3 a rdf:Statement ;
+    rdf:subject ent:inst_ef15aea450ba ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_845d91f89ce0 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_9cafa56d2f3f a rdf:Statement ;
+    rdf:subject ent:inst_f6b99bbc7b5f ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_6315c32d7f7c ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_036b56deb4ad a rdf:Statement ;
+    rdf:subject ent:inst_f6e5526a220a ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_050a25849b24 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_c4460bdd4485 a rdf:Statement ;
+    rdf:subject ent:inst_f8350b51d71c ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_2a7d37d161a0 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_c0e9c0c24193 a rdf:Statement ;
+    rdf:subject ent:inst_fbc90c1f6415 ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_e775e598b43e ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .
+stmt:edge_4739defd40d8 a rdf:Statement ;
+    rdf:subject ent:inst_fe8db1aeb77d ;
+    rdf:predicate regkg:SUGGESTED_EVIDENCE ;
+    rdf:object ent:evid_bcc9890b7376 ;
+    regkg:reviewStatus "analyst_inference" ;
+    regkg:basis "analyst_inference" .

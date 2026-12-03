@@ -1,0 +1,62 @@
+# RegKG v0.1 starter ontology (seed layer).
+# The namespace is a placeholder: replace https://example.org/regkg/ before publishing linked data.
+# Target-architecture classes and shapes live in ontology/regkg-core.ttl and ontology/shapes.ttl.
+@prefix regkg: <https://example.org/regkg/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/regkg/> a owl:Ontology ;
+    rdfs:label "Regulatory Intelligence Knowledge Graph - seed ontology" ;
+    owl:versionInfo "0.1" .
+
+# --- Classes with instances in the seed ---
+regkg:Industry a owl:Class ; rdfs:label "Industry" ;
+    rdfs:comment "Research category label. Categories overlap and are not official NAICS sectors." .
+regkg:Authority a owl:Class ; rdfs:label "Authority" ;
+    rdfs:comment "Oversight organization, standards developer or program administrator. Not every Authority is a government regulator; see regkg:role." .
+regkg:Instrument a owl:Class ; rdfs:label "Instrument" ;
+    rdfs:comment "Regulation, standard, contractual clause, program or rule family. Legal force differs by regkg:kind." .
+regkg:ObligationSummary a owl:Class ; rdfs:label "Obligation summary" ;
+    rdfs:comment "Curated seed summary. NOT a validated atomic obligation." .
+regkg:Risk a owl:Class ; rdfs:label "Risk" ; rdfs:comment "Analyst-suggested risk theme." .
+regkg:EvidenceExample a owl:Class ; rdfs:label "Evidence example" ;
+    rdfs:comment "Analyst-suggested evidence; not a requirement unless independently grounded in a provision." .
+regkg:Jurisdiction a owl:Class ; rdfs:label "Jurisdiction" .
+regkg:Source a owl:Class ; rdfs:label "Source" .
+
+# --- Future classes (no instances in the seed) ---
+regkg:Company a owl:Class ; rdfs:label "Company" .
+regkg:LegalProvision a owl:Class ; rdfs:label "Legal provision" .
+regkg:InstrumentVersion a owl:Class ; rdfs:label "Instrument version" .
+regkg:ApplicabilityCondition a owl:Class ; rdfs:label "Applicability condition" .
+regkg:Control a owl:Class ; rdfs:label "Control" .
+regkg:EnforcementAction a owl:Class ; rdfs:label "Enforcement action" .
+regkg:Technology a owl:Class ; rdfs:label "Technology" .
+
+# --- Seed predicates (used as rdf:predicate of reified statements) ---
+regkg:POTENTIALLY_SUBJECT_TO a owl:ObjectProperty ; rdfs:domain regkg:Industry ; rdfs:range regkg:Instrument ;
+    rdfs:comment "Industry may be in scope, subject to conditions. Deliberately not an unconditional applicability claim." .
+regkg:OVERSEES_OR_PUBLISHES a owl:ObjectProperty ; rdfs:domain regkg:Authority ; rdfs:range regkg:Instrument .
+regkg:HAS_SUMMARY a owl:ObjectProperty ; rdfs:domain regkg:Instrument ; rdfs:range regkg:ObligationSummary .
+regkg:ADDRESSES_RISK a owl:ObjectProperty ; rdfs:domain regkg:Instrument ; rdfs:range regkg:Risk ;
+    rdfs:comment "Analyst-suggested association." .
+regkg:SUGGESTED_EVIDENCE a owl:ObjectProperty ; rdfs:domain regkg:Instrument ; rdfs:range regkg:EvidenceExample ;
+    rdfs:comment "Analyst-suggested compliance evidence." .
+regkg:IN_JURISDICTION a owl:ObjectProperty ; rdfs:domain regkg:Instrument ; rdfs:range regkg:Jurisdiction .
+regkg:HAS_SOURCE a owl:ObjectProperty ; rdfs:domain regkg:Instrument ; rdfs:range regkg:Source .
+
+# --- Annotation-style datatype properties ---
+regkg:scope a owl:DatatypeProperty ; rdfs:range xsd:string .
+regkg:reviewStatus a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:comment "Seed values: source_family_checked (rule family checked, not section-level verification); part_level_pointer_unverified (candidate reference); analyst_inference (inferred association)." .
+regkg:basis a owl:DatatypeProperty ; rdfs:range xsd:string .
+regkg:kind a owl:DatatypeProperty ; rdfs:range xsd:string .
+regkg:reference a owl:DatatypeProperty ; rdfs:range xsd:string .
+regkg:role a owl:DatatypeProperty ; rdfs:range xsd:string .
+regkg:naics_hint a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:comment "Approximate hint, not a crosswalk." .
+regkg:url a owl:DatatypeProperty ; rdfs:range xsd:anyURI .
+regkg:purpose a owl:DatatypeProperty ; rdfs:range xsd:string .
+regkg:level a owl:DatatypeProperty ; rdfs:range xsd:string .
+regkg:review_status a owl:DatatypeProperty ; rdfs:range xsd:string .
