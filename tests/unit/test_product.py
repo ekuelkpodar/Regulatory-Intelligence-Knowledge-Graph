@@ -37,6 +37,7 @@ def test_internal_paragraph_references_are_found_and_checked_against_the_parse(l
     assert [r["paragraph_path"] for r in refs] == [["c", "1"], ["c", "2"], ["a"]]
     summary = citations.internal_summary(loaded)
     assert summary["references"] >= 1 and summary["references"] == summary["resolved"] + summary["unknown"] + len(summary["unresolved"])
+    assert 0 <= summary["resolved_as_container"] <= summary["resolved"]
     version_id = loaded.as_of(S + "1", "2026-06-01")["version"]["id"]
     assert all(r["resolves"] in (True, False, None) for r in citations.internal_for_version(loaded, version_id))
 
@@ -54,6 +55,17 @@ def test_an_internal_reference_to_a_missing_paragraph_is_reported_not_hidden(loa
     missing = [r for r in citations.internal_for_version(loaded, version_id) if r["paragraph_path"] == ["z", "9"]]
     assert missing and missing[0]["resolves"] is False and missing[0]["paragraph_id"] == S + "3/z/9"
     assert any(u["paragraph_id"] == S + "3/z/9" for u in citations.internal_summary(loaded)["unresolved"])
+
+    def container_only(vid):
+        version = real(vid)
+        if vid == version_id:
+            version["paragraphs"] = [dict(p, path=["q"] + p["path"]) for p in version["paragraphs"] if p.get("path")]
+            version["text"] += " See paragraph (q) of this section and paragraph (r) of this section."
+        return version
+    monkeypatch.setattr(loaded, "get_version", container_only)
+    found = {tuple(r["paragraph_path"]): r for r in citations.internal_for_version(loaded, version_id)}
+    assert (found[("q",)]["resolves"], found[("q",)]["resolves_as"]) == (True, "container")     # "(q)(1) ..." with no bare (q)
+    assert (found[("r",)]["resolves"], found[("r",)]["resolves_as"]) == (False, None)
 
     def unreliable(vid):
         version = with_reference(vid)

@@ -17,7 +17,7 @@ Build the source spine first, then put meaning on top of it.
 | Phase | Gate | State |
 |---|---|---|
 | 0. Baseline | checksums, tests, audit, documented gaps | **Done**, with one caveat: the original archive was not supplied, so the baseline is a reconstruction (`BASELINE_AUDIT.md`) |
-| 1. Source foundation | pilot corpus, immutable raw artifacts, parser, provenance, version comparison | **Done** for 21 CFR parts 803 and 820: committed manifests in `data/corpus/`, 16 snapshots, 73 section versions, all traced to an artifact. The parsed hierarchy has not been checked by a person, and the corpus starts in 2020 (the source did not serve its 2016 start date) |
+| 1. Source foundation | pilot corpus, immutable raw artifacts, parser, provenance, version comparison | **Done** for 21 CFR parts 803, 807 and 820: committed manifests in `data/corpus/`, 30 snapshots, 105 section versions, all traced to an artifact. The parsed hierarchy has not been checked by a person, and the corpus starts in 2020 (the source did not serve its 2016 start date) |
 | 2. Semantic foundation | canonical IDs, provision ontology, SHACL, candidate/approved workflow | **Done** for the mechanics. No real assertions yet |
 | 3. Sector enrichment | NAICS crosswalk, reviewed pilot obligations, applicability fixtures | Applicability engine and synthetic fixtures done. 110 pattern-matched **candidate** obligations and exceptions exist for parts 803 and 820, with a review packet and a `decide` command; **none reviewed**. NAICS 2022 reference loaded and the seed's 43 hints confirmed to exist in it; **no reviewed crosswalk** from industry or code to provisions |
 | 4. Graph and search | Neo4j integration, lexical retrieval, API, reproducible imports | Lexical search, property-graph CSV export, read-only API and rebuild-from-raw **done and tested locally**. The Neo4j loader was **run once against Neo4j 5 community** (counts matched the CSV); the API has token authentication with reader and reviewer roles |
@@ -115,17 +115,25 @@ Tests: 304 pytest tests and 3 baseline tests pass.
 
 Tests: 317 pytest tests and 3 baseline tests pass.
 
+## Eighth session (2026-12-03)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 9. A second pilot part | 21 CFR part 807 through the whole pipeline with no code change needed to ingest it: corpus and manifest, staged documents, link proposals, follow-ups, candidates, search, baseline, graph (Neo4j counts matched), explorer. One rule refined: an internal reference to a container paragraph now resolves | A part with appendices (807 has none), so appendix parsing is still untested. The part was chosen by the tool's own citation counts, not by the owner |
+
+Tests: 320 pytest tests and 3 baseline tests pass.
+
 ## Next tasks, in order
 
-1. **Review the candidates for part 803.** Run `review-packet` (or read `/v1/review/queue` with a reviewer token), then `decide` on each. Needs a qualified reviewer. Phases 3 and 5 cannot close without one. Record what the generator got wrong or missed: that record is the start of the gold set.
-2. **Write a reviewed question set** for part 803 (question, the provisions that answer it, who judged it). It replaces the heading-to-text baseline as the retrieval benchmark and is the precondition for any generated answer.
-3. **Review the eight link proposals** (`data/corpus/*.links.json`), starting with the two that carry a follow-up warning, and the draft impact report for the part 820 rewrite. Needs a reviewer.
-4. **Have an analyst read `data/reference/seed-naics-check.json`** and decide, per industry, whether the hinted code is the right one, too broad, or wrong.
-5. **Have a person confirm the inferred API semantics** in the eCFR and Federal Register developer documentation, including what the eCFR's intermittent HTTP 403 means.
+1. **Review the candidates**, starting with part 803. Run `review-packet` (or read `/v1/review/queue` with a reviewer token), then `decide` on each. Needs a qualified reviewer. Phases 3 and 5 cannot close without one.
+2. **Write a reviewed question set** for part 803. It replaces the heading-to-text baseline and is the precondition for any generated answer.
+3. **Review the link proposals** (15 changes across three parts), starting with the part 820 ones that carry a follow-up warning and with § 807.87, where the eCFR showed an amendment a year before its published effective date and then withdrew it.
+4. **Have an analyst read `data/reference/seed-naics-check.json`** and confirm or correct each pairing.
+5. **Have a person confirm the inferred API semantics** in the eCFR and Federal Register developer documentation, including the intermittent HTTP 403 and what the eCFR's point-in-time view means for a rule that is published but not yet effective.
 6. **Parser review on real text** against the eCFR web rendering; add appendix handling when a part that has appendices is in scope.
-7. **An independent security review** before the API is reachable by anyone outside the team, and a decision on identity.
+7. **An independent security review**, and a decision on identity.
 8. **Show the explorer to a first user** and record what they could not find.
-9. **A second pilot part**, chosen with the owner, to test the pipeline on text with appendices and a busier amendment history. Everything else that needs no reviewer is done for parts 803 and 820.
+9. **Decide the next scope with the owner**: more device parts (801, 806, 830, 812 are all cited), or a part with appendices to exercise the parser.
 
 ## Things that need a decision from the owner
 

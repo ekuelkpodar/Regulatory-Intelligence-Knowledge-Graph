@@ -8,14 +8,14 @@ The seed is `data/seed.psv` (45 industry categories, 34 bodies, 57 instruments, 
 
 **The original v0.1 archive was never supplied.** The seed, scripts, ontology and queries here were reconstructed from the supplied `explorer.html` and README. The reconstruction has 358 nodes and 403 edges; the handoff documents 361 and 409. The gap is 3 Source nodes and 6 `HAS_SOURCE` edges that could not be recovered. Do not "fix" the counts by inventing sources. Details: `docs/BASELINE_AUDIT.md`.
 
-## Current state (after the seventh session)
+## Current state (after the eighth session)
 - Canonical pipeline in `src/regkg/`: raw store, eCFR XML parser, versioned store, review workflow, applicability engine, Federal Register stager, RDF export with SHACL. Run it with `PYTHONPATH=src python -m regkg --workdir var/pilot pilot-fixture`.
 - Tests: `python scripts/test.py` (standard library only) and `python -m pytest` (needs `pip install '.[dev]'`).
 - Fixtures are synthetic ("Title 99") and must stay obviously synthetic. Never commit real legal text as a fixture without recording its source, retrieval date and hash.
 - Live network use needs the explicit `--live` flag. Nothing fetches implicitly.
-- Pilot corpus for 21 CFR parts 803 and 820: `data/corpus/*.manifest.json` (hashes, URLs, dates; no text) and `*.links.json` (unreviewed link proposals). Rebuild with `build-corpus --live`, check with `verify-corpus`. The text lives only in the git-ignored `var/`.
+- Pilot corpus for 21 CFR parts 803, 807 and 820: `data/corpus/*.manifest.json` (hashes, URLs, dates; no text) and `*.links.json` (unreviewed link proposals). Rebuild with `build-corpus --live`, check with `verify-corpus`. The text lives only in the git-ignored `var/`.
 - Reconciliation steps 2–4 are built (`src/regkg/reconcile.py`): change events, snapshots around each amendment date, link proposals. Step 7 is built too: `reconcile.follow_ups` lists later staged documents on a rule's docket or RIN and puts a warning on link candidates and in the digest; `proposed_rules` lists proposals naming a part. Step 5 (review) has not happened: no link is confirmed and no legal effective date is recorded.
-- Candidates: `extract-candidates` (`src/regkg/extract/modal.py`) pattern-matches mandatory and exempting phrases and creates `candidate` assertions with exact paragraph quotes. 110 exist for parts 803 and 820 (`data/corpus/*.candidates.json`, no text). None is reviewed. `review-packet` and `decide` are how a person reviews them.
+- Candidates: `extract-candidates` (`src/regkg/extract/modal.py`) pattern-matches mandatory and exempting phrases and creates `candidate` assertions with exact paragraph quotes. 200 exist on current text for parts 803, 807 and 820 (`data/corpus/*.candidates.json`, no text). None is reviewed. `review-packet` and `decide` are how a person reviews them.
 - Projections, all rebuilt from the canonical store: lexical search (`search.py`, FTS5), property-graph CSV (`graph/property_graph.py`, `queries/neo4j_canonical.cypher` — never run against Neo4j), read-only API (`api.py`, GET only), offline explorer page (`explorer.py`, `build-explorer`; contains text, so it is written under `var/`).
 - API modes: open (no tokens; loopback only; approved assertions only) or token (`REGKG_API_READER_TOKEN`, `REGKG_API_REVIEWER_TOKEN` or `--token-file`). Only a reviewer token reaches `/v1/review/queue`. Self-review in `docs/SECURITY_REVIEW.md`.
 - `rebuild-store` replays the raw store into a canonical store; it reproduces the committed manifests exactly. Assertions and review decisions are not rebuildable.
@@ -40,6 +40,8 @@ The seed is `data/seed.psv` (45 industry categories, 34 bodies, 57 instruments, 
 - A snapshot date is an observation date, not an effective date. Effective, compliance and publication dates go in `dated_facts`, each with its source.
 - A change to `data/seed.psv` must be followed by `scripts/build.py`, `scripts/make_explorer.py` and `scripts/build_legacy_map.py`, and by regenerating `tests/fixtures/baseline/v0.1_expected.json` on purpose.
 - A follow-up listing is not a link either: do not record that a document corrects, delays, stays or withdraws a rule without a reviewer, and do not let an empty listing be read as "no follow-up exists".
+- The eCFR can show an amendment before its effective date and later take it back (§ 807.87, `data/corpus/README.md`). Never read a first-observed date as an effective date, and do not "clean up" a version that reappears.
+- An internal reference to a paragraph that exists only as a container ("(b)(1) …" with no bare "(b)") resolves; do not invent a paragraph record for the container.
 - A link proposal is not an assertion. `reconcile.propose_links` lists candidates and selects none; turning one into an `AMENDS` assertion is a reviewer's act.
 - The eCFR's "Link to an amendment published at …" pointers are editorial, not provision text. The parser keeps them as per-observation notes (`amendment_links`), so they never create a version.
 - The eCFR answers some requests with an intermittent HTTP 403. `build-corpus` reports the build incomplete; re-run it to resume. Do not add 403 to the retry list without evidence of what it means.

@@ -147,13 +147,19 @@ def internal_for_version(store, version_id: str) -> list:
 
     ``resolves`` is None when the parsed hierarchy is marked unreliable: then a
     miss says nothing. A False is a prompt to look at the text and at the parser;
-    it is not a finding about the regulation.
+    it is not a finding about the regulation. ``resolves_as`` says how it
+    resolved: 'paragraph' when a parsed paragraph has that path, 'container' when
+    only its sub-paragraphs do. The CFR often prints "(b)(1) ..." with no text of
+    its own for (b); a reference to paragraph (b) then means everything under it.
     """
     version = store.get_version(version_id)
     paths = {tuple(p["path"]) for p in version["paragraphs"] if p.get("path")}
+    containers = {path[:n] for path in paths for n in range(1, len(path))} - paths
     out = []
     for ref in internal(version["text"]):
-        ref["resolves"] = (tuple(ref["paragraph_path"]) in paths) if version["hierarchy_reliable"] else None
+        path = tuple(ref["paragraph_path"])
+        ref["resolves_as"] = "paragraph" if path in paths else "container" if path in containers else None
+        ref["resolves"] = (ref["resolves_as"] is not None) if version["hierarchy_reliable"] else None
         ref["paragraph_id"] = version["provision_id"] + "/" + "/".join(ref["paragraph_path"])
         out.append(ref)
     return out
@@ -165,7 +171,7 @@ def internal_summary(store) -> dict:
     rows = store.con.execute(
         "SELECT v.id, p.parent_id, MAX(o.snapshot_date) FROM provision_versions v JOIN provisions p ON p.id = v.provision_id "
         "JOIN observations o ON o.version_id = v.id GROUP BY v.id ORDER BY v.id").fetchall()
-    out = {"references": 0, "resolved": 0, "unknown": 0, "unresolved": []}
+    out = {"references": 0, "resolved": 0, "resolved_as_container": 0, "unknown": 0, "unresolved": []}
     for version_id, part_id, last in rows:
         if last != latest.get(part_id):
             continue
@@ -175,6 +181,7 @@ def internal_summary(store) -> dict:
                 out["unknown"] += 1
             elif ref["resolves"]:
                 out["resolved"] += 1
+                out["resolved_as_container"] += ref["resolves_as"] == "container"
             else:
                 out["unresolved"].append({"version_id": version_id, "paragraph_id": ref["paragraph_id"],
                                           "start": ref["start"], "end": ref["end"]})

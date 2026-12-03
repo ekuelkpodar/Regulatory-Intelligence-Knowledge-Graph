@@ -110,6 +110,52 @@ All 104 are flagged for re-review. The report draws no legal conclusion.
 
 The latest text of the two parts has 11 references of the form "paragraph (x) of this section". All 11 resolve to a parsed paragraph. The text has no section ranges ("§§ A through B").
 
+## Part 807 (added in the eighth session)
+
+Establishment registration, device listing and premarket notification. Chosen because it is the device-specific part that the text of parts 803 and 820 cites most without it being in the corpus. Files: `us-cfr-t21-pt807.*` (manifest, links, candidates, retrieval baseline).
+
+| | Part 807 |
+|---|---|
+| Change-log rows / amendment dates | 36 / 8 |
+| Snapshots held | 14 (2018-02-20 to 2024-03-15) |
+| Dates the eCFR did not serve (HTTP 404) | 2016-12-29, 2016-12-30 |
+| Sections / section versions | 24 / 32 |
+| Parser warnings; versions with unreliable hierarchy | 0; 0 |
+| Documents staged (rules / proposed rules), complete | 8 (5 / 3) |
+| Changes after the log start | 7 |
+| Change log agrees with the text on every comparable date | yes (7 of 7) |
+| Exactly one candidate by effective date / by any basis | 3 / 7 |
+| Final rules with a later document on the same docket or RIN | 0 |
+| Candidates (obligation / exception / prohibition) | 90 (56 / 30 / 4), from 239 paragraphs; 9 paragraphs had no ID |
+| Heading-to-text baseline, 24 headings | first: 7 (0.292); top three 0.583; top five 0.667; MRR 0.451; 5 not found; 2 abstentions |
+| With cited sections appended | MRR 0.454; 4 not found. The first measurable effect of expansion, and a small one |
+
+No request returned HTTP 403 during this build (14 snapshot requests).
+
+### The eCFR showed amended text before its effective date, then took it back
+
+§ 807.87 was observed in this order:
+
+| Snapshot dates | Text |
+|---|---|
+| 2018-02-20 | earlier text |
+| 2018-02-21 to 2018-10-31 | amended text (adds a paragraph on clinical data) |
+| 2018-11-01 to 2019-02-20 | earlier text again |
+| 2019-02-21 to 2024-03-14 | amended text |
+
+The Federal Register final rule 2018-03244 was published on 2018-02-21 with a published effective date of 2019-02-21. So the eCFR's point-in-time view shows the amendment from the day of publication, removes it on 2018-11-01, and shows it again on the published effective date. Nobody has reviewed which of those dates the amendment legally took effect. It is the clearest case so far of why a snapshot date is recorded as an observation and not as an effective date.
+
+### Across the three parts
+
+| | |
+|---|---|
+| Sections / section versions | 85 / 105 |
+| Paragraphs in the search index | 1,078 |
+| Candidates on current text | 200 (87 + 90 + 23). None reviewed |
+| Distinct cross-references in current text | 128: 79 to provisions in the corpus, 49 outside |
+| Internal "paragraph (x) of this section" references | 44, all resolve; 2 point at a paragraph that exists only as a container for its sub-paragraphs |
+| Graph export | 338 nodes, 414 relationships; loaded into Neo4j 5 community, counts matched |
+
 ## Limits
 
 - Eight changes in two parts. Nothing here supports a general claim about how often a change links to one rule.

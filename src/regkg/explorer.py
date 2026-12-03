@@ -89,7 +89,7 @@ def collect(store, workflow) -> dict:
                       "change_events": events, "sections": sections})
     return {"notice": NOTICE, "parts": parts,
             "counts": {"parts": len(parts), "sections": sum(len(p["sections"]) for p in parts),
-                       "versions": sum(len(s["versions"]) for p in parts for s in p["sections"]),
+                       "versions": len({v["id"] for p in parts for s in p["sections"] for v in s["versions"]}),
                        "approved_assertions": sum(len(v) for v in approved.values()),
                        "unapproved_assertions": sum(pending.values())}}
 
