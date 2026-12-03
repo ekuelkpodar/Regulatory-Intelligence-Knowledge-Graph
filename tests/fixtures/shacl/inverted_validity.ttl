@@ -1,0 +1,12 @@
+@prefix regkg: <https://example.org/regkg/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix x: <https://example.org/regkg/id/> .
+
+x:p a regkg:LegalProvision ; regkg:citation "99 CFR 900.3" .
+x:v a regkg:ProvisionVersion ; regkg:versionOf x:p ; regkg:text "Each manufacturer must keep records." ;
+    regkg:textSha256 "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" ; regkg:observedInArtifact "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" .
+x:a a regkg:Assertion ; regkg:assertionSubject x:p ; regkg:assertionPredicate regkg:HAS_OBLIGATION ;
+    regkg:assertionObject "keep records" ; regkg:reviewStatus "approved" ; regkg:sourceLegalStatus "codified" ;
+    regkg:method "manual" ; regkg:extractedBy "extractor:x" ; regkg:reviewedBy "reviewer:a" ; regkg:approvedBy "approver:b" ;
+    regkg:recordedAt "2026-12-03T00:00:00Z"^^xsd:dateTime ; regkg:groundedIn x:v ;
+    regkg:quote "Each manufacturer must keep records." ; regkg:spanStart 0 ; regkg:spanEnd 36 ; regkg:validFrom "2026-06-01"^^xsd:date ; regkg:validTo "2026-01-01"^^xsd:date .

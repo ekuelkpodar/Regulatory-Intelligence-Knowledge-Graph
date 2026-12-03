@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/regkg/schemas/manifest_record.schema.json",
+  "title": "Raw store manifest record (one retrieval event)",
+  "type": "object",
+  "required": ["artifact_sha256", "byte_length", "source_id", "source_url", "retrieved_at", "http_status",
+               "content_type", "source_version", "source_version_basis", "retrieval_method", "pagination", "error", "notes"],
+  "additionalProperties": false,
+  "properties": {
+    "artifact_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$", "description": "null only for a failed retrieval"},
+    "byte_length": {"type": ["integer", "null"], "minimum": 0},
+    "source_id": {"type": "string", "minLength": 1},
+    "source_url": {"type": "string", "minLength": 1},
+    "retrieved_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+    "http_status": {"type": ["integer", "null"]},
+    "content_type": {"type": ["string", "null"]},
+    "source_version": {"type": ["string", "null"], "description": "what the source says about its version; null = unknown"},
+    "source_version_basis": {"type": ["string", "null"]},
+    "retrieval_method": {"type": ["string", "null"]},
+    "pagination": {"type": ["object", "null"]},
+    "error": {"type": ["string", "null"]},
+    "notes": {"type": ["string", "null"]}
+  },
+  "oneOf": [
+    {"properties": {"error": {"type": "null"}, "artifact_sha256": {"type": "string"}}},
+    {"properties": {"error": {"type": "string"}, "artifact_sha256": {"type": "null"}}}
+  ]
+}

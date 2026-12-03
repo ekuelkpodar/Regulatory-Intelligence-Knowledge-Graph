@@ -1,0 +1,61 @@
+# SHACL 1.0 shapes for the canonical RDF projection. Validates data shape, not legal correctness.
+# Conditional rules are written as separate SPARQL constraints (not sh:or) so each defect gets its own message.
+@prefix regkg: <https://example.org/regkg/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+regkg:ShapesGraph sh:declare [ sh:prefix "regkg" ; sh:namespace "https://example.org/regkg/"^^xsd:anyURI ] .
+
+regkg:LegalProvisionShape a sh:NodeShape ;
+    sh:targetClass regkg:LegalProvision ;
+    sh:property [ sh:path regkg:citation ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+                  sh:message "a provision needs exactly one citation" ] .
+
+regkg:ProvisionVersionShape a sh:NodeShape ;
+    sh:targetClass regkg:ProvisionVersion ;
+    sh:property [ sh:path regkg:versionOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class regkg:LegalProvision ;
+                  sh:message "a version must be a version of exactly one provision" ] ;
+    sh:property [ sh:path regkg:textSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ;
+                  sh:message "a version needs the SHA-256 of its text" ] ;
+    sh:property [ sh:path regkg:observedInArtifact ; sh:minCount 1 ; sh:pattern "^[0-9a-f]{64}$" ;
+                  sh:message "a version must be traceable to at least one raw artifact hash" ] ;
+    sh:property [ sh:path regkg:text ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+regkg:AssertionShape a sh:NodeShape ;
+    sh:targetClass regkg:Assertion ;
+    sh:property [ sh:path regkg:assertionSubject ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path regkg:assertionPredicate ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path regkg:assertionObject ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path regkg:reviewStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "staged" "extracted" "candidate" "reviewed" "approved" "rejected" "superseded" "disputed" ) ;
+                  sh:message "an assertion needs exactly one known review status" ] ;
+    sh:property [ sh:path regkg:sourceLegalStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "codified" "final_rule_not_yet_codified" "proposed" "guidance" "voluntary_standard"
+                          "contractual" "analyst" "unknown" ) ] ;
+    sh:property [ sh:path regkg:extractedBy ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path regkg:method ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path regkg:recordedAt ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path regkg:groundedIn ; sh:maxCount 1 ; sh:class regkg:ProvisionVersion ;
+                  sh:message "groundedIn must point at a known provision version" ] ;
+    sh:property [ sh:path regkg:validFrom ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path regkg:validTo ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:sparql [ sh:message "approved assertion has no recorded reviewer" ; sh:prefixes regkg:ShapesGraph ;
+        sh:select """SELECT $this WHERE { $this regkg:reviewStatus "approved" . FILTER NOT EXISTS { $this regkg:reviewedBy ?r } }""" ] ;
+    sh:sparql [ sh:message "approved assertion has no recorded approver" ; sh:prefixes regkg:ShapesGraph ;
+        sh:select """SELECT $this WHERE { $this regkg:reviewStatus "approved" . FILTER NOT EXISTS { $this regkg:approvedBy ?a } }""" ] ;
+    sh:sparql [ sh:message "separation of duties: the extractor also reviewed or approved the assertion" ; sh:prefixes regkg:ShapesGraph ;
+        sh:select """SELECT $this WHERE { $this regkg:extractedBy ?who . { $this regkg:reviewedBy ?who } UNION { $this regkg:approvedBy ?who } }""" ] ;
+    sh:sparql [ sh:message "approved binding claim is not grounded in a provision version with an exact quote and span" ; sh:prefixes regkg:ShapesGraph ;
+        sh:select """SELECT $this WHERE { $this regkg:reviewStatus "approved" ; regkg:assertionPredicate ?p . ?p a regkg:BindingPredicate .
+                     FILTER ( NOT EXISTS { $this regkg:groundedIn ?v } || NOT EXISTS { $this regkg:quote ?q }
+                              || NOT EXISTS { $this regkg:spanStart ?s } || NOT EXISTS { $this regkg:spanEnd ?e } ) }""" ] ;
+    sh:sparql [ sh:message "approved binding claim rests on a source that is not codified text (e.g. a proposed rule or guidance)" ; sh:prefixes regkg:ShapesGraph ;
+        sh:select """SELECT $this WHERE { $this regkg:reviewStatus "approved" ; regkg:assertionPredicate ?p ; regkg:sourceLegalStatus ?ls .
+                     ?p a regkg:BindingPredicate . FILTER ( ?ls != "codified" ) }""" ] ;
+    sh:sparql [ sh:message "quote, spanStart and spanEnd must be given together, with spanStart < spanEnd" ; sh:prefixes regkg:ShapesGraph ;
+        sh:select """SELECT $this WHERE { { $this regkg:quote ?q . FILTER NOT EXISTS { $this regkg:spanStart ?s . $this regkg:spanEnd ?e } }
+                     UNION { $this regkg:spanStart ?s . FILTER NOT EXISTS { $this regkg:quote ?q } }
+                     UNION { $this regkg:spanStart ?s ; regkg:spanEnd ?e . FILTER ( ?s >= ?e ) } }""" ] ;
+    sh:sparql [ sh:message "validFrom is later than validTo" ; sh:prefixes regkg:ShapesGraph ;
+        sh:select """SELECT $this WHERE { $this regkg:validFrom ?f ; regkg:validTo ?t . FILTER ( ?f > ?t ) }""" ] .

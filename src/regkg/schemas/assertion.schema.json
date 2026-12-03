@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/regkg/schemas/assertion.schema.json",
+  "title": "Qualified assertion (as returned by ReviewWorkflow.get)",
+  "type": "object",
+  "required": ["id", "subject", "predicate", "object", "scope", "jurisdiction", "source_legal_status",
+               "method", "created_by", "recorded_at", "status", "valid_from", "valid_to", "valid_to_open"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^asrt_[0-9a-f]{20}$"},
+    "subject": {"type": "string", "minLength": 1},
+    "predicate": {"type": "string", "pattern": "^[A-Z][A-Z_]+$"},
+    "object": {"type": "string", "minLength": 1},
+    "scope": {"type": "object"},
+    "jurisdiction": {"type": "string", "minLength": 2},
+    "provision_version_id": {"type": ["string", "null"], "pattern": "@sha256:[0-9a-f]{24}$"},
+    "span_start": {"type": ["integer", "null"], "minimum": 0},
+    "span_end": {"type": ["integer", "null"], "minimum": 1},
+    "quote": {"type": ["string", "null"], "minLength": 1},
+    "source_artifact_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "source_legal_status": {"enum": ["codified", "final_rule_not_yet_codified", "proposed", "guidance",
+                                     "voluntary_standard", "contractual", "analyst", "unknown"]},
+    "valid_from": {"type": ["string", "null"], "format": "date", "description": "null = unknown"},
+    "valid_to": {"type": ["string", "null"], "format": "date", "description": "null = unknown or open"},
+    "valid_to_open": {"type": "boolean"},
+    "method": {"type": "string", "minLength": 1},
+    "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "created_by": {"type": "string", "minLength": 1},
+    "supersedes": {"type": ["string", "null"]},
+    "recorded_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+    "status": {"enum": ["staged", "extracted", "candidate", "reviewed", "approved", "rejected", "superseded", "disputed"]}
+  },
+  "allOf": [
+    {"if": {"properties": {"quote": {"type": "string"}}, "required": ["quote"]},
+     "then": {"properties": {"span_start": {"type": "integer"}, "span_end": {"type": "integer"},
+                             "provision_version_id": {"type": "string"}}}}
+  ]
+}

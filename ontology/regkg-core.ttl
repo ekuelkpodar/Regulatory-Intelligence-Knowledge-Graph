@@ -1,0 +1,106 @@
+# RegKG core ontology: provision, version and qualified-assertion layer (extends ontology/schema.ttl).
+# Namespace is still the placeholder https://example.org/regkg/ ; replace before publishing linked data.
+#
+# Modelling notes
+#  * A claim is an n-ary regkg:Assertion node, never a bare subject-predicate-object triple, so its
+#    scope, source span, method and review status cannot be separated from it. (RDF 1.2 triple terms
+#    are not yet a W3C Recommendation and are not supported by current rdflib.)
+#  * OWL is open-world: a missing fact is not a false fact. Nothing here licenses inferring
+#    applicability from class membership. Data-shape rules live in shapes.ttl (SHACL, closed-world).
+#  * SHACL validates the shape of the data, not its legal correctness.
+@prefix regkg: <https://example.org/regkg/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://example.org/regkg/core> a owl:Ontology ;
+    rdfs:label "Regulatory Intelligence Knowledge Graph - core ontology" ;
+    owl:versionInfo "0.2.0" ;
+    owl:imports <https://example.org/regkg/> .
+
+# --- Legal text ---
+regkg:LegalProvision a owl:Class ; rdfs:label "Legal provision" ;
+    rdfs:comment "A citable unit (part, section, paragraph) identified by citation, independent of its heading and of any particular text." .
+regkg:ProvisionVersion a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Provision version" ;
+    rdfs:comment "One exact text (expression) of a provision, identified by content hash. When it was observed and when it took effect are separate, separately sourced facts." .
+regkg:RawArtifact a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Raw artifact" ;
+    rdfs:comment "Immutable bytes as retrieved from a source, identified by SHA-256." .
+
+regkg:versionOf a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain regkg:ProvisionVersion ; rdfs:range regkg:LegalProvision .
+regkg:partOf a owl:ObjectProperty ; rdfs:domain regkg:LegalProvision ; rdfs:range regkg:LegalProvision .
+regkg:observedInArtifact a owl:DatatypeProperty ; rdfs:domain regkg:ProvisionVersion ; rdfs:range xsd:string ;
+    rdfs:comment "SHA-256 of a raw artifact in which this exact text was observed." .
+regkg:citation a owl:DatatypeProperty ; rdfs:range xsd:string .
+regkg:heading a owl:DatatypeProperty ; rdfs:range xsd:string .
+regkg:text a owl:DatatypeProperty ; rdfs:range xsd:string .
+regkg:textSha256 a owl:DatatypeProperty ; rdfs:range xsd:string .
+regkg:firstObserved a owl:DatatypeProperty ; rdfs:range xsd:date ;
+    rdfs:comment "Earliest snapshot date in which this text was observed. NOT an effective date." .
+regkg:lastObserved a owl:DatatypeProperty ; rdfs:range xsd:date .
+
+# --- Qualified assertions ---
+regkg:Assertion a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Qualified assertion" .
+regkg:assertionSubject a owl:ObjectProperty ; rdfs:domain regkg:Assertion .
+regkg:assertionPredicate a owl:ObjectProperty ; rdfs:domain regkg:Assertion .
+regkg:assertionObject a owl:DatatypeProperty ; rdfs:domain regkg:Assertion ;
+    rdfs:comment "Object of the claim: an identifier or a structured value serialized as text." .
+regkg:assertionScope a owl:DatatypeProperty ; rdfs:domain regkg:Assertion .
+regkg:groundedIn a owl:ObjectProperty ; rdfs:subPropertyOf prov:wasDerivedFrom ; rdfs:domain regkg:Assertion ; rdfs:range regkg:ProvisionVersion .
+regkg:quote a owl:DatatypeProperty ; rdfs:domain regkg:Assertion ; rdfs:comment "Exact text at [spanStart, spanEnd) of the grounding version." .
+regkg:spanStart a owl:DatatypeProperty ; rdfs:range xsd:integer .
+regkg:spanEnd a owl:DatatypeProperty ; rdfs:range xsd:integer .
+regkg:sourceLegalStatus a owl:DatatypeProperty ; rdfs:domain regkg:Assertion ;
+    rdfs:comment "codified | final_rule_not_yet_codified | proposed | guidance | voluntary_standard | contractual | analyst | unknown" .
+regkg:method a owl:DatatypeProperty ; rdfs:domain regkg:Assertion .
+regkg:confidence a owl:DatatypeProperty ; rdfs:range xsd:decimal ; rdfs:comment "Only when calibrated." .
+regkg:extractedBy a owl:DatatypeProperty ; rdfs:domain regkg:Assertion .
+regkg:reviewedBy a owl:DatatypeProperty ; rdfs:domain regkg:Assertion .
+regkg:approvedBy a owl:DatatypeProperty ; rdfs:domain regkg:Assertion .
+regkg:validFrom a owl:DatatypeProperty ; rdfs:range xsd:date ; rdfs:comment "Absent means unknown." .
+regkg:validTo a owl:DatatypeProperty ; rdfs:range xsd:date ; rdfs:comment "Absent means unknown or open." .
+regkg:recordedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+regkg:supersedesAssertion a owl:ObjectProperty ; rdfs:domain regkg:Assertion ; rdfs:range regkg:Assertion .
+
+# --- Target classes (declared; populated only through reviewed assertions) ---
+regkg:Obligation a owl:Class ; rdfs:comment "Atomic duty: subject role, modality, action, object, trigger, exception, deadline. Distinct from regkg:ObligationSummary." .
+regkg:Exception a owl:Class .
+regkg:Activity a owl:Class .
+regkg:Facility a owl:Class .
+regkg:Product a owl:Class .
+regkg:Evidence a owl:Class ; rdfs:comment "Actual evidence reference; distinct from regkg:EvidenceExample." .
+regkg:Standard a owl:Class .
+regkg:Case a owl:Class .
+regkg:Review a owl:Class .
+
+# --- Proposed predicates. All are carried by regkg:Assertion nodes (regkg:assertionPredicate). ---
+# "binding" predicates state what the law provides and need codified, span-grounded sources to be approved.
+regkg:BindingPredicate a owl:Class .
+regkg:AdvisoryPredicate a owl:Class ; rdfs:comment "Suggestions by construction; never requirements." .
+
+regkg:HAS_VERSION a owl:ObjectProperty ; rdfs:domain regkg:Instrument ; rdfs:range regkg:InstrumentVersion .
+regkg:CONTAINS_PROVISION a owl:ObjectProperty ; rdfs:range regkg:LegalProvision .
+regkg:AMENDS a owl:ObjectProperty, regkg:BindingPredicate ; rdfs:comment "Needs publication, effective and (if any) compliance dates as separate facts." .
+regkg:REPEALS a owl:ObjectProperty, regkg:BindingPredicate .
+regkg:SUPERSEDES a owl:ObjectProperty, regkg:BindingPredicate .
+regkg:CITES a owl:ObjectProperty ; rdfs:domain regkg:LegalProvision .
+regkg:INCORPORATES_STANDARD a owl:ObjectProperty, regkg:BindingPredicate ; rdfs:range regkg:Standard ;
+    rdfs:comment "Record the binding mechanism (incorporation by reference) and edition; do not copy licensed text." .
+regkg:HAS_OBLIGATION a owl:ObjectProperty, regkg:BindingPredicate ; rdfs:domain regkg:LegalProvision ; rdfs:range regkg:Obligation .
+regkg:HAS_CONDITION a owl:ObjectProperty, regkg:BindingPredicate ; rdfs:range regkg:ApplicabilityCondition .
+regkg:HAS_EXCEPTION a owl:ObjectProperty, regkg:BindingPredicate ; rdfs:range regkg:Exception .
+regkg:APPLICABILITY_ASSESSMENT a owl:ObjectProperty, regkg:BindingPredicate ;
+    rdfs:comment "Reviewed assessment for an identified entity. Distinct from POTENTIALLY_SUBJECT_TO." .
+regkg:OPERATES_IN a owl:ObjectProperty ; rdfs:domain regkg:Company ; rdfs:range regkg:Jurisdiction .
+regkg:PERFORMS_ACTIVITY a owl:ObjectProperty ; rdfs:domain regkg:Company ; rdfs:range regkg:Activity .
+regkg:HOLDS_LICENSE a owl:ObjectProperty ; rdfs:domain regkg:Company .
+regkg:IMPLEMENTS_CONTROL a owl:ObjectProperty ; rdfs:range regkg:Control .
+regkg:MITIGATES_RISK a owl:ObjectProperty, regkg:AdvisoryPredicate ; rdfs:domain regkg:Control ; rdfs:range regkg:Risk .
+regkg:EVIDENCED_BY a owl:ObjectProperty ; rdfs:range regkg:Evidence .
+regkg:ENFORCED_BY a owl:ObjectProperty ; rdfs:range regkg:Authority .
+regkg:SUBJECT_OF_ACTION a owl:ObjectProperty ; rdfs:range regkg:EnforcementAction .
+
+regkg:POTENTIALLY_SUBJECT_TO a regkg:AdvisoryPredicate .
+regkg:ADDRESSES_RISK a regkg:AdvisoryPredicate .
+regkg:SUGGESTED_EVIDENCE a regkg:AdvisoryPredicate .
+regkg:HAS_SUMMARY a regkg:AdvisoryPredicate .
