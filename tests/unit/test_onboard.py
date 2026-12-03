@@ -3,6 +3,7 @@
 Synthetic "Title 99" data and fake transports only; no network.
 """
 import json
+import time
 
 import pytest
 
@@ -26,6 +27,15 @@ def fr_docs():
     return [doc("2026-00010", "Rule", "2026-01-20", effective=CHANGE_1),
             doc("2026-00020", "Rule", "2026-02-10", action="Final rule; correction."),
             doc("2026-00030", "Proposed Rule", "2026-04-01", action="Proposed rule.", docket="Docket No. SYN-2")]
+
+
+def comparable(path):
+    """File content without retrieval times: the change log is fetched afresh on every run, which is a new event."""
+    def strip(value):
+        if isinstance(value, dict):
+            return {k: strip(v) for k, v in value.items() if k != "retrieved_at"}
+        return [strip(v) for v in value] if isinstance(value, list) else value
+    return strip(json.load(open(path)))
 
 
 def run(tmp_path, raw, store, ecfr_api=None, fr_api=None):
@@ -58,13 +68,17 @@ def test_one_call_runs_every_stage_and_everything_stays_unreviewed(tmp_path, raw
 def test_running_it_again_fetches_nothing_and_writes_the_same_files(tmp_path, raw, store):
     ecfr_api, fr_api = FakeEcfr(), FakeApi(fr_docs())
     first = run(tmp_path, raw, store, ecfr_api, fr_api)
-    before = {name: open(path, "rb").read() for name, path in first["files"].items()}
+    before = {name: comparable(path) for name, path in first["files"].items()}
     snapshot_calls = sum("/full/" in url for url in ecfr_api.calls)
     pending = len(ReviewWorkflow(store).queue())
     second = run(tmp_path, raw, store, ecfr_api, fr_api)
     assert second["complete"] and second["corpus"]["fetched"] == 0
     assert sum("/full/" in url for url in ecfr_api.calls) == snapshot_calls
-    assert {name: open(path, "rb").read() for name, path in second["files"].items()} == before
+    time.sleep(1.1)                                                   # so a new retrieval gets a later timestamp
+    third = run(tmp_path, raw, store, ecfr_api, fr_api)
+    assert {name: comparable(path) for name, path in third["files"].items()} == before
+    assert json.load(open(third["files"]["manifest"]))["change_log"]["retrieved_at"] >= \
+        json.load(open(second["files"]["manifest"]))["change_log"]["retrieved_at"]
     assert len(ReviewWorkflow(store).queue()) == pending              # no duplicate candidates
 
 
