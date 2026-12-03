@@ -12,11 +12,13 @@ effective date.
 from __future__ import annotations
 
 import json
+import re
 from datetime import date, timedelta
 
 from . import ids, reconcile
 from .ingest import ecfr
 from .ingest.http import FetchError
+from .normalize import ecfr_xml
 
 MANIFEST_VERSION = 1
 
@@ -169,3 +171,47 @@ def verify(committed: dict, raw, store) -> dict:
     problems += [f"snapshot {day}: local artifact differs from the listed one" for day in differing]
     return {"corpus_id": committed["corpus_id"], "ok": not problems, "problems": problems,
             "artifacts_checked": len(listed), "section_versions_checked": len(want)}
+
+
+_FULL_URL = re.compile(r"/full/(\d{4}-\d{2}-\d{2})/title-(\d+)\.xml\?part=([0-9A-Za-z]+)$")
+_LOG_URL = re.compile(r"/versions/title-(\d+)\.json\?part=([0-9A-Za-z]+)$")
+
+
+def rebuild_from_raw(raw, store) -> dict:
+    """Replay every eCFR artifact in the raw store into ``store``. No network.
+
+    Provisions, versions, observations and change events are a function of the
+    raw artifacts and the parser, so an empty store ends up with the same version
+    IDs as the one the artifacts were first ingested into. Assertions and review
+    decisions are human records and cannot be rebuilt this way. Replaying into a
+    store that already holds the same data changes nothing.
+    """
+    out = {"snapshots": 0, "change_logs": 0, "new_versions": 0, "new_events": 0, "skipped": 0, "problems": []}
+    for record in raw.manifest():
+        sha, url = record.get("artifact_sha256"), record.get("source_url") or ""
+        if not sha or record.get("source_id") != ecfr.SOURCE_ID:
+            continue
+        full, log = _FULL_URL.search(url), _LOG_URL.search(url)
+        try:
+            data = raw.get(sha)
+            if full:
+                day, title, _part = full.groups()
+                parsed = ecfr_xml.parse(data, title=int(title))
+                stats = store.record_snapshot(
+                    parsed, artifact_sha256=sha, source_id=ecfr.SOURCE_ID, snapshot_date=day,
+                    snapshot_basis=record.get("source_version_basis") or "ecfr_point_in_time_request",
+                    recorded_at=record["retrieved_at"])
+                out["snapshots"] += 1
+                out["new_versions"] += stats["new_versions"]
+            elif log:
+                rows = json.loads(data.decode("utf-8"))["content_versions"]
+                stats = reconcile.record_change_events(store, rows, title=log.group(1), part=log.group(2),
+                                                       artifact_sha256=sha, source_id=ecfr.SOURCE_ID,
+                                                       recorded_at=record["retrieved_at"])
+                out["change_logs"] += 1
+                out["new_events"] += stats["new_events"]
+            else:
+                out["skipped"] += 1
+        except Exception as exc:  # report and continue: one bad artifact must not hide the rest
+            out["problems"].append(f"{sha[:12]} {url}: {exc}")
+    return out

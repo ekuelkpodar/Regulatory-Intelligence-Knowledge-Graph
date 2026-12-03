@@ -7,6 +7,8 @@ Two files per CFR part. Neither contains regulation text.
 | `us-cfr-t21-pt803.manifest.json`, `us-cfr-t21-pt820.manifest.json` | The eCFR change log rows for the part, every snapshot fetched because of them (URL, retrieval time, SHA-256, byte length, parser version), the dates the eCFR would not serve, and every section version with the artifacts it was observed in |
 | `us-cfr-t21-pt803.links.json`, `us-cfr-t21-pt820.links.json` | For each amendment date: the Federal Register final rules that might explain the change, why each is listed, and a comparison of the change log with the text that actually changed |
 
+| `us-cfr-t21-pt803.candidates.json`, `us-cfr-t21-pt820.candidates.json` | Pattern-matched candidate obligations and exceptions: assertion ID, paragraph, matched phrase, version ID and character offsets. No text, and none reviewed |
+
 Generated on 2026-12-03 by `python -m regkg build-corpus`, `write-manifest` and `propose-links` (see the top-level README). The text itself is in the local raw store under the git-ignored `var/`; `verify-corpus` checks a local store against a manifest.
 
 ## How to read them
@@ -43,6 +45,17 @@ Link proposals for the changes after the start of the log, ±7 days:
 | 2026-02-04 | 820 | 37 | two | 2024-01709, 2024-23701 (effective date, eCFR pointer) |
 
 On all eight dates the sections named by the change log are exactly the sections whose text or amendment pointer differs between the day before and that date. The two start-of-log dates cannot be compared because the eCFR did not serve them.
+
+## Candidates
+
+| | Part 803 (as shown 2026-02-02) | Part 820 (as shown 2026-02-04) |
+|---|---|---|
+| Sections read / paragraphs | 26 / 373 | 8 / 66 |
+| Candidates | 87 | 23 |
+| — obligation / prohibition / exception | 73 / 1 / 13 | 18 / 0 / 5 |
+| Paragraphs skipped for having no stable ID | 9 | 17 |
+
+A candidate means a paragraph contains "must", "shall", "required to", a negated form, or an exempting phrase. It is not a finding that a duty exists or applies to anyone. Duties stated without those phrases, such as items in a list under "you must … as follows:", are not listed.
 
 ## Limits
 

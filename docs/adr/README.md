@@ -9,5 +9,6 @@
 | [0005](0005-raw-storage-and-manifest.md) | Content-addressed raw store and manifest |
 | [0006](0006-dependencies-and-stack.md) | Standard library core, optional semantic stack, what is deferred |
 | [0007](0007-change-events-and-link-proposals.md) | Change events, amendment pointers as notes, link proposals that select nothing |
+| [0008](0008-candidates-and-projections.md) | Pattern-matched candidates, review commands, search / graph / API as projections |
 
 Each record states its status and the session that accepted it. All are meant to be revisited at each roadmap gate.

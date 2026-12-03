@@ -70,6 +70,23 @@ python -m regkg --workdir var/corpus changes --title 21 --part 803
 
 `build-corpus` is resumable and exits non-zero while any snapshot is missing for a reason other than the source not serving that date. `propose-links` lists the final rules that might explain each change and selects none of them. See `data/corpus/README.md` for what was observed.
 
+### Candidates, review, search, graph and API
+
+```sh
+python -m regkg --workdir var/corpus rebuild-store                                # provisions and versions again from raw artifacts
+python -m regkg --workdir var/corpus extract-candidates --title 21 --part 803     # pattern-matched candidates, unreviewed
+python -m regkg --workdir var/corpus review-packet --out var/corpus/review_packet.md --part /us/cfr/t21/pt803
+python -m regkg --workdir var/corpus decide <assertion id> --to reviewed --actor <name> --role reviewer
+python -m regkg --workdir var/corpus build-search
+python -m regkg --workdir var/corpus search "user facility annual report"
+python -m regkg --workdir var/corpus export-graph                                 # CSV for Neo4j; approved and unapproved apart
+python -m regkg --workdir var/corpus serve                                        # read-only API on 127.0.0.1:8000
+```
+
+`extract-candidates` matches phrases ("must", "shall", "does not apply", …) and quotes the whole paragraph. It decides nothing: every result is a `candidate` until a reviewer and then an approver accept it with `decide`. The review packet contains provision text and stays out of Git.
+
+The API is GET only and serves `/health`, `/v1/provisions`, `/v1/provision?id=…&as_of=…`, `/v1/history`, `/v1/diff`, `/v1/changes`, `/v1/search` and `/v1/assertions/approved`. It never serves an assertion that is not approved. It has no authentication and is for local use.
+
 ### What the pipeline guarantees
 
 | Property | How |
@@ -108,15 +125,18 @@ SQLite: `data/regulatory_kg.sqlite`, with `queries/examples.sql`. RDF/Turtle use
 
 ## Canonical layer: limitations
 
-- **No reviewed content.** Every fixture is synthetic and labelled so. The pilot corpus is real text held locally, but no assertion about real law has been created or reviewed.
+- **No reviewed content.** Every fixture is synthetic and labelled so. The pilot corpus is real text held locally. The only assertions about real law are unreviewed, pattern-matched candidates; none is approved.
 - **Paragraph hierarchy is inferred.** The XML has flat paragraphs. The parser flags what it cannot place and assigns no ID there, but a clean parse is not an expert-verified one. Appendices are skipped, and reserved section ranges are reported and skipped.
 - **eCFR is not an official legal edition**, and the date it shows a change can differ from the Federal Register effective date. See `docs/adr/0003-temporal-model.md`.
 - **Only the eCFR XML shape is parsed.** The annual CFR edition on GovInfo uses another schema.
 - **Federal Register staging is metadata only.** It has been run live twice, narrowed to one CFR part each time (6 and 4 documents); a broad date-range run has only been tested against a simulated API.
 - **Links between rules and codified text are proposals.** `propose-links` lists candidates from dates and from the eCFR's own amendment pointers. No link has been reviewed, and no legal effective date has been recorded.
 - **The pilot corpus starts in 2020.** The eCFR change log begins at 2016-12-30 but the eCFR did not serve that date or the day before, so the earliest text held is the 2020-04-01 snapshot.
-- **No authentication.** Reviewer and approver roles are strings supplied by the caller.
-- **Not built:** API, Neo4j projection, search, GraphRAG, LLM extraction, NAICS crosswalk, RegData import, company or enforcement data.
+- **Candidates are pattern matches.** 110 exist for parts 803 and 820 and none has been reviewed. A duty stated without one of the matched phrases is not found; how many are missed or wrong is unmeasured.
+- **No authentication.** Reviewer and approver roles are strings supplied by the caller, and the API is open to anyone who can reach its port. It binds to localhost by default and is not a production service.
+- **The Neo4j loader is unverified.** `queries/neo4j_canonical.cypher` has never been run against a Neo4j instance.
+- **Search is lexical only** (SQLite FTS5 over section text). There is no ranking evaluation and no semantic retrieval.
+- **Not built:** GraphRAG, LLM extraction, NAICS crosswalk, RegData import, company or enforcement data, a tested Neo4j import, an authenticated API.
 - API field meanings for eCFR and the Federal Register were inferred from live responses; the official documentation pages refused automated access. See `reports/`.
 
 ## Where next

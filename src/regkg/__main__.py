@@ -10,11 +10,13 @@ import json
 import sys
 from pathlib import Path
 
-from . import corpus, pilot, reconcile
+from . import corpus, ids, pilot, reconcile, search
+from .extract import modal
+from .graph import property_graph
 from .graph import rdf_export
 from .ingest import ecfr
 from .ingest.http import FetchError, HttpClient
-from .review import ReviewWorkflow
+from .review import ReviewError, ReviewWorkflow, packet
 from .storage.raw import RawStore
 from .store import CanonicalStore
 
@@ -79,6 +81,33 @@ def main(argv=None) -> int:
     p.add_argument("--documents", required=True, type=Path, help="documents.jsonl written by the stager")
     p.add_argument("--tolerance-days", type=int, default=reconcile.DEFAULT_TOLERANCE_DAYS)
     p.add_argument("--out", type=Path, help="also write the proposals and their summary to this file")
+
+    p = sub.add_parser("extract-candidates", help="propose candidate obligations and exceptions by pattern (unreviewed)")
+    p.add_argument("--title", required=True, type=int)
+    p.add_argument("--part", required=True)
+    p.add_argument("--as-of", help="snapshot date to read; default: the latest ingested snapshot of the part")
+    p.add_argument("--out", type=Path, help="write a summary (IDs, offsets and counts; no text) to this file")
+    p = sub.add_parser("review-packet", help="write the review queue as a readable document (contains provision text)")
+    p.add_argument("--out", required=True, type=Path)
+    p.add_argument("--part", help="limit to one part ID, e.g. /us/cfr/t21/pt803")
+    p = sub.add_parser("decide", help="record a review decision on an assertion")
+    p.add_argument("assertion")
+    p.add_argument("--to", required=True, choices=["reviewed", "approved", "rejected", "disputed", "candidate"])
+    p.add_argument("--actor", required=True)
+    p.add_argument("--role", required=True, choices=["reviewer", "approver"])
+    p.add_argument("--reason")
+    sub.add_parser("rebuild-store", help="re-create provisions, versions and change events from the raw store (no network)")
+    sub.add_parser("build-search", help="rebuild the lexical search index from the canonical store")
+    p = sub.add_parser("search", help="search provision text (matches, not applicability)")
+    p.add_argument("query")
+    p.add_argument("--part")
+    p.add_argument("--all-versions", action="store_true", help="include versions the latest snapshot no longer shows")
+    p.add_argument("--limit", type=int, default=10)
+    p = sub.add_parser("export-graph", help="write the property-graph CSV projection (approved and unapproved apart)")
+    p.add_argument("--out", type=Path)
+    p = sub.add_parser("serve", help="run the read-only API (GET only; approved assertions only; no authentication)")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8000)
 
     p = sub.add_parser("health", help="check source endpoints")
     p.add_argument("--live", action="store_true")
@@ -148,7 +177,6 @@ def main(argv=None) -> int:
             _emit(report)
             return 0 if report["ok"] else 1
         if args.command == "changes":
-            from . import ids
             _emit(reconcile.change_events(store, ids.cfr_part_id(args.title, args.part)))
             return 0
         if args.command == "propose-links":
@@ -167,6 +195,67 @@ def main(argv=None) -> int:
             if args.out:
                 _write_json(args.out, report)
             _emit(report)
+            return 0
+        if args.command == "extract-candidates":
+            part_id = ids.cfr_part_id(args.title, args.part)
+            day = args.as_of or ecfr.checkpoint(store, part_id)["latest"]
+            if not day:
+                _emit({"status": "failed", "error": f"no snapshot of {part_id} has been ingested"})
+                return 1
+            report = modal.propose_for_part(store, ReviewWorkflow(store), part_id, as_of=day)
+            if args.out:
+                _write_json(args.out, report)
+            _emit({k: report[k] for k in ("part_id", "as_of", "method", "sections", "paragraphs", "counts",
+                                          "skipped", "note")})
+            return 0
+        if args.command == "review-packet":
+            workflow = ReviewWorkflow(store)
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(packet.render(store, workflow, part_id=args.part, workdir=args.workdir), encoding="utf-8")
+            _emit({"packet": str(args.out), "note": "Contains provision text. Keep it out of Git."})
+            return 0
+        if args.command == "decide":
+            workflow = ReviewWorkflow(store)
+            try:
+                workflow.transition(args.assertion, args.to, actor=args.actor, role=args.role, reason=args.reason)
+            except KeyError:
+                _emit({"status": "refused", "error": f"unknown assertion {args.assertion}"})
+                return 1
+            except ReviewError as exc:
+                _emit({"status": "refused", "error": str(exc)})
+                return 1
+            _emit({"assertion": args.assertion, "status": workflow.status(args.assertion),
+                   "history": workflow.history(args.assertion)})
+            return 0
+        if args.command == "rebuild-store":
+            result = corpus.rebuild_from_raw(raw, store)
+            _emit(result)
+            return 0 if not result["problems"] else 1
+        if args.command == "build-search":
+            _emit(search.build(store, Path(args.workdir) / "search.sqlite"))
+            return 0
+        if args.command == "search":
+            try:
+                _emit(search.search(Path(args.workdir) / "search.sqlite", args.query, part_id=args.part,
+                                    all_versions=args.all_versions, limit=args.limit))
+            except search.SearchError as exc:
+                _emit({"status": "failed", "error": str(exc)})
+                return 1
+            return 0
+        if args.command == "export-graph":
+            result = property_graph.export(store, ReviewWorkflow(store), args.out or Path(args.workdir) / "graph")
+            _emit(result)
+            return 0 if not result["dangling_references"] else 1
+        if args.command == "serve":
+            from . import api
+            server = api.serve(args.workdir, args.host, args.port)
+            print(f"read-only API on http://{args.host}:{server.server_address[1]} (Ctrl-C to stop)", file=sys.stderr)
+            try:
+                server.serve_forever()
+            except KeyboardInterrupt:
+                pass
+            finally:
+                server.server_close()
             return 0
         if args.command == "health":
             from .ingest.federal_register import FederalRegisterStager

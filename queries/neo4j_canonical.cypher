@@ -1,0 +1,47 @@
+// Load the canonical property-graph export (python -m regkg export-graph --out <dir>).
+// Copy nodes.csv and edges.csv to the Neo4j import directory first.
+// NOT VERIFIED: this script has never been run against a live Neo4j instance.
+// It loads approved content only. unapproved_*.csv are deliberately not loaded here.
+// Dates on HAS_VERSION are observation dates, not effective dates.
+
+CREATE CONSTRAINT regkg_canonical_id IF NOT EXISTS FOR (n:Canonical) REQUIRE n.id IS UNIQUE;
+
+LOAD CSV WITH HEADERS FROM 'file:///nodes.csv' AS row
+MERGE (n:Canonical {id: row.id})
+SET n.label = row.label, n.name = row.name, n.properties = row.properties;
+
+MATCH (n:Canonical {label: 'Part'}) SET n:Part;
+MATCH (n:Canonical {label: 'Section'}) SET n:Section;
+MATCH (n:Canonical {label: 'ProvisionVersion'}) SET n:ProvisionVersion;
+MATCH (n:Canonical {label: 'ChangeEvent'}) SET n:ChangeEvent;
+MATCH (n:Canonical {label: 'Assertion'}) SET n:Assertion;
+
+LOAD CSV WITH HEADERS FROM 'file:///edges.csv' AS row
+WITH row WHERE row.type = 'PART_OF'
+MATCH (a:Canonical {id: row.source}), (b:Canonical {id: row.target})
+MERGE (a)-[:PART_OF]->(b);
+
+LOAD CSV WITH HEADERS FROM 'file:///edges.csv' AS row
+WITH row WHERE row.type = 'HAS_VERSION'
+MATCH (a:Canonical {id: row.source}), (b:Canonical {id: row.target})
+MERGE (a)-[r:HAS_VERSION]->(b) SET r.properties = row.properties;
+
+LOAD CSV WITH HEADERS FROM 'file:///edges.csv' AS row
+WITH row WHERE row.type = 'CHANGE_REPORTED_FOR'
+MATCH (a:Canonical {id: row.source}), (b:Canonical {id: row.target})
+MERGE (a)-[:CHANGE_REPORTED_FOR]->(b);
+
+LOAD CSV WITH HEADERS FROM 'file:///edges.csv' AS row
+WITH row WHERE row.type = 'ASSERTION_SUBJECT'
+MATCH (a:Canonical {id: row.source}), (b:Canonical {id: row.target})
+MERGE (a)-[r:ASSERTION_SUBJECT]->(b) SET r.properties = row.properties;
+
+LOAD CSV WITH HEADERS FROM 'file:///edges.csv' AS row
+WITH row WHERE row.type = 'GROUNDED_IN'
+MATCH (a:Canonical {id: row.source}), (b:Canonical {id: row.target})
+MERGE (a)-[r:GROUNDED_IN]->(b) SET r.properties = row.properties;
+
+LOAD CSV WITH HEADERS FROM 'file:///edges.csv' AS row
+WITH row WHERE row.type = 'SUPERSEDES_ASSERTION'
+MATCH (a:Canonical {id: row.source}), (b:Canonical {id: row.target})
+MERGE (a)-[:SUPERSEDES_ASSERTION]->(b);

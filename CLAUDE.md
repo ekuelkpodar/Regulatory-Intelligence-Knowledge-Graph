@@ -8,14 +8,17 @@ The seed is `data/seed.psv` (45 industry categories, 34 bodies, 57 instruments, 
 
 **The original v0.1 archive was never supplied.** The seed, scripts, ontology and queries here were reconstructed from the supplied `explorer.html` and README. The reconstruction has 358 nodes and 403 edges; the handoff documents 361 and 409. The gap is 3 Source nodes and 6 `HAS_SOURCE` edges that could not be recovered. Do not "fix" the counts by inventing sources. Details: `docs/BASELINE_AUDIT.md`.
 
-## Current state (after the second session)
+## Current state (after the third session)
 - Canonical pipeline in `src/regkg/`: raw store, eCFR XML parser, versioned store, review workflow, applicability engine, Federal Register stager, RDF export with SHACL. Run it with `PYTHONPATH=src python -m regkg --workdir var/pilot pilot-fixture`.
 - Tests: `python scripts/test.py` (standard library only) and `python -m pytest` (needs `pip install '.[dev]'`).
 - Fixtures are synthetic ("Title 99") and must stay obviously synthetic. Never commit real legal text as a fixture without recording its source, retrieval date and hash.
 - Live network use needs the explicit `--live` flag. Nothing fetches implicitly.
 - Pilot corpus for 21 CFR parts 803 and 820: `data/corpus/*.manifest.json` (hashes, URLs, dates; no text) and `*.links.json` (unreviewed link proposals). Rebuild with `build-corpus --live`, check with `verify-corpus`. The text lives only in the git-ignored `var/`.
 - Reconciliation steps 2–4 are built (`src/regkg/reconcile.py`): change events, snapshots around each amendment date, link proposals. Step 5 (review) has not happened: no link is confirmed and no legal effective date is recorded.
-- Not built: API, Neo4j projection, search, GraphRAG, LLM extraction, NAICS crosswalk, review of amendment links.
+- Candidates: `extract-candidates` (`src/regkg/extract/modal.py`) pattern-matches mandatory and exempting phrases and creates `candidate` assertions with exact paragraph quotes. 110 exist for parts 803 and 820 (`data/corpus/*.candidates.json`, no text). None is reviewed. `review-packet` and `decide` are how a person reviews them.
+- Projections, all rebuilt from the canonical store: lexical search (`search.py`, FTS5), property-graph CSV (`graph/property_graph.py`, `queries/neo4j_canonical.cypher` — never run against Neo4j), read-only API (`api.py`, GET only, approved assertions only, no authentication, localhost).
+- `rebuild-store` replays the raw store into a canonical store; it reproduces the committed manifests exactly. Assertions and review decisions are not rebuildable.
+- Not built: GraphRAG, LLM extraction, NAICS crosswalk, review of candidates or amendment links, authenticated API, tested Neo4j import.
 - Plan and next task: `docs/IMPLEMENTATION_PLAN.md`. Decisions: `docs/adr/`. Unresolved: `docs/OPEN_QUESTIONS.md`. Session reports: `docs/sessions/`.
 
 ## Non-negotiable engineering rules
@@ -35,6 +38,8 @@ The seed is `data/seed.psv` (45 industry categories, 34 bodies, 57 instruments, 
 - A link proposal is not an assertion. `reconcile.propose_links` lists candidates and selects none; turning one into an `AMENDS` assertion is a reviewer's act.
 - The eCFR's "Link to an amendment published at …" pointers are editorial, not provision text. The parser keeps them as per-observation notes (`amendment_links`), so they never create a version.
 - The eCFR answers some requests with an intermittent HTTP 403. `build-corpus` reports the build incomplete; re-run it to resume. Do not add 403 to the retry list without evidence of what it means.
+- A projection (search index, graph CSV, RDF, API response) never holds anything the canonical store does not, and never mixes approved with unapproved assertions. The API has no endpoint for unapproved assertions; do not add one without authentication.
+- The candidate generator is a pattern match. Do not describe its output as obligations, and do not approve its candidates in code or in a script.
 - Keep `BINDING_PREDICATES` / `ADVISORY_PREDICATES` in `src/regkg/review/workflow.py` in step with `ontology/regkg-core.ttl`; a test compares them.
 
 ## First sprint (done; see docs/sessions/2026-12-03.md for what was and was not achieved)
