@@ -11,11 +11,11 @@ import json
 import sys
 from pathlib import Path
 
-from . import citations, corpus, ids, impact, naics, onboard, pilot, reconcile, retrieval, search
+from . import citations, corpus, ids, impact, linkpacket, naics, onboard, pilot, reconcile, retrieval, search
 from .extract import modal
 from .graph import property_graph
 from .graph import rdf_export
-from .ingest import ecfr
+from .ingest import ecfr, fr_text
 from .ingest.http import FetchError, HttpClient
 from .review import ReviewError, ReviewWorkflow, packet, worksheet
 from .storage.raw import RawStore
@@ -103,6 +103,17 @@ def main(argv=None) -> int:
     p = sub.add_parser("review-packet", help="write the review queue as a readable document (contains provision text)")
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--part", help="limit to one part ID, e.g. /us/cfr/t21/pt803")
+    p = sub.add_parser("fetch-fr-text", help="fetch the GovInfo text of staged Federal Register documents (unreviewed)")
+    p.add_argument("--documents", required=True, type=Path, help="documents.jsonl written by the stager")
+    p.add_argument("--include-proposed", action="store_true", help="also fetch proposed rules; default: final rules only")
+    p.add_argument("--out", type=Path, help="write the records (hashes, offsets, counts; no text) to this file")
+    p.add_argument("--live", action="store_true", help="required: confirms network requests are intended")
+    p = sub.add_parser("link-packet", help="write the link proposals of a part with each rule's own words (contains text)")
+    p.add_argument("--title", required=True, type=int)
+    p.add_argument("--part", required=True)
+    p.add_argument("--documents", required=True, type=Path, help="documents.jsonl written by the stager")
+    p.add_argument("--fr-text", required=True, type=Path, help="records written by fetch-fr-text")
+    p.add_argument("--out", required=True, type=Path, help="must be inside the working directory")
     p = sub.add_parser("review-worksheet", help="write the review queue as a CSV to fill in (contains provision text)")
     p.add_argument("--out", required=True, type=Path, help="must be inside the working directory")
     p.add_argument("--part", help="limit to one part ID, e.g. /us/cfr/t21/pt803")
@@ -193,7 +204,7 @@ def main(argv=None) -> int:
     if args.command == "pilot-fixture":
         _emit(pilot.run(Path(args.workdir), validate=not args.no_validate))
         return 0
-    if args.command in ("fetch-ecfr", "health", "build-corpus", "fetch-naics", "add-part") and not args.live:
+    if args.command in ("fetch-ecfr", "health", "build-corpus", "fetch-naics", "add-part", "fetch-fr-text") and not args.live:
         print("refusing to use the network without --live", file=sys.stderr)
         return 2
 
@@ -295,6 +306,36 @@ def main(argv=None) -> int:
             args.out.parent.mkdir(parents=True, exist_ok=True)
             args.out.write_text(packet.render(store, workflow, part_id=args.part, workdir=args.workdir), encoding="utf-8")
             _emit({"packet": str(args.out), "note": "Contains provision text. Keep it out of Git."})
+            return 0
+        if args.command == "fetch-fr-text":
+            from .ingest.federal_register import FederalRegisterStager
+            documents = list(FederalRegisterStager.load_documents(args.documents).values())
+            classes = ("final_rule", "proposed_rule") if args.include_proposed else ("final_rule",)
+            result = fr_text.fetch_all(HttpClient(min_interval=1.5), raw, documents, classes=classes)
+            if args.out:
+                # whether a file was fetched in this run or an earlier one is not a fact about the document
+                stable = {**{k: v for k, v in result.items() if k != "counts"},
+                          "held": result["counts"]["fetched"] + result["counts"]["already_held"],
+                          "documents": [{**r, "status": "held" if r["status"] in ("fetched", "already_held") else r["status"]}
+                                        for r in result["documents"]]}
+                args.out.parent.mkdir(parents=True, exist_ok=True)
+                args.out.write_text(json.dumps(stable, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+            _emit({k: v for k, v in result.items() if k != "documents"})
+            return 0 if result["complete"] else 1
+        if args.command == "link-packet":
+            from .ingest.federal_register import FederalRegisterStager
+            out, root = args.out.resolve(), Path(args.workdir).resolve()
+            if root not in out.parents:
+                _emit({"status": "refused", "error": "the packet contains Federal Register and CFR text; write it "
+                                                     f"inside the working directory ({root})"})
+                return 1
+            documents = list(FederalRegisterStager.load_documents(args.documents).values())
+            records = json.loads(args.fr_text.read_text(encoding="utf-8"))["documents"]
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(linkpacket.render(store, raw, documents, records, title=args.title, part=args.part),
+                           encoding="utf-8")
+            _emit({"packet": str(args.out), "note": "Contains text. Keep it out of Git. It selects no rule and "
+                                                    "records nothing."})
             return 0
         if args.command == "review-worksheet":
             out, root = args.out.resolve(), Path(args.workdir).resolve()

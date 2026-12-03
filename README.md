@@ -76,6 +76,16 @@ python -m regkg --workdir var/corpus add-part --title 21 --part 806 --live
 python -m regkg corpus-status                                                      # what is committed, per part; no network
 ```
 
+To read what a rule itself says, fetch its text from GovInfo and print the link packet:
+
+```bash
+python -m regkg --workdir var/corpus fetch-fr-text --documents <documents.jsonl> --out data/corpus/us-cfr-t21-pt820.fr-text.json --live
+python -m regkg --workdir var/corpus link-packet --title 21 --part 820 --documents <documents.jsonl> \
+       --fr-text data/corpus/us-cfr-t21-pt820.fr-text.json --out var/corpus/review/links-820.md
+```
+
+`fetch-fr-text` keeps each page in the raw store and refuses a page whose document number is not the one asked for. The packet quotes each candidate rule's DATES statement and its amendatory instructions for the part; it selects no rule and records nothing.
+
 `build-corpus` is resumable and exits non-zero while any snapshot is missing for a reason other than the source not serving that date. `propose-links` lists the final rules that might explain each change and selects none of them. `follow-ups` lists, for each staged final rule, the later staged documents that share its docket, its RIN or a correction reference; a rule with one carries a warning in the link proposals and the change digest until someone has read it. Proposed rules that name the part are listed separately and are never candidates. See `data/corpus/README.md` for what was observed.
 
 ### Candidates, review, search, graph and API

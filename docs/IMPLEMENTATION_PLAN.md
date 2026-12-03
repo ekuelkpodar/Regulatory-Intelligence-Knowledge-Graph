@@ -155,11 +155,19 @@ Tests: 350 pytest tests and 3 baseline tests pass.
 
 Tests: 365 pytest tests and 3 baseline tests pass.
 
+## Thirteenth session (2026-12-03)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 3. Evidence for reviewing link proposals | Text of all 27 staged final rules fetched from GovInfo into the raw store; DATES statement and amendatory instructions located by offset; records without text committed; `link-packet` prints each change with the candidate rules' own words | Recording a confirmed link: assertions cannot yet quote a Federal Register document. Text of proposed rules (the command can fetch them; not run). `add-part` does not fetch text yet |
+
+Tests: 388 pytest tests and 3 baseline tests pass.
+
 ## Next tasks, in order
 
 1. **Review the candidates**, starting with part 803 (87 rows). Run `review-worksheet`, fill in the decisions, then `apply-decisions`; or `review-packet` and `decide` for single ones. Needs a qualified reviewer. Phases 3 and 5 cannot close without one.
 2. **Write a reviewed question set** for part 803. It replaces the heading-to-text baseline and is the precondition for any generated answer.
-3. **Review the link proposals** (45 changes across eight parts), starting with the ones that carry a follow-up warning (part 820, and the five-times-delayed rule in part 801) and with § 807.87, where the eCFR showed an amendment a year before its published effective date and then withdrew it.
+3. **Review the link proposals** (45 changes across eight parts) with `link-packet`, starting with the ones that carry a follow-up warning (part 820, and the five-times-delayed rule in part 801) and with § 807.87, where the eCFR showed an amendment a year before its published effective date and then withdrew it.
 4. **Have an analyst read `data/reference/seed-naics-check.json`** and confirm or correct each pairing.
 5. **Have a person confirm the inferred API semantics** in the eCFR and Federal Register developer documentation, including the intermittent HTTP 403 and what the eCFR's point-in-time view means for a rule that is published but not yet effective.
 6. **Parser review on real text** against the eCFR web rendering, starting with the four sections that gained structure in parser 1.2.0 and the two still unstructured (§§ 801.3, 830.3). A parser upgrade no longer needs a rebuild (ADR 0013).

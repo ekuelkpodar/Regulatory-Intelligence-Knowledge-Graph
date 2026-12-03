@@ -1,6 +1,6 @@
 # Pilot corpus records
 
-Four files per CFR part (eight parts: 801, 803, 806, 807, 812, 820, 821, 830). Neither contains regulation text.
+Five files per CFR part (eight parts: 801, 803, 806, 807, 812, 820, 821, 830). Neither contains regulation text.
 
 | File | What it is |
 |---|---|
@@ -230,6 +230,20 @@ No device part of Title 21 has an appendix (checked against the eCFR structure f
 | 830 | 0.25 | 0.453 | 3 | MRR 0.456 |
 
 The figures in the earlier sections of this file are as measured at the time.
+
+## Thirteenth session: the text of the staged final rules
+
+`us-cfr-t21-pt*.fr-text.json` records, for each staged final rule of a part, the GovInfo page fetched for it: URL, SHA-256, length, retrieval time, the document number and pages the page states, and character offsets of the passages a reviewer needs. No text.
+
+| | |
+|---|---|
+| Final rules staged across the eight parts (distinct) | 27 |
+| Fetched from GovInfo, first run | 27; none unavailable, none rejected; about 2.0 MB |
+| With a DATES statement found | 27 |
+| With amendatory instructions found | 17 (343 instructions), one of them a correction |
+| With none found | 10: four delays or extensions of an effective date or comment period, and six notifications, orders or guidance announcements. Each was read by its action line, not by a reviewer |
+
+`link-packet` turns these into a document per part under the git-ignored `var/`: for each change, the possible causes, each rule's own DATES statement and its instructions naming the part. For the part 820 rewrite it shows the 2024 rule's "This rule is effective February 2, 2026", its instruction "Revise part 820 to read as follows", and the correction's single instruction about a definition in § 820.3. Those are quotations. Nobody has decided what they mean for the change the eCFR shows at 2026-02-04.
 
 ## Limits
 
