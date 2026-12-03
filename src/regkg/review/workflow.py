@@ -18,6 +18,10 @@ Rules enforced here (and, where possible, again in SQL and SHACL):
 * a binding predicate can be approved only when it is grounded in codified text -
   a proposed rule, guidance or an analyst suggestion never becomes an approved
   obligation;
+* a claim about an amending act (``DOCUMENT_GROUNDED``) quotes the amending
+  document instead, from a held raw artifact; the quote is checked against the
+  bytes when the claim is created and again before approval, and only a final
+  rule supports it. A rule's own words never ground an obligation;
 * nothing outside 'approved' is ever returned by :meth:`approved`.
 """
 from __future__ import annotations
@@ -26,6 +30,7 @@ import json
 
 from .. import ids
 from ..storage.raw import utc_now
+from . import evidence as doc_evidence
 
 STATUSES = ("staged", "extracted", "candidate", "reviewed", "approved", "rejected", "superseded", "disputed")
 TRANSITIONS = {
@@ -50,7 +55,13 @@ INDEPENDENT_OF_CREATOR = {"reviewed", "approved", "rejected"}
 
 # Predicates that state what the law requires. They need exact source grounding and codified text.
 BINDING_PREDICATES = {"HAS_OBLIGATION", "HAS_CONDITION", "HAS_EXCEPTION", "APPLICABILITY_ASSESSMENT",
-                      "INCORPORATES_STANDARD", "AMENDS", "REPEALS", "SUPERSEDES"}
+                      "INCORPORATES_STANDARD", "AMENDS", "REPEALS", "SUPERSEDES",
+                      "HAS_EFFECTIVE_DATE", "HAS_COMPLIANCE_DATE"}
+# Binding predicates about an amending act. Their evidence is a quote from the amending document itself
+# (document_evidence), not a span of CFR text, and they can be approved only from a final rule.
+DOCUMENT_GROUNDED = {"AMENDS", "HAS_EFFECTIVE_DATE", "HAS_COMPLIANCE_DATE"}
+DOCUMENT_CLASSES_THAT_BIND = {"final_rule"}
+DOCUMENT_LEGAL_STATUSES = {"codified", "final_rule_not_yet_codified"}
 # Predicates that are suggestions by construction and must never read as requirements.
 ADVISORY_PREDICATES = {"POTENTIALLY_SUBJECT_TO", "ADDRESSES_RISK", "SUGGESTED_EVIDENCE", "HAS_SUMMARY",
                        "MITIGATES_RISK"}
@@ -63,9 +74,10 @@ class ReviewError(ValueError):
 
 
 class ReviewWorkflow:
-    def __init__(self, store):
+    def __init__(self, store, raw=None):
         self.store = store
         self.con = store.con
+        self.raw = raw            # needed only to create or approve a claim that quotes a document
 
     # -- creation ----------------------------------------------------------
     def propose(self, *, subject: str, predicate: str, object: str, created_by: str, method: str,
@@ -73,8 +85,14 @@ class ReviewWorkflow:
                 span: tuple = None, quote: str = None, source_legal_status: str = "unknown",
                 valid_from: str = None, valid_to: str = None, valid_to_open: bool = False,
                 confidence: float = None, supersedes: str = None, initial_status: str = "candidate",
-                recorded_at: str = None) -> str:
-        """Create an assertion in a pre-review state. Returns its ID (idempotent for identical claims)."""
+                recorded_at: str = None, document_evidence: list = None, check_only: bool = False) -> str:
+        """Create an assertion in a pre-review state. Returns its ID (idempotent for identical claims).
+
+        ``document_evidence`` is a list of quotes from a held document (see
+        :mod:`regkg.review.evidence`); it is required for, and only allowed on,
+        a ``DOCUMENT_GROUNDED`` predicate. With ``check_only`` every rule is
+        applied and the ID returned, and nothing is written.
+        """
         if initial_status not in TRANSITIONS[None]:
             raise ReviewError(f"an assertion cannot be created as {initial_status!r}")
         if source_legal_status not in LEGAL_STATUSES:
@@ -104,7 +122,29 @@ class ReviewWorkflow:
                 self.store.get_version(provision_version_id)
             except KeyError:
                 raise ReviewError(f"unknown provision version {provision_version_id}") from None
-        if predicate in BINDING_PREDICATES and span is None:
+        evidence_rows = []
+        if predicate in DOCUMENT_GROUNDED:
+            if not document_evidence:
+                raise ReviewError(f"{predicate} is a claim about an amending document and needs an exact quote from it")
+            if span is not None or provision_version_id:
+                raise ReviewError(f"{predicate} quotes the amending document, not a provision version")
+            if source_legal_status not in DOCUMENT_LEGAL_STATUSES:
+                raise ReviewError(f"{predicate} cannot rest on a source with legal status {source_legal_status!r}")
+            try:
+                evidence_rows = [doc_evidence.verify(self.raw, item) for item in document_evidence]
+            except doc_evidence.EvidenceError as exc:
+                raise ReviewError(str(exc)) from None
+            for row in evidence_rows:
+                if row["document_class"] not in DOCUMENT_CLASSES_THAT_BIND:
+                    raise ReviewError(f"a {row['document_class']} does not support {predicate}; only a final rule does")
+            keys = [(r["artifact_sha256"], r["span_start"], r["span_end"]) for r in evidence_rows]
+            if len(set(keys)) != len(keys):
+                raise ReviewError("the same passage is quoted twice")
+            evidence_rows.sort(key=lambda r: (r["artifact_sha256"], r["span_start"], r["span_end"]))
+        elif document_evidence:
+            raise ReviewError(f"{predicate} cannot be grounded in a quote from another document; "
+                              "only the provision text supports it")
+        elif predicate in BINDING_PREDICATES and span is None:
             raise ReviewError(f"{predicate} is a legal claim and needs an exact source span")
         if supersedes and not self.con.execute("SELECT 1 FROM assertions WHERE id=?", (supersedes,)).fetchone():
             raise ReviewError(f"unknown superseded assertion {supersedes}")
@@ -113,9 +153,11 @@ class ReviewWorkflow:
             "jurisdiction": jurisdiction, "provision_version_id": provision_version_id,
             "span_start": span[0] if span else None, "span_end": span[1] if span else None,
             "method": method, "supersedes": supersedes,
+            "document_evidence": [[r["artifact_sha256"], r["span_start"], r["span_end"], r["role"]]
+                                  for r in evidence_rows],
         }
         aid = ids.assertion_id(payload)
-        if self.con.execute("SELECT 1 FROM assertions WHERE id=?", (aid,)).fetchone():
+        if check_only or self.con.execute("SELECT 1 FROM assertions WHERE id=?", (aid,)).fetchone():
             return aid
         now = recorded_at or utc_now()
         try:
@@ -131,6 +173,14 @@ class ReviewWorkflow:
             self.con.execute(
                 "INSERT INTO review_events (assertion_id, from_status, to_status, actor, actor_role, reason, at) "
                 "VALUES (?,?,?,?,?,?,?)", (aid, None, initial_status, created_by, "extractor", "created", now))
+            if evidence_rows:
+                self.con.executemany(
+                    "INSERT INTO document_evidence (assertion_id, role, source_id, document_number, document_class, "
+                    "artifact_sha256, text_method, text_sha256, span_start, span_end, quote, recorded_at) "
+                    "VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                    [(aid, r["role"], r["source_id"], r["document_number"], r["document_class"], r["artifact_sha256"],
+                      r["text_method"], r["text_sha256"], r["span_start"], r["span_end"], r["quote"], now)
+                     for r in evidence_rows])
             self.con.commit()
         except BaseException:
             self.con.rollback()
@@ -146,6 +196,10 @@ class ReviewWorkflow:
         out["scope"] = json.loads(out["scope"])
         out["valid_to_open"] = bool(out["valid_to_open"])
         out["status"] = self.status(assertion_id)
+        out["document_evidence"] = [dict(r) for r in self.con.execute(
+            "SELECT role, source_id, document_number, document_class, artifact_sha256, text_method, text_sha256, "
+            "span_start, span_end, quote FROM document_evidence WHERE assertion_id=? "
+            "ORDER BY artifact_sha256, span_start, span_end", (assertion_id,))]
         return out
 
     def status(self, assertion_id: str) -> str:
@@ -159,8 +213,8 @@ class ReviewWorkflow:
             "SELECT from_status, to_status, actor, actor_role, reason, at FROM review_events "
             "WHERE assertion_id=? ORDER BY id", (assertion_id,))]
 
-    def transition(self, assertion_id: str, to_status: str, *, actor: str, role: str, reason: str = None,
-                   at: str = None) -> None:
+    def check_transition(self, assertion_id: str, to_status: str, *, actor: str, role: str, reason: str = None) -> str:
+        """Raise :class:`ReviewError` if the decision is not allowed. Writes nothing. Returns the current status."""
         assertion = self.get(assertion_id)
         current = assertion["status"]
         if to_status not in STATUSES:
@@ -178,15 +232,58 @@ class ReviewWorkflow:
             if not reviewers:
                 raise ReviewError("an assertion must be reviewed before it is approved")
             self._check_publishable(assertion)
+        return current
+
+    def transition(self, assertion_id: str, to_status: str, *, actor: str, role: str, reason: str = None,
+                   at: str = None) -> None:
+        current = self.check_transition(assertion_id, to_status, actor=actor, role=role, reason=reason)
         self.con.execute(
             "INSERT INTO review_events (assertion_id, from_status, to_status, actor, actor_role, reason, at) "
             "VALUES (?,?,?,?,?,?,?)", (assertion_id, current, to_status, actor, role, reason, at or utc_now()))
         self.con.commit()
 
-    @staticmethod
-    def _check_publishable(assertion: dict) -> None:
+    def transition_many(self, decisions: list, *, actor: str, role: str, at: str = None) -> int:
+        """Record several decisions by one person, all or none.
+
+        ``decisions`` is a list of (assertion_id, to_status, reason). Every one is
+        checked exactly as :meth:`transition` checks it before anything is
+        written; one refusal refuses the whole list. An assertion may appear once.
+        """
+        seen = set()
+        checked = []
+        for assertion_id, to_status, reason in decisions:
+            if assertion_id in seen:
+                raise ReviewError(f"{assertion_id} appears more than once")
+            seen.add(assertion_id)
+            current = self.check_transition(assertion_id, to_status, actor=actor, role=role, reason=reason)
+            checked.append((assertion_id, current, to_status, actor, role, reason, at or utc_now()))
+        try:
+            self.con.executemany(
+                "INSERT INTO review_events (assertion_id, from_status, to_status, actor, actor_role, reason, at) "
+                "VALUES (?,?,?,?,?,?,?)", checked)
+            self.con.commit()
+        except BaseException:
+            self.con.rollback()
+            raise
+        return len(checked)
+
+    def _check_publishable(self, assertion: dict) -> None:
         predicate = assertion["predicate"]
-        if predicate in BINDING_PREDICATES:
+        if predicate in DOCUMENT_GROUNDED:
+            rows = assertion["document_evidence"]
+            if not rows:
+                raise ReviewError("a claim about an amending document cannot be approved without a quote from it")
+            if assertion["source_legal_status"] not in DOCUMENT_LEGAL_STATUSES:
+                raise ReviewError(f"a claim about an amending document cannot be approved from a source with legal "
+                                  f"status {assertion['source_legal_status']!r}")
+            for row in rows:
+                if row["document_class"] not in DOCUMENT_CLASSES_THAT_BIND:
+                    raise ReviewError(f"a {row['document_class']} does not support {predicate}; only a final rule does")
+                try:                                   # the bytes are read and compared again; nothing is taken on trust
+                    doc_evidence.verify(self.raw, doc_evidence.from_row(row))
+                except doc_evidence.EvidenceError as exc:
+                    raise ReviewError(f"the quoted document evidence could not be verified: {exc}") from None
+        elif predicate in BINDING_PREDICATES:
             if assertion["span_start"] is None or not assertion["provision_version_id"]:
                 raise ReviewError("a legal claim cannot be approved without a provision version and source span")
             if assertion["source_legal_status"] != "codified":

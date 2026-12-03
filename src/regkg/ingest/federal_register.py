@@ -40,8 +40,8 @@ DOCUMENT_CLASS = {"Rule": "final_rule", "Proposed Rule": "proposed_rule", "Notic
                   "Presidential Document": "presidential_document"}
 FIELDS = ("document_number", "title", "type", "action", "dates", "publication_date", "effective_on",
           "comments_close_on", "agencies", "cfr_references", "regulation_id_numbers", "docket_ids",
-          "citation", "html_url", "correction_of", "corrections", "significant")
-STAGER_VERSION = "2.0.0"
+          "citation", "html_url", "correction_of", "corrections", "significant", "start_page", "end_page")
+STAGER_VERSION = "2.1.0"     # 2.1.0 adds the page range, which pointer matching and follow-up review need
 
 
 class StagingError(RuntimeError):

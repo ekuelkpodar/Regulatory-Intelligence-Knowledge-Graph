@@ -62,6 +62,21 @@ regkg:validTo a owl:DatatypeProperty ; rdfs:range xsd:date ; rdfs:comment "Absen
 regkg:recordedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
 regkg:supersedesAssertion a owl:ObjectProperty ; rdfs:domain regkg:Assertion ; rdfs:range regkg:Assertion .
 
+# --- Evidence quoted from a document that is not a provision version (migrations/0005) ---
+regkg:DocumentEvidence a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:comment "One exact quote from the text of a held raw artifact: evidenceQuote = text[evidenceStart, evidenceEnd)." .
+regkg:documentEvidence a owl:ObjectProperty ; rdfs:subPropertyOf prov:wasDerivedFrom ; rdfs:domain regkg:Assertion ; rdfs:range regkg:DocumentEvidence .
+regkg:evidenceRole a owl:DatatypeProperty ; rdfs:domain regkg:DocumentEvidence .
+regkg:documentNumber a owl:DatatypeProperty ; rdfs:domain regkg:DocumentEvidence .
+regkg:documentClass a owl:DatatypeProperty ; rdfs:domain regkg:DocumentEvidence ; rdfs:comment "As staged from the source's metadata, e.g. final_rule." .
+regkg:evidenceSource a owl:DatatypeProperty ; rdfs:domain regkg:DocumentEvidence .
+regkg:artifactSha256 a owl:DatatypeProperty ; rdfs:domain regkg:DocumentEvidence .
+regkg:textMethod a owl:DatatypeProperty ; rdfs:domain regkg:DocumentEvidence ; rdfs:comment "How the text was produced from the artifact's bytes." .
+regkg:evidenceTextSha256 a owl:DatatypeProperty ; rdfs:domain regkg:DocumentEvidence .
+regkg:evidenceQuote a owl:DatatypeProperty ; rdfs:domain regkg:DocumentEvidence .
+regkg:evidenceStart a owl:DatatypeProperty ; rdfs:domain regkg:DocumentEvidence ; rdfs:range xsd:integer .
+regkg:evidenceEnd a owl:DatatypeProperty ; rdfs:domain regkg:DocumentEvidence ; rdfs:range xsd:integer .
+
 # --- Target classes (declared; populated only through reviewed assertions) ---
 regkg:Obligation a owl:Class ; rdfs:comment "Atomic duty: subject role, modality, action, object, trigger, exception, deadline. Distinct from regkg:ObligationSummary." .
 regkg:Exception a owl:Class .
@@ -80,7 +95,14 @@ regkg:AdvisoryPredicate a owl:Class ; rdfs:comment "Suggestions by construction;
 
 regkg:HAS_VERSION a owl:ObjectProperty ; rdfs:domain regkg:Instrument ; rdfs:range regkg:InstrumentVersion .
 regkg:CONTAINS_PROVISION a owl:ObjectProperty ; rdfs:range regkg:LegalProvision .
-regkg:AMENDS a owl:ObjectProperty, regkg:BindingPredicate ; rdfs:comment "Needs publication, effective and (if any) compliance dates as separate facts." .
+regkg:DocumentGroundedPredicate a owl:Class ;
+    rdfs:comment "A binding predicate about an amending act. Its evidence is an exact quote from the amending document (regkg:documentEvidence), not a span of codified text, and only a final rule supports it." .
+regkg:AMENDS a owl:ObjectProperty, regkg:BindingPredicate, regkg:DocumentGroundedPredicate ;
+    rdfs:comment "Subject: the amending document. Object: the provision. Publication, effective and (if any) compliance dates are separate facts (HAS_EFFECTIVE_DATE, HAS_COMPLIANCE_DATE); an AMENDS claim states no date." .
+regkg:HAS_EFFECTIVE_DATE a owl:DatatypeProperty, regkg:BindingPredicate, regkg:DocumentGroundedPredicate ;
+    rdfs:comment "The date a document states its amendments take effect, as read by a person from the quoted passage. The scope says which provisions it covers." .
+regkg:HAS_COMPLIANCE_DATE a owl:DatatypeProperty, regkg:BindingPredicate, regkg:DocumentGroundedPredicate ;
+    rdfs:comment "A compliance date a document states, as read by a person from the quoted passage. Distinct from the effective date." .
 regkg:REPEALS a owl:ObjectProperty, regkg:BindingPredicate .
 regkg:SUPERSEDES a owl:ObjectProperty, regkg:BindingPredicate .
 regkg:CITES a owl:ObjectProperty ; rdfs:domain regkg:LegalProvision .

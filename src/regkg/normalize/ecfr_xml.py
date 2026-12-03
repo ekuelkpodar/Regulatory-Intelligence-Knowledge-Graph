@@ -18,7 +18,7 @@ from .. import ids
 from . import paragraphs as para
 
 PARSER_NAME = "regkg.ecfr_xml"
-PARSER_VERSION = "1.1.0"
+PARSER_VERSION = "1.2.0"
 
 DIV_TYPES = {"TITLE": "title", "SUBTITLE": "subtitle", "CHAPTER": "chapter", "SUBCHAP": "subchapter",
              "PART": "part", "SUBPART": "subpart", "SUBJGRP": "subject_group", "SECTION": "section",

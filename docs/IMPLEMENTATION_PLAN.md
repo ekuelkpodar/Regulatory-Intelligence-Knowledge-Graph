@@ -17,12 +17,12 @@ Build the source spine first, then put meaning on top of it.
 | Phase | Gate | State |
 |---|---|---|
 | 0. Baseline | checksums, tests, audit, documented gaps | **Done**, with one caveat: the original archive was not supplied, so the baseline is a reconstruction (`BASELINE_AUDIT.md`) |
-| 1. Source foundation | pilot corpus, immutable raw artifacts, parser, provenance, version comparison | **Done** for 21 CFR parts 803 and 820: committed manifests in `data/corpus/`, 16 snapshots, 73 section versions, all traced to an artifact. The parsed hierarchy has not been checked by a person, and the corpus starts in 2020 (the source did not serve its 2016 start date) |
+| 1. Source foundation | pilot corpus, immutable raw artifacts, parser, provenance, version comparison | **Done** for 21 CFR parts 803, 807 and 820: committed manifests in `data/corpus/`, 30 snapshots, 105 section versions, all traced to an artifact. The parsed hierarchy has not been checked by a person, and the corpus starts in 2020 (the source did not serve its 2016 start date) |
 | 2. Semantic foundation | canonical IDs, provision ontology, SHACL, candidate/approved workflow | **Done** for the mechanics. No real assertions yet |
-| 3. Sector enrichment | NAICS crosswalk, reviewed pilot obligations, applicability fixtures | Applicability engine and synthetic fixtures done. Crosswalk and reviewed obligations **not started**; they need a qualified reviewer |
-| 4. Graph and search | Neo4j integration, lexical retrieval, API, reproducible imports | Not started |
-| 5. Intelligence | GraphRAG benchmark, temporal changes, reviewed impact assessments | Temporal diff done; change events and unreviewed link proposals done for the two pilot parts. Rest not started |
-| 6. Product pilot | explorer, change digest, security review, customer feedback | Not started |
+| 3. Sector enrichment | NAICS crosswalk, reviewed pilot obligations, applicability fixtures | Applicability engine and synthetic fixtures done. 110 pattern-matched **candidate** obligations and exceptions exist for parts 803 and 820, with a review packet and a `decide` command; **none reviewed**. NAICS 2022 reference loaded and the seed's 43 hints confirmed to exist in it; **no reviewed crosswalk** from industry or code to provisions |
+| 4. Graph and search | Neo4j integration, lexical retrieval, API, reproducible imports | Lexical search, property-graph CSV export, read-only API and rebuild-from-raw **done and tested locally**. The Neo4j loader was **run once against Neo4j 5 community** (counts matched the CSV); the API has token authentication with reader and reviewer roles |
+| 5. Intelligence | GraphRAG benchmark, temporal changes, reviewed impact assessments | Cited retrieval with abstention, cross-reference graph, a self-supervised retrieval baseline, draft impact reports and a change digest are **built and measured once**. **No generated answers, no expert-judged benchmark, no reviewed impact assessment**: those need a gold set and a reviewer |
+| 6. Product pilot | explorer, change digest, security review, customer feedback | Explorer over the canonical store, change digest and API tokens **built**. A security review exists but was done by the author (`SECURITY_REVIEW.md`). **No independent review, no customer feedback** |
 | 7. Expansion | company and enforcement data, more industries and jurisdictions | Not started |
 
 ## First sprint against the handoff's six steps
@@ -52,6 +52,12 @@ Build the source spine first, then put meaning on top of it.
 | Proposed rules not treated as effective law | `test_proposed_rules_and_guidance_never_become_approved_obligations`, `test_proposed_rule_with_an_effective_date_is_still_proposed` |
 | Tests distinguish inferred and verified edges | `test_no_dangling_ids_and_inferred_edges_are_labelled`, `test_advisory_suggestion_can_be_approved_but_stays_advisory` |
 | Every section version traces to a manifest line | `test_every_section_version_traces_to_a_manifest_line`, `test_committed_manifest_is_self_consistent_and_carries_no_text`, `verify-corpus` |
+| Projections keep approved and unapproved apart | `test_graph_export_keeps_approved_and_unapproved_apart`, `test_api_serves_approved_assertions_only`, `test_pilot_exports_conform_and_keep_approved_apart` |
+| Imports are reproducible | `test_store_can_be_rebuilt_from_raw_artifacts`, `test_graph_export_is_deterministic_and_includes_change_events`, `test_search_index_is_a_rebuildable_projection` |
+| Retrieval cites its evidence or abstains | `test_evidence_is_verbatim_and_fully_cited`, `test_retrieval_abstains_when_evidence_is_missing_or_thin` |
+| Changed text flags the assertions that rest on it | `test_impact_lists_every_assertion_on_replaced_or_removed_text`, `test_identical_paragraphs_are_still_flagged_for_re_review` |
+| Unapproved assertions reach an authenticated reviewer only | `test_token_mode_requires_a_token_and_only_a_reviewer_sees_the_queue`, `test_open_mode_rejects_requests_addressed_to_another_host`, `test_no_tokens_means_loopback_only`, `test_explorer_is_deterministic_and_shows_approved_assertions_only` |
+| A rule with a later document on its docket or RIN carries a warning | `test_later_documents_on_the_same_docket_or_rin_are_listed_and_nothing_is_linked`, `test_candidates_carry_the_warning_and_page_ranges_tighten_pointer_matching`, `test_follow_ups_command_and_digest_show_the_warning` |
 | Link proposals select nothing | `test_proposals_list_candidates_and_select_nothing`, `test_committed_link_proposals_are_staged_and_select_nothing` |
 | Live integrations report success or failure and coverage | `health --live` and `fetch-ecfr --live` print status; stager exits 2 with reasons when incomplete. Observed results are in `docs/sessions/` |
 
@@ -65,14 +71,117 @@ Build the source spine first, then put meaning on top of it.
 
 Tests: 200 pytest tests and 3 baseline tests pass.
 
+## Third session (2026-12-03)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 4. First real candidates | `extract/modal.py`, `extract-candidates`: 87 candidates for part 803 and 23 for part 820, each quoting a whole paragraph at exact offsets; `review-packet`, `decide` | Review. Candidates are pattern matches, not curated claims for § 803.10 and § 803.19 as the item described; a reviewer may prefer to write those by hand |
+| 6. API and graph export | `api.py` and `serve`; `graph/property_graph.py`, `export-graph`, `queries/neo4j_canonical.cypher`; `search.py`, `build-search`, `search`; `rebuild-store` | A run against a live Neo4j instance; authentication; built ahead of approved content, so the approved endpoints are empty for the real corpus |
+
+Tests: 238 pytest tests and 3 baseline tests pass.
+
+## Fourth session (2026-12-03)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 5. Run the Neo4j loader | `scripts/neo4j_check.sh`; loader run on Neo4j 5 community for the real and synthetic exports, counts matched. It exposed a CSV escaping defect, now fixed | Other Neo4j versions; query workloads |
+| Phase 5: retrieval | `citations.py`, `retrieval.py`, paragraph-level index; `retrieve`, `benchmark`, `cross-references`; baseline numbers in `data/corpus/` | Generated answers; a benchmark judged by a person; semantic retrieval |
+| Phase 5: impact | `impact.py`; `impact`, `digest`; draft report for the part 820 rewrite | Review of any impact report |
+
+Tests: 267 pytest tests and 3 baseline tests pass.
+
+## Fifth session (2026-12-03)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 8. Wider cross-reference forms | Ranges expand over the sections the corpus holds; internal "paragraph (x) of this section" references are checked against the parse (`check-references`) | "Section 5", "this subpart", statute cites. The real corpus has no ranges, so the counts and the retrieval baseline are unchanged |
+| 9. Phase 6 without a reviewer | Token authentication with reader and reviewer roles; reviewer-only queue endpoint; `explorer.py` and `build-explorer`; `docs/SECURITY_REVIEW.md` | User accounts, TLS, rate limiting; an independent security review; customer feedback |
+
+Tests: 286 pytest tests and 3 baseline tests pass.
+
+## Sixth session (2026-12-03)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 7. NAICS reference data | `naics.py`; `fetch-naics`, `verify-naics`, `check-naics`; `data/reference/naics-2022.csv` (2,125 codes) with manifest; seed check: 43 of 43 hints exist | Review of whether each seed label fits its code; other vintages; concordances; any link from a code to a provision |
+
+Tests: 304 pytest tests and 3 baseline tests pass.
+
+## Seventh session (2026-12-03)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 7. Stage follow-up documents | Stager 2.1.0 stages page ranges; proposed rules staged for both parts; `reconcile.follow_ups`, `proposed_rules`, `follow-ups` command; warnings on link candidates, in the digest and the impact report; pointer matching uses the page range | Notices; follow-ups listed under another CFR part; any reviewed link between a follow-up and its rule |
+
+Tests: 317 pytest tests and 3 baseline tests pass.
+
+## Eighth session (2026-12-03)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 9. A second pilot part | 21 CFR part 807 through the whole pipeline with no code change needed to ingest it: corpus and manifest, staged documents, link proposals, follow-ups, candidates, search, baseline, graph (Neo4j counts matched), explorer. One rule refined: an internal reference to a container paragraph now resolves | A part with appendices (807 has none), so appendix parsing is still untested. The part was chosen by the tool's own citation counts, not by the owner |
+
+Tests: 320 pytest tests and 3 baseline tests pass.
+
+## Ninth session (2026-12-03)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 9. Next scope: more device parts | `add-part` runs every stage for one part and stops at the first incomplete one; `corpus-status` summarises the committed files. Parts 801, 806, 812, 821 and 830 built with it, each on the first run. Shortened paragraph designators ("(c)(1) through (4)") are now read correctly | Per-observation source notes: a change to a section's source note with no text change (§ 801.55, 2017-06-07) is not in the canonical store. Paragraph structure for sections that open with a numbered list (five sections) |
+
+Tests: 342 pytest tests and 3 baseline tests pass.
+
+## Tenth session (2026-12-03)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 6. Parser review on real text; notes per observation | Source notes kept per observation (migration 0003), backfilled by `rebuild-store`; a logged note change is reported as such, so the log now agrees with the text on every comparable date in all eight parts. Parser 1.2.0 reads run-in headings: four section versions gained structure, 54 more candidates, every internal reference resolves. Baseline files record the index they were measured against | Structure for definition sections with numbered sub-items (§§ 801.3, 830.3). A way to re-parse paragraph structure in place: the store was rebuilt from raw, which is only acceptable while nothing is reviewed. Comparison with the eCFR web rendering by a person |
+
+Tests: 345 pytest tests and 3 baseline tests pass.
+
+## Eleventh session (2026-12-03)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 6. A parser upgrade must reach an existing store before review starts | `version_structures` (migration 0004): a newer parser's paragraph structure is recorded beside the old one by `rebuild-store` on the existing store. A parser that reads different text is refused. `structure-changes` lists assertions to re-review; none is rewritten. Checked on the real 1.1.0 store: same result as a fresh rebuild for all 240 versions | A recorded re-review flag in the review history (it is a report). A path for parser changes that alter text |
+
+Tests: 350 pytest tests and 3 baseline tests pass.
+
+## Twelfth session (2026-12-03)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 1. Make review practical at this volume | `review-worksheet` writes the queue as a CSV to fill in; `apply-decisions` checks it and, with `--commit`, records all rows or none under the person's name. Quote hash and status are checked per row; an empty decision is never an acceptance. `transition_many` records several decisions atomically | Any decision. A worksheet for link proposals. Authenticated reviewer identity |
+
+Tests: 365 pytest tests and 3 baseline tests pass.
+
+## Thirteenth session (2026-12-03)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 3. Evidence for reviewing link proposals | Text of all 27 staged final rules fetched from GovInfo into the raw store; DATES statement and amendatory instructions located by offset; records without text committed; `link-packet` prints each change with the candidate rules' own words | Recording a confirmed link: assertions cannot yet quote a Federal Register document. Text of proposed rules (the command can fetch them; not run). `add-part` does not fetch text yet |
+
+Tests: 388 pytest tests and 3 baseline tests pass.
+
+## Fourteenth session (2026-12-03)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 3. Recording a confirmed link | Assertions about an amending document quote it from the raw store (`document_evidence`, migration 0005); `AMENDS`, `HAS_EFFECTIVE_DATE`, `HAS_COMPLIANCE_DATE`; `propose-link`, `propose-date` (a check by default), `link-status`; quote re-checked at approval; packet, worksheet, RDF/SHACL, graph and explorer carry the evidence; the link packet prints change-event numbers and the commands | Any link or date for the real corpus (a reviewer's act). Approved dates in `as-of` answers. Predicates for removals, corrections and delays |
+
+Tests: 426 pytest tests and 3 baseline tests pass.
+
 ## Next tasks, in order
 
-1. **Have a person confirm the inferred API semantics** by reading the eCFR and Federal Register developer documentation in a browser, and correct `reports/` and the adapters where they differ. Two new things to confirm: what the eCFR's intermittent HTTP 403 means, and whether the `AMDINSN` and `REFID` attributes on amendment pointers identify the amendatory instruction.
-2. **Parser review on real text.** Sample parsed sections of parts 803 and 820 against the eCFR web rendering and record hierarchy error rates. Add appendix handling. Needs a person or browser access.
-3. **Review the eight link proposals** (`data/corpus/*.links.json`) against the rules' amendatory text, record each confirmed link as an `AMENDS` assertion and each legal effective date as a dated fact. Needs a reviewer. The three proposals with two candidates need the rule text to separate them.
-4. **Create the first real candidate assertions** for part 803 (§ 803.10 reporting duties, § 803.19 exemptions) and get them reviewed by someone qualified.
-5. **Stage follow-up documents** (corrections, delays, stays, withdrawals) and warn on rules that have one, as in step 7 of the reconciliation design. Fetch `start_page` and `end_page` so an amendment pointer can be matched to exactly one document.
-6. **Read-only API and property-graph export** once tasks 3 or 4 have produced approved content.
+1. **Review the candidates**, starting with part 803 (87 rows). Run `review-worksheet`, fill in the decisions, then `apply-decisions`; or `review-packet` and `decide` for single ones. Needs a qualified reviewer. Phases 3 and 5 cannot close without one.
+2. **Write a reviewed question set** for part 803. It replaces the heading-to-text baseline and is the precondition for any generated answer.
+3. **Review the link proposals** (45 changes across eight parts) with `link-packet`, recording each confirmed link with `propose-link` and each date read from a rule with `propose-date` (a second person reviews, an approver approves), starting with the ones that carry a follow-up warning (part 820, and the five-times-delayed rule in part 801) and with § 807.87, where the eCFR showed an amendment a year before its published effective date and then withdrew it.
+4. **Have an analyst read `data/reference/seed-naics-check.json`** and confirm or correct each pairing.
+5. **Have a person confirm the inferred API semantics** in the eCFR and Federal Register developer documentation, including the intermittent HTTP 403 and what the eCFR's point-in-time view means for a rule that is published but not yet effective.
+6. **Parser review on real text** against the eCFR web rendering, starting with the four sections that gained structure in parser 1.2.0 and the two still unstructured (§§ 801.3, 830.3). A parser upgrade no longer needs a rebuild (ADR 0013).
+7. **An independent security review**, and a decision on identity.
+8. **Show the explorer to a first user** and record what they could not find.
+9. **Decide the next scope with the owner.** The eight parts cite 21 CFR 1271, 56, 50, 20, 54 and 11 most among parts not held; 814 (premarket approval) and 809 (in vitro diagnostics) are the nearest device parts. `add-part` makes each one a single command, but every added part adds unreviewed material.
 
 ## Things that need a decision from the owner
 

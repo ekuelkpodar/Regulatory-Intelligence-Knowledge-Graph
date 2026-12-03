@@ -56,7 +56,7 @@ Added in migration `0002`:
 - On every date where both snapshots exist, the sections named by the change log are exactly the sections whose text or amendment pointer changed.
 - The eCFR logs a "change" on the day a rule is **published** when it adds its pointer to the affected section, well before the rule takes effect. Two of the eight changes are of this kind. The effective-date rule finds no candidate for them, correctly: nothing took effect.
 - The effective-date rule gives exactly one candidate for four of eight changes, none for two (the pointer-only changes) and two for the remaining two (a rule and its later correction share an effective date).
-- A pointer cites the page of the amendatory instruction, not the first page of the document, so matching a pointer to a document needs the document's page range. Only the first page is staged today; the match is by volume, publication date and "at or after the first page".
+- A pointer cites the page of the amendatory instruction, not the first page of the document, so matching a pointer to a document needs the document's page range. Only the first page is staged today; the match is by volume, publication date and "at or after the first page". **Since the seventh session the page range is staged**, and a pointer matches only a document whose range contains the cited page.
 - Eight changes are far too few to choose a tolerance. ±7 days is still a starting value, not a finding.
 
 ## Open points
@@ -66,4 +66,16 @@ Added in migration `0002`:
 - The right tolerance window, and whether it should depend on the agency.
 - Which source is authoritative when the eCFR and the Federal Register disagree on a date. The working assumption is that the Federal Register document governs the legal effective date and the eCFR governs what its own snapshots contain; this needs confirmation from someone qualified.
 - Whether the annual CFR edition on GovInfo should be ingested as the official checkpoint for each year. It uses a different XML schema that the current parser does not read.
-- Full text of Federal Register documents: the API's own full-text links refused automated access during research; GovInfo's copies did not.
+- Full text of Federal Register documents: fetched from GovInfo since the thirteenth session (ADR 0014). Step 5 now has its evidence in one packet. Since the fourteenth session a person can record the result (ADR 0015): `propose-link` and `propose-date` create candidates that quote the rule by raw-artifact hash and offsets, and the usual review and approval follow. None has been recorded for the real corpus.
+
+## Follow-ups as built (seventh session, 2026-12-03)
+
+- `reconcile.follow_ups` lists, for each staged final rule, later staged documents that share a docket ID or RIN with it, or that the source's own correction fields tie to it. Each entry records which identifiers are shared and which of *correction*, *delay*, *stay*, *withdrawal* appear in the publisher's action line or title. Nothing is linked.
+- A link candidate that has such later documents carries their numbers and a warning; the change digest and impact report repeat it.
+- `reconcile.proposed_rules` lists staged proposed rules naming the part. They are never candidates.
+- Observed on the two pilot parts (rules and proposed rules, 2016 to 2026-12-03): part 803, 9 documents (6 rules, 3 proposed); part 820, 7 documents (4 rules, 3 proposed). Two rules have a later document: the 2024 quality-system final rule (2024-01709) is followed by 2024-23701, whose action line reads "Final rule; correction."; the 2018 malfunction-summary order (2018-17770) is followed by 2024-19414, an order modifying it, which matches none of the four keywords.
+- The Federal Register's `correction_of` and `corrections` fields were empty for 2024-23701, an agency-issued correction. That agrees with the earlier finding that only corrections issued by the Office of the Federal Register are linked by the source; the docket and RIN are what found it.
+- Staging the page range did not change which candidates are proposed for any of the eight changes.
+- Part 803 has an open proposed rule (2026-08826, with a reopened comment period, 2026-15671). It is listed as a proposal and affects nothing else.
+
+Limits: only documents staged under the same CFR part are searched; notices are not staged; a shared docket is a reason to read a document, not a finding about it.

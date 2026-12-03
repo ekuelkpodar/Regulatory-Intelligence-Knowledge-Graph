@@ -194,3 +194,27 @@ def test_title_is_never_guessed():
         ecfr_xml.parse(fixture_bytes("part_only_api_shape.xml"), title=21)
     with pytest.raises(ecfr_xml.ParseError, match="title 21 was requested"):
         ecfr_xml.parse(fixture_bytes("title-99_2026-01-15.xml"), title=21)
+
+
+def test_a_heading_that_runs_into_the_next_level_opens_both_paragraphs():
+    """"(a) Heading—(1) Heading. Text": the CFR closes the first heading with an em dash."""
+    O, C = paragraphs.ITALIC_OPEN, paragraphs.ITALIC_CLOSE
+    dash = f"(a) {O}Changes in plan{C}\u2014(1) {O}Changes requiring approval.{C} Except as described"
+    assert paragraphs.split_designators(dash) == [("a", False), ("1", False)]
+    colon = f"(k) {O}Examples:{C} (1) A declaration of weight"
+    assert paragraphs.split_designators(colon) == [("k", False), ("1", False)]
+    # an em dash or colon in running text, or after a term that is not a heading, opens nothing
+    assert paragraphs.split_designators(f"(a) {O}Widget{C} means a thing\u2014(1) is not a paragraph") == [("a", False)]
+    assert paragraphs.split_designators("(a) The following apply: (1) is not a paragraph") == [("a", False)]
+    assert paragraphs.split_designators(f"(a) {O}Scope{C}\u2014see paragraph (b)") == [("a", False)]
+
+    items, warnings = paragraphs.resolve([
+        (paragraphs.split_designators(dash), "x"), ([("2", False)], "y"), ([("i", False)], "z"), ([("b", False)], "w")])
+    assert warnings == []
+    assert [i["path"] for i in items] == [["a", "1"], ["a", "2"], ["a", "2", "i"], ["b"]]
+    assert not any(i["ambiguous"] for i in items)
+    # what follows the heading must still be a valid next designator
+    bad = f"(a) {O}Changes in plan{C}\u2014(3) {O}Third.{C} Text"
+    _items, warnings = paragraphs.resolve([(paragraphs.split_designators(bad), "x")])
+    assert warnings and "does not continue the sequence" in warnings[0]
+

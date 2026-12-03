@@ -55,20 +55,101 @@ python scripts/fetch_federal_register.py --start 2026-11-01 --end 2026-11-30 --m
 
 `var/` and `data/staged/` are ignored by Git. Legal text is never committed.
 
-### Pilot corpus: 21 CFR parts 803 and 820
+### Pilot corpus: 21 CFR parts 801, 803, 806, 807, 812, 820, 821 and 830
 
 `data/corpus/` holds a manifest and a link-proposal file for each part. They contain URLs, dates, hashes and version IDs, and no regulation text. To rebuild the corpus locally and check it against the committed manifest:
 
 ```sh
 python -m regkg --workdir var/corpus build-corpus --title 21 --part 803 --live      # change log + every snapshot it implies
 python -m regkg --workdir var/corpus verify-corpus data/corpus/us-cfr-t21-pt803.manifest.json
-python scripts/fetch_federal_register.py --start 2016-01-01 --end 2026-12-03 --types RULE \
+python scripts/fetch_federal_register.py --start 2016-01-01 --end 2026-12-03 --types RULE PRORULE \
        --cfr-title 21 --cfr-part 803 --window-days 4000 --out var/corpus/staged
 python -m regkg --workdir var/corpus propose-links --title 21 --part 803 --documents <documents.jsonl printed above>
+python -m regkg --workdir var/corpus follow-ups --title 21 --part 803 --documents <documents.jsonl printed above>
 python -m regkg --workdir var/corpus changes --title 21 --part 803
 ```
 
-`build-corpus` is resumable and exits non-zero while any snapshot is missing for a reason other than the source not serving that date. `propose-links` lists the final rules that might explain each change and selects none of them. See `data/corpus/README.md` for what was observed.
+One command runs all of those stages for a part and writes its four files, stopping at the first stage that is incomplete:
+
+```bash
+python -m regkg --workdir var/corpus add-part --title 21 --part 806 --live
+python -m regkg corpus-status                                                      # what is committed, per part; no network
+```
+
+To read what a rule itself says, fetch its text from GovInfo and print the link packet:
+
+```bash
+python -m regkg --workdir var/corpus fetch-fr-text --documents <documents.jsonl> --out data/corpus/us-cfr-t21-pt820.fr-text.json --live
+python -m regkg --workdir var/corpus link-packet --title 21 --part 820 --documents <documents.jsonl> \
+       --fr-text data/corpus/us-cfr-t21-pt820.fr-text.json --out var/corpus/review/links-820.md
+```
+
+`fetch-fr-text` keeps each page in the raw store and refuses a page whose document number is not the one asked for. The packet quotes each candidate rule's DATES statement and its amendatory instructions for the part; it selects no rule and records nothing.
+
+`build-corpus` is resumable and exits non-zero while any snapshot is missing for a reason other than the source not serving that date. `propose-links` lists the final rules that might explain each change and selects none of them. `follow-ups` lists, for each staged final rule, the later staged documents that share its docket, its RIN or a correction reference; a rule with one carries a warning in the link proposals and the change digest until someone has read it. Proposed rules that name the part are listed separately and are never candidates. See `data/corpus/README.md` for what was observed.
+
+### Candidates, review, search, graph and API
+
+```sh
+python -m regkg --workdir var/corpus rebuild-store                                # provisions and versions again from raw artifacts
+python -m regkg --workdir var/corpus extract-candidates --title 21 --part 803     # pattern-matched candidates, unreviewed
+python -m regkg --workdir var/corpus review-packet --out var/corpus/review_packet.md --part /us/cfr/t21/pt803
+python -m regkg --workdir var/corpus decide <assertion id> --to reviewed --actor <name> --role reviewer
+python -m regkg --workdir var/corpus review-worksheet --part /us/cfr/t21/pt803 --out var/corpus/review/part-803.csv
+python -m regkg --workdir var/corpus apply-decisions var/corpus/review/part-803.csv --actor <name> --role reviewer            # a check
+python -m regkg --workdir var/corpus apply-decisions var/corpus/review/part-803.csv --actor <name> --role reviewer --commit   # records
+python -m regkg --workdir var/corpus propose-link --document <FR number> --fr-text data/corpus/us-cfr-t21-pt820.fr-text.json \
+    --provision /us/cfr/t21/s820.1 --start <n> --end <n> --change-event <n> --actor <name>      # a check; --commit records a candidate
+python -m regkg --workdir var/corpus propose-date --document <FR number> --fr-text data/corpus/us-cfr-t21-pt820.fr-text.json \
+    --kind effective --date <YYYY-MM-DD> --start <n> --end <n> --whole-document --actor <name>
+python -m regkg --workdir var/corpus link-status --title 21 --part 820            # recorded links by review status; no text
+python -m regkg --workdir var/corpus build-search
+python -m regkg --workdir var/corpus search "user facility annual report"
+python -m regkg --workdir var/corpus export-graph                                 # CSV for Neo4j; approved and unapproved apart
+python -m regkg --workdir var/corpus serve                                        # read-only API on 127.0.0.1:8000
+python -m regkg --workdir var/corpus build-explorer                               # offline page: var/corpus/explorer.html
+python -m regkg --workdir var/corpus check-references                             # internal paragraph references that do not resolve
+```
+
+Retrieval, measurement and change impact:
+
+```sh
+python -m regkg --workdir var/corpus retrieve "When must a user facility submit an annual report?"
+python -m regkg --workdir var/corpus benchmark --part /us/cfr/t21/pt803           # heading-to-text baseline
+python -m regkg --workdir var/corpus cross-references /us/cfr/t21/s803.10
+python -m regkg --workdir var/corpus impact --part /us/cfr/t21/pt820 --from 2026-02-03 --to 2026-02-04
+python -m regkg --workdir var/corpus digest --part /us/cfr/t21/pt803 --out var/corpus/digest-803.md
+scripts/neo4j_check.sh var/corpus/graph                                           # needs Docker; throwaway local container
+```
+
+`retrieve` returns paragraphs verbatim with citation, version and offsets, plus the provisions they cross-reference. It writes no answer, and abstains when the best passage covers under half of the question's content words. `impact` is a draft for a reviewer: it lists what the snapshots show changed and every assertion that quotes replaced or removed text, and draws no legal conclusion.
+
+After a parser upgrade, `rebuild-store` on the existing store records the new paragraph structure beside the old one, and `structure-changes` lists the assertions that need another look; text, version IDs and assertions are not altered.
+
+`extract-candidates` matches phrases ("must", "shall", "does not apply", …) and quotes the whole paragraph. It decides nothing: every result is a `candidate` until a reviewer and then an approver accept it with `decide`. The review packet contains provision text and stays out of Git.
+
+For more than a handful of decisions, `review-worksheet` writes the queue as a CSV with one row per assertion and two empty columns. A person fills in `decision` (`accept`, `reject` or `dispute`) and `reason`; an empty decision means the row was not looked at. `apply-decisions` checks the whole file and records nothing unless `--commit` is given, and then all rows or none. A row is refused if its quote hash does not match the assertion, if the assertion's status has changed since the worksheet was written, or if the workflow would refuse the same decision made with `decide`. The worksheet contains provision text and can only be written inside the working directory.
+
+`propose-link` is how a person writes down that a final rule amended a provision, after reading the rule in the link packet. The claim quotes the rule itself (normally the amendatory instruction) by character offsets into the text held in the raw store; `propose-date` does the same for an effective or compliance date the person read from the rule. Both show the quote and write nothing without `--commit`, and what they write is a `candidate`: someone else reviews it and an approver approves it, with the same commands as any other assertion. The quote is compared with the stored bytes when the claim is made and again at approval. No command reads a date out of a rule or picks a link. None has been recorded for the real corpus.
+
+The API is GET only and serves `/health`, `/v1/provisions`, `/v1/provision?id=…&as_of=…`, `/v1/history`, `/v1/diff`, `/v1/changes`, `/v1/search` and `/v1/assertions/approved`. It has two modes.
+
+- **Open** (no tokens set): no authentication, loopback addresses only, and it never serves an assertion that is not approved. `serve --host 0.0.0.0` is refused.
+- **Token**: set `REGKG_API_READER_TOKEN` and `REGKG_API_REVIEWER_TOKEN` (at least 32 characters each, for example from `python -c "import secrets; print(secrets.token_urlsafe(32))"`), or pass `--token-file` with a JSON file only its owner can read. Every `/v1` request then needs `Authorization: Bearer <token>`. A reviewer token also reaches `/v1/review/queue`, which returns the unapproved assertions labelled as unapproved. Decisions are still recorded with `decide`; the API never writes.
+
+The tokens are shared secrets, not user accounts, and the server speaks plain HTTP. Put it behind a TLS-terminating proxy before using it across a network. `docs/SECURITY_REVIEW.md` lists what was checked and what was not.
+
+`build-explorer` writes one self-contained HTML page over the canonical store: text as observed, version history with differences, change-log rows, cross-references and approved assertions. Unapproved assertions appear as a count only. The page contains provision text, so it stays in the git-ignored working directory. The original `explorer.html` (seed data) is unchanged.
+
+### NAICS reference data
+
+```sh
+python -m regkg fetch-naics --live        # Census 2022 code list -> data/reference/ (one request)
+python -m regkg verify-naics              # CSV against its manifest and, if held, the raw workbook
+python -m regkg check-naics               # do the seed's naics_hint values exist in that vintage?
+```
+
+`data/reference/naics-2022.csv` holds the 2,125 codes of the 2022 vintage with level and parent; its manifest records the source URL, retrieval time and hashes. All 43 distinct `naics_hint` values in the seed exist in that vintage (`data/reference/seed-naics-check.json`). That is an existence check: nobody has judged whether each seed industry label matches the official title, and a code never establishes that a regulation applies.
 
 ### What the pipeline guarantees
 
@@ -83,6 +164,7 @@ python -m regkg --workdir var/corpus changes --title 21 --part 803
 | Unreviewed claims never appear as approved | status comes from an append-only event log; approved items are read through one view; RDF export splits approved from everything else |
 | Proposed rules are not treated as law | staged Federal Register documents carry `treat_as_effective_law: false`; a binding claim can be approved only from codified text |
 | A quote must be real | a claim is rejected unless its quote equals the stored text at the given offsets |
+| A link to a rule is proved by the rule | an `AMENDS` or date claim must quote the Federal Register document from a held raw artifact; the quote is re-checked against the bytes at approval; only a final rule supports it, and a rule's words never ground an obligation |
 | The author cannot approve their own claim | checked in Python and again in SHACL on the export |
 
 ### Layout
@@ -108,15 +190,22 @@ SQLite: `data/regulatory_kg.sqlite`, with `queries/examples.sql`. RDF/Turtle use
 
 ## Canonical layer: limitations
 
-- **No reviewed content.** Every fixture is synthetic and labelled so. The pilot corpus is real text held locally, but no assertion about real law has been created or reviewed.
+- **No reviewed content.** Every fixture is synthetic and labelled so. The pilot corpus is real text held locally. The only assertions about real law are unreviewed, pattern-matched candidates; none is approved.
 - **Paragraph hierarchy is inferred.** The XML has flat paragraphs. The parser flags what it cannot place and assigns no ID there, but a clean parse is not an expert-verified one. Appendices are skipped, and reserved section ranges are reported and skipped.
 - **eCFR is not an official legal edition**, and the date it shows a change can differ from the Federal Register effective date. See `docs/adr/0003-temporal-model.md`.
 - **Only the eCFR XML shape is parsed.** The annual CFR edition on GovInfo uses another schema.
 - **Federal Register staging is metadata only.** It has been run live twice, narrowed to one CFR part each time (6 and 4 documents); a broad date-range run has only been tested against a simulated API.
-- **Links between rules and codified text are proposals.** `propose-links` lists candidates from dates and from the eCFR's own amendment pointers. No link has been reviewed, and no legal effective date has been recorded.
+- **Follow-up warnings are keyword and identifier matches.** A later document is listed because it shares a docket or RIN, not because anyone confirmed it modifies the rule. Only staged documents can be found (rules and proposed rules listed under the same CFR part), so no warning does not mean no follow-up. Notices are not staged.
+- **Links between rules and codified text are proposals.** `propose-links` lists candidates from dates and from the eCFR's own amendment pointers. The means to record a confirmed link and a date exist since the fourteenth session; none has been recorded, so no link has been reviewed and no legal effective date is held. An approved date would not yet appear in `as-of` answers. Removals, corrections, delays and stays have no record of their own.
 - **The pilot corpus starts in 2020.** The eCFR change log begins at 2016-12-30 but the eCFR did not serve that date or the day before, so the earliest text held is the 2020-04-01 snapshot.
-- **No authentication.** Reviewer and approver roles are strings supplied by the caller.
-- **Not built:** API, Neo4j projection, search, GraphRAG, LLM extraction, NAICS crosswalk, RegData import, company or enforcement data.
+- **Candidates are pattern matches.** 584 exist on current text for eight parts and none has been reviewed. Two sections whose paragraph structure the parser could not establish (§§ 801.3, 830.3) have none. A duty stated without one of the matched phrases is not found; how many are missed or wrong is unmeasured.
+- **Authentication is two shared tokens.** No user accounts, expiry, rate limiting, audit log of reads, or TLS. Reviewer and approver identities in the `decide` command are still strings supplied by the caller. The security review in `docs/SECURITY_REVIEW.md` was done by the author of the code, not independently.
+- **The Neo4j loader is lightly verified.** `queries/neo4j_canonical.cypher` was run against Neo4j 5 community in a local container (again in the fourteenth session, after it gained two edge types); node and relationship counts matched the CSV for the real export and for a synthetic one holding an approved link. No other version, no large graph, no query workload.
+- **Retrieval is lexical only** (SQLite FTS5), with no generated answers and no semantic search. The only measurement is a heading-to-text baseline (`data/corpus/README.md`): the right section ranked first for 14 of 26 headings in part 803. That is not a relevance judgement by a person and says nothing about legal questions.
+- **Cross-references cover the standard written forms only** ("§ 803.33", "part 807", "21 CFR 820.30"). "Section 5", "this subpart" and statute cites are not resolved. Adding cited sections to results did not improve the baseline.
+- **Impact reports are drafts.** They compare text; they do not say what a change means or when it took effect.
+- **The NAICS data is a reference, not a crosswalk.** The seed's hints are confirmed to be real 2022 codes; the pairing of industry label and code is unreviewed, and several labels are narrower than the official title they point to (for example "Cannabis" at 1114, "Firearms manufacturing" at 3329). No provision is linked to a code. Other vintages and concordances between vintages are not loaded.
+- **Not built:** generated answers, LLM extraction, semantic retrieval, a reviewed industry-to-provision crosswalk, RegData import, company or enforcement data, user accounts.
 - API field meanings for eCFR and the Federal Register were inferred from live responses; the official documentation pages refused automated access. See `reports/`.
 
 ## Where next
