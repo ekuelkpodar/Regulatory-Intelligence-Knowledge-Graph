@@ -159,8 +159,8 @@ class ReviewWorkflow:
             "SELECT from_status, to_status, actor, actor_role, reason, at FROM review_events "
             "WHERE assertion_id=? ORDER BY id", (assertion_id,))]
 
-    def transition(self, assertion_id: str, to_status: str, *, actor: str, role: str, reason: str = None,
-                   at: str = None) -> None:
+    def check_transition(self, assertion_id: str, to_status: str, *, actor: str, role: str, reason: str = None) -> str:
+        """Raise :class:`ReviewError` if the decision is not allowed. Writes nothing. Returns the current status."""
         assertion = self.get(assertion_id)
         current = assertion["status"]
         if to_status not in STATUSES:
@@ -178,10 +178,40 @@ class ReviewWorkflow:
             if not reviewers:
                 raise ReviewError("an assertion must be reviewed before it is approved")
             self._check_publishable(assertion)
+        return current
+
+    def transition(self, assertion_id: str, to_status: str, *, actor: str, role: str, reason: str = None,
+                   at: str = None) -> None:
+        current = self.check_transition(assertion_id, to_status, actor=actor, role=role, reason=reason)
         self.con.execute(
             "INSERT INTO review_events (assertion_id, from_status, to_status, actor, actor_role, reason, at) "
             "VALUES (?,?,?,?,?,?,?)", (assertion_id, current, to_status, actor, role, reason, at or utc_now()))
         self.con.commit()
+
+    def transition_many(self, decisions: list, *, actor: str, role: str, at: str = None) -> int:
+        """Record several decisions by one person, all or none.
+
+        ``decisions`` is a list of (assertion_id, to_status, reason). Every one is
+        checked exactly as :meth:`transition` checks it before anything is
+        written; one refusal refuses the whole list. An assertion may appear once.
+        """
+        seen = set()
+        checked = []
+        for assertion_id, to_status, reason in decisions:
+            if assertion_id in seen:
+                raise ReviewError(f"{assertion_id} appears more than once")
+            seen.add(assertion_id)
+            current = self.check_transition(assertion_id, to_status, actor=actor, role=role, reason=reason)
+            checked.append((assertion_id, current, to_status, actor, role, reason, at or utc_now()))
+        try:
+            self.con.executemany(
+                "INSERT INTO review_events (assertion_id, from_status, to_status, actor, actor_role, reason, at) "
+                "VALUES (?,?,?,?,?,?,?)", checked)
+            self.con.commit()
+        except BaseException:
+            self.con.rollback()
+            raise
+        return len(checked)
 
     @staticmethod
     def _check_publishable(assertion: dict) -> None:

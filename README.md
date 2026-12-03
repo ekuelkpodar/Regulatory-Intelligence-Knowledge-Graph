@@ -85,6 +85,9 @@ python -m regkg --workdir var/corpus rebuild-store                              
 python -m regkg --workdir var/corpus extract-candidates --title 21 --part 803     # pattern-matched candidates, unreviewed
 python -m regkg --workdir var/corpus review-packet --out var/corpus/review_packet.md --part /us/cfr/t21/pt803
 python -m regkg --workdir var/corpus decide <assertion id> --to reviewed --actor <name> --role reviewer
+python -m regkg --workdir var/corpus review-worksheet --part /us/cfr/t21/pt803 --out var/corpus/review/part-803.csv
+python -m regkg --workdir var/corpus apply-decisions var/corpus/review/part-803.csv --actor <name> --role reviewer            # a check
+python -m regkg --workdir var/corpus apply-decisions var/corpus/review/part-803.csv --actor <name> --role reviewer --commit   # records
 python -m regkg --workdir var/corpus build-search
 python -m regkg --workdir var/corpus search "user facility annual report"
 python -m regkg --workdir var/corpus export-graph                                 # CSV for Neo4j; approved and unapproved apart
@@ -109,6 +112,8 @@ scripts/neo4j_check.sh var/corpus/graph                                         
 After a parser upgrade, `rebuild-store` on the existing store records the new paragraph structure beside the old one, and `structure-changes` lists the assertions that need another look; text, version IDs and assertions are not altered.
 
 `extract-candidates` matches phrases ("must", "shall", "does not apply", …) and quotes the whole paragraph. It decides nothing: every result is a `candidate` until a reviewer and then an approver accept it with `decide`. The review packet contains provision text and stays out of Git.
+
+For more than a handful of decisions, `review-worksheet` writes the queue as a CSV with one row per assertion and two empty columns. A person fills in `decision` (`accept`, `reject` or `dispute`) and `reason`; an empty decision means the row was not looked at. `apply-decisions` checks the whole file and records nothing unless `--commit` is given, and then all rows or none. A row is refused if its quote hash does not match the assertion, if the assertion's status has changed since the worksheet was written, or if the workflow would refuse the same decision made with `decide`. The worksheet contains provision text and can only be written inside the working directory.
 
 The API is GET only and serves `/health`, `/v1/provisions`, `/v1/provision?id=…&as_of=…`, `/v1/history`, `/v1/diff`, `/v1/changes`, `/v1/search` and `/v1/assertions/approved`. It has two modes.
 

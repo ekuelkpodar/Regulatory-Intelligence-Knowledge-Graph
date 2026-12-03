@@ -17,7 +17,7 @@ from .graph import property_graph
 from .graph import rdf_export
 from .ingest import ecfr
 from .ingest.http import FetchError, HttpClient
-from .review import ReviewError, ReviewWorkflow, packet
+from .review import ReviewError, ReviewWorkflow, packet, worksheet
 from .storage.raw import RawStore
 from .store import CanonicalStore
 
@@ -103,6 +103,16 @@ def main(argv=None) -> int:
     p = sub.add_parser("review-packet", help="write the review queue as a readable document (contains provision text)")
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--part", help="limit to one part ID, e.g. /us/cfr/t21/pt803")
+    p = sub.add_parser("review-worksheet", help="write the review queue as a CSV to fill in (contains provision text)")
+    p.add_argument("--out", required=True, type=Path, help="must be inside the working directory")
+    p.add_argument("--part", help="limit to one part ID, e.g. /us/cfr/t21/pt803")
+    p.add_argument("--status", choices=["candidate", "reviewed"], action="append",
+                   help="which assertions to list; default: both")
+    p = sub.add_parser("apply-decisions", help="check a filled-in review worksheet; record it only with --commit")
+    p.add_argument("worksheet", type=Path)
+    p.add_argument("--actor", required=True, help="the person who filled in the worksheet")
+    p.add_argument("--role", required=True, choices=["reviewer", "approver"])
+    p.add_argument("--commit", action="store_true", help="record the decisions; without it nothing is written")
     p = sub.add_parser("decide", help="record a review decision on an assertion")
     p.add_argument("assertion")
     p.add_argument("--to", required=True, choices=["reviewed", "approved", "rejected", "disputed", "candidate"])
@@ -286,6 +296,34 @@ def main(argv=None) -> int:
             args.out.write_text(packet.render(store, workflow, part_id=args.part, workdir=args.workdir), encoding="utf-8")
             _emit({"packet": str(args.out), "note": "Contains provision text. Keep it out of Git."})
             return 0
+        if args.command == "review-worksheet":
+            out, root = args.out.resolve(), Path(args.workdir).resolve()
+            if root not in out.parents:
+                _emit({"status": "refused", "error": "the worksheet contains provision text; write it inside the "
+                                                     f"working directory ({root})"})
+                return 1
+            items = worksheet.rows(store, ReviewWorkflow(store), part_id=args.part,
+                                   statuses=tuple(args.status or ("candidate", "reviewed")))
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(worksheet.to_csv(items), encoding="utf-8")
+            _emit({"worksheet": str(args.out), "rows": len(items),
+                   "note": "Contains provision text. Keep it out of Git. Fill in 'decision' (accept, reject, dispute) "
+                           "and 'reason'; an empty decision means not looked at."})
+            return 0
+        if args.command == "apply-decisions":
+            try:
+                sheet = worksheet.read(args.worksheet)
+            except (OSError, ReviewError) as exc:
+                _emit({"status": "refused", "error": str(exc)})
+                return 1
+            report = worksheet.apply(ReviewWorkflow(store), sheet, actor=args.actor, role=args.role, commit=args.commit)
+            report.pop("decisions")
+            report["note"] = ("recorded" if report["committed"] else
+                              "nothing recorded: fix the problems listed" if report["problems"] else
+                              "nothing recorded: no row has a decision" if not report["counts"]["to_record"] else
+                              "nothing recorded: this was a check; run again with --commit")
+            _emit(report)
+            return 0 if not report["problems"] else 1
         if args.command == "decide":
             workflow = ReviewWorkflow(store)
             try:

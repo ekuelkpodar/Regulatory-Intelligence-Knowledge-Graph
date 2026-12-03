@@ -28,6 +28,7 @@ Ten of these rules were broken on purpose, one at a time. The tests failed for a
 - **No TLS.** Tokens and responses travel in clear text. Use a TLS-terminating proxy for anything beyond one machine.
 - **No user accounts.** A token identifies a role, not a person; there is no expiry, rotation or revocation short of restarting with new tokens.
 - **No rate limiting or lockout** on failed tokens, and no log of who read what.
+- **`apply-decisions` trusts the actor name too**, and it records many decisions at once. It checks each row's quote hash and status and writes all rows or none, but it cannot tell who filled in the file. Anyone who can run the command can record decisions under any name.
 - **The `decide` command trusts the actor name it is given.** Separation of duties is enforced between names, not between authenticated people.
 - **Denial of service**: the server is the standard library's threaded server with no request limits beyond its defaults.
 - **Dependencies**: the core has none; `rdflib` and `pyshacl` (optional) and the Neo4j image were not audited.

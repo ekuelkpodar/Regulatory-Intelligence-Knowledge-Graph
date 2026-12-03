@@ -147,9 +147,17 @@ Tests: 345 pytest tests and 3 baseline tests pass.
 
 Tests: 350 pytest tests and 3 baseline tests pass.
 
+## Twelfth session (2026-12-03)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 1. Make review practical at this volume | `review-worksheet` writes the queue as a CSV to fill in; `apply-decisions` checks it and, with `--commit`, records all rows or none under the person's name. Quote hash and status are checked per row; an empty decision is never an acceptance. `transition_many` records several decisions atomically | Any decision. A worksheet for link proposals. Authenticated reviewer identity |
+
+Tests: 365 pytest tests and 3 baseline tests pass.
+
 ## Next tasks, in order
 
-1. **Review the candidates**, starting with part 803. Run `review-packet` (or read `/v1/review/queue` with a reviewer token), then `decide` on each. Needs a qualified reviewer. Phases 3 and 5 cannot close without one.
+1. **Review the candidates**, starting with part 803 (87 rows). Run `review-worksheet`, fill in the decisions, then `apply-decisions`; or `review-packet` and `decide` for single ones. Needs a qualified reviewer. Phases 3 and 5 cannot close without one.
 2. **Write a reviewed question set** for part 803. It replaces the heading-to-text baseline and is the precondition for any generated answer.
 3. **Review the link proposals** (45 changes across eight parts), starting with the ones that carry a follow-up warning (part 820, and the five-times-delayed rule in part 801) and with § 807.87, where the eCFR showed an amendment a year before its published effective date and then withdrew it.
 4. **Have an analyst read `data/reference/seed-naics-check.json`** and confirm or correct each pairing.
