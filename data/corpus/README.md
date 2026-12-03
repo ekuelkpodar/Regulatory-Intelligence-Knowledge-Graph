@@ -1,0 +1,52 @@
+# Pilot corpus records
+
+Two files per CFR part. Neither contains regulation text.
+
+| File | What it is |
+|---|---|
+| `us-cfr-t21-pt803.manifest.json`, `us-cfr-t21-pt820.manifest.json` | The eCFR change log rows for the part, every snapshot fetched because of them (URL, retrieval time, SHA-256, byte length, parser version), the dates the eCFR would not serve, and every section version with the artifacts it was observed in |
+| `us-cfr-t21-pt803.links.json`, `us-cfr-t21-pt820.links.json` | For each amendment date: the Federal Register final rules that might explain the change, why each is listed, and a comparison of the change log with the text that actually changed |
+
+Generated on 2026-12-03 by `python -m regkg build-corpus`, `write-manifest` and `propose-links` (see the top-level README). The text itself is in the local raw store under the git-ignored `var/`; `verify-corpus` checks a local store against a manifest.
+
+## How to read them
+
+- The eCFR is an editorial compilation, not an official edition of the CFR.
+- `snapshot_date`, `first_observed` and `last_observed` are dates on which the eCFR was asked what it showed. `amendment_date` and `issue_date` are the eCFR's own. None of them is a legal effective date.
+- Everything is `staged`. Nobody has reviewed any of it.
+- A link proposal lists candidates. It never selects one, including when there is exactly one.
+- `effective_on_as_published` is copied from the Federal Register API. It is not used to decide what is in force.
+
+## What was observed
+
+| | Part 803 | Part 820 |
+|---|---|---|
+| Change-log rows | 36 | 73 |
+| Amendment dates | 5 | 5 |
+| Snapshots held | 8 | 8 |
+| Dates the eCFR did not serve (HTTP 404) | 2016-12-29, 2016-12-30 | 2016-12-29, 2016-12-30 |
+| Sections / section versions | 26 / 32 | 35 / 41 |
+| Parser warnings | 0 | 1 (reserved range §§ 820.20-820.30 skipped) |
+| Final rules staged for the part, 2016-01-01 to 2026-12-03 | 6 (matches the API's own count) | 4 (matches) |
+
+Link proposals for the changes after the start of the log, ±7 days:
+
+| Amendment date | Part | Rows | Candidates by published effective date | All candidates, with basis |
+|---|---|---|---|---|
+| 2020-04-02 | 803 | 4 | one | 2020-06354 (effective date, publication date) |
+| 2023-03-21 | 803 | 1 | one | 2023-05657 (effective date, publication date) |
+| 2025-12-04 | 803 | 1 | none | 2025-21955 (publication date, eCFR pointer) — pointer added to § 803.18; text unchanged |
+| 2026-02-02 | 803 | 1 | one | 2025-21955 (effective date, eCFR pointer) |
+| 2020-04-02 | 820 | 1 | one | 2020-06354 (effective date, publication date) |
+| 2024-10-15 | 820 | 1 | none | 2024-23701 (publication date, eCFR pointer), 2024-01709 (eCFR pointer) — pointer added to § 820.3; text unchanged |
+| 2026-02-02 | 820 | 1 | two | 2024-01709, 2024-23701 (effective date, eCFR pointer) |
+| 2026-02-04 | 820 | 37 | two | 2024-01709, 2024-23701 (effective date, eCFR pointer) |
+
+On all eight dates the sections named by the change log are exactly the sections whose text or amendment pointer differs between the day before and that date. The two start-of-log dates cannot be compared because the eCFR did not serve them.
+
+## Limits
+
+- Eight changes in two parts. Nothing here supports a general claim about how often a change links to one rule.
+- The Federal Register search was narrowed by the API's own CFR-part index. A rule that amends a part without being indexed under it would be missed; document 2025-21955 is indexed under part 803 and not part 820, for example.
+- The eCFR returned HTTP 403 on 5 of 38 requests during the run, on URLs that otherwise worked. Each build was re-run until complete; the failures are in the local raw manifest.
+- A re-fetch may not return byte-identical XML. `verify-corpus` reports a differing artifact for a date; the version IDs are the stable check.

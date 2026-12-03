@@ -53,7 +53,22 @@ python -m regkg --workdir var/live fetch-ecfr --title 21 --part 803 --date 2026-
 python scripts/fetch_federal_register.py --start 2026-11-01 --end 2026-11-30 --max-pages 30
 ```
 
-`var/` and `data/staged/` are ignored by Git. Corpora are not committed.
+`var/` and `data/staged/` are ignored by Git. Legal text is never committed.
+
+### Pilot corpus: 21 CFR parts 803 and 820
+
+`data/corpus/` holds a manifest and a link-proposal file for each part. They contain URLs, dates, hashes and version IDs, and no regulation text. To rebuild the corpus locally and check it against the committed manifest:
+
+```sh
+python -m regkg --workdir var/corpus build-corpus --title 21 --part 803 --live      # change log + every snapshot it implies
+python -m regkg --workdir var/corpus verify-corpus data/corpus/us-cfr-t21-pt803.manifest.json
+python scripts/fetch_federal_register.py --start 2016-01-01 --end 2026-12-03 --types RULE \
+       --cfr-title 21 --cfr-part 803 --window-days 4000 --out var/corpus/staged
+python -m regkg --workdir var/corpus propose-links --title 21 --part 803 --documents <documents.jsonl printed above>
+python -m regkg --workdir var/corpus changes --title 21 --part 803
+```
+
+`build-corpus` is resumable and exits non-zero while any snapshot is missing for a reason other than the source not serving that date. `propose-links` lists the final rules that might explain each change and selects none of them. See `data/corpus/README.md` for what was observed.
 
 ### What the pipeline guarantees
 
@@ -93,11 +108,13 @@ SQLite: `data/regulatory_kg.sqlite`, with `queries/examples.sql`. RDF/Turtle use
 
 ## Canonical layer: limitations
 
-- **No reviewed content.** Every fixture is synthetic and labelled so. No assertion about real law has been created or reviewed.
+- **No reviewed content.** Every fixture is synthetic and labelled so. The pilot corpus is real text held locally, but no assertion about real law has been created or reviewed.
 - **Paragraph hierarchy is inferred.** The XML has flat paragraphs. The parser flags what it cannot place and assigns no ID there, but a clean parse is not an expert-verified one. Appendices are skipped, and reserved section ranges are reported and skipped.
 - **eCFR is not an official legal edition**, and the date it shows a change can differ from the Federal Register effective date. See `docs/adr/0003-temporal-model.md`.
 - **Only the eCFR XML shape is parsed.** The annual CFR edition on GovInfo uses another schema.
-- **Federal Register staging is metadata only**, tested against a simulated API. Linking rules to codified text is designed (`docs/RECONCILIATION_DESIGN.md`) but not built.
+- **Federal Register staging is metadata only.** It has been run live twice, narrowed to one CFR part each time (6 and 4 documents); a broad date-range run has only been tested against a simulated API.
+- **Links between rules and codified text are proposals.** `propose-links` lists candidates from dates and from the eCFR's own amendment pointers. No link has been reviewed, and no legal effective date has been recorded.
+- **The pilot corpus starts in 2020.** The eCFR change log begins at 2016-12-30 but the eCFR did not serve that date or the day before, so the earliest text held is the 2020-04-01 snapshot.
 - **No authentication.** Reviewer and approver roles are strings supplied by the caller.
 - **Not built:** API, Neo4j projection, search, GraphRAG, LLM extraction, NAICS crosswalk, RegData import, company or enforcement data.
 - API field meanings for eCFR and the Federal Register were inferred from live responses; the official documentation pages refused automated access. See `reports/`.

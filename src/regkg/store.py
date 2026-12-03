@@ -90,13 +90,23 @@ class CanonicalStore:
                     cur.execute(
                         "INSERT INTO provision_versions VALUES (?,?,?,?,?,?,?,?,?,?)",
                         (vid, sec["id"], sec["text_sha256"], sec["heading"], sec["text"],
-                         json.dumps(sec["paragraphs"], sort_keys=True), json.dumps(sec["notes"], sort_keys=True),
+                         json.dumps(sec["paragraphs"], sort_keys=True),
+                         json.dumps([n for n in sec["notes"] if n["kind"] != "amendment_link"], sort_keys=True),
                          json.dumps(sec["hierarchy"], sort_keys=True), int(sec["hierarchy_reliable"]), recorded_at))
                     stats["new_versions"] += 1
                 cur.execute("INSERT INTO observations VALUES (?,?,?,?,?,?,?,?)",
                             (sec["id"], snapshot_date, vid, artifact_sha256, sec["raw_start"], sec["raw_end"],
                              run_id, recorded_at))
                 stats["observations"] += 1
+            # Pending-amendment pointers belong to this observation, not to the version.
+            for rec in parsed["parts"] + parsed["sections"]:
+                for note in rec.get("notes", []):
+                    if note["kind"] == "amendment_link":
+                        cur.execute(
+                            "INSERT INTO amendment_links (provision_id, snapshot_date, artifact_sha256, parse_run_id, "
+                            "text, ref, recorded_at) VALUES (?,?,?,?,?,?,?)",
+                            (rec["id"], snapshot_date, artifact_sha256, run_id, note["text"],
+                             json.dumps(note.get("ref", {}), sort_keys=True), recorded_at))
             self.con.commit()
         except BaseException:
             self.con.rollback()

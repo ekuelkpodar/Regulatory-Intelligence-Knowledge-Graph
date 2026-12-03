@@ -18,14 +18,18 @@ from .. import ids
 from . import paragraphs as para
 
 PARSER_NAME = "regkg.ecfr_xml"
-PARSER_VERSION = "1.0.0"
+PARSER_VERSION = "1.1.0"
 
 DIV_TYPES = {"TITLE": "title", "SUBTITLE": "subtitle", "CHAPTER": "chapter", "SUBCHAP": "subchapter",
              "PART": "part", "SUBPART": "subpart", "SUBJGRP": "subject_group", "SECTION": "section",
              "APPENDIX": "appendix"}
 ITALIC_TAGS = {"I"}
 NOTE_TAGS = {"CITA": "citation_note", "AUTH": "authority", "SOURCE": "source_note", "EDNOTE": "editorial_note",
-             "EFFDNOT": "effective_date_note", "NOTE": "note"}
+             "EFFDNOT": "effective_date_note", "NOTE": "note",
+             # Editorial pointer the eCFR adds to a section or part while an amendment is pending
+             # ("Link to an amendment published at 89 FR 82945, Oct. 15, 2024."). It is not legal
+             # text: it comes and goes without the provision changing.
+             "XREF": "amendment_link"}
 PARA_TAGS = {"P", "FP", "PSPACE"}
 _WS = re.compile(r"\s+")
 _META_TITLE = re.compile(r'"citation"\s*:\s*"(\d+) CFR ')
@@ -49,6 +53,13 @@ class Node:
     def first(self, tag):
         found = self.find_all(tag)
         return found[0] if found else None
+
+
+def _note(node: "Node") -> dict:
+    note = {"kind": NOTE_TAGS[node.tag], "text": _plain(node)}
+    if node.tag == "XREF":
+        note["ref"] = {k: str(v) for k, v in sorted(node.attrs.items())}
+    return note
 
 
 def _build_tree(data: bytes) -> Node:
@@ -160,7 +171,7 @@ def _section_record(node: Node, context: dict, data: bytes, warnings: list) -> d
                 tokens = para.split_designators(marked) if child.tag == "P" else []
                 raw_paras.append((tokens, _clean(para.strip_marks(marked)), child))
         elif child.tag in NOTE_TAGS:
-            notes.append({"kind": NOTE_TAGS[child.tag], "text": _plain(child)})
+            notes.append(_note(child))
         elif child.tag in ("TABLE", "GPOTABLE") or child.find_all("TABLE"):
             text = _table_text(child)
             if text:
@@ -296,8 +307,7 @@ def parse(data: bytes, title=None) -> dict:
                     "id": pid, "kind": "part", "jurisdiction": "us", "corpus": "cfr",
                     "citation": f"{int(title)} CFR part {number}", "title": str(int(title)), "part": number,
                     "heading": _plain(head) if head else "",
-                    "notes": [{"kind": NOTE_TAGS[c.tag], "text": _plain(c)} for c in node.children
-                              if isinstance(c, Node) and c.tag in NOTE_TAGS],
+                    "notes": [_note(c) for c in node.children if isinstance(c, Node) and c.tag in NOTE_TAGS],
                     "raw_start": node.start, "raw_end": node.end,
                 }
         elif kind == "appendix":

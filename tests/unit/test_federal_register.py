@@ -253,3 +253,23 @@ def test_urls_use_documented_parameters():
     assert "conditions[publication_date][gte]=2026-11-01" in url and "conditions[type][]=PRORULE" in url
     assert "fields[]=effective_on" in url
     assert "/documents/facets/daily?" in fr.facet_url("2026-11-01", "2026-11-30", ("RULE",))
+
+
+def test_cfr_filter_reaches_both_endpoints_and_changes_the_run(tmp_path):
+    api = FakeApi(make_docs(5))
+    plain = run(tmp_path, api)
+    narrowed = stager(tmp_path, api).stage("2026-11-01", "2026-11-30", per_page=10, cfr=(99, "900"))
+    assert narrowed["completeness"] == "complete" and narrowed["query"]["cfr"] == {"title": 99, "part": "900"}
+    assert narrowed["run_fingerprint"] != plain["run_fingerprint"] and "cfr" not in plain["query"]
+    cfr_calls = [urllib.parse.parse_qs(urllib.parse.urlparse(u).query) for u in api.calls if "conditions%5Bcfr" in u]
+    assert len(cfr_calls) == 2 and all(q["conditions[cfr][title]"] == ["99"] and q["conditions[cfr][part]"] == ["900"]
+                                       for q in cfr_calls)
+
+
+def test_window_days_widens_windows_and_is_validated(tmp_path):
+    api = FakeApi(make_docs(5))
+    report = stager(tmp_path, api).stage("2026-01-01", "2026-12-31", per_page=10, window_days=366)
+    assert report["windows_total"] == 1 and report["completeness"] == "complete"
+    for bad in ({"window_days": 0}, {"cfr": ("x", "900")}, {"cfr": (99, "9 0")}, {"cfr": (99,)}):
+        with pytest.raises(fr.StagingError):
+            stager(tmp_path, api).stage("2026-11-01", "2026-11-30", **bad)

@@ -48,20 +48,22 @@ class StagingError(RuntimeError):
     pass
 
 
-def _conditions(start: str, end: str, types) -> list:
+def _conditions(start: str, end: str, types, cfr=None) -> list:
     pairs = [("conditions[publication_date][gte]", start), ("conditions[publication_date][lte]", end)]
     pairs += [("conditions[type][]", t) for t in types]
+    if cfr:
+        pairs += [("conditions[cfr][title]", str(cfr[0])), ("conditions[cfr][part]", str(cfr[1]))]
     return pairs
 
 
-def documents_url(start: str, end: str, types, page: int, per_page: int) -> str:
+def documents_url(start: str, end: str, types, page: int, per_page: int, cfr=None) -> str:
     pairs = [("per_page", str(per_page)), ("page", str(page)), ("order", "oldest")]
-    pairs += _conditions(start, end, types) + [("fields[]", f) for f in FIELDS]
+    pairs += _conditions(start, end, types, cfr) + [("fields[]", f) for f in FIELDS]
     return f"{BASE}/documents.json?" + urllib.parse.urlencode(pairs)
 
 
-def facet_url(start: str, end: str, types) -> str:
-    return f"{BASE}/documents/facets/daily?" + urllib.parse.urlencode(_conditions(start, end, types))
+def facet_url(start: str, end: str, types, cfr=None) -> str:
+    return f"{BASE}/documents/facets/daily?" + urllib.parse.urlencode(_conditions(start, end, types, cfr))
 
 
 def windows(start: str, end: str, days: int = WINDOW_DAYS) -> list:
@@ -152,8 +154,8 @@ class FederalRegisterStager:
                               content_type=content_type, retrieval_method="http_get", pagination=pagination)
         return payload, record["artifact_sha256"]
 
-    def _expected(self, start: str, end: str, types) -> int:
-        payload, _sha = self._get_json(facet_url(start, end, types), kind="facet")
+    def _expected(self, start: str, end: str, types, cfr=None) -> int:
+        payload, _sha = self._get_json(facet_url(start, end, types, cfr), kind="facet")
         try:
             return sum(int(v["count"]) for v in payload.values())
         except (TypeError, KeyError, ValueError) as exc:
@@ -161,15 +163,33 @@ class FederalRegisterStager:
 
     # -- main entry ----------------------------------------------------------
     def stage(self, start: str, end: str, *, types=("RULE", "PRORULE"), per_page: int = 200,
-              max_pages: int = 30) -> dict:
-        """Stage the range; safe to re-run. Returns the status report (also written to status.json)."""
+              max_pages: int = 30, cfr=None, window_days: int = WINDOW_DAYS) -> dict:
+        """Stage the range; safe to re-run. Returns the status report (also written to status.json).
+
+        ``cfr=(title, part)`` narrows the search to documents the API lists under that
+        CFR part. The narrowing is the API's own; it is only as complete as the API's
+        ``cfr_references`` indexing. ``window_days`` can be widened for such narrow
+        searches; a window above the result cap is still split.
+        """
         types = tuple(sorted(set(types)))
         if not types or any(t not in TYPE_CODES for t in types):
             raise StagingError(f"types must be drawn from {TYPE_CODES}")
         if not 1 <= per_page <= MAX_PER_PAGE:
             raise StagingError(f"per_page must be between 1 and {MAX_PER_PAGE}")
+        if window_days < 1:
+            raise StagingError("window_days must be at least 1")
         query = {"start": start, "end": end, "types": list(types), "per_page": per_page,
                  "fields": list(FIELDS), "stager_version": STAGER_VERSION}
+        if cfr is not None:
+            try:
+                cfr = (int(cfr[0]), str(cfr[1]).strip())
+                if len(cfr[1]) == 0 or not cfr[1].isalnum():
+                    raise ValueError
+            except (TypeError, ValueError, IndexError):
+                raise StagingError("cfr must be (title, part)") from None
+            query["cfr"] = {"title": cfr[0], "part": cfr[1]}
+        if window_days != WINDOW_DAYS:
+            query["window_days"] = window_days
         fingerprint = hashlib.sha256(json.dumps(query, sort_keys=True).encode()).hexdigest()[:16]
         run_dir = self._run_dir(fingerprint)
         ck_path, docs_path = run_dir / "checkpoint.json", run_dir / "documents.jsonl"
@@ -177,7 +197,7 @@ class FederalRegisterStager:
         if checkpoint is None:
             checkpoint = {"query": query, "windows": [
                 {"start": a, "end": b, "status": "pending", "expected": None, "next_page": 1, "staged": []}
-                for a, b in windows(start, end)]}
+                for a, b in windows(start, end, window_days)]}
             self._save_json(ck_path, checkpoint)
         elif checkpoint["query"] != query:
             raise StagingError("checkpoint does not match this query")
@@ -192,7 +212,7 @@ class FederalRegisterStager:
                 continue
             try:
                 if window["expected"] is None:
-                    window["expected"] = self._expected(window["start"], window["end"], types)
+                    window["expected"] = self._expected(window["start"], window["end"], types, cfr)
                     self._save_json(ck_path, checkpoint)
                 if window["expected"] > RESULT_CAP:
                     if window["start"] == window["end"]:
@@ -215,7 +235,7 @@ class FederalRegisterStager:
                         problems.append(f"page budget of {max_pages} exhausted; re-run to resume")
                         raise _Stop()
                     page = window["next_page"]
-                    url = documents_url(window["start"], window["end"], types, page, per_page)
+                    url = documents_url(window["start"], window["end"], types, page, per_page, cfr)
                     payload, sha = self._get_json(url, kind="documents", pagination={"page": page, "per_page": per_page})
                     pages_used += 1
                     results = payload.get("results") or []
