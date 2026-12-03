@@ -53,7 +53,11 @@ def ordinal(level: int, token: str):
 
 # an italic paragraph heading ends with a period: "(a) <I>General.</I> (1) ..."; an italic defined
 # term followed by a parenthetical abbreviation, "(e) <I>Design history file</I> (<I>DHF</I>)", does not.
-_HEADING = re.compile(r" ?\x01[^\x01\x02]{1,300}\.\x02 ?")
+# A heading that runs into the next level is closed by an em dash instead, "(a) <I>Changes in
+# investigational plan</I>—(1) <I>Changes requiring prior approval.</I>", or ends with a colon,
+# "(k) <I>Examples:</I> (1) A declaration ...". Whatever follows must still be a valid next
+# designator for the resolver, so a heading matched here cannot invent a paragraph.
+_HEADING = re.compile(r" ?\x01[^\x01\x02]{1,300}(?:[.:]\x02 ?|\x02 ?\u2014 ?)")
 
 
 def _consume(marked: str, pos: int):
@@ -75,7 +79,8 @@ def split_designators(marked: str) -> list:
 
     ``marked`` carries italic runs between \\x01 and \\x02 so that "(<I>1</I>)" can be
     told apart from "(1)". Only designators at the very start count, plus those
-    that follow an italic paragraph heading, as in "(a) <I>General.</I> (1) Each ...".
+    that follow an italic paragraph heading, as in "(a) <I>General.</I> (1) Each ..."
+    or "(a) <I>Changes in plan</I>—(1) <I>Changes requiring approval.</I> Except ...".
     A designator inside running text ("see paragraph (b)") is never picked up.
     """
     tokens, pos = _consume(marked, 0)

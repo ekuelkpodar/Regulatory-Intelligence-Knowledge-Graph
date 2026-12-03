@@ -372,6 +372,59 @@ def test_a_logged_pointer_change_is_not_reported_as_a_text_change(raw, store):
     assert entry["in_log_but_text_unchanged"] == []
 
 
+def test_a_logged_note_change_is_kept_and_is_not_reported_as_a_text_change(raw, store):
+    """The source changes a section's citation note and logs it; the text is the same."""
+    cita = b"<CITA TYPE=\"N\">[0 FR 0, Jan. 1, 2000]</CITA>"
+    data = fixture_bytes("title-99_2026-01-15.xml")
+    assert data.count(cita) == 1
+    section = "/us/cfr/t99/s" + data[:data.index(cita)].rsplit(b'TYPE="SECTION"', 1)[0].rsplit(b'N="', 1)[1].split(b'"')[0].decode()
+    number = section.rsplit("s", 1)[1]
+    noted = data.replace(cita, b"<CITA TYPE=\"N\">[0 FR 0, Jan. 1, 2000, as amended at 0 FR 99, Feb. 20, 2026]</CITA>")
+    rows = log_rows() + [{**log_rows()[0], "identifier": number, "amendment_date": "2026-02-20", "issue_date": "2026-02-20"}]
+    api = FakeEcfr(rows)
+    real = api.__call__
+
+    def serve(url, headers, timeout):
+        status, hdrs, body = real(url, headers, timeout)
+        day = url.split("/full/")[1][:10] if "/full/" in url else ""
+        return (status, hdrs, noted) if "2026-02-20" <= day < CHANGE_1 else (status, hdrs, body)
+    corpus.build(client(serve), raw, store, 99, "900")
+
+    entry = {c["amendment_date"]: c for c in reconcile.compare_log_with_text(store, PART)}["2026-02-20"]
+    assert entry["status"] == "agrees" and entry["changed"] == 0
+    assert entry["in_log_with_only_a_note_change"] == [section]
+    assert entry["in_log_but_text_unchanged"] == [] and entry["in_log_with_only_a_pointer_change"] == []
+    # one version, two notes: the note belongs to the observation
+    assert store.as_of(section, "2026-02-19")["version"]["id"] == store.as_of(section, "2026-02-20")["version"]["id"]
+    assert [n["text"] for n in store.notes_at(section, "2026-02-19")] == ["[0 FR 0, Jan. 1, 2000]"]
+    assert [n["text"] for n in store.notes_at(section, "2026-02-20")] == ["[0 FR 0, Jan. 1, 2000, as amended at 0 FR 99, Feb. 20, 2026]"]
+    assert store.notes_at(section, "1999-01-01") == []
+    assert store.as_of(section, "2026-02-21")["observed_notes"] == store.notes_at(section, "2026-02-20")
+    assert store.as_of(section, "2026-02-19")["observed_notes"] != store.as_of(section, "2026-02-20")["observed_notes"]
+    with pytest.raises(Exception, match="append-only"):
+        store.con.execute("UPDATE observation_notes SET text='x'")
+    with pytest.raises(Exception, match="append-only"):
+        store.con.execute("DELETE FROM observation_notes")
+
+
+def test_notes_are_added_to_a_store_recorded_before_they_were_kept(raw, store):
+    corpus.build(client(FakeEcfr(log_rows())), raw, store, 99, "900")
+    kept = store.con.execute("SELECT provision_id, snapshot_date, position, kind, text FROM observation_notes ORDER BY 1,2,3").fetchall()
+    assert kept
+    versions = store.con.execute("SELECT COUNT(*) FROM provision_versions").fetchone()[0]
+    # an older store: same runs, no note rows
+    store.con.execute("DROP TRIGGER observation_notes_no_delete")
+    store.con.execute("DELETE FROM observation_notes")
+    store.con.commit()
+    replay = corpus.rebuild_from_raw(raw, store)
+    assert replay["new_versions"] == 0 and replay["problems"] == []
+    again = store.con.execute("SELECT provision_id, snapshot_date, position, kind, text FROM observation_notes ORDER BY 1,2,3").fetchall()
+    assert [tuple(r) for r in again] == [tuple(r) for r in kept]
+    corpus.rebuild_from_raw(raw, store)                              # and a second replay adds nothing
+    assert store.con.execute("SELECT COUNT(*) FROM observation_notes").fetchone()[0] == len(kept)
+    assert store.con.execute("SELECT COUNT(*) FROM provision_versions").fetchone()[0] == versions
+
+
 # -- the committed pilot corpus records ---------------------------------------
 COMMITTED = sorted((ROOT / "data" / "corpus").glob("*.manifest.json"))
 

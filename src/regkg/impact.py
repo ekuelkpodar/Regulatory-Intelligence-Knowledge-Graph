@@ -126,6 +126,9 @@ def digest(store, workflow, part_id: str) -> str:
         if entry["in_log_with_only_a_pointer_change"]:
             lines.append("- Only an amendment pointer changed on: "
                          + ", ".join(f"`{p}`" for p in entry["in_log_with_only_a_pointer_change"]) + ".")
+        if entry.get("in_log_with_only_a_note_change"):
+            lines.append("- Only a source note changed (the text is the same) on: "
+                         + ", ".join(f"`{p}`" for p in entry["in_log_with_only_a_note_change"]) + ".")
         for section in report["sections"]["changed"]:
             p = section["paragraphs"]
             lines.append(f"- `{section['provision_id']}`: paragraphs changed {len(p['changed'])}, "

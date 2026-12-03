@@ -324,7 +324,8 @@ def compare_log_with_text(store, part_id: str) -> list:
 
     A date is ``not_comparable`` when either snapshot is missing. A logged section
     whose text is unchanged but whose pending-amendment pointer appeared or
-    disappeared is listed separately: the source logs that editorial change too. Agreement here
+    disappeared is listed separately: the source logs that editorial change too. So is
+    a logged section whose text is unchanged but whose source notes differ. Agreement here
     says the corpus shows every change the log reports; it says nothing about why
     the text changed or when the change took legal effect.
     """
@@ -347,10 +348,14 @@ def compare_log_with_text(store, part_id: str) -> list:
             return {(l["provision_id"], l["text"]) for l in amendment_links(store, part_id, [snapshot])}
         # sections where only the source's pending-amendment pointer appeared or disappeared
         pointer_only = {pid for pid, _text in pointers(before) ^ pointers(day)} & (logged - observed)
-        unexplained = logged - observed - pointer_only
+        # sections whose text is the same but whose source notes (citation, effective-date note, ...) differ
+        note_only = {pid for pid in logged - observed - pointer_only
+                     if store.notes_at(pid, before) != store.notes_at(pid, day)}
+        unexplained = logged - observed - pointer_only - note_only
         out.append({**entry, "status": "agrees" if not unexplained and observed <= logged and not diff["unknown"] else "differs",
                     "added": len(diff["added"]), "removed": len(diff["removed"]), "changed": len(diff["changed"]),
                     "in_log_with_only_a_pointer_change": sorted(pointer_only),
+                    "in_log_with_only_a_note_change": sorted(note_only),
                     "in_log_but_text_unchanged": sorted(unexplained),
                     "text_changed_but_not_in_log": sorted(observed - logged),
                     "unknown": len(diff["unknown"])})

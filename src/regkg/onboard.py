@@ -17,6 +17,7 @@ one. It makes network requests and so is only reachable with ``--live``.
 from __future__ import annotations
 
 import json
+import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -48,7 +49,21 @@ def links_report(store, documents, *, title, part, tolerance_days=reconcile.DEFA
 
 def baseline_report(index_path, store, part_id: str) -> dict:
     result = retrieval.evaluate(index_path, store, retrieval.heading_cases(store, part_id), part_id=part_id)
-    return {"benchmark": "heading_to_text", "part_id": part_id, **result, "note": BASELINE_NOTE}
+    return {"benchmark": "heading_to_text", "part_id": part_id, "index": index_scope(index_path), **result,
+            "note": BASELINE_NOTE}
+
+
+def index_scope(index_path) -> dict:
+    """What the index held when it was measured. Term weights come from the whole index, so the
+    same part scores differently once other parts are added; a number means little without this."""
+    con = sqlite3.connect(f"file:{index_path}?mode=ro", uri=True)
+    try:
+        parts = [r[0] for r in con.execute("SELECT DISTINCT part_id FROM passages ORDER BY 1")]
+        versions = con.execute("SELECT COUNT(*) FROM passages").fetchone()[0]
+        paragraphs = con.execute("SELECT COUNT(*) FROM paragraphs").fetchone()[0]
+    finally:
+        con.close()
+    return {"parts": parts, "versions": versions, "paragraphs": paragraphs}
 
 
 def file_stem(title, part) -> str:

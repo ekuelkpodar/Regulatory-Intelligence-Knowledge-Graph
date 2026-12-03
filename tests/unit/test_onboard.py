@@ -58,6 +58,8 @@ def test_one_call_runs_every_stage_and_everything_stays_unreviewed(tmp_path, raw
     assert manifest["corpus_id"] == PART and links["review_status"] == "staged"
     assert [p["document_number"] for p in links["proposed_rules_naming_the_part"]] == ["2026-00030"]
     assert all("selected" not in p for p in links["proposals"])
+    baseline = json.loads((out / "us-cfr-t99-pt900.retrieval-baseline.json").read_text())
+    assert baseline["index"]["parts"] == [PART] and baseline["index"]["versions"] > 0   # a score is tied to its index
     workflow = ReviewWorkflow(store)
     assert workflow.approved() == [] and {a["status"] for a in workflow.queue()} == {"candidate"}
     for name in FILES - {"links"}:                                   # committed records carry no provision text

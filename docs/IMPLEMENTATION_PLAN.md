@@ -131,6 +131,14 @@ Tests: 320 pytest tests and 3 baseline tests pass.
 
 Tests: 342 pytest tests and 3 baseline tests pass.
 
+## Tenth session (2026-12-03)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 6. Parser review on real text; notes per observation | Source notes kept per observation (migration 0003), backfilled by `rebuild-store`; a logged note change is reported as such, so the log now agrees with the text on every comparable date in all eight parts. Parser 1.2.0 reads run-in headings: four section versions gained structure, 54 more candidates, every internal reference resolves. Baseline files record the index they were measured against | Structure for definition sections with numbered sub-items (§§ 801.3, 830.3). A way to re-parse paragraph structure in place: the store was rebuilt from raw, which is only acceptable while nothing is reviewed. Comparison with the eCFR web rendering by a person |
+
+Tests: 345 pytest tests and 3 baseline tests pass.
+
 ## Next tasks, in order
 
 1. **Review the candidates**, starting with part 803. Run `review-packet` (or read `/v1/review/queue` with a reviewer token), then `decide` on each. Needs a qualified reviewer. Phases 3 and 5 cannot close without one.
@@ -138,7 +146,7 @@ Tests: 342 pytest tests and 3 baseline tests pass.
 3. **Review the link proposals** (45 changes across eight parts), starting with the ones that carry a follow-up warning (part 820, and the five-times-delayed rule in part 801) and with § 807.87, where the eCFR showed an amendment a year before its published effective date and then withdrew it.
 4. **Have an analyst read `data/reference/seed-naics-check.json`** and confirm or correct each pairing.
 5. **Have a person confirm the inferred API semantics** in the eCFR and Federal Register developer documentation, including the intermittent HTTP 403 and what the eCFR's point-in-time view means for a rule that is published but not yet effective.
-6. **Parser review on real text** against the eCFR web rendering, starting with the five sections whose hierarchy is marked unreliable (§§ 801.3, 801.62, 812.35, 812.36, 830.3). Keep source notes per observation, so a note that changes without the text is recorded. Appendix handling is not needed for device parts: none has one.
+6. **Parser review on real text** against the eCFR web rendering, starting with the four sections that gained structure in parser 1.2.0 and the two still unstructured (§§ 801.3, 830.3). **Before the first review decision is recorded**, decide how a parser upgrade reaches an existing store (question 33): today it needs a rebuild, and review decisions cannot be rebuilt.
 7. **An independent security review**, and a decision on identity.
 8. **Show the explorer to a first user** and record what they could not find.
 9. **Decide the next scope with the owner.** The eight parts cite 21 CFR 1271, 56, 50, 20, 54 and 11 most among parts not held; 814 (premarket approval) and 809 (in vitro diagnostics) are the nearest device parts. `add-part` makes each one a single command, but every added part adds unreviewed material.

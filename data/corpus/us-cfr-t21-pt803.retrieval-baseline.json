@@ -2,20 +2,34 @@
  "abstained_at_default_threshold": 1,
  "benchmark": "heading_to_text",
  "cases": 26,
+ "index": {
+  "paragraphs": 2493,
+  "parts": [
+   "/us/cfr/t21/pt801",
+   "/us/cfr/t21/pt803",
+   "/us/cfr/t21/pt806",
+   "/us/cfr/t21/pt807",
+   "/us/cfr/t21/pt812",
+   "/us/cfr/t21/pt820",
+   "/us/cfr/t21/pt821",
+   "/us/cfr/t21/pt830"
+  ],
+  "versions": 240
+ },
  "k": 5,
  "lexical": {
-  "mrr": 0.644,
-  "not_found": 5,
+  "mrr": 0.622,
+  "not_found": 7,
   "recall_at_1": 0.538,
-  "recall_at_3": 0.731,
-  "recall_at_5": 0.769
+  "recall_at_3": 0.692,
+  "recall_at_5": 0.692
  },
  "lexical_plus_citations": {
-  "mrr": 0.644,
+  "mrr": 0.63,
   "not_found": 5,
   "recall_at_1": 0.538,
-  "recall_at_3": 0.731,
-  "recall_at_5": 0.769
+  "recall_at_3": 0.692,
+  "recall_at_5": 0.692
  },
  "note": "heading_to_text asks whether a section's own text is found from its heading. It is not a relevance judgement by a person and says nothing about legal questions.",
  "part_id": "/us/cfr/t21/pt803",
@@ -115,8 +129,8 @@
     "/us/cfr/t21/s803.20"
    ],
    "rank": {
-    "lexical": 3,
-    "lexical_plus_citations": 3
+    "lexical": null,
+    "lexical_plus_citations": 10
    }
   },
   {
@@ -169,8 +183,8 @@
     "/us/cfr/t21/s803.32"
    ],
    "rank": {
-    "lexical": 4,
-    "lexical_plus_citations": 4
+    "lexical": 6,
+    "lexical_plus_citations": 6
    }
   },
   {
@@ -196,8 +210,8 @@
     "/us/cfr/t21/s803.42"
    ],
    "rank": {
-    "lexical": 6,
-    "lexical_plus_citations": 6
+    "lexical": null,
+    "lexical_plus_citations": null
    }
   },
   {
@@ -206,7 +220,7 @@
    ],
    "rank": {
     "lexical": null,
-    "lexical_plus_citations": null
+    "lexical_plus_citations": 8
    }
   },
   {

@@ -69,8 +69,13 @@ class CanonicalStore:
             "SELECT id FROM parse_runs WHERE artifact_sha256=? AND snapshot_date=? AND parser_version=?",
             (artifact_sha256, snapshot_date, parser["version"])).fetchone()
         if existing:
+            # A run recorded before observation notes were kept has none: add them, and nothing else.
+            added = 0
+            if not cur.execute("SELECT 1 FROM observation_notes WHERE parse_run_id=?", (existing["id"],)).fetchone():
+                added = self._record_notes(cur, parsed, snapshot_date, artifact_sha256, existing["id"], recorded_at)
+                self.con.commit()
             return {"parse_run_id": existing["id"], "already_recorded": True, "new_provisions": 0,
-                    "new_versions": 0, "observations": 0}
+                    "new_versions": 0, "observations": 0, "notes_backfilled": added}
         stats = {"already_recorded": False, "new_provisions": 0, "new_versions": 0, "observations": 0}
         try:
             cur.execute(
@@ -107,12 +112,35 @@ class CanonicalStore:
                             "text, ref, recorded_at) VALUES (?,?,?,?,?,?,?)",
                             (rec["id"], snapshot_date, artifact_sha256, run_id, note["text"],
                              json.dumps(note.get("ref", {}), sort_keys=True), recorded_at))
+            self._record_notes(cur, parsed, snapshot_date, artifact_sha256, run_id, recorded_at)
             self.con.commit()
         except BaseException:
             self.con.rollback()
             raise
         stats["parse_run_id"] = run_id
         return stats
+
+    @staticmethod
+    def _record_notes(cur, parsed: dict, snapshot_date: str, artifact_sha256: str, run_id: int, recorded_at: str) -> int:
+        """Keep every source note of this observation. Pending-amendment pointers have their own table."""
+        count = 0
+        for rec in parsed["parts"] + parsed["sections"]:
+            kept = [n for n in rec.get("notes", []) if n["kind"] != "amendment_link"]
+            for position, note in enumerate(kept):
+                cur.execute(
+                    "INSERT INTO observation_notes (provision_id, snapshot_date, artifact_sha256, parse_run_id, position, "
+                    "kind, text, recorded_at) VALUES (?,?,?,?,?,?,?,?)",
+                    (rec["id"], snapshot_date, artifact_sha256, run_id, position, note["kind"], note["text"], recorded_at))
+                count += 1
+        return count
+
+    def notes_at(self, provision_id: str, snapshot_date: str) -> list:
+        """The source notes one observation showed, in order. Empty also when none were kept for it."""
+        rows = self.con.execute(
+            "SELECT kind, text FROM observation_notes WHERE provision_id=? AND snapshot_date=? "
+            "AND parse_run_id=(SELECT MAX(parse_run_id) FROM observation_notes WHERE provision_id=? AND snapshot_date=?) "
+            "ORDER BY position", (provision_id, snapshot_date, provision_id, snapshot_date)).fetchall()
+        return [{"kind": r[0], "text": r[1]} for r in rows]
 
     @staticmethod
     def _ensure_provision(cur, rec: dict, recorded_at: str) -> int:
@@ -208,6 +236,8 @@ class CanonicalStore:
         if state["state"] == "present":
             result["version"] = self.get_version(state["version_id"])
             result["raw_span"] = state["raw_span"]
+            # The notes this observation showed; the version's own notes are the ones first seen with the text.
+            result["observed_notes"] = self.notes_at(provision_id, snapshot)
         if snapshot != date:
             later = [d for d in dates if d > date]
             if later:

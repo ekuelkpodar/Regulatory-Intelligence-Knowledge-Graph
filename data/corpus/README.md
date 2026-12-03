@@ -204,6 +204,33 @@ The local store holds 634 candidates, not 530: 104 were extracted from the part 
 
 No device part of Title 21 has an appendix (checked against the eCFR structure for 2026-11-30; only parts 101 and 201 do), so appendix parsing is not needed for this pilot.
 
+## Tenth session: source notes, run-in headings, and what the baseline is measured against
+
+**Source notes are now kept per observation** (`observation_notes`, migration 0003). The § 801.55 row above is explained in the store itself: `us-cfr-t21-pt801.links.json` lists it under `in_log_with_only_a_note_change` and the 2017-06-07 comparison now reads `agrees`. With that, the change log agrees with the ingested text on every comparable date in all eight parts. The local store holds 1,981 notes over 90 snapshots (1,673 citation notes, 120 notes, 90 authority, 90 source notes, 8 effective-date notes).
+
+**Parser 1.2.0 reads a heading that runs into the next level**: "(a) *Changes in investigational plan*—(1) *Changes requiring prior approval.*" and "(k) *Examples:* (1) …". Four section versions gained their paragraph structure (§ 801.62, § 812.36 and both versions of § 812.35). No text, hash or version ID changed; `verify-corpus` passes for all eight manifests against a store rebuilt from the raw files. Still unstructured: §§ 801.3 and 830.3 (definitions with numbered sub-items and no lettered paragraphs) and one superseded version each of §§ 801.420 and 801.421.
+
+| | Before | After |
+|---|---|---|
+| Section versions with unreliable hierarchy | 8 | 4 (2 on current text) |
+| Candidates on current text | 530 | 584 (part 801: 143 to 177; part 812: 106 to 126) |
+| Internal references: resolve / unknown / unresolved | 200 / 19 / 0 | 219 / 0 / 0 (8 as a container) |
+
+**The baseline depends on what else is in the index.** Term weights come from the whole index, so a part's heading-to-text scores move when other parts are added, with no change to its text. Each baseline file now records the index it was measured against (`index`). All eight were re-measured against the eight-part index:
+
+| Part | Ranked first | MRR | Not found | Earlier figure, smaller index |
+|---|---|---|---|---|
+| 801 | 0.684 | 0.778 | 3 | same |
+| 803 | 0.538 | 0.622 | 7 | MRR 0.644, 5 not found (two-part index) |
+| 806 | 0.5 | 0.556 | 2 | same |
+| 807 | 0.292 | 0.44 | 6 | MRR 0.451, 5 not found (three-part index) |
+| 812 | 0.364 | 0.453 | 12 | same |
+| 820 | 0.625 | 0.625 | 3 | same |
+| 821 | 0.2 | 0.275 | 6 | same |
+| 830 | 0.25 | 0.453 | 3 | MRR 0.456 |
+
+The figures in the earlier sections of this file are as measured at the time.
+
 ## Limits
 
 - 45 changes in eight parts, none reviewed. Nothing here supports a general claim about how often a change links to one rule.
