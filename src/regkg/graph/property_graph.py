@@ -14,12 +14,30 @@ import csv
 import json
 from pathlib import Path
 
+from .. import citations
+
 NODE_FIELDS = ("id", "label", "name", "properties")
 EDGE_FIELDS = ("source", "type", "target", "properties")
 
 
 def _props(**values) -> str:
-    return json.dumps({k: v for k, v in values.items() if v is not None}, sort_keys=True, ensure_ascii=False)
+    """JSON for the ``properties`` column, written without ``\\"`` or ``\\\\``.
+
+    Neo4j's LOAD CSV reads a backslash before a quote as an escape and then fails on
+    the field (found by loading a real export). Quotes and backslashes inside strings
+    are therefore written as ``\\u0022`` and ``\\u005c``, which is the same JSON.
+    """
+    text = json.dumps({k: v for k, v in values.items() if v is not None}, sort_keys=True, ensure_ascii=False)
+    return text.replace("\\\\", "\\u005c").replace('\\"', "\\u0022")
+
+
+def _json_or_text(value: str):
+    """An assertion's object is stored as text; when that text is JSON, nest it instead of quoting it twice."""
+    try:
+        parsed = json.loads(value)
+    except (TypeError, ValueError):
+        return value
+    return parsed if isinstance(parsed, (dict, list)) else value
 
 
 def _write(path: Path, fields, rows) -> int:
@@ -33,7 +51,7 @@ def _write(path: Path, fields, rows) -> int:
 
 def _assertion_rows(item: dict, known_versions: set) -> tuple:
     node = (item["id"], "Assertion", f"{item['predicate']} ({item['status']})", _props(
-        predicate=item["predicate"], object=item["object"], status=item["status"], scope=item["scope"],
+        predicate=item["predicate"], object=_json_or_text(item["object"]), status=item["status"], scope=item["scope"],
         jurisdiction=item["jurisdiction"], source_legal_status=item["source_legal_status"], method=item["method"],
         span_start=item["span_start"], span_end=item["span_end"], valid_from=item["valid_from"],
         valid_to=item["valid_to"], created_by=item["created_by"]))
@@ -78,6 +96,14 @@ def export(store, workflow, out_dir) -> dict:
         target = row["provision_id"] if row["provision_id"] in provision_ids else row["part_id"]
         if target in provision_ids:
             edges.append((event_id, "CHANGE_REPORTED_FOR", target, _props()))
+    # Cross-references found in the text the latest snapshot shows. A reference to a provision
+    # outside the ingested corpus is counted but gets no edge: there is no node to point at.
+    cites_outside = 0
+    for ref in citations.edges(store, latest_only=True):
+        if ref["target_id"] in provision_ids:
+            edges.append((ref["version_id"], "CITES", ref["target_id"], _props(mentions=ref["mentions"])))
+        else:
+            cites_outside += 1
 
     approved_nodes, approved_edges, other_nodes, other_edges = [], [], [], []
     approved_ids = {a["id"] for a in workflow.approved()}
@@ -100,4 +126,5 @@ def export(store, workflow, out_dir) -> dict:
     dangling = sorted({e[2] for e in edges + approved_edges + other_edges if e[2] not in known}
                       | {e[0] for e in edges + approved_edges + other_edges if e[0] not in known})
     return {"out_dir": str(out_dir), **counts, "approved_assertions": len(approved_nodes),
-            "unapproved_assertions": len(other_nodes), "dangling_references": dangling}
+            "unapproved_assertions": len(other_nodes), "cites_edges": sum(e[1] == "CITES" for e in edges),
+            "citations_to_provisions_outside_the_corpus": cites_outside, "dangling_references": dangling}

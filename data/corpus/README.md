@@ -9,6 +9,9 @@ Two files per CFR part. Neither contains regulation text.
 
 | `us-cfr-t21-pt803.candidates.json`, `us-cfr-t21-pt820.candidates.json` | Pattern-matched candidate obligations and exceptions: assertion ID, paragraph, matched phrase, version ID and character offsets. No text, and none reviewed |
 
+| `us-cfr-t21-pt803.retrieval-baseline.json`, `us-cfr-t21-pt820.retrieval-baseline.json` | Heading-to-text retrieval baseline: per section, the rank at which it was found; metrics. No query text |
+| `us-cfr-t21-pt820.impact-2026-02-04.json` | Draft impact report for the part 820 rewrite: sections and paragraphs that changed, and the candidates that quoted the earlier text. No text |
+
 Generated on 2026-12-03 by `python -m regkg build-corpus`, `write-manifest` and `propose-links` (see the top-level README). The text itself is in the local raw store under the git-ignored `var/`; `verify-corpus` checks a local store against a manifest.
 
 ## How to read them
@@ -56,6 +59,37 @@ On all eight dates the sections named by the change log are exactly the sections
 | Paragraphs skipped for having no stable ID | 9 | 17 |
 
 A candidate means a paragraph contains "must", "shall", "required to", a negated form, or an exempting phrase. It is not a finding that a duty exists or applies to anyone. Duties stated without those phrases, such as items in a list under "you must … as follows:", are not listed.
+
+## Retrieval baseline
+
+Each section's heading was used as a query against paragraph text (headings are not in the index) and the section's rank recorded.
+
+| | Part 803 | Part 820 |
+|---|---|---|
+| Headings used | 26 | 8 |
+| Right section ranked first | 14 (0.538) | 5 (0.625) |
+| In the top three / top five | 0.731 / 0.769 | 0.625 / 0.625 |
+| Mean reciprocal rank | 0.644 | 0.625 |
+| Not found in the top ten paragraphs | 5 | 3 |
+| Queries the default rule would abstain on | 1 | 3 |
+| Change when cited sections are appended | none | none |
+
+This measures whether a section's own text can be found from its heading. Part 803's headings are questions; part 820's are short labels such as "Scope", which is why three find nothing. It is not a relevance judgement by a person and says nothing about how well legal questions would be answered.
+
+## Draft impact report: part 820, 2026-02-03 to 2026-02-04
+
+Candidates were generated on the text as shown on 2026-02-03 (104) and compared with 2026-02-04.
+
+| | |
+|---|---|
+| Sections added / removed / changed | 4 / 27 / 4 |
+| Candidates on a removed section | 90 |
+| Candidates whose paragraph was removed | 7 |
+| Candidates whose paragraph text changed | 7 |
+| Candidates whose paragraph reads the same | 0 |
+| Possible causes listed (unreviewed) | 2024-01709, 2024-23701 |
+
+All 104 are flagged for re-review. The report draws no legal conclusion.
 
 ## Limits
 

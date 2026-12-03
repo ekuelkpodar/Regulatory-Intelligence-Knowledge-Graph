@@ -8,6 +8,7 @@ about what applies to anyone.
 """
 from __future__ import annotations
 
+import json
 import re
 import sqlite3
 from pathlib import Path
@@ -44,13 +45,30 @@ def build(store, index_path) -> dict:
         for vid, pid, heading, text, part_id, citation, first, last in rows:
             con.execute("INSERT INTO passages VALUES (?,?,?,?,?,?,?,?,?)",
                         (heading, text, vid, pid, part_id, citation, first, last, int(last == latest.get(part_id))))
+        con.execute("CREATE VIRTUAL TABLE paragraphs USING fts5("
+                    "text, paragraph_id UNINDEXED, version_id UNINDEXED, provision_id UNINDEXED, part_id UNINDEXED, "
+                    "citation UNINDEXED, char_start UNINDEXED, char_end UNINDEXED, first_observed UNINDEXED, "
+                    "last_observed UNINDEXED, is_latest UNINDEXED, tokenize='unicode61')")
+        paragraphs = 0
+        for vid, pid, _heading, text, part_id, citation, first, last in rows:
+            for para in json.loads(store.con.execute(
+                    "SELECT paragraphs FROM provision_versions WHERE id=?", (vid,)).fetchone()[0]):
+                body = text[para["char_start"]:para["char_end"]]
+                if not body.strip():
+                    continue
+                cite = citation + "".join(f"({p})" for p in para["path"]) if para["id"] else citation
+                con.execute("INSERT INTO paragraphs VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                            (body, para["id"], vid, pid, part_id, cite, para["char_start"], para["char_end"],
+                             first, last, int(last == latest.get(part_id))))
+                paragraphs += 1
         con.execute("CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT)")
         con.execute("INSERT INTO meta VALUES ('versions', ?)", (str(len(rows)),))
         con.commit()
     finally:
         con.close()
     tmp.replace(index_path)
-    return {"index": str(index_path), "versions_indexed": len(rows), "parts": len(latest)}
+    return {"index": str(index_path), "versions_indexed": len(rows), "paragraphs_indexed": paragraphs,
+            "parts": len(latest)}
 
 
 def _match_expression(query: str) -> str:

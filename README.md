@@ -83,6 +83,19 @@ python -m regkg --workdir var/corpus export-graph                               
 python -m regkg --workdir var/corpus serve                                        # read-only API on 127.0.0.1:8000
 ```
 
+Retrieval, measurement and change impact:
+
+```sh
+python -m regkg --workdir var/corpus retrieve "When must a user facility submit an annual report?"
+python -m regkg --workdir var/corpus benchmark --part /us/cfr/t21/pt803           # heading-to-text baseline
+python -m regkg --workdir var/corpus cross-references /us/cfr/t21/s803.10
+python -m regkg --workdir var/corpus impact --part /us/cfr/t21/pt820 --from 2026-02-03 --to 2026-02-04
+python -m regkg --workdir var/corpus digest --part /us/cfr/t21/pt803 --out var/corpus/digest-803.md
+scripts/neo4j_check.sh var/corpus/graph                                           # needs Docker; throwaway local container
+```
+
+`retrieve` returns paragraphs verbatim with citation, version and offsets, plus the provisions they cross-reference. It writes no answer, and abstains when the best passage covers under half of the question's content words. `impact` is a draft for a reviewer: it lists what the snapshots show changed and every assertion that quotes replaced or removed text, and draws no legal conclusion.
+
 `extract-candidates` matches phrases ("must", "shall", "does not apply", …) and quotes the whole paragraph. It decides nothing: every result is a `candidate` until a reviewer and then an approver accept it with `decide`. The review packet contains provision text and stays out of Git.
 
 The API is GET only and serves `/health`, `/v1/provisions`, `/v1/provision?id=…&as_of=…`, `/v1/history`, `/v1/diff`, `/v1/changes`, `/v1/search` and `/v1/assertions/approved`. It never serves an assertion that is not approved. It has no authentication and is for local use.
@@ -134,9 +147,11 @@ SQLite: `data/regulatory_kg.sqlite`, with `queries/examples.sql`. RDF/Turtle use
 - **The pilot corpus starts in 2020.** The eCFR change log begins at 2016-12-30 but the eCFR did not serve that date or the day before, so the earliest text held is the 2020-04-01 snapshot.
 - **Candidates are pattern matches.** 110 exist for parts 803 and 820 and none has been reviewed. A duty stated without one of the matched phrases is not found; how many are missed or wrong is unmeasured.
 - **No authentication.** Reviewer and approver roles are strings supplied by the caller, and the API is open to anyone who can reach its port. It binds to localhost by default and is not a production service.
-- **The Neo4j loader is unverified.** `queries/neo4j_canonical.cypher` has never been run against a Neo4j instance.
-- **Search is lexical only** (SQLite FTS5 over section text). There is no ranking evaluation and no semantic retrieval.
-- **Not built:** GraphRAG, LLM extraction, NAICS crosswalk, RegData import, company or enforcement data, a tested Neo4j import, an authenticated API.
+- **The Neo4j loader is lightly verified.** `queries/neo4j_canonical.cypher` was run once against Neo4j 5 community in a local container; node and relationship counts matched the CSV for the real and the synthetic export. No other version, no large graph, no query workload.
+- **Retrieval is lexical only** (SQLite FTS5), with no generated answers and no semantic search. The only measurement is a heading-to-text baseline (`data/corpus/README.md`): the right section ranked first for 14 of 26 headings in part 803. That is not a relevance judgement by a person and says nothing about legal questions.
+- **Cross-references cover the standard written forms only** ("§ 803.33", "part 807", "21 CFR 820.30"). "Section 5", "this subpart" and statute cites are not resolved. Adding cited sections to results did not improve the baseline.
+- **Impact reports are drafts.** They compare text; they do not say what a change means or when it took effect.
+- **Not built:** generated answers, LLM extraction, semantic retrieval, NAICS crosswalk, RegData import, company or enforcement data, an authenticated API.
 - API field meanings for eCFR and the Federal Register were inferred from live responses; the official documentation pages refused automated access. See `reports/`.
 
 ## Where next

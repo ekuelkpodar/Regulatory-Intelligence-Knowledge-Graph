@@ -1,6 +1,7 @@
 // Load the canonical property-graph export (python -m regkg export-graph --out <dir>).
 // Copy nodes.csv and edges.csv to the Neo4j import directory first.
-// NOT VERIFIED: this script has never been run against a live Neo4j instance.
+// Run once against Neo4j 5 community (2026-12-03, scripts/neo4j_check.sh): node and relationship
+// counts matched the CSV files. Not tested on other versions or on large graphs.
 // It loads approved content only. unapproved_*.csv are deliberately not loaded here.
 // Dates on HAS_VERSION are observation dates, not effective dates.
 
@@ -45,3 +46,8 @@ LOAD CSV WITH HEADERS FROM 'file:///edges.csv' AS row
 WITH row WHERE row.type = 'SUPERSEDES_ASSERTION'
 MATCH (a:Canonical {id: row.source}), (b:Canonical {id: row.target})
 MERGE (a)-[:SUPERSEDES_ASSERTION]->(b);
+
+LOAD CSV WITH HEADERS FROM 'file:///edges.csv' AS row
+WITH row WHERE row.type = 'CITES'
+MATCH (a:Canonical {id: row.source}), (b:Canonical {id: row.target})
+MERGE (a)-[r:CITES]->(b) SET r.properties = row.properties;

@@ -10,5 +10,6 @@
 | [0006](0006-dependencies-and-stack.md) | Standard library core, optional semantic stack, what is deferred |
 | [0007](0007-change-events-and-link-proposals.md) | Change events, amendment pointers as notes, link proposals that select nothing |
 | [0008](0008-candidates-and-projections.md) | Pattern-matched candidates, review commands, search / graph / API as projections |
+| [0009](0009-retrieval-and-impact.md) | Evidence-only retrieval with abstention, cross-references, self-supervised baseline, draft impact reports |
 
 Each record states its status and the session that accepted it. All are meant to be revisited at each roadmap gate.

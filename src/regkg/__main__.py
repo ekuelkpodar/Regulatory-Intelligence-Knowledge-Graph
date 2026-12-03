@@ -10,7 +10,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import corpus, ids, pilot, reconcile, search
+from . import citations, corpus, ids, impact, pilot, reconcile, retrieval, search
 from .extract import modal
 from .graph import property_graph
 from .graph import rdf_export
@@ -103,6 +103,24 @@ def main(argv=None) -> int:
     p.add_argument("--part")
     p.add_argument("--all-versions", action="store_true", help="include versions the latest snapshot no longer shows")
     p.add_argument("--limit", type=int, default=10)
+    p = sub.add_parser("retrieve", help="evidence paragraphs with citations for a question, or an abstention")
+    p.add_argument("question")
+    p.add_argument("--part")
+    p.add_argument("-k", type=int, default=5)
+    p = sub.add_parser("benchmark", help="measure retrieval: heading-to-text for a part, or a file of cases")
+    p.add_argument("--part", help="part ID for the heading-to-text baseline, e.g. /us/cfr/t21/pt803")
+    p.add_argument("--cases", type=Path, help='JSON list of {"query": ..., "expected": [provision ids]}')
+    p.add_argument("--out", type=Path, help="write the result (ranks and metrics; no query text) to this file")
+    p = sub.add_parser("cross-references", help="list the provisions a provision's latest text refers to")
+    p.add_argument("provision")
+    p = sub.add_parser("impact", help="draft impact report: what changed between two dates and which assertions rest on it")
+    p.add_argument("--part", required=True, help="part ID, e.g. /us/cfr/t21/pt820")
+    p.add_argument("--from", dest="date_a", required=True)
+    p.add_argument("--to", dest="date_b", required=True)
+    p.add_argument("--out", type=Path)
+    p = sub.add_parser("digest", help="write a change digest for a part (markdown)")
+    p.add_argument("--part", required=True)
+    p.add_argument("--out", required=True, type=Path)
     p = sub.add_parser("export-graph", help="write the property-graph CSV projection (approved and unapproved apart)")
     p.add_argument("--out", type=Path)
     p = sub.add_parser("serve", help="run the read-only API (GET only; approved assertions only; no authentication)")
@@ -241,6 +259,56 @@ def main(argv=None) -> int:
             except search.SearchError as exc:
                 _emit({"status": "failed", "error": str(exc)})
                 return 1
+            return 0
+        index = Path(args.workdir) / "search.sqlite"
+        if args.command == "retrieve":
+            try:
+                _emit(retrieval.retrieve(index, store, args.question, part_id=args.part, k=args.k))
+            except search.SearchError as exc:
+                _emit({"status": "failed", "error": str(exc)})
+                return 1
+            return 0
+        if args.command == "benchmark":
+            if bool(args.part) == bool(args.cases):
+                print("give exactly one of --part or --cases", file=sys.stderr)
+                return 2
+            try:
+                if args.cases:
+                    cases, kind = json.loads(args.cases.read_text(encoding="utf-8")), "case_file"
+                else:
+                    cases, kind = retrieval.heading_cases(store, args.part), "heading_to_text"
+                result = retrieval.evaluate(index, store, cases, part_id=args.part)
+            except search.SearchError as exc:
+                _emit({"status": "failed", "error": str(exc)})
+                return 1
+            result = {"benchmark": kind, "part_id": args.part, **result,
+                      "note": ("heading_to_text asks whether a section's own text is found from its heading. It is "
+                               "not a relevance judgement by a person and says nothing about legal questions."
+                               if kind == "heading_to_text" else "Cases supplied by the caller.")}
+            if args.out:
+                _write_json(args.out, result)
+            _emit({k: v for k, v in result.items() if k != "per_case"})
+            return 0
+        if args.command == "cross-references":
+            state = store.as_of(args.provision, ecfr.checkpoint(store, store.con.execute(
+                "SELECT COALESCE(parent_id, id) FROM provisions WHERE id=?", (args.provision,)).fetchone()[0])["latest"]) \
+                if store.con.execute("SELECT 1 FROM provisions WHERE id=?", (args.provision,)).fetchone() else None
+            if not state or state["state"] != "present":
+                _emit({"status": "failed", "error": "provision is not present in the latest ingested snapshot"})
+                return 1
+            _emit(citations.for_version(store, state["version"]["id"]))
+            return 0
+        if args.command == "impact":
+            report = impact.assess(store, ReviewWorkflow(store), args.part, args.date_a, args.date_b)
+            if args.out:
+                _write_json(args.out, report)
+            _emit({k: report[k] for k in ("part_id", "from", "to", "status", "counts", "change_events",
+                                          "possible_causes", "note")})
+            return 0
+        if args.command == "digest":
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(impact.digest(store, ReviewWorkflow(store), args.part), encoding="utf-8")
+            _emit({"digest": str(args.out)})
             return 0
         if args.command == "export-graph":
             result = property_graph.export(store, ReviewWorkflow(store), args.out or Path(args.workdir) / "graph")
