@@ -55,7 +55,7 @@ python scripts/fetch_federal_register.py --start 2026-11-01 --end 2026-11-30 --m
 
 `var/` and `data/staged/` are ignored by Git. Legal text is never committed.
 
-### Pilot corpus: 21 CFR parts 803, 807 and 820
+### Pilot corpus: 21 CFR parts 801, 803, 806, 807, 812, 820, 821 and 830
 
 `data/corpus/` holds a manifest and a link-proposal file for each part. They contain URLs, dates, hashes and version IDs, and no regulation text. To rebuild the corpus locally and check it against the committed manifest:
 
@@ -67,6 +67,13 @@ python scripts/fetch_federal_register.py --start 2016-01-01 --end 2026-12-03 --t
 python -m regkg --workdir var/corpus propose-links --title 21 --part 803 --documents <documents.jsonl printed above>
 python -m regkg --workdir var/corpus follow-ups --title 21 --part 803 --documents <documents.jsonl printed above>
 python -m regkg --workdir var/corpus changes --title 21 --part 803
+```
+
+One command runs all of those stages for a part and writes its four files, stopping at the first stage that is incomplete:
+
+```bash
+python -m regkg --workdir var/corpus add-part --title 21 --part 806 --live
+python -m regkg corpus-status                                                      # what is committed, per part; no network
 ```
 
 `build-corpus` is resumable and exits non-zero while any snapshot is missing for a reason other than the source not serving that date. `propose-links` lists the final rules that might explain each change and selects none of them. `follow-ups` lists, for each staged final rule, the later staged documents that share its docket, its RIN or a correction reference; a rule with one carries a warning in the link proposals and the change digest until someone has read it. Proposed rules that name the part are listed separately and are never candidates. See `data/corpus/README.md` for what was observed.
@@ -166,7 +173,7 @@ SQLite: `data/regulatory_kg.sqlite`, with `queries/examples.sql`. RDF/Turtle use
 - **Follow-up warnings are keyword and identifier matches.** A later document is listed because it shares a docket or RIN, not because anyone confirmed it modifies the rule. Only staged documents can be found (rules and proposed rules listed under the same CFR part), so no warning does not mean no follow-up. Notices are not staged.
 - **Links between rules and codified text are proposals.** `propose-links` lists candidates from dates and from the eCFR's own amendment pointers. No link has been reviewed, and no legal effective date has been recorded.
 - **The pilot corpus starts in 2020.** The eCFR change log begins at 2016-12-30 but the eCFR did not serve that date or the day before, so the earliest text held is the 2020-04-01 snapshot.
-- **Candidates are pattern matches.** 200 exist on current text for parts 803, 807 and 820 and none has been reviewed. A duty stated without one of the matched phrases is not found; how many are missed or wrong is unmeasured.
+- **Candidates are pattern matches.** 530 exist on current text for eight parts and none has been reviewed. Five sections whose paragraph structure the parser could not establish have none. A duty stated without one of the matched phrases is not found; how many are missed or wrong is unmeasured.
 - **Authentication is two shared tokens.** No user accounts, expiry, rate limiting, audit log of reads, or TLS. Reviewer and approver identities in the `decide` command are still strings supplied by the caller. The security review in `docs/SECURITY_REVIEW.md` was done by the author of the code, not independently.
 - **The Neo4j loader is lightly verified.** `queries/neo4j_canonical.cypher` was run once against Neo4j 5 community in a local container; node and relationship counts matched the CSV for the real and the synthetic export. No other version, no large graph, no query workload.
 - **Retrieval is lexical only** (SQLite FTS5), with no generated answers and no semantic search. The only measurement is a heading-to-text baseline (`data/corpus/README.md`): the right section ranked first for 14 of 26 headings in part 803. That is not a relevance judgement by a person and says nothing about legal questions.

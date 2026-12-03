@@ -1,6 +1,6 @@
 # Pilot corpus records
 
-Two files per CFR part. Neither contains regulation text.
+Four files per CFR part (eight parts: 801, 803, 806, 807, 812, 820, 821, 830). Neither contains regulation text.
 
 | File | What it is |
 |---|---|
@@ -156,9 +156,57 @@ The Federal Register final rule 2018-03244 was published on 2018-02-21 with a pu
 | Internal "paragraph (x) of this section" references | 44, all resolve; 2 point at a paragraph that exists only as a container for its sub-paragraphs |
 | Graph export | 338 nodes, 414 relationships; loaded into Neo4j 5 community, counts matched |
 
+## Parts 801, 806, 812, 821 and 830 (added in the ninth session)
+
+Labeling (801), reports of corrections and removals (806), investigational device exemptions (812), tracking (821) and unique device identification (830). Each was built with one command, `add-part --title 21 --part N --live`, and each run completed on the first attempt. Files: `us-cfr-t21-pt{801,806,812,821,830}.*`.
+
+| | 801 | 806 | 812 | 821 | 830 |
+|---|---|---|---|---|---|
+| Change-log rows / amendment dates | 85 / 15 | 11 / 2 | 60 / 12 | 14 / 3 | 31 / 3 |
+| Snapshots held | 28 | 2 | 22 | 4 | 4 |
+| Sections / section versions | 40 / 48 | 6 / 7 | 33 / 45 | 10 / 12 | 20 / 23 |
+| Sections whose paragraph hierarchy is marked unreliable | §§ 801.3, 801.62 | none | §§ 812.35, 812.36 | none | § 830.3 |
+| Documents staged (of which proposed rules), complete | 18 (3) | 2 (0) | 13 (7) | 3 (0) | 3 (0) |
+| Changes after the log start | 14 | 1 | 11 | 2 | 2 |
+| Exactly one candidate by effective date | 9 | 1 | 5 | 2 | 1 |
+| No candidate by effective date | 5 | 0 | 6 | 0 | 1 |
+| Exactly one candidate by effective or publication date | 0 (14 have several) | 1 | 11 | 2 | 1 |
+| Change log agrees with the text on every comparable date | no: 2017-06-07 | yes | yes | yes | yes |
+| Candidates (obligation / exception / prohibition) | 143 (105 / 34 / 4) | 15 (10 / 5 / 0) | 106 (73 / 24 / 9) | 38 (20 / 17 / 1) | 28 (22 / 4 / 2) |
+| Paragraphs with no ID, so no candidate | 33 | 2 | 9 | 3 | 6 |
+| Heading-to-text baseline: headings; ranked first; MRR; not found | 38; 0.684; 0.778; 3 | 6; 0.5; 0.556; 2 | 33; 0.364; 0.453; 12 | 10; 0.2; 0.275; 6 | 20; 0.25; 0.456; 3 |
+
+For every part the eCFR did not serve 2016-12-29 and 2016-12-30 (HTTP 404), so the first log date is not comparable. No request returned HTTP 403 in these builds (75 eCFR requests).
+
+### What these parts showed
+
+- **Part 801 has a rule that was delayed five times.** Final rule 2016-31950 is followed on its docket by 2017-02485, 2017-05526, 2017-10036, 2018-00555 and 2018-05347, each with "delay" in its action line, and by 2020-20437 and 2021-15980. 2018-00550 is followed by 2020-14082 and 2022-15828. Every link candidate for those rules carries the follow-up warning. Nobody has read the documents; the listing does not say what each one did.
+- **Part 801 link proposals are ambiguous on the wider basis.** Matching on effective date gives one candidate for 9 of 14 changes and none for 5. Matching on effective or publication date gives several for all 14, because the delay documents were published close together. The narrower basis is the more useful one here; neither is a link.
+- **One log row with no text change.** The change log lists § 801.55 on 2017-06-07. The section text is identical on 2017-06-06 and 2017-06-07. The raw XML differs only in the source note under the section, which gained "80 FR 18093, Apr. 3, 2015". Source notes are stored once per version, as first seen, so this change to a note is visible in the raw files and not in the canonical store.
+- **Sections that open with definitions or numbered lists defeat the paragraph parser** (§§ 801.3, 801.62, 812.35, 812.36, 830.3): the first designator is "(1)" with no "(a)" before it, or a numbered list follows a lettered paragraph. The parser keeps the text unstructured and marks the hierarchy unreliable, so those sections get no candidates and their internal references are reported as unknown. Their text, hash and search entry are unaffected.
+- **Shortened designators.** § 801.422 writes "paragraphs (c)(1) through (4)" and "(c)(2)(i)(B) through (D) and (c)(2)(ii), (iv), (vii), and (viii)". §§ 812.28 and 812.2 do the same. The reference check first read "(4)" as a top-level paragraph and reported 17 references as unresolved (9 in § 812.28, 7 in § 801.422, 1 in § 812.2). They are now completed from the designator before them; all 17 resolve.
+
+### Across the eight parts
+
+| | |
+|---|---|
+| Sections / section versions | 194 / 240 |
+| Snapshots held | 90 |
+| Changes after the log start | 45 |
+| Paragraphs in the search index | 2,493 |
+| Candidates on current text | 530. None reviewed |
+| Cross-reference edges in the graph | 208 between provisions in the corpus; 123 citations to provisions outside it |
+| Parts outside the corpus cited most | 21 CFR 1271 (22), 56 (16), 20 (12), 50 (12), 54 (6), 11 (6), 809 (5), 16 (5), 814 (4) |
+| Internal "paragraph (x) of this section" references | 219: 200 resolve (6 as a container), 19 unknown because the hierarchy is unreliable, none unresolved |
+| Graph export | 788 nodes, 988 relationships; loaded into Neo4j 5 community, counts matched |
+
+The local store holds 634 candidates, not 530: 104 were extracted from the part 820 text that the 2026 rewrite replaced. The committed candidate files list current text only.
+
+No device part of Title 21 has an appendix (checked against the eCFR structure for 2026-11-30; only parts 101 and 201 do), so appendix parsing is not needed for this pilot.
+
 ## Limits
 
-- Eight changes in two parts. Nothing here supports a general claim about how often a change links to one rule.
+- 45 changes in eight parts, none reviewed. Nothing here supports a general claim about how often a change links to one rule.
 - The Federal Register search was narrowed by the API's own CFR-part index. A rule that amends a part without being indexed under it would be missed; document 2025-21955 is indexed under part 803 and not part 820, for example.
 - The eCFR returned HTTP 403 on 5 of 38 requests during the run, on URLs that otherwise worked. Each build was re-run until complete; the failures are in the local raw manifest.
 - A re-fetch may not return byte-identical XML. `verify-corpus` reports a differing artifact for a date; the version IDs are the stable check.

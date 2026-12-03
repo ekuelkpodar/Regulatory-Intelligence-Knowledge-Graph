@@ -42,6 +42,40 @@ def test_internal_paragraph_references_are_found_and_checked_against_the_parse(l
     assert all(r["resolves"] in (True, False, None) for r in citations.internal_for_version(loaded, version_id))
 
 
+def test_a_shortened_designator_is_read_against_the_one_before_it(loaded, monkeypatch):
+    def paths(text):
+        return ["".join(f"({d})" for d in r["paragraph_path"]) for r in citations.internal(text)]
+    assert paths("paragraphs (c)(1) through (4) of this section") == ["(c)(1)", "(c)(4)"]
+    assert paths("paragraphs (c)(5)(i) through (v) of this section") == ["(c)(5)(i)", "(c)(5)(v)"]
+    assert paths("paragraphs (c)(1)(i) and (iv) of this section") == ["(c)(1)(i)", "(c)(1)(iv)"]
+    assert paths("paragraphs (c)(2)(i)(B) through (D) and (c)(2)(ii), (iv), (vii), and (viii) of this section") == [
+        "(c)(2)(i)(B)", "(c)(2)(i)(D)", "(c)(2)(ii)", "(c)(2)(iv)", "(c)(2)(vii)", "(c)(2)(viii)"]
+    assert paths("paragraphs (a)(1)(i)(A)(1) and (2) of this section") == ["(a)(1)(i)(A)(1)", "(a)(1)(i)(A)(2)"]
+    # top-level designators, and ones that fit no level of the one before, stay as written
+    assert paths("paragraphs (a), (b)(2) and (d) of this section") == ["(a)", "(b)(2)", "(d)"]
+    assert paths("paragraphs (h) and (i) of this section") == ["(h)", "(i)"]
+    assert paths("paragraphs (a) and (1) of this section") == ["(a)", "(1)"]
+    # a new run starts afresh
+    assert paths("paragraph (c)(1) of this section and paragraph (2) of this section") == ["(c)(1)", "(2)"]
+    ref = citations.internal("paragraphs (c)(1) through (4) of this section")[1]
+    assert (ref["written_path"], ref["completed"], ref["raw"]) == (["4"], True, "(4)")
+
+    # "(b)(1)(i) and (v)" may mean the top-level (v): when only that reading exists in the parse, it is used
+    version_id = loaded.as_of(S + "3", "2026-06-01")["version"]["id"]
+    real = loaded.get_version
+
+    def with_top_level_v(vid):
+        version = real(vid)
+        if vid == version_id:
+            version["paragraphs"] = [{"path": ["b", "1", "i"], "text": "x"}, {"path": ["v"], "text": "y"}]
+            version["text"] = "under paragraphs (b)(1)(i) and (v) of this section"
+            version["hierarchy_reliable"] = True
+        return version
+    monkeypatch.setattr(loaded, "get_version", with_top_level_v)
+    second = citations.internal_for_version(loaded, version_id)[1]
+    assert (second["paragraph_path"], second["completed"], second["resolves"]) == (["v"], False, True)
+
+
 def test_an_internal_reference_to_a_missing_paragraph_is_reported_not_hidden(loaded, monkeypatch):
     version_id = loaded.as_of(S + "3", "2026-06-01")["version"]["id"]
     real = loaded.get_version

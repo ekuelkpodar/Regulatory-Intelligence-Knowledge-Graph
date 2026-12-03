@@ -130,15 +130,55 @@ def for_version(store, version_id: str) -> list:
     return out
 
 
+_LEVEL_ORDER = "anrAnr"          # (a)(1)(i)(A)(1)(i), the CFR paragraph levels in order
+
+
+def _level_kinds(designator: str) -> set:
+    """The paragraph levels a designator could belong to: 'a' letter, 'n' number, 'r' roman, 'A' capital."""
+    if designator.isdigit():
+        return {"n"}
+    if designator.isupper():
+        return {"A"}
+    kinds = {"r"} if set(designator) <= set("ivx") else set()
+    if len(designator) == 1 or len(set(designator)) == 1:      # (a), and (aa) after (z)
+        kinds.add("a")
+    return kinds
+
+
+def _complete(path: list, previous: list) -> list:
+    """Read a shortened designator against the one before it in the same run.
+
+    The CFR writes "paragraphs (c)(1) through (4)" and "(c)(1)(i) and (iv)":
+    the second designator leaves out the levels it shares with the first. It
+    replaces the deepest level of the first that is of its own kind. A path
+    that starts at the top level, or matches no level, is returned as written.
+    """
+    kinds = _level_kinds(path[0])
+    for index in range(min(len(previous), len(_LEVEL_ORDER)) - 1, 0, -1):
+        if _LEVEL_ORDER[index] in kinds:                 # the level's kind comes from its depth: (i) at depth 3 is roman
+            return previous[:index] + path
+    return path
+
+
 def internal(text: str) -> list:
-    """References of the form "paragraph (b)(1) of this section", each with its span and path."""
+    """References of the form "paragraph (b)(1) of this section", each with its span and path.
+
+    ``paragraph_path`` is the path as read; ``written_path`` is what the text
+    prints, and differs when a shortened designator was completed from the one
+    before it (``completed`` is then true).
+    """
     found = []
     for match in _INTERNAL_RUN.finditer(text):
         run, offset = match.group("run"), match.start("run")
         ranged = " through " in run
+        previous = []
         for token in re.finditer(_DESIGNATORS, run):
+            written = re.findall(r"\(([0-9A-Za-z]+)\)", token.group(0))
+            path = _complete(written, previous) if previous else written
             found.append({"start": offset + token.start(), "end": offset + token.end(), "raw": token.group(0),
-                          "paragraph_path": re.findall(r"\(([0-9A-Za-z]+)\)", token.group(0)), "part_of_range": ranged})
+                          "paragraph_path": path, "written_path": written, "completed": path != written,
+                          "part_of_range": ranged})
+            previous = path
     return found
 
 
@@ -157,7 +197,11 @@ def internal_for_version(store, version_id: str) -> list:
     containers = {path[:n] for path in paths for n in range(1, len(path))} - paths
     out = []
     for ref in internal(version["text"]):
-        path = tuple(ref["paragraph_path"])
+        path, written = tuple(ref["paragraph_path"]), tuple(ref["written_path"])
+        if ref["completed"] and path not in paths | containers and written in paths | containers:
+            # "(c)(1)(i) and (v)" can also mean the top-level paragraph (v); the parse decides.
+            ref.update(paragraph_path=list(written), completed=False)
+            path = written
         ref["resolves_as"] = "paragraph" if path in paths else "container" if path in containers else None
         ref["resolves"] = (ref["resolves_as"] is not None) if version["hierarchy_reliable"] else None
         ref["paragraph_id"] = version["provision_id"] + "/" + "/".join(ref["paragraph_path"])
