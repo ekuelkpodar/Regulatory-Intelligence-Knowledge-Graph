@@ -78,8 +78,11 @@ def assess(store, workflow, part_id: str, date_a: str, date_b: str) -> dict:
             "SELECT candidates, outcome_effective, outcome_any FROM link_proposals WHERE part_id=? AND amendment_date=? "
             "ORDER BY id DESC LIMIT 1", (part_id, day)).fetchone()
         if row:
+            listed = json.loads(row[0])
             proposals.append({"amendment_date": day, "outcome_effective": row[1], "outcome_any": row[2],
-                              "candidate_documents": [c["document_number"] for c in json.loads(row[0])],
+                              "candidate_documents": [c["document_number"] for c in listed],
+                              "candidates_with_later_documents": {
+                                  c["document_number"]: c["later_documents"] for c in listed if c.get("later_documents")},
                               "review_status": "staged"})
     report["possible_causes"] = proposals
     by_status, by_effect = {}, {}
@@ -131,6 +134,9 @@ def digest(store, workflow, part_id: str) -> str:
         for cause in report["possible_causes"]:
             docs = ", ".join(cause["candidate_documents"]) or "none"
             lines.append(f"- Possible cause (unreviewed, nothing selected): Federal Register {docs}.")
+            for number, followers in sorted((cause.get("candidates_with_later_documents") or {}).items()):
+                lines.append(f"- Warning: {number} has later documents on the same docket or RIN "
+                             f"({', '.join(followers)}). Unreviewed; one of them may correct, delay, stay or withdraw it.")
         lines.append(f"- Assertions needing re-review: {counts['affected_assertions']} "
                      f"({counts['affected_approved_assertions']} approved).")
         lines.append("")

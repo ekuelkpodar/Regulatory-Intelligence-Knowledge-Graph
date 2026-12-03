@@ -62,13 +62,14 @@ python scripts/fetch_federal_register.py --start 2026-11-01 --end 2026-11-30 --m
 ```sh
 python -m regkg --workdir var/corpus build-corpus --title 21 --part 803 --live      # change log + every snapshot it implies
 python -m regkg --workdir var/corpus verify-corpus data/corpus/us-cfr-t21-pt803.manifest.json
-python scripts/fetch_federal_register.py --start 2016-01-01 --end 2026-12-03 --types RULE \
+python scripts/fetch_federal_register.py --start 2016-01-01 --end 2026-12-03 --types RULE PRORULE \
        --cfr-title 21 --cfr-part 803 --window-days 4000 --out var/corpus/staged
 python -m regkg --workdir var/corpus propose-links --title 21 --part 803 --documents <documents.jsonl printed above>
+python -m regkg --workdir var/corpus follow-ups --title 21 --part 803 --documents <documents.jsonl printed above>
 python -m regkg --workdir var/corpus changes --title 21 --part 803
 ```
 
-`build-corpus` is resumable and exits non-zero while any snapshot is missing for a reason other than the source not serving that date. `propose-links` lists the final rules that might explain each change and selects none of them. See `data/corpus/README.md` for what was observed.
+`build-corpus` is resumable and exits non-zero while any snapshot is missing for a reason other than the source not serving that date. `propose-links` lists the final rules that might explain each change and selects none of them. `follow-ups` lists, for each staged final rule, the later staged documents that share its docket, its RIN or a correction reference; a rule with one carries a warning in the link proposals and the change digest until someone has read it. Proposed rules that name the part are listed separately and are never candidates. See `data/corpus/README.md` for what was observed.
 
 ### Candidates, review, search, graph and API
 
@@ -162,6 +163,7 @@ SQLite: `data/regulatory_kg.sqlite`, with `queries/examples.sql`. RDF/Turtle use
 - **eCFR is not an official legal edition**, and the date it shows a change can differ from the Federal Register effective date. See `docs/adr/0003-temporal-model.md`.
 - **Only the eCFR XML shape is parsed.** The annual CFR edition on GovInfo uses another schema.
 - **Federal Register staging is metadata only.** It has been run live twice, narrowed to one CFR part each time (6 and 4 documents); a broad date-range run has only been tested against a simulated API.
+- **Follow-up warnings are keyword and identifier matches.** A later document is listed because it shares a docket or RIN, not because anyone confirmed it modifies the rule. Only staged documents can be found (rules and proposed rules listed under the same CFR part), so no warning does not mean no follow-up. Notices are not staged.
 - **Links between rules and codified text are proposals.** `propose-links` lists candidates from dates and from the eCFR's own amendment pointers. No link has been reviewed, and no legal effective date has been recorded.
 - **The pilot corpus starts in 2020.** The eCFR change log begins at 2016-12-30 but the eCFR did not serve that date or the day before, so the earliest text held is the 2020-04-01 snapshot.
 - **Candidates are pattern matches.** 110 exist for parts 803 and 820 and none has been reviewed. A duty stated without one of the matched phrases is not found; how many are missed or wrong is unmeasured.

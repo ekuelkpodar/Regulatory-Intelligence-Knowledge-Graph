@@ -83,6 +83,11 @@ def main(argv=None) -> int:
     p.add_argument("--tolerance-days", type=int, default=reconcile.DEFAULT_TOLERANCE_DAYS)
     p.add_argument("--out", type=Path, help="also write the proposals and their summary to this file")
 
+    p = sub.add_parser("follow-ups", help="for each staged final rule, later staged documents on the same docket or RIN")
+    p.add_argument("--documents", required=True, type=Path, nargs="+", help="documents.jsonl files written by the stager")
+    p.add_argument("--title", type=int)
+    p.add_argument("--part")
+    p.add_argument("--out", type=Path)
     p = sub.add_parser("extract-candidates", help="propose candidate obligations and exceptions by pattern (unreviewed)")
     p.add_argument("--title", required=True, type=int)
     p.add_argument("--part", required=True)
@@ -217,6 +222,25 @@ def main(argv=None) -> int:
         if args.command == "changes":
             _emit(reconcile.change_events(store, ids.cfr_part_id(args.title, args.part)))
             return 0
+        if args.command == "follow-ups":
+            from .ingest.federal_register import FederalRegisterStager
+            if (args.title is None) != (args.part is None):
+                print("--title and --part go together", file=sys.stderr)
+                return 2
+            documents = {}
+            for path in args.documents:
+                documents.update(FederalRegisterStager.load_documents(path))
+            rules = reconcile.follow_ups(list(documents.values()), title=args.title, part=args.part)
+            report = {"review_status": "staged", "staged_documents": len(documents), "final_rules": len(rules),
+                      "rules_with_later_documents": sum(bool(r["later_documents"]) for r in rules),
+                      "note": ("Unreviewed. Later documents are listed because they share a docket, a RIN or a correction "
+                               "reference with the rule; none is linked. Only staged documents can be found, so an empty "
+                               "list is not evidence that a rule stands unmodified."),
+                      "rules": rules}
+            if args.out:
+                _write_json(args.out, report)
+            _emit(report)
+            return 0
         if args.command == "propose-links":
             from .ingest.federal_register import FederalRegisterStager
             documents = list(FederalRegisterStager.load_documents(args.documents).values())
@@ -229,6 +253,8 @@ def main(argv=None) -> int:
                                "sources; none is a reviewed legal effective date."),
                       "log_against_text": reconcile.compare_log_with_text(
                           store, proposals[0]["part_id"]) if proposals else [],
+                      "follow_ups": reconcile.follow_ups(documents, title=args.title, part=args.part),
+                      "proposed_rules_naming_the_part": reconcile.proposed_rules(documents, title=args.title, part=args.part),
                       "proposals": proposals}
             if args.out:
                 _write_json(args.out, report)

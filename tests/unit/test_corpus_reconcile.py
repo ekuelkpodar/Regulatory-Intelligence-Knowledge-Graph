@@ -403,3 +403,115 @@ def test_committed_link_proposals_are_staged_and_select_nothing(path):
 
 def test_pilot_corpus_is_present():
     assert [p.name for p in COMMITTED] == ["us-cfr-t21-pt803.manifest.json", "us-cfr-t21-pt820.manifest.json"]
+
+
+# -- step 7: follow-up documents -------------------------------------------------
+def fr(number, published, *, kind="Rule", action="Final rule.", title="Synthetic Widgets", dockets=(), rins=(),
+       effective=None, pages=None, citation=None, correction_of=None, parts=("900",)):
+    record = staged(number, kind=kind, published=published, effective=effective, parts=parts)
+    record["source"].update(action=action, title=title, docket_ids=list(dockets), regulation_id_numbers=list(rins),
+                            citation=citation, correction_of=correction_of, corrections=[])
+    if pages:
+        record["source"].update(start_page=pages[0], end_page=pages[1])
+    return record
+
+
+def test_later_documents_on_the_same_docket_or_rin_are_listed_and_nothing_is_linked():
+    docs = [fr("2026-00010", "2026-01-20", dockets=["Docket No. SYN-1"], rins=["9999-AA01"]),
+            fr("2026-00020", "2026-02-10", action="Final rule; correction.", dockets=["Docket  No. SYN-1"]),
+            fr("2026-00030", "2026-03-05", action="Final rule; delay of effective date.", rins=["9999-AA01"], parts=("901",)),
+            fr("2026-00035", "2026-03-06", kind="Proposed Rule", action="Proposed rule; withdrawal.", dockets=["Docket No. SYN-1"]),
+            fr("2026-00040", "2026-03-10", dockets=["Docket No. SYN-2"]),                       # unrelated
+            fr("2026-00005", "2026-01-05", dockets=["Docket No. SYN-1"]),                       # earlier, not a follow-up
+            fr("2026-00050", "2026-04-01", action="Final rule; correction.",
+               correction_of="https://example.test/documents/2026-00040.json")]
+    rules = {r["document_number"]: r for r in reconcile.follow_ups(docs)}
+    assert "2026-00035" not in rules                                    # a proposed rule is never the subject
+    first = rules["2026-00010"]
+    assert [d["document_number"] for d in first["later_documents"]] == ["2026-00020", "2026-00030", "2026-00035"]
+    by_number = {d["document_number"]: d for d in first["later_documents"]}
+    assert by_number["2026-00020"]["action_keywords"] == ["correction"] and by_number["2026-00020"]["shared_docket_ids"] == ["Docket No. SYN-1"]
+    assert by_number["2026-00030"]["action_keywords"] == ["delay"] and by_number["2026-00030"]["shared_regulation_id_numbers"] == ["9999-AA01"]
+    assert by_number["2026-00035"]["action_keywords"] == ["withdrawal"] and by_number["2026-00035"]["document_class"] == "proposed_rule"
+    assert first["warning"] and "Unreviewed" in first["warning"] and first["review_status"] == "staged"
+    assert [d["document_number"] for d in rules["2026-00005"]["later_documents"]][0] == "2026-00010"
+    assert [d["document_number"] for d in rules["2026-00040"]["later_documents"]] == ["2026-00050"]
+    assert rules["2026-00040"]["later_documents"][0]["named_in_correction_fields"] is True
+    assert rules["2026-00050"]["later_documents"] == [] and rules["2026-00050"]["warning"] is None
+    assert not any(k in r for r in rules.values() for k in ("selected", "amends", "corrects", "linked_to"))
+    scoped = [r["document_number"] for r in reconcile.follow_ups(docs, title=99, part="901")]
+    assert scoped == ["2026-00030"]
+
+
+@pytest.mark.parametrize("action,title,expected", [
+    ("Final rule; correction.", "Synthetic", ["correction"]),
+    ("Final rule; correcting amendment.", "Synthetic", ["correction"]),
+    ("Final rule; delay of effective date.", "Synthetic", ["delay"]),
+    ("Final rule; extension of compliance date.", "Synthetic", ["delay"]),
+    ("Final rule; stay.", "Synthetic", ["stay"]),
+    ("Withdrawal of final rule.", "Synthetic", ["withdrawal"]),
+    ("Final rule; correction and delay.", "Synthetic; Stayed", ["correction", "delay", "stay"]),
+    ("Final rule; technical amendments.", "Synthetic Staying Power of Corrective Lenses", []),
+    (None, None, []),
+])
+def test_action_keywords_read_the_publishers_wording_only(action, title, expected):
+    assert reconcile.action_keywords({"source": {"action": action, "title": title}}) == expected
+
+
+def test_candidates_carry_the_warning_and_page_ranges_tighten_pointer_matching(raw, store):
+    api = FakeEcfr()
+    linked = with_link("title-99_2026-01-15.xml", "<HEAD>§ 900.2 Definitions.</HEAD>".encode())
+    real = api.__call__
+
+    def serve(url, headers, timeout):
+        status, hdrs, body = real(url, headers, timeout)
+        return (status, hdrs, linked) if "/full/2026-02-28/" in url else (status, hdrs, body)
+    corpus.build(client(serve), raw, store, 99, "900")
+    docs = [fr("2026-00040", "2026-02-20", citation="0 FR 120", pages=(120, 130), dockets=["Docket No. SYN-1"]),
+            fr("2026-00041", "2026-02-20", citation="0 FR 100", pages=(100, 110)),      # the cited page 125 is outside
+            fr("2026-00042", "2026-02-20", citation="0 FR 90"),                         # no last page staged: still matches
+            fr("2026-00060", "2026-05-01", action="Final rule; stay.", dockets=["Docket No. SYN-1"])]
+    proposal = reconcile.propose_links(store, docs, title=99, part="900", tolerance_days=3)[1]
+    found = {c["document_number"]: c for c in proposal["candidates"]}
+    assert set(found) == {"2026-00040", "2026-00042"} and proposal["method"] == "date_window_v2"
+    assert found["2026-00040"]["pages"] == [120, 130] and found["2026-00042"]["pages"] == [None, None]
+    assert found["2026-00040"]["later_documents"] == ["2026-00060"] and "stay" in found["2026-00040"]["warning"]
+    assert found["2026-00042"]["later_documents"] == [] and found["2026-00042"]["warning"] is None
+    assert proposal["review_status"] == "staged" and all(c["treat_as_effective_law"] is False for c in found.values())
+
+
+def test_proposed_rules_are_listed_as_proposals_and_never_as_candidates(built, store):
+    docs = [fr("2026-00010", "2026-01-20", effective="2026-03-01"),
+            fr("2026-00011", "2026-01-21", kind="Proposed Rule", action="Proposed rule.", effective="2026-03-01",
+               dockets=["Docket No. SYN-9"]),
+            fr("2026-00012", "2026-01-22", kind="Proposed Rule", action="Proposed rule.", parts=("901",))]
+    (listed,) = reconcile.proposed_rules(docs, title=99, part="900")
+    assert listed["document_number"] == "2026-00011" and listed["treat_as_effective_law"] is False
+    assert listed["docket_ids"] == ["Docket No. SYN-9"] and listed["review_status"] == "staged"
+    for proposal in reconcile.propose_links(store, docs, title=99, part="900"):
+        assert "2026-00011" not in [c["document_number"] for c in proposal["candidates"]]
+
+
+def test_follow_ups_command_and_digest_show_the_warning(built, raw, store, tmp_path, capsys):
+    from regkg import impact
+    from regkg.review import ReviewWorkflow
+    docs = [fr("2026-00010", "2026-01-20", effective="2026-03-01", dockets=["Docket No. SYN-1"]),
+            fr("2026-00020", "2026-02-10", action="Final rule; correction.", dockets=["Docket No. SYN-1"])]
+    path = tmp_path / "documents.jsonl"
+    path.write_text("".join(json.dumps(d) + "\n" for d in docs))
+    workdir = raw.root.parent
+    assert main(["--workdir", str(workdir), "follow-ups", "--documents", str(path), "--title", "99"]) == 2
+    capsys.readouterr()
+    assert main(["--workdir", str(workdir), "follow-ups", "--documents", str(path), "--title", "99", "--part", "900"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["final_rules"] == 2 and report["rules_with_later_documents"] == 1 and report["review_status"] == "staged"
+    assert "not evidence that a rule stands unmodified" in report["note"]
+    out = tmp_path / "links.json"
+    assert main(["--workdir", str(workdir), "propose-links", "--title", "99", "--part", "900",
+                 "--documents", str(path), "--out", str(out)]) == 0
+    written = json.loads(out.read_text())
+    assert written["follow_ups"][0]["later_documents"] and written["proposed_rules_naming_the_part"] == []
+    from regkg.store import CanonicalStore
+    with CanonicalStore(workdir / "canonical.sqlite") as again:
+        text = impact.digest(again, ReviewWorkflow(again), PART)
+    assert "Warning: 2026-00010 has later documents on the same docket or RIN (2026-00020)" in text

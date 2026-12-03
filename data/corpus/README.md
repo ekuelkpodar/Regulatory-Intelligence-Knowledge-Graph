@@ -49,6 +49,21 @@ Link proposals for the changes after the start of the log, ±7 days:
 
 On all eight dates the sections named by the change log are exactly the sections whose text or amendment pointer differs between the day before and that date. The two start-of-log dates cannot be compared because the eCFR did not serve them.
 
+## Follow-up documents and proposed rules
+
+Staged again on 2026-12-03 with page ranges and with proposed rules included (two requests per part).
+
+| | Part 803 | Part 820 |
+|---|---|---|
+| Documents staged (rules / proposed rules) | 9 (6 / 3) | 7 (4 / 3) |
+| Final rules with a later document on the same docket or RIN | 1 | 1 |
+| Link candidates carrying a warning | 0 | 1 (2024-01709, followed by 2024-23701 "Final rule; correction.") |
+| Change in which candidates are proposed, compared with first-page matching | none | none |
+
+The part 803 rule with a later document is 2018-17770 (an order granting an alternative), followed by 2024-19414 (an order modifying it). It is not a candidate for any change, so no proposal carries its warning. Part 803 also has an open proposed rule, 2026-08826, listed as a proposal only.
+
+A later document is listed because it shares identifiers, not because anyone confirmed what it does. Only documents staged under the same part can be found.
+
 ## Candidates
 
 | | Part 803 (as shown 2026-02-02) | Part 820 (as shown 2026-02-04) |

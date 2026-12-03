@@ -2,7 +2,10 @@
 
 Step 2 stores the rows of a source's change log as *change events*. Step 4
 lists, for each amendment date of a part, the staged Federal Register final
-rules that might explain it. Nothing here decides anything: a proposal with
+rules that might explain it. Step 7 lists, for each staged final rule, the
+later staged documents that share its docket, its RIN or a correction
+reference, so a rule that may have been corrected, delayed, stayed or withdrawn
+carries a warning until someone has looked. Nothing here decides anything: a proposal with
 exactly one candidate is still only a proposal, every record stays ``staged``,
 and no date is promoted to a legal effective date.
 
@@ -18,7 +21,7 @@ from datetime import date, timedelta
 from . import ids
 from .storage.raw import utc_now
 
-METHOD = "date_window_v1"
+METHOD = "date_window_v2"       # v2: page-range pointer matching; later-document warnings on candidates
 DEFAULT_TOLERANCE_DAYS = 7
 OUTCOMES = ("log_start", "no_candidate", "one_candidate", "multiple_candidates")
 
@@ -123,16 +126,117 @@ def amendment_links(store, part_id: str, snapshot_dates) -> list:
 
 def _link_points_to(link: dict, document: dict) -> bool:
     """True when a source pointer plausibly cites the document: same Federal Register
-    volume, a page at or after the document's first page, and (when the pointer
-    carries a date) the document's publication date. Several documents can match."""
+    volume, a page inside the document's page range (at or after its first page when
+    no last page was staged), and (when the pointer carries a date) the document's
+    publication date. Several documents can match."""
     cited = _FR_CITE.search(link["text"])
-    own = _FR_CITE.search((document.get("source") or {}).get("citation") or "")
+    source = document.get("source") or {}
+    own = _FR_CITE.search(source.get("citation") or "")
     if not cited or not own or cited.group(1) != own.group(1) or int(cited.group(2)) < int(own.group(2)):
         return False
+    last_page = source.get("end_page")
+    if isinstance(last_page, int) and not isinstance(last_page, bool) and int(cited.group(2)) > last_page:
+        return False                                    # the staged page range excludes the cited page
     stamp = link["ref"].get("ID", "")
     if re.fullmatch(r"\d{8}", stamp):
         return f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:]}" == document.get("publication_date")
     return True
+
+
+ACTION_KEYWORDS = (
+    ("correction", re.compile(r"\bcorrect(?:ion|ing|ed)\b", re.I)),
+    ("delay", re.compile(r"\b(?:delay(?:ed|s|ing)?|postpone[ds]?|extension of (?:the )?(?:effective|compliance) date)\b", re.I)),
+    ("stay", re.compile(r"\bstay(?:ed|s)?\b", re.I)),
+    ("withdrawal", re.compile(r"\bwithdraw(?:al|n|s|ing)?\b", re.I)),
+)
+FOLLOW_UP_WARNING = ("A later staged document shares this rule's docket, RIN or a correction reference. It may correct, "
+                     "delay, stay or withdraw the rule. Unreviewed: read it before relying on any date above.")
+
+
+def _identifiers(document: dict) -> dict:
+    source = document.get("source") or {}
+    def clean(values):
+        return sorted({" ".join(str(v).split()) for v in values or [] if isinstance(v, str) and v.strip()})
+    return {"docket_ids": clean(source.get("docket_ids")), "regulation_id_numbers": clean(source.get("regulation_id_numbers"))}
+
+
+def _correction_refs(document: dict) -> set:
+    """Document numbers the source's own correction fields point to, in either direction."""
+    source, found = document.get("source") or {}, set()
+    for value in [source.get("correction_of")] + list(source.get("corrections") or []):
+        if isinstance(value, str):
+            match = re.search(r"(\d{4}-\d{4,6}|[A-Z]\d-\d{4,6})(?:\.json)?/?$", value.strip())
+            found.add(match.group(1) if match else value.strip())
+    return found
+
+
+def action_keywords(document: dict) -> list:
+    """Which of correction / delay / stay / withdrawal the document's action line and title mention.
+
+    A keyword match on the publisher's own wording. It is a prompt for a reader,
+    not a classification: "stay" in a title can mean something else entirely.
+    """
+    source = document.get("source") or {}
+    text = f"{source.get('action') or ''} {source.get('title') or ''}"
+    return [name for name, pattern in ACTION_KEYWORDS if pattern.search(text)]
+
+
+def follow_ups(documents, *, title=None, part=None) -> list:
+    """For each staged final rule, the later staged documents tied to it by docket, RIN or a correction reference.
+
+    Only documents in ``documents`` can be found, so a follow-up that was not
+    staged (another document type, or not listed under the same CFR part) is
+    missed: an empty list is not evidence that a rule stands unmodified. With
+    ``title`` and ``part``, only rules naming that part are listed; their
+    follow-ups may name any part. Nothing is linked: every entry is ``staged``.
+    """
+    documents = sorted(documents, key=lambda d: (d.get("publication_date") or "", d["document_number"]))
+    out = []
+    for rule in documents:
+        if rule.get("document_class") != "final_rule" or rule.get("is_proposed"):
+            continue
+        if part is not None and not _names_part(rule, title, part):
+            continue
+        own, own_refs, later = _identifiers(rule), _correction_refs(rule), []
+        for other in documents:
+            if other["document_number"] == rule["document_number"]:
+                continue
+            if not rule.get("publication_date") or not other.get("publication_date") \
+                    or other["publication_date"] <= rule["publication_date"]:
+                continue
+            theirs = _identifiers(other)
+            shared = {key: sorted(set(own[key]) & set(theirs[key])) for key in own}
+            by_reference = rule["document_number"] in _correction_refs(other) or other["document_number"] in own_refs
+            if not (shared["docket_ids"] or shared["regulation_id_numbers"] or by_reference):
+                continue
+            source = other.get("source") or {}
+            later.append({"document_number": other["document_number"], "document_class": other.get("document_class"),
+                          "publication_date": other["publication_date"], "citation": source.get("citation"),
+                          "action": source.get("action"), "action_keywords": action_keywords(other),
+                          "effective_on_as_published": other.get("effective_on_as_published"),
+                          "shared_docket_ids": shared["docket_ids"],
+                          "shared_regulation_id_numbers": shared["regulation_id_numbers"],
+                          "named_in_correction_fields": by_reference,
+                          "raw_artifact_sha256": other.get("raw_artifact_sha256")})
+        out.append({"document_number": rule["document_number"], "publication_date": rule.get("publication_date"),
+                    "citation": (rule.get("source") or {}).get("citation"),
+                    "action": (rule.get("source") or {}).get("action"),
+                    "later_documents": later, "warning": FOLLOW_UP_WARNING if later else None,
+                    "review_status": "staged"})
+    return out
+
+
+def proposed_rules(documents, *, title, part) -> list:
+    """Staged proposed rules that name the part. Listed so a reader knows they exist; a proposal is not law."""
+    out = []
+    for doc in sorted(documents, key=lambda d: (d.get("publication_date") or "", d["document_number"])):
+        if doc.get("is_proposed") and _names_part(doc, title, part):
+            source = doc.get("source") or {}
+            out.append({"document_number": doc["document_number"], "publication_date": doc.get("publication_date"),
+                        "citation": source.get("citation"), "action": source.get("action"),
+                        "comments_close_on": source.get("comments_close_on"), **_identifiers(doc),
+                        "treat_as_effective_law": False, "review_status": "staged"})
+    return out
 
 
 def _outcome(count: int) -> str:
@@ -163,6 +267,7 @@ def propose_links(store, documents, *, title, part, tolerance_days: int = DEFAUL
                     and not d.get("is_proposed") and _names_part(d, title, part)),
                    key=lambda d: d["document_number"])
     dates = sorted({e["amendment_date"] for e in events})
+    later = {f["document_number"]: f for f in follow_ups(documents, title=title, part=part)}
     now, out = recorded_at or utc_now(), []
     for day in dates:
         amendment = date.fromisoformat(day)
@@ -184,6 +289,9 @@ def propose_links(store, documents, *, title, part, tolerance_days: int = DEFAUL
                     "effective_on_as_published": doc.get("effective_on_as_published"), "effective_delta_days": eff,
                     "action": (doc.get("source") or {}).get("action"),
                     "raw_artifact_sha256": doc.get("raw_artifact_sha256"),
+                    "pages": [(doc.get("source") or {}).get("start_page"), (doc.get("source") or {}).get("end_page")],
+                    "later_documents": [d["document_number"] for d in later[doc["document_number"]]["later_documents"]],
+                    "warning": later[doc["document_number"]]["warning"],
                     "treat_as_effective_law": False})
         if day == dates[0]:
             outcome_effective = outcome_any = "log_start"

@@ -57,6 +57,7 @@ Build the source spine first, then put meaning on top of it.
 | Retrieval cites its evidence or abstains | `test_evidence_is_verbatim_and_fully_cited`, `test_retrieval_abstains_when_evidence_is_missing_or_thin` |
 | Changed text flags the assertions that rest on it | `test_impact_lists_every_assertion_on_replaced_or_removed_text`, `test_identical_paragraphs_are_still_flagged_for_re_review` |
 | Unapproved assertions reach an authenticated reviewer only | `test_token_mode_requires_a_token_and_only_a_reviewer_sees_the_queue`, `test_open_mode_rejects_requests_addressed_to_another_host`, `test_no_tokens_means_loopback_only`, `test_explorer_is_deterministic_and_shows_approved_assertions_only` |
+| A rule with a later document on its docket or RIN carries a warning | `test_later_documents_on_the_same_docket_or_rin_are_listed_and_nothing_is_linked`, `test_candidates_carry_the_warning_and_page_ranges_tighten_pointer_matching`, `test_follow_ups_command_and_digest_show_the_warning` |
 | Link proposals select nothing | `test_proposals_list_candidates_and_select_nothing`, `test_committed_link_proposals_are_staged_and_select_nothing` |
 | Live integrations report success or failure and coverage | `health --live` and `fetch-ecfr --live` print status; stager exits 2 with reasons when incomplete. Observed results are in `docs/sessions/` |
 
@@ -106,17 +107,25 @@ Tests: 286 pytest tests and 3 baseline tests pass.
 
 Tests: 304 pytest tests and 3 baseline tests pass.
 
+## Seventh session (2026-12-03)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 7. Stage follow-up documents | Stager 2.1.0 stages page ranges; proposed rules staged for both parts; `reconcile.follow_ups`, `proposed_rules`, `follow-ups` command; warnings on link candidates, in the digest and the impact report; pointer matching uses the page range | Notices; follow-ups listed under another CFR part; any reviewed link between a follow-up and its rule |
+
+Tests: 317 pytest tests and 3 baseline tests pass.
+
 ## Next tasks, in order
 
 1. **Review the candidates for part 803.** Run `review-packet` (or read `/v1/review/queue` with a reviewer token), then `decide` on each. Needs a qualified reviewer. Phases 3 and 5 cannot close without one. Record what the generator got wrong or missed: that record is the start of the gold set.
 2. **Write a reviewed question set** for part 803 (question, the provisions that answer it, who judged it). It replaces the heading-to-text baseline as the retrieval benchmark and is the precondition for any generated answer.
-3. **Review the eight link proposals** (`data/corpus/*.links.json`) and the draft impact report for the part 820 rewrite. Needs a reviewer.
-4. **Have an analyst read `data/reference/seed-naics-check.json`** and decide, per industry, whether the hinted code is the right one, too broad, or wrong. Only then record the pairing as reviewed.
+3. **Review the eight link proposals** (`data/corpus/*.links.json`), starting with the two that carry a follow-up warning, and the draft impact report for the part 820 rewrite. Needs a reviewer.
+4. **Have an analyst read `data/reference/seed-naics-check.json`** and decide, per industry, whether the hinted code is the right one, too broad, or wrong.
 5. **Have a person confirm the inferred API semantics** in the eCFR and Federal Register developer documentation, including what the eCFR's intermittent HTTP 403 means.
-6. **Parser review on real text** against the eCFR web rendering; add appendix handling (parts 803 and 820 have none, so this waits for a part that does).
-7. **Stage follow-up documents** (corrections, delays, stays, withdrawals) with page ranges, and warn on rules that have one.
-8. **An independent security review** before the API is reachable by anyone outside the team, and a decision on identity.
-9. **Show the explorer to a first user** and record what they could not find.
+6. **Parser review on real text** against the eCFR web rendering; add appendix handling when a part that has appendices is in scope.
+7. **An independent security review** before the API is reachable by anyone outside the team, and a decision on identity.
+8. **Show the explorer to a first user** and record what they could not find.
+9. **A second pilot part**, chosen with the owner, to test the pipeline on text with appendices and a busier amendment history. Everything else that needs no reviewer is done for parts 803 and 820.
 
 ## Things that need a decision from the owner
 
