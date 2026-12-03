@@ -1,0 +1,405 @@
+"""Corpus manifest and reconciliation steps 2-4, on synthetic data and a fake transport."""
+import json
+import sqlite3
+import urllib.parse
+
+import pytest
+
+from conftest import PART, ROOT, fixture_bytes
+from regkg import corpus, reconcile
+from regkg.__main__ import main
+from regkg.ingest import ecfr
+from regkg.ingest.http import HttpClient
+
+LOG_START, CHANGE_1, CHANGE_2 = "2026-01-15", "2026-03-01", "2026-06-01"
+
+
+def log_rows():
+    def row(identifier, amended, issued=None, **kw):
+        return {"identifier": identifier, "part": "900", "title": "99", "type": "section", "subpart": "A",
+                "name": f"§ {identifier}   Synthetic.", "amendment_date": amended, "date": amended,
+                "issue_date": issued or amended, "substantive": True, "removed": False, **kw}
+    rows = [row(f"900.{n}", LOG_START) for n in range(1, 6)]
+    rows += [row("900.1", CHANGE_1), row("900.3", CHANGE_1), row("900.5", CHANGE_1, removed=True),
+             row("900.6", CHANGE_1),
+             row("900.3", CHANGE_2, issued="2026-06-09", substantive=False)]
+    return rows
+
+
+class FakeEcfr:
+    """Serves the synthetic Title 99 fixtures by date. Never touches the network."""
+
+    def __init__(self, rows=None):
+        self.rows, self.calls, self.status = rows if rows is not None else log_rows(), [], {}
+
+    def __call__(self, url, headers, timeout):
+        self.calls.append(url)
+        if url in self.status:
+            return self.status[url], {}, b""
+        if "/versions/" in url:
+            return 200, {"Content-Type": "application/json"}, json.dumps({"content_versions": self.rows}).encode()
+        day = urllib.parse.urlparse(url).path.split("/full/")[1].split("/")[0]
+        served = [d for d in (LOG_START, CHANGE_1, CHANGE_2) if d <= day]
+        if not served:
+            return 404, {}, b""
+        return 200, {"Content-Type": "application/xml"}, fixture_bytes(f"title-99_{served[-1]}.xml")
+
+
+def client(api):
+    return HttpClient(api, min_interval=0, sleep=lambda s: None, max_attempts=2)
+
+
+@pytest.fixture
+def built(raw, store):
+    api = FakeEcfr()
+    result = corpus.build(client(api), raw, store, 99, "900")
+    return api, result
+
+
+def staged(number, kind="Rule", published=None, effective=None, parts=("900",)):
+    from regkg.ingest.federal_register import classify
+    record = classify({"document_number": number, "type": kind, "publication_date": published,
+                       "effective_on": effective, "action": "Final rule.",
+                       "cfr_references": [{"title": 99, "part": p} for p in parts]})
+    record["raw_artifact_sha256"] = "0" * 64
+    return record
+
+
+# -- step 2: change events ---------------------------------------------------
+def test_change_log_rows_become_staged_change_events(built, store):
+    events = reconcile.change_events(store, PART)
+    assert len(events) == 10 and {e["review_status"] for e in events} == {"staged"}
+    assert reconcile.amendment_dates(store, PART) == [LOG_START, CHANGE_1, CHANGE_2]
+    removed = [e for e in events if e["removed"]]
+    assert [e["provision_id"] for e in removed] == ["/us/cfr/t99/s900.5"]
+    late = [e for e in events if e["issue_date"] != e["amendment_date"]]
+    assert [(e["identifier"], e["issue_date"], e["substantive"]) for e in late] == [("900.3", "2026-06-09", 0)]
+
+
+def test_change_events_are_idempotent_and_append_only(built, store):
+    again = reconcile.record_change_events(store, log_rows(), title=99, part="900", artifact_sha256="f" * 64,
+                                           source_id=ecfr.SOURCE_ID)
+    assert again == {"part_id": PART, "rows": 10, "new_events": 0}
+    for statement in ("UPDATE change_events SET amendment_date='2020-01-01'", "DELETE FROM change_events"):
+        with pytest.raises(sqlite3.IntegrityError, match="append-only"):
+            store.con.execute(statement)
+
+
+def test_change_event_dates_are_not_promoted_to_effective_dates(built, store):
+    assert store.con.execute("SELECT COUNT(*) FROM dated_facts").fetchone()[0] == 0
+    assert all(entry["effective_date"] is None for entry in store.history("/us/cfr/t99/s900.2"))
+
+
+@pytest.mark.parametrize("bad", [
+    {"amendment_date": "March 2026"}, {"issue_date": None}, {"identifier": ""}, {"part": "901"}])
+def test_malformed_change_log_is_rejected_whole(store, bad):
+    rows = log_rows()
+    rows[3] = {**rows[3], **bad}
+    with pytest.raises(reconcile.ReconcileError):
+        reconcile.record_change_events(store, rows, title=99, part="900", artifact_sha256="f" * 64, source_id="x")
+    assert reconcile.change_events(store, PART) == []
+
+
+def test_unknown_flags_stay_unknown_and_non_sections_keep_no_provision(store):
+    rows = [{"identifier": "Appendix A to Part 900", "part": "900", "type": "appendix",
+             "amendment_date": LOG_START, "issue_date": LOG_START},
+            {"identifier": "900.20-900.30", "part": "900", "type": "section", "removed": True,
+             "amendment_date": LOG_START, "issue_date": LOG_START}]
+    reconcile.record_change_events(store, rows, title=99, part="900", artifact_sha256="f" * 64, source_id="x")
+    appendix, section_range = sorted(reconcile.change_events(store, PART), key=lambda e: e["unit_type"])
+    assert appendix["provision_id"] is None and appendix["substantive"] is None and appendix["removed"] is None
+    assert section_range["provision_id"] is None and section_range["identifier"] == "900.20-900.30"
+
+
+def test_unexpected_change_log_body_is_quarantined(raw, store):
+    def api(url, headers, timeout):
+        return 200, {}, b'{"error": "nope"}'
+    with pytest.raises(ValueError, match="versions response"):
+        corpus.build(client(api), raw, store, 99, "900")
+    assert list((raw.root / "quarantine").glob("*.json")) and reconcile.change_events(store, PART) == []
+
+
+# -- step 3: snapshots and the manifest --------------------------------------
+def test_plan_is_each_amendment_date_and_the_day_before():
+    assert corpus.plan(["2026-03-01", "2026-03-02", "2026-03-01"]) == [
+        {"snapshot_date": "2026-02-28", "roles": ["day_before"]},
+        {"snapshot_date": "2026-03-01", "roles": ["amendment_date", "day_before"]},
+        {"snapshot_date": "2026-03-02", "roles": ["amendment_date"]}]
+
+
+def test_build_fetches_the_plan_and_records_what_the_source_does_not_serve(built, raw, store):
+    api, result = built
+    assert result["complete"] and result["failed"] == []
+    assert result["fetched"] == ["2026-01-15", "2026-02-28", "2026-03-01", "2026-05-31", "2026-06-01"]
+    assert [u["snapshot_date"] for u in result["unavailable"]] == ["2026-01-14"]
+    failures = [r for r in raw.manifest() if r["error"]]
+    assert len(failures) == 1 and failures[0]["http_status"] == 404
+    assert store.diff("2026-02-28", "2026-03-01", PART)["removed"][0]["provision_id"] == "/us/cfr/t99/s900.5"
+
+
+def test_build_resumes_without_refetching(built, raw, store):
+    api, _ = built
+    before = len(api.calls)
+    again = corpus.build(client(api), raw, store, 99, "900")
+    assert again["fetched"] == [] and len(again["already_ingested"]) == 5
+    assert len(api.calls) - before == 1          # only the change log: the 404 date is not requested again
+    assert "not requested again" in again["unavailable"][0]["error"]
+    corpus.build(client(api), raw, store, 99, "900", retry_unavailable=True)
+    assert len(api.calls) - before == 3
+
+
+def test_a_failed_snapshot_makes_the_build_incomplete(raw, store):
+    api = FakeEcfr()
+    api.status[ecfr.full_url(99, "2026-05-31", "900")] = 500
+    result = corpus.build(client(api), raw, store, 99, "900")
+    assert not result["complete"] and [f["snapshot_date"] for f in result["failed"]] == ["2026-05-31"]
+    listed = corpus.manifest(raw, store, 99, "900")
+    assert "2026-05-31" in [u["snapshot_date"] for u in listed["unavailable"]]
+    api.status.clear()
+    assert corpus.build(client(api), raw, store, 99, "900")["fetched"] == ["2026-05-31"]
+
+
+def test_manifest_carries_hashes_and_dates_but_no_text(built, raw, store):
+    listed = corpus.manifest(raw, store, 99, "900")
+    assert listed["corpus_id"] == PART and listed["counts"]["snapshots"] == 5
+    assert listed["counts"] == {"snapshots": 5, "unavailable": 1, "sections": 6, "section_versions": 8}
+    assert listed["change_log"]["rows"] == 10 and raw.has(listed["change_log"]["artifact_sha256"])
+    body = json.dumps(listed)
+    for version in store.con.execute("SELECT text FROM provision_versions"):
+        assert version[0][:60] not in body
+    assert listed == corpus.manifest(raw, store, 99, "900")
+
+
+def test_every_section_version_traces_to_a_manifest_line(built, raw, store):
+    listed = corpus.manifest(raw, store, 99, "900")
+    artifacts = {s["artifact_sha256"] for s in listed["snapshots"]}
+    stored = {r[0] for r in store.con.execute("SELECT id FROM provision_versions")}
+    assert {v["version_id"] for v in listed["section_versions"]} == stored
+    assert all(v["artifacts"] and set(v["artifacts"]) <= artifacts for v in listed["section_versions"])
+    assert corpus.verify(listed, raw, store) == {"corpus_id": PART, "ok": True, "problems": [],
+                                                 "artifacts_checked": 3, "section_versions_checked": 8}
+
+
+def test_verify_reports_missing_artifacts_and_version_drift(built, raw, store, tmp_path):
+    from regkg.storage.raw import RawStore
+    from regkg.store import CanonicalStore
+    listed = corpus.manifest(raw, store, 99, "900")
+    with CanonicalStore(tmp_path / "empty.sqlite") as empty:
+        report = corpus.verify(listed, RawStore(tmp_path / "empty_raw"), empty)
+    assert not report["ok"] and any("not in the local raw store" in p for p in report["problems"])
+    assert any("listed but not in the local store" in p for p in report["problems"])
+    tampered = json.loads(json.dumps(listed))
+    tampered["section_versions"].pop()
+    tampered["section_versions"][0]["artifacts"] = ["e" * 64]
+    problems = corpus.verify(tampered, raw, store)["problems"]
+    assert any("in the local store but not listed" in p for p in problems)
+    assert any("does not trace to any listed artifact" in p for p in problems)
+
+
+# -- step 4: link proposals --------------------------------------------------
+def test_proposals_list_candidates_and_select_nothing(built, store):
+    docs = [staged("2026-00010", published="2026-01-20", effective="2026-03-01"),       # effective date matches
+            staged("2026-00011", published="2026-02-27", effective=None),                # publication only
+            staged("2026-00012", "Proposed Rule", published="2026-03-01", effective="2026-03-01"),
+            staged("2026-00013", published="2026-03-01", effective="2026-03-01", parts=("901",)),
+            staged("2026-00014", published="2026-01-15", effective="2026-01-15")]        # at the start of the log
+    proposals = reconcile.propose_links(store, docs, title=99, part="900")
+    start, first, second = proposals
+    assert start["outcome_any"] == start["outcome_effective"] == "log_start" and start["candidates"] == []
+    assert [c["document_number"] for c in first["candidates"]] == ["2026-00010", "2026-00011"]
+    assert first["outcome_effective"] == "one_candidate" and first["outcome_any"] == "multiple_candidates"
+    assert first["candidates"][0]["effective_delta_days"] == 0 and first["candidates"][1]["basis"] == ["publication_date"]
+    assert second["candidates"] == [] and second["outcome_any"] == "no_candidate"
+    assert all(p["review_status"] == "staged" and p["documents_considered"] == 3 for p in proposals)
+    assert all(c["treat_as_effective_law"] is False for p in proposals for c in p["candidates"])
+    # nothing was turned into an assertion or a dated fact
+    assert store.con.execute("SELECT COUNT(*) FROM assertions").fetchone()[0] == 0
+    assert store.con.execute("SELECT COUNT(*) FROM dated_facts").fetchone()[0] == 0
+
+
+def test_proposals_cover_every_change_event_once(built, store):
+    proposals = reconcile.propose_links(store, [], title=99, part="900")
+    covered = sorted(i for p in proposals for i in p["change_event_ids"])
+    assert covered == [e["id"] for e in sorted(reconcile.change_events(store, PART), key=lambda e: e["id"])]
+    summary = reconcile.summarize(proposals)
+    assert summary["changes"] == 2 and summary["change_events"] == 5
+    assert summary["by_effective_date"] == {"no_candidate": 2, "one_candidate": 0, "multiple_candidates": 0}
+
+
+def test_tolerance_window_is_inclusive_and_validated(built, store):
+    docs = [staged("2026-00020", published="2026-01-01", effective="2026-03-08"),
+            staged("2026-00021", published="2026-01-01", effective="2026-03-09")]
+    first = reconcile.propose_links(store, docs, title=99, part="900")[1]
+    assert [c["document_number"] for c in first["candidates"]] == ["2026-00020"]
+    assert reconcile.propose_links(store, docs, title=99, part="900", tolerance_days=0)[1]["candidates"] == []
+    with pytest.raises(reconcile.ReconcileError):
+        reconcile.propose_links(store, docs, title=99, part="900", tolerance_days=-1)
+
+
+def test_proposals_are_idempotent_and_keep_earlier_runs(built, store):
+    docs = [staged("2026-00010", published="2026-01-20", effective="2026-03-01")]
+    reconcile.propose_links(store, docs, title=99, part="900", recorded_at="2026-12-03T00:00:00Z")
+    reconcile.propose_links(store, docs, title=99, part="900", recorded_at="2026-12-04T00:00:00Z")
+    assert store.con.execute("SELECT COUNT(*) FROM link_proposals").fetchone()[0] == 3
+    reconcile.propose_links(store, docs + [staged("2026-00030", published="2026-03-02")], title=99, part="900")
+    assert store.con.execute("SELECT COUNT(*) FROM link_proposals").fetchone()[0] == 6
+    with pytest.raises(sqlite3.IntegrityError, match="append-only"):
+        store.con.execute("DELETE FROM link_proposals")
+
+
+def test_no_change_events_means_no_proposals(store):
+    assert reconcile.propose_links(store, [staged("2026-00010", effective="2026-03-01")], title=99, part="900") == []
+
+
+# -- command line -------------------------------------------------------------
+def test_build_corpus_refuses_the_network_without_live(tmp_path, capsys):
+    assert main(["--workdir", str(tmp_path), "build-corpus", "--title", "99", "--part", "900"]) == 2
+    assert "--live" in capsys.readouterr().err
+
+
+def test_cli_verify_changes_and_propose_links(built, raw, store, tmp_path, capsys):
+    workdir = raw.root.parent
+    manifest_path = tmp_path / "m.json"
+    assert main(["--workdir", str(workdir), "write-manifest", "--title", "99", "--part", "900",
+                 "--out", str(manifest_path)]) == 0
+    assert main(["--workdir", str(workdir), "verify-corpus", str(manifest_path)]) == 0
+    assert main(["--workdir", str(workdir), "changes", "--title", "99", "--part", "900"]) == 0
+    capsys.readouterr()
+    docs_path = tmp_path / "documents.jsonl"
+    docs_path.write_text(json.dumps(staged("2026-00010", published="2026-01-20", effective="2026-03-01")) + "\n")
+    out = tmp_path / "links.json"
+    assert main(["--workdir", str(workdir), "propose-links", "--title", "99", "--part", "900",
+                 "--documents", str(docs_path), "--out", str(out)]) == 0
+    report = json.loads(out.read_text())
+    assert report["review_status"] == "staged" and report["summary"]["by_effective_date"]["one_candidate"] == 1
+
+
+# -- pending-amendment pointers and the log/text comparison -------------------
+LINK = b'<XREF ID="20260220" REFID="3" AMDINSN="2">Link to an amendment published at 0 FR 125, Feb. 20, 2026.</XREF>\n'
+
+
+def with_link(name, anchor):
+    data = fixture_bytes(name)
+    assert data.count(anchor) == 1
+    return data.replace(anchor, anchor + b"\n" + LINK)
+
+
+def test_amendment_pointer_is_a_note_not_provision_text():
+    from regkg.normalize import ecfr_xml
+    plain = ecfr_xml.parse(fixture_bytes("title-99_2026-01-15.xml"))
+    linked = ecfr_xml.parse(with_link("title-99_2026-01-15.xml", "<HEAD>§ 900.2 Definitions.</HEAD>".encode()))
+    before = {s["id"]: s for s in plain["sections"]}["/us/cfr/t99/s900.2"]
+    after = {s["id"]: s for s in linked["sections"]}["/us/cfr/t99/s900.2"]
+    assert after["text"] == before["text"] and after["text_sha256"] == before["text_sha256"]
+    assert "Link to an amendment" not in after["text"]
+    (note,) = [n for n in after["notes"] if n["kind"] == "amendment_link"]
+    assert note["text"].startswith("Link to an amendment published at 0 FR 125")
+    assert note["ref"] == {"AMDINSN": "2", "ID": "20260220", "REFID": "3"}
+
+
+def test_pointer_coming_and_going_creates_no_new_version(raw, store):
+    section = "/us/cfr/t99/s900.2"
+    linked = with_link("title-99_2026-01-15.xml", "<HEAD>§ 900.2 Definitions.</HEAD>".encode())
+    for day, data in (("2026-01-15", fixture_bytes("title-99_2026-01-15.xml")), ("2026-02-20", linked),
+                      ("2026-02-25", fixture_bytes("title-99_2026-01-15.xml"))):
+        assert ecfr.normalize(data, raw=raw, store=store, snapshot_date=day, snapshot_basis="fixture_declared",
+                              source_url=f"fixture://{day}")["status"] == "ingested"
+    assert len(store.history(section)) == 1
+    assert store.diff("2026-01-15", "2026-02-20", PART)["changed"] == []
+    links = reconcile.amendment_links(store, PART, ["2026-01-15", "2026-02-20", "2026-02-25"])
+    assert [(l["provision_id"], l["snapshot_date"]) for l in links] == [(section, "2026-02-20")]
+    assert "amendment_link" not in store.con.execute(
+        "SELECT notes FROM provision_versions WHERE provision_id=?", (section,)).fetchone()[0]
+
+
+def test_source_pointer_is_recorded_as_a_basis_for_a_candidate(raw, store):
+    api = FakeEcfr()
+    linked = with_link("title-99_2026-01-15.xml", "<HEAD>§ 900.2 Definitions.</HEAD>".encode())
+    real = api.__call__
+
+    def serve(url, headers, timeout):
+        status, hdrs, body = real(url, headers, timeout)
+        return (status, hdrs, linked) if "/full/2026-02-28/" in url else (status, hdrs, body)
+    corpus.build(client(serve), raw, store, 99, "900")
+
+    def doc(number, citation, published, effective=None):
+        record = staged(number, published=published, effective=effective)
+        record["source"]["citation"] = citation
+        return record
+    docs = [doc("2026-00040", "0 FR 120", "2026-02-20", effective="2026-09-01"),   # cited by the pointer only
+            doc("2026-00041", "0 FR 130", "2026-02-20"),                            # starts after the cited page
+            doc("2026-00042", "1 FR 120", "2026-02-20"),                            # other volume
+            doc("2026-00043", "0 FR 100", "2026-02-19")]                            # other publication date
+    first = reconcile.propose_links(store, docs, title=99, part="900", tolerance_days=3)[1]
+    assert [c["document_number"] for c in first["candidates"]] == ["2026-00040"]
+    (candidate,) = first["candidates"]
+    assert candidate["basis"] == ["source_amendment_link"] and candidate["source_amendment_links"] == [
+        "Link to an amendment published at 0 FR 125, Feb. 20, 2026."]
+    assert first["outcome_effective"] == "no_candidate" and first["outcome_any"] == "one_candidate"
+
+
+def test_log_is_compared_with_the_observed_text_changes(built, store):
+    start, first, second = reconcile.compare_log_with_text(store, PART)
+    assert start["status"] == "not_comparable"
+    assert first["status"] == "agrees" and (first["added"], first["removed"], first["changed"]) == (1, 1, 2)
+    assert second["status"] == "agrees" and second["changed"] == 1
+
+
+def test_log_and_text_disagreement_is_reported(raw, store):
+    rows = [r for r in log_rows() if not (r["identifier"] == "900.6" and r["amendment_date"] == CHANGE_1)]
+    rows.append({**rows[0], "identifier": "900.4", "amendment_date": CHANGE_1, "issue_date": CHANGE_1})
+    corpus.build(client(FakeEcfr(rows)), raw, store, 99, "900")
+    first = reconcile.compare_log_with_text(store, PART)[1]
+    assert first["status"] == "differs"
+    assert first["in_log_but_text_unchanged"] == ["/us/cfr/t99/s900.4"]
+    assert first["text_changed_but_not_in_log"] == ["/us/cfr/t99/s900.6"]
+
+
+def test_a_logged_pointer_change_is_not_reported_as_a_text_change(raw, store):
+    rows = log_rows() + [{**log_rows()[0], "identifier": "900.2", "amendment_date": "2026-02-20", "issue_date": "2026-02-20"}]
+    api = FakeEcfr(rows)
+    linked = with_link("title-99_2026-01-15.xml", "<HEAD>§ 900.2 Definitions.</HEAD>".encode())
+    real = api.__call__
+
+    def serve(url, headers, timeout):
+        status, hdrs, body = real(url, headers, timeout)
+        day = url.split("/full/")[1][:10] if "/full/" in url else ""
+        return (status, hdrs, linked) if "2026-02-20" <= day < CHANGE_1 else (status, hdrs, body)
+    corpus.build(client(serve), raw, store, 99, "900")
+    entry = {c["amendment_date"]: c for c in reconcile.compare_log_with_text(store, PART)}["2026-02-20"]
+    assert entry["status"] == "agrees" and entry["changed"] == 0
+    assert entry["in_log_with_only_a_pointer_change"] == ["/us/cfr/t99/s900.2"]
+    assert entry["in_log_but_text_unchanged"] == []
+
+
+# -- the committed pilot corpus records ---------------------------------------
+COMMITTED = sorted((ROOT / "data" / "corpus").glob("*.manifest.json"))
+
+
+@pytest.mark.parametrize("path", COMMITTED, ids=lambda p: p.name)
+def test_committed_manifest_is_self_consistent_and_carries_no_text(path):
+    listed = json.loads(path.read_text(encoding="utf-8"))
+    artifacts = {s["artifact_sha256"] for s in listed["snapshots"]}
+    assert listed["section_versions"] and all(set(v["artifacts"]) & artifacts for v in listed["section_versions"])
+    assert all(s["http_status"] == 200 and s["retrieved_at"] and s["source_url"].startswith("https://www.ecfr.gov/")
+               for s in listed["snapshots"])
+    assert listed["counts"]["section_versions"] == len(listed["section_versions"])
+    planned = {p["snapshot_date"] for p in corpus.plan(listed["change_log"]["amendment_dates"])}
+    assert planned == {s["snapshot_date"] for s in listed["snapshots"]} | {u["snapshot_date"] for u in listed["unavailable"]}
+    assert set(listed) == {"manifest_version", "corpus_id", "citation", "source_id", "note", "change_log", "snapshots",
+                           "unavailable", "section_versions", "counts"}
+    assert not any(key in json.dumps(listed) for key in ('"text":', '"heading":', '"paragraphs":'))
+
+
+@pytest.mark.parametrize("path", sorted((ROOT / "data" / "corpus").glob("*.links.json")), ids=lambda p: p.name)
+def test_committed_link_proposals_are_staged_and_select_nothing(path):
+    report = json.loads(path.read_text(encoding="utf-8"))
+    assert report["review_status"] == "staged" and report["proposals"]
+    for proposal in report["proposals"]:
+        assert proposal["review_status"] == "staged" and "selected" not in proposal
+        assert proposal["outcome_any"] in reconcile.OUTCOMES
+        assert all(c["treat_as_effective_law"] is False for c in proposal["candidates"])
+
+
+def test_pilot_corpus_is_present():
+    assert [p.name for p in COMMITTED] == ["us-cfr-t21-pt803.manifest.json", "us-cfr-t21-pt820.manifest.json"]

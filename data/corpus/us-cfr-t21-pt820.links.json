@@ -1,0 +1,356 @@
+{
+ "corpus_id": "/us/cfr/t21/pt820",
+ "log_against_text": [
+  {
+   "amendment_date": "2016-12-30",
+   "log_rows": 33,
+   "log_rows_without_a_single_section": [],
+   "reason": "a snapshot for the date or the day before is missing",
+   "status": "not_comparable"
+  },
+  {
+   "added": 0,
+   "amendment_date": "2020-04-02",
+   "changed": 1,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 1,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  },
+  {
+   "added": 0,
+   "amendment_date": "2024-10-15",
+   "changed": 0,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_pointer_change": [
+    "/us/cfr/t21/s820.3"
+   ],
+   "log_rows": 1,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  },
+  {
+   "added": 0,
+   "amendment_date": "2026-02-02",
+   "changed": 1,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 1,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  },
+  {
+   "added": 4,
+   "amendment_date": "2026-02-04",
+   "changed": 4,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 37,
+   "log_rows_without_a_single_section": [
+    "820.20-820.30"
+   ],
+   "removed": 27,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  }
+ ],
+ "method": "date_window_v1",
+ "note": "Unreviewed. Candidates are listed, never selected. Dates are copied from the sources; none is a reviewed legal effective date.",
+ "proposals": [
+  {
+   "amendment_date": "2016-12-30",
+   "candidates": [],
+   "change_event_ids": [
+    37,
+    82,
+    84,
+    86,
+    88,
+    90,
+    92,
+    94,
+    96,
+    98,
+    100,
+    102,
+    104,
+    50,
+    106,
+    53,
+    55,
+    108,
+    42,
+    60,
+    63,
+    47,
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    43,
+    61
+   ],
+   "documents_considered": 4,
+   "method": "date_window_v1",
+   "outcome_any": "log_start",
+   "outcome_effective": "log_start",
+   "part_id": "/us/cfr/t21/pt820",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2020-04-02",
+   "candidates": [
+    {
+     "action": "Final rule; technical amendments.",
+     "basis": [
+      "effective_on",
+      "publication_date"
+     ],
+     "citation": "85 FR 18439",
+     "document_number": "2020-06354",
+     "effective_delta_days": -1,
+     "effective_on_as_published": "2020-04-01",
+     "publication_date": "2020-04-02",
+     "publication_delta_days": 0,
+     "raw_artifact_sha256": "0cb5d841cd35a4a845e6d2c321c36845a524d77a60e574fc85e7eb9162493f1f",
+     "source_amendment_links": [],
+     "treat_as_effective_law": false
+    }
+   ],
+   "change_event_ids": [
+    38
+   ],
+   "documents_considered": 4,
+   "method": "date_window_v1",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "one_candidate",
+   "part_id": "/us/cfr/t21/pt820",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2024-10-15",
+   "candidates": [
+    {
+     "action": "Final rule.",
+     "basis": [
+      "source_amendment_link"
+     ],
+     "citation": "89 FR 7496",
+     "document_number": "2024-01709",
+     "effective_delta_days": 475,
+     "effective_on_as_published": "2026-02-02",
+     "publication_date": "2024-02-02",
+     "publication_delta_days": -256,
+     "raw_artifact_sha256": "0cb5d841cd35a4a845e6d2c321c36845a524d77a60e574fc85e7eb9162493f1f",
+     "source_amendment_links": [
+      "Link to an amendment published at 89 FR 7523, Feb. 2, 2024."
+     ],
+     "treat_as_effective_law": false
+    },
+    {
+     "action": "Final rule; correction.",
+     "basis": [
+      "publication_date",
+      "source_amendment_link"
+     ],
+     "citation": "89 FR 82945",
+     "document_number": "2024-23701",
+     "effective_delta_days": 475,
+     "effective_on_as_published": "2026-02-02",
+     "publication_date": "2024-10-15",
+     "publication_delta_days": 0,
+     "raw_artifact_sha256": "0cb5d841cd35a4a845e6d2c321c36845a524d77a60e574fc85e7eb9162493f1f",
+     "source_amendment_links": [
+      "Link to an amendment published at 89 FR 82945, Oct. 15, 2024."
+     ],
+     "treat_as_effective_law": false
+    }
+   ],
+   "change_event_ids": [
+    44
+   ],
+   "documents_considered": 4,
+   "method": "date_window_v1",
+   "outcome_any": "multiple_candidates",
+   "outcome_effective": "no_candidate",
+   "part_id": "/us/cfr/t21/pt820",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2026-02-02",
+   "candidates": [
+    {
+     "action": "Final rule.",
+     "basis": [
+      "effective_on",
+      "source_amendment_link"
+     ],
+     "citation": "89 FR 7496",
+     "document_number": "2024-01709",
+     "effective_delta_days": 0,
+     "effective_on_as_published": "2026-02-02",
+     "publication_date": "2024-02-02",
+     "publication_delta_days": -731,
+     "raw_artifact_sha256": "0cb5d841cd35a4a845e6d2c321c36845a524d77a60e574fc85e7eb9162493f1f",
+     "source_amendment_links": [
+      "Link to an amendment published at 89 FR 7523, Feb. 2, 2024."
+     ],
+     "treat_as_effective_law": false
+    },
+    {
+     "action": "Final rule; correction.",
+     "basis": [
+      "effective_on",
+      "source_amendment_link"
+     ],
+     "citation": "89 FR 82945",
+     "document_number": "2024-23701",
+     "effective_delta_days": 0,
+     "effective_on_as_published": "2026-02-02",
+     "publication_date": "2024-10-15",
+     "publication_delta_days": -475,
+     "raw_artifact_sha256": "0cb5d841cd35a4a845e6d2c321c36845a524d77a60e574fc85e7eb9162493f1f",
+     "source_amendment_links": [
+      "Link to an amendment published at 89 FR 82945, Oct. 15, 2024."
+     ],
+     "treat_as_effective_law": false
+    }
+   ],
+   "change_event_ids": [
+    45
+   ],
+   "documents_considered": 4,
+   "method": "date_window_v1",
+   "outcome_any": "multiple_candidates",
+   "outcome_effective": "multiple_candidates",
+   "part_id": "/us/cfr/t21/pt820",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2026-02-04",
+   "candidates": [
+    {
+     "action": "Final rule.",
+     "basis": [
+      "effective_on",
+      "source_amendment_link"
+     ],
+     "citation": "89 FR 7496",
+     "document_number": "2024-01709",
+     "effective_delta_days": -2,
+     "effective_on_as_published": "2026-02-02",
+     "publication_date": "2024-02-02",
+     "publication_delta_days": -733,
+     "raw_artifact_sha256": "0cb5d841cd35a4a845e6d2c321c36845a524d77a60e574fc85e7eb9162493f1f",
+     "source_amendment_links": [
+      "Link to an amendment published at 89 FR 7523, Feb. 2, 2024."
+     ],
+     "treat_as_effective_law": false
+    },
+    {
+     "action": "Final rule; correction.",
+     "basis": [
+      "effective_on",
+      "source_amendment_link"
+     ],
+     "citation": "89 FR 82945",
+     "document_number": "2024-23701",
+     "effective_delta_days": -2,
+     "effective_on_as_published": "2026-02-02",
+     "publication_date": "2024-10-15",
+     "publication_delta_days": -477,
+     "raw_artifact_sha256": "0cb5d841cd35a4a845e6d2c321c36845a524d77a60e574fc85e7eb9162493f1f",
+     "source_amendment_links": [
+      "Link to an amendment published at 89 FR 82945, Oct. 15, 2024."
+     ],
+     "treat_as_effective_law": false
+    }
+   ],
+   "change_event_ids": [
+    39,
+    40,
+    83,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95,
+    97,
+    99,
+    101,
+    103,
+    105,
+    51,
+    52,
+    107,
+    54,
+    56,
+    109,
+    46,
+    62,
+    57,
+    58,
+    59,
+    48,
+    65,
+    67,
+    69,
+    49,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81,
+    41
+   ],
+   "documents_considered": 4,
+   "method": "date_window_v1",
+   "outcome_any": "multiple_candidates",
+   "outcome_effective": "multiple_candidates",
+   "part_id": "/us/cfr/t21/pt820",
+   "review_status": "staged",
+   "tolerance_days": 7
+  }
+ ],
+ "review_status": "staged",
+ "staged_documents": 4,
+ "summary": {
+  "amendment_dates": 5,
+  "by_effective_date": {
+   "multiple_candidates": 2,
+   "no_candidate": 1,
+   "one_candidate": 1
+  },
+  "by_effective_or_publication_date": {
+   "multiple_candidates": 3,
+   "no_candidate": 0,
+   "one_candidate": 1
+  },
+  "change_events": 40,
+  "changes": 4,
+  "note": "Proposals only. Nothing is selected, and no date here is a reviewed legal effective date."
+ },
+ "tolerance_days": 7
+}

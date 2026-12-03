@@ -8,5 +8,6 @@
 | [0004](0004-qualified-assertions-and-review.md) | Assertion nodes, review state machine, enforcement in three places |
 | [0005](0005-raw-storage-and-manifest.md) | Content-addressed raw store and manifest |
 | [0006](0006-dependencies-and-stack.md) | Standard library core, optional semantic stack, what is deferred |
+| [0007](0007-change-events-and-link-proposals.md) | Change events, amendment pointers as notes, link proposals that select nothing |
 
-Each record states its status. All are "accepted for the first sprint" and are meant to be revisited at each roadmap gate.
+Each record states its status and the session that accepted it. All are meant to be revisited at each roadmap gate.

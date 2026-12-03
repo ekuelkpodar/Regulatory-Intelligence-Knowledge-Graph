@@ -10,7 +10,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import pilot
+from . import corpus, pilot, reconcile
 from .graph import rdf_export
 from .ingest import ecfr
 from .ingest.http import FetchError, HttpClient
@@ -29,6 +29,11 @@ def _open(args):
 
 def _emit(value) -> None:
     print(json.dumps(value, indent=2, sort_keys=True, default=str))
+
+
+def _write_json(path: Path, value) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def main(argv=None) -> int:
@@ -53,6 +58,28 @@ def main(argv=None) -> int:
     p.add_argument("--date", required=True)
     p.add_argument("--live", action="store_true", help="required: confirms a network request is intended")
 
+    p = sub.add_parser("build-corpus", help="fetch a part's change log and every snapshot it implies; write a manifest")
+    p.add_argument("--title", required=True, type=int)
+    p.add_argument("--part", required=True)
+    p.add_argument("--manifest", type=Path, help="where to write the manifest (hashes and dates, no text)")
+    p.add_argument("--live", action="store_true", help="required: confirms network requests are intended")
+    p.add_argument("--retry-unavailable", action="store_true", help="request dates again that returned 404 before")
+    p = sub.add_parser("write-manifest", help="write a part's corpus manifest from the local stores (no network)")
+    p.add_argument("--title", required=True, type=int)
+    p.add_argument("--part", required=True)
+    p.add_argument("--out", required=True, type=Path)
+    p = sub.add_parser("verify-corpus", help="check the local stores against a committed corpus manifest")
+    p.add_argument("manifest", type=Path)
+    p = sub.add_parser("changes", help="list the change events recorded for a part")
+    p.add_argument("--title", required=True, type=int)
+    p.add_argument("--part", required=True)
+    p = sub.add_parser("propose-links", help="list staged final rules that might explain each change (proposals only)")
+    p.add_argument("--title", required=True, type=int)
+    p.add_argument("--part", required=True)
+    p.add_argument("--documents", required=True, type=Path, help="documents.jsonl written by the stager")
+    p.add_argument("--tolerance-days", type=int, default=reconcile.DEFAULT_TOLERANCE_DAYS)
+    p.add_argument("--out", type=Path, help="also write the proposals and their summary to this file")
+
     p = sub.add_parser("health", help="check source endpoints")
     p.add_argument("--live", action="store_true")
 
@@ -75,7 +102,7 @@ def main(argv=None) -> int:
     if args.command == "pilot-fixture":
         _emit(pilot.run(Path(args.workdir), validate=not args.no_validate))
         return 0
-    if args.command in ("fetch-ecfr", "health") and not args.live:
+    if args.command in ("fetch-ecfr", "health", "build-corpus") and not args.live:
         print("refusing to use the network without --live", file=sys.stderr)
         return 2
 
@@ -100,6 +127,47 @@ def main(argv=None) -> int:
             result = ecfr.normalize(data, raw=raw, store=store, **got)
             _emit(result)
             return 0 if result["status"] == "ingested" else 1
+        if args.command == "build-corpus":
+            try:
+                result = corpus.build(HttpClient(min_interval=1.5), raw, store, args.title, args.part,
+                                      retry_unavailable=args.retry_unavailable)
+            except (FetchError, ValueError) as exc:
+                _emit({"status": "failed", "error": str(exc)})
+                return 1
+            if args.manifest:
+                _write_json(args.manifest, corpus.manifest(raw, store, args.title, args.part))
+                result["manifest"] = str(args.manifest)
+            _emit(result)
+            return 0 if result["complete"] else 1
+        if args.command == "write-manifest":
+            _write_json(args.out, corpus.manifest(raw, store, args.title, args.part))
+            _emit({"manifest": str(args.out)})
+            return 0
+        if args.command == "verify-corpus":
+            report = corpus.verify(json.loads(args.manifest.read_text(encoding="utf-8")), raw, store)
+            _emit(report)
+            return 0 if report["ok"] else 1
+        if args.command == "changes":
+            from . import ids
+            _emit(reconcile.change_events(store, ids.cfr_part_id(args.title, args.part)))
+            return 0
+        if args.command == "propose-links":
+            from .ingest.federal_register import FederalRegisterStager
+            documents = list(FederalRegisterStager.load_documents(args.documents).values())
+            proposals = reconcile.propose_links(store, documents, title=args.title, part=args.part,
+                                                tolerance_days=args.tolerance_days)
+            report = {"corpus_id": proposals[0]["part_id"] if proposals else None, "review_status": "staged",
+                      "staged_documents": len(documents), "summary": reconcile.summarize(proposals),
+                      "tolerance_days": args.tolerance_days, "method": reconcile.METHOD,
+                      "note": ("Unreviewed. Candidates are listed, never selected. Dates are copied from the "
+                               "sources; none is a reviewed legal effective date."),
+                      "log_against_text": reconcile.compare_log_with_text(
+                          store, proposals[0]["part_id"]) if proposals else [],
+                      "proposals": proposals}
+            if args.out:
+                _write_json(args.out, report)
+            _emit(report)
+            return 0
         if args.command == "health":
             from .ingest.federal_register import FederalRegisterStager
             client = HttpClient(max_attempts=2)

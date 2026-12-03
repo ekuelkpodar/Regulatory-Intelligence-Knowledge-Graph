@@ -1,6 +1,6 @@
 # Reconciling Federal Register documents with codified text — design
 
-Status: design only. Nothing in this document is implemented beyond the staging fields and the `dated_facts` table it refers to.
+Status: steps 1–4 are implemented (`src/regkg/reconcile.py`, `src/regkg/corpus.py`) and were run on 21 CFR parts 803 and 820 on 2026-12-03; results are in `data/corpus/README.md`. Steps 5–7 are not implemented: no link has been reviewed.
 
 ## The problem
 
@@ -29,17 +29,18 @@ Already in place:
 - staged document: `document_class`, `is_proposed`, `effective_on_as_published`, `compliance_date` (always null: the API has no such field), `reconciliation_status` (`not_started` for final rules);
 - `dated_facts`: one row per sourced date, kinds `fr_publication`, `legal_effective`, `compliance`, `ecfr_amendment`, `ecfr_issue`, `removal_effective`, each starting as `staged`.
 
-To add:
+Added in migration `0002`:
 
-- **change event** — one row per section-level change reported by the eCFR change log: provision, amendment date, issue date, whether it is substantive, whether it is a removal;
-- **candidate link** — an `AMENDS` assertion from a Federal Register document to a provision version, with the evidence used to propose it.
+- **change event** — one row per row of the eCFR change log: provision, amendment date, issue date, whether it is substantive, whether it is a removal. The two dates are columns of the event, not `dated_facts` rows, because the log names sections that no snapshot contains and `dated_facts` requires a known provision;
+- **amendment link** — the eCFR's own pointer on a part or section while an amendment is pending ("Link to an amendment published at 89 FR 82945, Oct. 15, 2024."), kept per observation;
+- **link proposal** — for one part and one amendment date, the final rules that might explain the change, with the basis for each. A proposal is deliberately *not* an `AMENDS` assertion: that predicate needs a quoted source span, and the evidence for a link is in the rule's amendatory text, which is not ingested. A reviewer creates the assertion.
 
 ## Proposed procedure
 
 1. **Stage** final rules for the parts in scope (done by the stager).
 2. **Discover changes** from the eCFR change log for each part (`ecfr.discover`), and store each row as a change event with `ecfr_amendment` and `ecfr_issue` dated facts.
 3. **Snapshot** the part on each amendment date and on the day before, and ingest both. The store's diff then gives the exact text change.
-4. **Propose links.** For each change event, list final rules that name the part and whose published effective date falls within a tolerance window of the amendment date. Start with ±7 days and measure. Zero candidates and more than one candidate are both sent to review as such; nothing is auto-selected.
+4. **Propose links.** For each amendment date of a part, list final rules that name the part and whose published effective date falls within a tolerance window of the amendment date. Start with ±7 days and measure. Zero candidates and more than one candidate are both sent to review as such; nothing is auto-selected. As built, proposals are per part and date rather than per change event, because a Federal Register document names parts, not sections; two further bases are recorded but kept separate from the effective-date count: the publication date falling in the window, and an eCFR amendment pointer citing the document.
 5. **Review.** A reviewer confirms the link against the rule's amendatory text and records the legal effective date, and any compliance dates, as dated facts with the Federal Register citation as the source.
 6. **Flag conflicts.** Where the reviewed effective date and the snapshot disagree, `as_of()` already reports a `source conflict` caveat.
 7. **Follow-ups.** Corrections, delays, stays and withdrawals are staged like any document. Linking them to the rule they modify is a reviewed assertion. Until reviewed, a rule with a later document naming the same docket or RIN is shown with a warning.
@@ -50,7 +51,17 @@ To add:
 - Deciding compliance dates from free text without a reviewer.
 - Treating a proposed rule's text as a future version of a provision. Proposals are staged and visible, and stop there.
 
+## What the first run showed (2026-12-03, two parts, eight changes)
+
+- On every date where both snapshots exist, the sections named by the change log are exactly the sections whose text or amendment pointer changed.
+- The eCFR logs a "change" on the day a rule is **published** when it adds its pointer to the affected section, well before the rule takes effect. Two of the eight changes are of this kind. The effective-date rule finds no candidate for them, correctly: nothing took effect.
+- The effective-date rule gives exactly one candidate for four of eight changes, none for two (the pointer-only changes) and two for the remaining two (a rule and its later correction share an effective date).
+- A pointer cites the page of the amendatory instruction, not the first page of the document, so matching a pointer to a document needs the document's page range. Only the first page is staged today; the match is by volume, publication date and "at or after the first page".
+- Eight changes are far too few to choose a tolerance. ±7 days is still a starting value, not a finding.
+
 ## Open points
+
+- Whether a pointer-only change should be a change event at all, or a separate kind of event.
 
 - The right tolerance window, and whether it should depend on the agency.
 - Which source is authoritative when the eCFR and the Federal Register disagree on a date. The working assumption is that the Federal Register document governs the legal effective date and the eCFR governs what its own snapshots contain; this needs confirmation from someone qualified.

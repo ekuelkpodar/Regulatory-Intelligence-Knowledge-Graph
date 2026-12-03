@@ -42,16 +42,25 @@ def health_check(client: HttpClient) -> dict:
         return {"source_id": SOURCE_ID, "ok": False, "error": str(exc), "url": url}
 
 
-def discover(client: HttpClient, raw: RawStore, title, part) -> list:
-    """List the source's own change log rows for a part (staged metadata, unreviewed)."""
+def fetch_change_log(client: HttpClient, raw: RawStore, title, part) -> tuple:
+    """Fetch the source's change log for a part. Returns (rows, raw manifest record)."""
     url = versions_url(title, part)
     status, headers, body = client.get(url)
-    raw.put(body, source_id=SOURCE_ID, source_url=url, http_status=status, retrieval_method="http_get",
-            content_type=_content_type(headers))
-    rows = json.loads(body.decode("utf-8")).get("content_versions")
-    if not isinstance(rows, list):
-        raise ValueError("unexpected versions response shape")
-    return rows
+    try:
+        rows = json.loads(body.decode("utf-8")).get("content_versions")
+        if not isinstance(rows, list):
+            raise ValueError("no 'content_versions' list")
+    except (ValueError, UnicodeDecodeError, AttributeError) as exc:
+        raw.quarantine(body, reason=f"unexpected versions response: {exc}", source_id=SOURCE_ID, source_url=url)
+        raise ValueError(f"unexpected versions response shape: {exc}") from exc
+    record = raw.put(body, source_id=SOURCE_ID, source_url=url, http_status=status, retrieval_method="http_get",
+                     content_type=_content_type(headers))
+    return rows, record
+
+
+def discover(client: HttpClient, raw: RawStore, title, part) -> list:
+    """List the source's own change log rows for a part (staged metadata, unreviewed)."""
+    return fetch_change_log(client, raw, title, part)[0]
 
 
 def fetch(client: HttpClient, title, part, snapshot_date: str) -> dict:

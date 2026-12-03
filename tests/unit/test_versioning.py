@@ -2,7 +2,7 @@ import sqlite3
 
 import pytest
 
-from conftest import PART, ingest
+from conftest import ROOT, PART, ingest
 from regkg.store import StoreError
 
 S1, S3, S5, S6 = (f"/us/cfr/t99/s900.{n}" for n in (1, 3, 5, 6))
@@ -162,4 +162,5 @@ def test_store_reopens_without_reapplying_migrations(tmp_path):
     with CanonicalStore(tmp_path / "s.sqlite") as first:
         assert first.integrity()["ok"]
     with CanonicalStore(tmp_path / "s.sqlite") as second:
-        assert second.con.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0] == 1
+        applied = [r[0] for r in second.con.execute("SELECT name FROM schema_migrations ORDER BY 1")]
+        assert applied == sorted(p.name for p in (ROOT / "migrations").glob("*.sql")) and len(applied) >= 2
