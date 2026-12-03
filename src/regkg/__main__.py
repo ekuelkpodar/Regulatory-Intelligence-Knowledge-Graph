@@ -123,9 +123,15 @@ def main(argv=None) -> int:
     p.add_argument("--out", required=True, type=Path)
     p = sub.add_parser("export-graph", help="write the property-graph CSV projection (approved and unapproved apart)")
     p.add_argument("--out", type=Path)
-    p = sub.add_parser("serve", help="run the read-only API (GET only; approved assertions only; no authentication)")
+    p = sub.add_parser("serve", help="run the read-only API (GET only). Without tokens: loopback only, approved only")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8000)
+    p.add_argument("--token-file", type=Path,
+                   help='JSON file {"reader": "...", "reviewer": "..."}, owner-readable only. '
+                        "Otherwise REGKG_API_READER_TOKEN / REGKG_API_REVIEWER_TOKEN are used if set")
+    p = sub.add_parser("build-explorer", help="write the offline explorer page for the canonical store (contains provision text)")
+    p.add_argument("--out", type=Path)
+    sub.add_parser("check-references", help="count internal paragraph references and list those that do not resolve")
 
     p = sub.add_parser("health", help="check source endpoints")
     p.add_argument("--live", action="store_true")
@@ -314,10 +320,24 @@ def main(argv=None) -> int:
             result = property_graph.export(store, ReviewWorkflow(store), args.out or Path(args.workdir) / "graph")
             _emit(result)
             return 0 if not result["dangling_references"] else 1
+        if args.command == "build-explorer":
+            from . import explorer
+            _emit(explorer.build(store, ReviewWorkflow(store), args.out or Path(args.workdir) / "explorer.html"))
+            return 0
+        if args.command == "check-references":
+            report = citations.internal_summary(store)
+            _emit(report)
+            return 0 if not report["unresolved"] else 1
         if args.command == "serve":
             from . import api
-            server = api.serve(args.workdir, args.host, args.port)
-            print(f"read-only API on http://{args.host}:{server.server_address[1]} (Ctrl-C to stop)", file=sys.stderr)
+            try:
+                tokens = api.Tokens.from_environment(token_file=args.token_file)
+                server = api.serve(args.workdir, args.host, args.port, tokens)
+            except (ValueError, OSError) as exc:
+                print(f"cannot start: {exc}", file=sys.stderr)
+                return 2
+            mode = "bearer tokens required" if tokens else "open mode: loopback only, no authentication"
+            print(f"read-only API on http://{args.host}:{server.server_address[1]} ({mode}; Ctrl-C to stop)", file=sys.stderr)
             try:
                 server.serve_forever()
             except KeyboardInterrupt:

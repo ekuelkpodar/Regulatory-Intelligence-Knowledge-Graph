@@ -81,6 +81,8 @@ python -m regkg --workdir var/corpus build-search
 python -m regkg --workdir var/corpus search "user facility annual report"
 python -m regkg --workdir var/corpus export-graph                                 # CSV for Neo4j; approved and unapproved apart
 python -m regkg --workdir var/corpus serve                                        # read-only API on 127.0.0.1:8000
+python -m regkg --workdir var/corpus build-explorer                               # offline page: var/corpus/explorer.html
+python -m regkg --workdir var/corpus check-references                             # internal paragraph references that do not resolve
 ```
 
 Retrieval, measurement and change impact:
@@ -98,7 +100,14 @@ scripts/neo4j_check.sh var/corpus/graph                                         
 
 `extract-candidates` matches phrases ("must", "shall", "does not apply", …) and quotes the whole paragraph. It decides nothing: every result is a `candidate` until a reviewer and then an approver accept it with `decide`. The review packet contains provision text and stays out of Git.
 
-The API is GET only and serves `/health`, `/v1/provisions`, `/v1/provision?id=…&as_of=…`, `/v1/history`, `/v1/diff`, `/v1/changes`, `/v1/search` and `/v1/assertions/approved`. It never serves an assertion that is not approved. It has no authentication and is for local use.
+The API is GET only and serves `/health`, `/v1/provisions`, `/v1/provision?id=…&as_of=…`, `/v1/history`, `/v1/diff`, `/v1/changes`, `/v1/search` and `/v1/assertions/approved`. It has two modes.
+
+- **Open** (no tokens set): no authentication, loopback addresses only, and it never serves an assertion that is not approved. `serve --host 0.0.0.0` is refused.
+- **Token**: set `REGKG_API_READER_TOKEN` and `REGKG_API_REVIEWER_TOKEN` (at least 32 characters each, for example from `python -c "import secrets; print(secrets.token_urlsafe(32))"`), or pass `--token-file` with a JSON file only its owner can read. Every `/v1` request then needs `Authorization: Bearer <token>`. A reviewer token also reaches `/v1/review/queue`, which returns the unapproved assertions labelled as unapproved. Decisions are still recorded with `decide`; the API never writes.
+
+The tokens are shared secrets, not user accounts, and the server speaks plain HTTP. Put it behind a TLS-terminating proxy before using it across a network. `docs/SECURITY_REVIEW.md` lists what was checked and what was not.
+
+`build-explorer` writes one self-contained HTML page over the canonical store: text as observed, version history with differences, change-log rows, cross-references and approved assertions. Unapproved assertions appear as a count only. The page contains provision text, so it stays in the git-ignored working directory. The original `explorer.html` (seed data) is unchanged.
 
 ### What the pipeline guarantees
 
@@ -146,12 +155,12 @@ SQLite: `data/regulatory_kg.sqlite`, with `queries/examples.sql`. RDF/Turtle use
 - **Links between rules and codified text are proposals.** `propose-links` lists candidates from dates and from the eCFR's own amendment pointers. No link has been reviewed, and no legal effective date has been recorded.
 - **The pilot corpus starts in 2020.** The eCFR change log begins at 2016-12-30 but the eCFR did not serve that date or the day before, so the earliest text held is the 2020-04-01 snapshot.
 - **Candidates are pattern matches.** 110 exist for parts 803 and 820 and none has been reviewed. A duty stated without one of the matched phrases is not found; how many are missed or wrong is unmeasured.
-- **No authentication.** Reviewer and approver roles are strings supplied by the caller, and the API is open to anyone who can reach its port. It binds to localhost by default and is not a production service.
+- **Authentication is two shared tokens.** No user accounts, expiry, rate limiting, audit log of reads, or TLS. Reviewer and approver identities in the `decide` command are still strings supplied by the caller. The security review in `docs/SECURITY_REVIEW.md` was done by the author of the code, not independently.
 - **The Neo4j loader is lightly verified.** `queries/neo4j_canonical.cypher` was run once against Neo4j 5 community in a local container; node and relationship counts matched the CSV for the real and the synthetic export. No other version, no large graph, no query workload.
 - **Retrieval is lexical only** (SQLite FTS5), with no generated answers and no semantic search. The only measurement is a heading-to-text baseline (`data/corpus/README.md`): the right section ranked first for 14 of 26 headings in part 803. That is not a relevance judgement by a person and says nothing about legal questions.
 - **Cross-references cover the standard written forms only** ("§ 803.33", "part 807", "21 CFR 820.30"). "Section 5", "this subpart" and statute cites are not resolved. Adding cited sections to results did not improve the baseline.
 - **Impact reports are drafts.** They compare text; they do not say what a change means or when it took effect.
-- **Not built:** generated answers, LLM extraction, semantic retrieval, NAICS crosswalk, RegData import, company or enforcement data, an authenticated API.
+- **Not built:** generated answers, LLM extraction, semantic retrieval, NAICS crosswalk, RegData import, company or enforcement data, user accounts.
 - API field meanings for eCFR and the Federal Register were inferred from live responses; the official documentation pages refused automated access. See `reports/`.
 
 ## Where next

@@ -91,6 +91,10 @@ Candidates were generated on the text as shown on 2026-02-03 (104) and compared 
 
 All 104 are flagged for re-review. The report draws no legal conclusion.
 
+## Internal references
+
+The latest text of the two parts has 11 references of the form "paragraph (x) of this section". All 11 resolve to a parsed paragraph. The text has no section ranges ("§§ A through B").
+
 ## Limits
 
 - Eight changes in two parts. Nothing here supports a general claim about how often a change links to one rule.

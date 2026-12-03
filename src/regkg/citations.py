@@ -12,6 +12,15 @@ A reference is a fact about the text ("this paragraph mentions § 803.33"), not 
 legal claim, so it is a projection and never an assertion. Ranges
 ("§§ 803.50 through 803.53") yield their two endpoints only and are flagged.
 Statutes (U.S.C.), Federal Register cites and anything else are ignored.
+
+``for_version`` also lists the sections *in the ingested corpus* that lie inside
+a range, marked ``range_expansion``: the range is the text's own statement, the
+members are whatever the corpus holds, so sections it does not hold are missed.
+
+``internal`` finds "paragraph (b)(1) of this section". Those are not
+cross-references (they stay inside one section); ``internal_for_version`` says
+whether each one resolves to a parsed paragraph, which is a check on the parser
+as much as on the text.
 """
 from __future__ import annotations
 
@@ -27,6 +36,12 @@ _EXPLICIT = re.compile(r"\b(\d+)\s+CFR\s+(?:(parts?)\s+)?(\d+[a-z]?(?:\.\d+[a-z]
 _PART_RUN = re.compile(r"\bparts?\s+(?P<run>\d+[a-z]?(?!\.\d)\b(?:(?:,\s*(?:and\s+|or\s+)?|\s+and\s+|\s+or\s+|\s+through\s+)"
                        r"\d+[a-z]?(?!\.\d)\b(?!\s+(?:work|calendar|days?|years?|months?)))*)")
 _PART_TOKEN = re.compile(r"\d+[a-z]?")
+_RANGE = re.compile(r"(\d+[a-z]?\.\d+[a-z]?)(?:\s?\([0-9A-Za-z]+\))*\s+(?:through|to)\s+(?:§\s*)?(\d+[a-z]?\.\d+[a-z]?)")
+_DESIGNATORS = r"(?:\([0-9A-Za-z]+\))+"
+_INTERNAL_RUN = re.compile(
+    r"\bparagraphs?\s+(?P<run>" + _DESIGNATORS + r"(?:(?:,\s*(?:and\s+|or\s+)?|\s+and\s+|\s+or\s+|\s+through\s+)"
+    + _DESIGNATORS + r")*)\s+of\s+this\s+section")
+_SECTION_KEY = re.compile(r"/s(\d+)([a-z]?)\.(\d+)([a-z]?)$")
 
 
 def extract(text: str, title) -> list:
@@ -35,7 +50,8 @@ def extract(text: str, title) -> list:
 
     def add(start, end, target_id, kind, paragraph_path=(), basis="same_title_convention", in_range=False):
         found.append({"start": start, "end": end, "raw": text[start:end], "kind": kind, "target_id": target_id,
-                      "paragraph_path": list(paragraph_path), "basis": basis, "part_of_range": in_range})
+                      "paragraph_path": list(paragraph_path), "basis": basis, "part_of_range": in_range,
+                      "range_to": None})
 
     for match in _EXPLICIT.finditer(text):
         ref_title, part_word, number, paras = match.groups()
@@ -53,6 +69,7 @@ def extract(text: str, title) -> list:
     for match in _SECTION_RUN.finditer(text):
         run, offset = match.group("run"), match.start("run")
         ranged = bool(re.search(r"\s(?:through|to)\s", run))
+        ends = {m.start(1): m.group(2) for m in _RANGE.finditer(run)}
         for token in _SECTION_TOKEN.finditer(run):
             try:
                 target = ids.cfr_section_id(title, token.group(1))
@@ -60,6 +77,11 @@ def extract(text: str, title) -> list:
                 continue
             add(offset + token.start(), offset + token.end(), target, "section",
                 re.findall(r"\(([0-9A-Za-z]+)\)", token.group(2)), in_range=ranged)
+            if token.start() in ends:
+                try:
+                    found[-1]["range_to"] = ids.cfr_section_id(title, ends[token.start()])
+                except ids.IdentifierError:
+                    pass
         taken.append((match.start(), match.end()))
     for match in _PART_RUN.finditer(text):
         if any(a <= match.start() < b for a, b in taken):
@@ -75,6 +97,21 @@ def extract(text: str, title) -> list:
     return sorted(found, key=lambda r: (r["start"], r["end"]))
 
 
+def section_key(provision_id: str):
+    match = _SECTION_KEY.search(provision_id)
+    return (int(match.group(1)), match.group(2), int(match.group(3)), match.group(4)) if match else None
+
+
+def sections_between(known, start_id: str, end_id: str) -> list:
+    """Sections the corpus holds strictly inside a range within one part, in order."""
+    low, high = section_key(start_id), section_key(end_id)
+    if not low or not high or low[:2] != high[:2] or start_id.rsplit("/s", 1)[0] != end_id.rsplit("/s", 1)[0]:
+        return []
+    inside = [(key, pid) for pid in known if pid.rsplit("/s", 1)[0] == start_id.rsplit("/s", 1)[0]
+              and (key := section_key(pid)) and low < key < high]
+    return [pid for _, pid in sorted(inside)]
+
+
 def for_version(store, version_id: str) -> list:
     """References in one stored version, with whether the target is in the ingested corpus."""
     version = store.get_version(version_id)
@@ -82,10 +119,65 @@ def for_version(store, version_id: str) -> list:
     known = {r[0] for r in store.con.execute("SELECT id FROM provisions")}
     out = []
     for ref in extract(version["text"], prov["title"]):
-        if ref["target_id"] == prov["id"]:
-            continue                                    # a section mentioning itself is not a cross-reference
-        ref["in_corpus"] = ref["target_id"] in known
+        members = sections_between(known, ref["target_id"], ref["range_to"]) if ref["range_to"] else []
+        for target in [ref["target_id"]] + members:
+            if target == prov["id"]:
+                continue                                # a section mentioning itself is not a cross-reference
+            item = dict(ref, target_id=target, in_corpus=target in known)
+            if target != ref["target_id"]:
+                item.update(basis="range_expansion", paragraph_path=[], range_to=None)
+            out.append(item)
+    return out
+
+
+def internal(text: str) -> list:
+    """References of the form "paragraph (b)(1) of this section", each with its span and path."""
+    found = []
+    for match in _INTERNAL_RUN.finditer(text):
+        run, offset = match.group("run"), match.start("run")
+        ranged = " through " in run
+        for token in re.finditer(_DESIGNATORS, run):
+            found.append({"start": offset + token.start(), "end": offset + token.end(), "raw": token.group(0),
+                          "paragraph_path": re.findall(r"\(([0-9A-Za-z]+)\)", token.group(0)), "part_of_range": ranged})
+    return found
+
+
+def internal_for_version(store, version_id: str) -> list:
+    """Internal paragraph references of one version and whether each resolves to a parsed paragraph.
+
+    ``resolves`` is None when the parsed hierarchy is marked unreliable: then a
+    miss says nothing. A False is a prompt to look at the text and at the parser;
+    it is not a finding about the regulation.
+    """
+    version = store.get_version(version_id)
+    paths = {tuple(p["path"]) for p in version["paragraphs"] if p.get("path")}
+    out = []
+    for ref in internal(version["text"]):
+        ref["resolves"] = (tuple(ref["paragraph_path"]) in paths) if version["hierarchy_reliable"] else None
+        ref["paragraph_id"] = version["provision_id"] + "/" + "/".join(ref["paragraph_path"])
         out.append(ref)
+    return out
+
+
+def internal_summary(store) -> dict:
+    """Counts of internal references over the text the latest snapshots show, with the ones that do not resolve."""
+    latest = dict(store.con.execute("SELECT part_id, MAX(snapshot_date) FROM snapshot_coverage GROUP BY part_id").fetchall())
+    rows = store.con.execute(
+        "SELECT v.id, p.parent_id, MAX(o.snapshot_date) FROM provision_versions v JOIN provisions p ON p.id = v.provision_id "
+        "JOIN observations o ON o.version_id = v.id GROUP BY v.id ORDER BY v.id").fetchall()
+    out = {"references": 0, "resolved": 0, "unknown": 0, "unresolved": []}
+    for version_id, part_id, last in rows:
+        if last != latest.get(part_id):
+            continue
+        for ref in internal_for_version(store, version_id):
+            out["references"] += 1
+            if ref["resolves"] is None:
+                out["unknown"] += 1
+            elif ref["resolves"]:
+                out["resolved"] += 1
+            else:
+                out["unresolved"].append({"version_id": version_id, "paragraph_id": ref["paragraph_id"],
+                                          "start": ref["start"], "end": ref["end"]})
     return out
 
 

@@ -20,9 +20,9 @@ Build the source spine first, then put meaning on top of it.
 | 1. Source foundation | pilot corpus, immutable raw artifacts, parser, provenance, version comparison | **Done** for 21 CFR parts 803 and 820: committed manifests in `data/corpus/`, 16 snapshots, 73 section versions, all traced to an artifact. The parsed hierarchy has not been checked by a person, and the corpus starts in 2020 (the source did not serve its 2016 start date) |
 | 2. Semantic foundation | canonical IDs, provision ontology, SHACL, candidate/approved workflow | **Done** for the mechanics. No real assertions yet |
 | 3. Sector enrichment | NAICS crosswalk, reviewed pilot obligations, applicability fixtures | Applicability engine and synthetic fixtures done. 110 pattern-matched **candidate** obligations and exceptions exist for parts 803 and 820, with a review packet and a `decide` command; **none reviewed**. Crosswalk not started |
-| 4. Graph and search | Neo4j integration, lexical retrieval, API, reproducible imports | Lexical search, property-graph CSV export, read-only API and rebuild-from-raw **done and tested locally**. The Neo4j loader was **run once against Neo4j 5 community** (counts matched the CSV); the API has no authentication |
+| 4. Graph and search | Neo4j integration, lexical retrieval, API, reproducible imports | Lexical search, property-graph CSV export, read-only API and rebuild-from-raw **done and tested locally**. The Neo4j loader was **run once against Neo4j 5 community** (counts matched the CSV); the API has token authentication with reader and reviewer roles |
 | 5. Intelligence | GraphRAG benchmark, temporal changes, reviewed impact assessments | Cited retrieval with abstention, cross-reference graph, a self-supervised retrieval baseline, draft impact reports and a change digest are **built and measured once**. **No generated answers, no expert-judged benchmark, no reviewed impact assessment**: those need a gold set and a reviewer |
-| 6. Product pilot | explorer, change digest, security review, customer feedback | Not started |
+| 6. Product pilot | explorer, change digest, security review, customer feedback | Explorer over the canonical store, change digest and API tokens **built**. A security review exists but was done by the author (`SECURITY_REVIEW.md`). **No independent review, no customer feedback** |
 | 7. Expansion | company and enforcement data, more industries and jurisdictions | Not started |
 
 ## First sprint against the handoff's six steps
@@ -56,6 +56,7 @@ Build the source spine first, then put meaning on top of it.
 | Imports are reproducible | `test_store_can_be_rebuilt_from_raw_artifacts`, `test_graph_export_is_deterministic_and_includes_change_events`, `test_search_index_is_a_rebuildable_projection` |
 | Retrieval cites its evidence or abstains | `test_evidence_is_verbatim_and_fully_cited`, `test_retrieval_abstains_when_evidence_is_missing_or_thin` |
 | Changed text flags the assertions that rest on it | `test_impact_lists_every_assertion_on_replaced_or_removed_text`, `test_identical_paragraphs_are_still_flagged_for_re_review` |
+| Unapproved assertions reach an authenticated reviewer only | `test_token_mode_requires_a_token_and_only_a_reviewer_sees_the_queue`, `test_open_mode_rejects_requests_addressed_to_another_host`, `test_no_tokens_means_loopback_only`, `test_explorer_is_deterministic_and_shows_approved_assertions_only` |
 | Link proposals select nothing | `test_proposals_list_candidates_and_select_nothing`, `test_committed_link_proposals_are_staged_and_select_nothing` |
 | Live integrations report success or failure and coverage | `health --live` and `fetch-ecfr --live` print status; stager exits 2 with reasons when incomplete. Observed results are in `docs/sessions/` |
 
@@ -88,17 +89,26 @@ Tests: 238 pytest tests and 3 baseline tests pass.
 
 Tests: 267 pytest tests and 3 baseline tests pass.
 
+## Fifth session (2026-12-03)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 8. Wider cross-reference forms | Ranges expand over the sections the corpus holds; internal "paragraph (x) of this section" references are checked against the parse (`check-references`) | "Section 5", "this subpart", statute cites. The real corpus has no ranges, so the counts and the retrieval baseline are unchanged |
+| 9. Phase 6 without a reviewer | Token authentication with reader and reviewer roles; reviewer-only queue endpoint; `explorer.py` and `build-explorer`; `docs/SECURITY_REVIEW.md` | User accounts, TLS, rate limiting; an independent security review; customer feedback |
+
+Tests: 286 pytest tests and 3 baseline tests pass.
+
 ## Next tasks, in order
 
-1. **Review the candidates for part 803.** Run `review-packet`, then `decide` on each. Needs a qualified reviewer. Phases 3 and 5 cannot close without one. Record what the generator got wrong or missed: that record is the start of the gold set.
+1. **Review the candidates for part 803.** Run `review-packet` (or read `/v1/review/queue` with a reviewer token), then `decide` on each. Needs a qualified reviewer. Phases 3 and 5 cannot close without one. Record what the generator got wrong or missed: that record is the start of the gold set.
 2. **Write a reviewed question set** for part 803 (question, the provisions that answer it, who judged it). It replaces the heading-to-text baseline as the retrieval benchmark and is the precondition for any generated answer.
 3. **Review the eight link proposals** (`data/corpus/*.links.json`) and the draft impact report for the part 820 rewrite. Needs a reviewer.
 4. **Have a person confirm the inferred API semantics** in the eCFR and Federal Register developer documentation, including what the eCFR's intermittent HTTP 403 means.
-5. **Parser review on real text** against the eCFR web rendering; add appendix handling.
+5. **Parser review on real text** against the eCFR web rendering; add appendix handling. The explorer page makes the side-by-side reading practical.
 6. **Stage follow-up documents** (corrections, delays, stays, withdrawals) with page ranges, and warn on rules that have one.
 7. **NAICS reference data**: ingest the official Census code list with its vintage and hash, and check the seed's `naics_hint` values against it.
-8. **Widen cross-reference forms** ("Section 5", "this subpart", ranges) and measure again; only then judge whether graph expansion helps retrieval.
-9. **Phase 6 pieces that need no reviewer**: an explorer page over the canonical store, and authentication for the API before anyone else uses it.
+8. **An independent security review** before the API is reachable by anyone outside the team, and a decision on identity (who the reviewers are, how they sign in).
+9. **Show the explorer to a first user** and record what they could not find.
 
 ## Things that need a decision from the owner
 
