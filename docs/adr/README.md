@@ -16,5 +16,6 @@
 | [0012](0012-observation-notes-and-parser-upgrades.md) | Source notes kept per observation; a logged note change named as one; parser upgrades applied by rebuild while nothing is reviewed |
 | [0013](0013-parser-upgrades-in-place.md) | A newer parser's paragraph structure is recorded beside the old one; text changes are refused in place; affected assertions are listed, never rewritten |
 | [0014](0014-federal-register-text-from-govinfo.md) | Federal Register document text from GovInfo, checked against its document number; passages located by offset and not interpreted; a link packet for reviewers |
+| [0015](0015-document-evidence-and-amendment-links.md) | Claims about an amending document (AMENDS, effective and compliance dates) quote that document from the raw store; evidence is part of the claim and re-checked at approval; a person's reading, reviewed like any other |
 
 Each record states its status and the session that accepted it. All are meant to be revisited at each roadmap gate.

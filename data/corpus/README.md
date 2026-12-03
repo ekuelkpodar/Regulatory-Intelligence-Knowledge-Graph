@@ -19,7 +19,7 @@ Generated on 2026-12-03 by `python -m regkg build-corpus`, `write-manifest` and 
 - The eCFR is an editorial compilation, not an official edition of the CFR.
 - `snapshot_date`, `first_observed` and `last_observed` are dates on which the eCFR was asked what it showed. `amendment_date` and `issue_date` are the eCFR's own. None of them is a legal effective date.
 - Everything is `staged`. Nobody has reviewed any of it.
-- A link proposal lists candidates. It never selects one, including when there is exactly one.
+- A link proposal lists candidates. It never selects one, including when there is exactly one. A confirmed link is a separate record made by a person with `propose-link` and approved by others (ADR 0015). None exists: no file here records one.
 - `effective_on_as_published` is copied from the Federal Register API. It is not used to decide what is in force.
 
 ## What was observed

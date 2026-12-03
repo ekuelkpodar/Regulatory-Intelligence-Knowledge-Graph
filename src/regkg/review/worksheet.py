@@ -27,6 +27,7 @@ import io
 import json
 
 from .. import citations
+from .packet import concerns
 from .workflow import ReviewError
 
 COLUMNS = ("assertion_id", "status", "provision", "paragraph", "predicate", "kind", "trigger", "quote",
@@ -41,6 +42,13 @@ def quote_hash(quote) -> str:
     return hashlib.sha256((quote or "").encode("utf-8")).hexdigest()
 
 
+def quoted(item: dict) -> str:
+    """What the reviewer reads: the provision quote, or the passages quoted from the amending document."""
+    if item.get("quote"):
+        return item["quote"]
+    return "\n[...]\n".join(row["quote"] for row in item.get("document_evidence") or [])
+
+
 def _cell(text: str) -> str:
     # a spreadsheet would run a cell that starts with one of these as a formula
     return " " + text if text[:1] in ("=", "+", "-", "@") else text
@@ -48,11 +56,10 @@ def _cell(text: str) -> str:
 
 def rows(store, workflow, *, part_id: str = None, statuses=("candidate", "reviewed")) -> list:
     """One row per assertion awaiting a decision, in reading order. ``decision`` and ``reason`` are empty."""
-    prefix = part_id.replace("/pt", "/s") + "." if part_id else None
     latest = dict(store.con.execute("SELECT part_id, MAX(snapshot_date) FROM snapshot_coverage GROUP BY part_id").fetchall())
     out = []
     for item in workflow.queue(statuses=statuses):
-        if part_id and not (item["subject"] == part_id or item["subject"].startswith(prefix)):
+        if part_id and not concerns(item, part_id):
             continue
         try:
             obj = json.loads(item["object"])
@@ -68,10 +75,10 @@ def rows(store, workflow, *, part_id: str = None, statuses=("candidate", "review
         out.append({
             "assertion_id": item["id"], "status": item["status"], "provision": item["subject"],
             "paragraph": (item["scope"] or {}).get("paragraph") or "", "predicate": item["predicate"],
-            "kind": obj.get("kind", ""), "trigger": obj.get("trigger", ""), "quote": _cell(item["quote"] or ""),
+            "kind": obj.get("kind", ""), "trigger": obj.get("trigger", ""), "quote": _cell(quoted(item)),
             "observed_from": observed[0] or "", "observed_to": observed[1] or "",
             "on_current_text": "yes" if current else "no", "version_id": item["provision_version_id"] or "",
-            "quote_sha256": quote_hash(item["quote"]), "decision": "", "reason": ""})
+            "quote_sha256": quote_hash(quoted(item)), "decision": "", "reason": ""})
     out.sort(key=lambda r: (citations.section_key(r["provision"]), r["paragraph"], r["predicate"], r["assertion_id"]))
     return out
 
@@ -123,7 +130,7 @@ def plan(workflow, sheet: list, *, actor: str, role: str) -> dict:
         except KeyError:
             refuse("unknown assertion")
             continue
-        if quote_hash(assertion["quote"]) != (row.get("quote_sha256") or "").strip():
+        if quote_hash(quoted(assertion)) != (row.get("quote_sha256") or "").strip():
             refuse("the quote this row was written for is not the assertion's quote")
             continue
         if assertion["status"] != (row.get("status") or "").strip():

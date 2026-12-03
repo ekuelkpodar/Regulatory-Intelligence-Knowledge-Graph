@@ -48,14 +48,44 @@ regkg:AssertionShape a sh:NodeShape ;
         sh:select """SELECT $this WHERE { $this regkg:extractedBy ?who . { $this regkg:reviewedBy ?who } UNION { $this regkg:approvedBy ?who } }""" ] ;
     sh:sparql [ sh:message "approved binding claim is not grounded in a provision version with an exact quote and span" ; sh:prefixes regkg:ShapesGraph ;
         sh:select """SELECT $this WHERE { $this regkg:reviewStatus "approved" ; regkg:assertionPredicate ?p . ?p a regkg:BindingPredicate .
+                     FILTER NOT EXISTS { ?p a regkg:DocumentGroundedPredicate }
                      FILTER ( NOT EXISTS { $this regkg:groundedIn ?v } || NOT EXISTS { $this regkg:quote ?q }
                               || NOT EXISTS { $this regkg:spanStart ?s } || NOT EXISTS { $this regkg:spanEnd ?e } ) }""" ] ;
     sh:sparql [ sh:message "approved binding claim rests on a source that is not codified text (e.g. a proposed rule or guidance)" ; sh:prefixes regkg:ShapesGraph ;
         sh:select """SELECT $this WHERE { $this regkg:reviewStatus "approved" ; regkg:assertionPredicate ?p ; regkg:sourceLegalStatus ?ls .
-                     ?p a regkg:BindingPredicate . FILTER ( ?ls != "codified" ) }""" ] ;
+                     ?p a regkg:BindingPredicate . FILTER NOT EXISTS { ?p a regkg:DocumentGroundedPredicate } FILTER ( ?ls != "codified" ) }""" ] ;
+    sh:sparql [ sh:message "approved claim about an amending document has no quote from that document" ; sh:prefixes regkg:ShapesGraph ;
+        sh:select """SELECT $this WHERE { $this regkg:reviewStatus "approved" ; regkg:assertionPredicate ?p . ?p a regkg:DocumentGroundedPredicate .
+                     FILTER NOT EXISTS { $this regkg:documentEvidence ?e } }""" ] ;
+    sh:sparql [ sh:message "approved claim about an amending document rests on a document that is not a final rule" ; sh:prefixes regkg:ShapesGraph ;
+        sh:select """SELECT $this WHERE { $this regkg:reviewStatus "approved" ; regkg:assertionPredicate ?p ; regkg:documentEvidence ?e .
+                     ?p a regkg:DocumentGroundedPredicate . ?e regkg:documentClass ?c . FILTER ( ?c != "final_rule" ) }""" ] ;
+    sh:sparql [ sh:message "approved claim about an amending document has a source status other than codified or final rule" ; sh:prefixes regkg:ShapesGraph ;
+        sh:select """SELECT $this WHERE { $this regkg:reviewStatus "approved" ; regkg:assertionPredicate ?p ; regkg:sourceLegalStatus ?ls .
+                     ?p a regkg:DocumentGroundedPredicate . FILTER ( ?ls != "codified" && ?ls != "final_rule_not_yet_codified" ) }""" ] ;
+    sh:sparql [ sh:message "document evidence on a claim that only provision text can support" ; sh:prefixes regkg:ShapesGraph ;
+        sh:select """SELECT $this WHERE { $this regkg:documentEvidence ?e ; regkg:assertionPredicate ?p .
+                     FILTER NOT EXISTS { ?p a regkg:DocumentGroundedPredicate } }""" ] ;
     sh:sparql [ sh:message "quote, spanStart and spanEnd must be given together, with spanStart < spanEnd" ; sh:prefixes regkg:ShapesGraph ;
         sh:select """SELECT $this WHERE { { $this regkg:quote ?q . FILTER NOT EXISTS { $this regkg:spanStart ?s . $this regkg:spanEnd ?e } }
                      UNION { $this regkg:spanStart ?s . FILTER NOT EXISTS { $this regkg:quote ?q } }
                      UNION { $this regkg:spanStart ?s ; regkg:spanEnd ?e . FILTER ( ?s >= ?e ) } }""" ] ;
     sh:sparql [ sh:message "validFrom is later than validTo" ; sh:prefixes regkg:ShapesGraph ;
         sh:select """SELECT $this WHERE { $this regkg:validFrom ?f ; regkg:validTo ?t . FILTER ( ?f > ?t ) }""" ] .
+
+regkg:DocumentEvidenceShape a sh:NodeShape ;
+    sh:targetClass regkg:DocumentEvidence ;
+    sh:property [ sh:path regkg:documentNumber ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path regkg:documentClass ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path regkg:evidenceRole ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "amendatory_instruction" "dates_statement" "other" ) ] ;
+    sh:property [ sh:path regkg:artifactSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ;
+                  sh:message "document evidence must name the raw artifact it quotes" ] ;
+    sh:property [ sh:path regkg:evidenceTextSha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path regkg:textMethod ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path regkg:evidenceQuote ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "document evidence needs exactly one quote" ] ;
+    sh:property [ sh:path regkg:evidenceStart ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
+    sh:property [ sh:path regkg:evidenceEnd ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
+    sh:sparql [ sh:message "document evidence offsets must satisfy evidenceStart < evidenceEnd" ; sh:prefixes regkg:ShapesGraph ;
+        sh:select """SELECT $this WHERE { $this regkg:evidenceStart ?s ; regkg:evidenceEnd ?e . FILTER ( ?s >= ?e ) }""" ] .

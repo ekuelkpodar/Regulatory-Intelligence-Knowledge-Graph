@@ -16,6 +16,7 @@ MATCH (n:Canonical {label: 'Section'}) SET n:Section;
 MATCH (n:Canonical {label: 'ProvisionVersion'}) SET n:ProvisionVersion;
 MATCH (n:Canonical {label: 'ChangeEvent'}) SET n:ChangeEvent;
 MATCH (n:Canonical {label: 'Assertion'}) SET n:Assertion;
+MATCH (n:Canonical {label: 'FrDocument'}) SET n:FrDocument;
 
 LOAD CSV WITH HEADERS FROM 'file:///edges.csv' AS row
 WITH row WHERE row.type = 'PART_OF'
@@ -51,3 +52,14 @@ LOAD CSV WITH HEADERS FROM 'file:///edges.csv' AS row
 WITH row WHERE row.type = 'CITES'
 MATCH (a:Canonical {id: row.source}), (b:Canonical {id: row.target})
 MERGE (a)-[r:CITES]->(b) SET r.properties = row.properties;
+
+// Claims about an amending document (approved only): the document quoted and the provision amended.
+LOAD CSV WITH HEADERS FROM 'file:///edges.csv' AS row
+WITH row WHERE row.type = 'QUOTES_DOCUMENT'
+MATCH (a:Canonical {id: row.source}), (b:Canonical {id: row.target})
+MERGE (a)-[r:QUOTES_DOCUMENT {properties: row.properties}]->(b);
+
+LOAD CSV WITH HEADERS FROM 'file:///edges.csv' AS row
+WITH row WHERE row.type = 'ASSERTION_OBJECT'
+MATCH (a:Canonical {id: row.source}), (b:Canonical {id: row.target})
+MERGE (a)-[r:ASSERTION_OBJECT]->(b) SET r.properties = row.properties;

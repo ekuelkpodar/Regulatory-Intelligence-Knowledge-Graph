@@ -84,7 +84,18 @@ def _assertion_block(item: dict, history: list) -> str:
         pairs.append(("regkg:reviewedBy", lit(actor)))
     for actor in sorted({e["actor"] for e in history if e["to_status"] == "approved"}):
         pairs.append(("regkg:approvedBy", lit(actor)))
-    return _block(iri(item["id"]), pairs)
+    blocks = []
+    for number, row in enumerate(item.get("document_evidence") or [], start=1):
+        node = iri(f"{item['id']}/evidence/{number}")
+        pairs.append(("regkg:documentEvidence", node))
+        blocks.append(_block(node, [
+            ("a", "regkg:DocumentEvidence"), ("regkg:evidenceRole", lit(row["role"])),
+            ("regkg:evidenceSource", lit(row["source_id"])), ("regkg:documentNumber", lit(row["document_number"])),
+            ("regkg:documentClass", lit(row["document_class"])), ("regkg:artifactSha256", lit(row["artifact_sha256"])),
+            ("regkg:textMethod", lit(row["text_method"])), ("regkg:evidenceTextSha256", lit(row["text_sha256"])),
+            ("regkg:evidenceQuote", lit(row["quote"])), ("regkg:evidenceStart", lit(row["span_start"], "integer")),
+            ("regkg:evidenceEnd", lit(row["span_end"], "integer"))]))
+    return "\n".join([_block(iri(item["id"]), pairs)] + blocks)
 
 
 def export(store, workflow, out_dir) -> dict:

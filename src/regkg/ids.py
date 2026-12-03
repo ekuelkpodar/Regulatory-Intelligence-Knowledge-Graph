@@ -98,7 +98,18 @@ def assertion_id(payload: dict) -> str:
     """Deterministic ID over the claim itself (not over review state or timestamps)."""
     keys = ("subject", "predicate", "object", "scope", "jurisdiction", "provision_version_id",
             "span_start", "span_end", "method", "supersedes")
-    return "asrt_" + sha256_hex(canonical_json({k: payload.get(k) for k in keys}).encode("utf-8"))[:20]
+    claim = {k: payload.get(k) for k in keys}
+    if payload.get("document_evidence"):
+        # quotes from another document are part of the claim; absent, the ID is what it always was
+        claim["document_evidence"] = payload["document_evidence"]
+    return "asrt_" + sha256_hex(canonical_json(claim).encode("utf-8"))[:20]
+
+
+def fr_document_id(document_number: str, jurisdiction: str = "us") -> str:
+    """ID of a Federal Register document, from the number the Office of the Federal Register gave it."""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{3,20}", document_number or ""):
+        raise IdentifierError(f"not a Federal Register document number: {document_number!r}")
+    return f"/{jurisdiction}/fr/doc/{document_number}"
 
 
 def slugify(label: str) -> str:

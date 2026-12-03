@@ -39,13 +39,30 @@ def _line_diff(old: dict, new: dict) -> list:
 def collect(store, workflow) -> dict:
     """Everything the page shows, as plain data in a stable order."""
     approved, pending = {}, {}
-    for item in workflow.approved():
-        approved.setdefault(item["subject"], []).append({
-            "id": item["id"], "predicate": item["predicate"], "object": item["object"], "quote": item["quote"],
+    def shown_under(item):
+        # a claim about an amending document is shown with the provisions it amends or dates, not with the document
+        if not item["document_evidence"]:
+            return [item["subject"]]
+        applies = item["scope"].get("applies_to")
+        return [item["object"]] if item["predicate"] == "AMENDS" else (applies if isinstance(applies, list) else [])
+
+    all_approved = workflow.approved()
+    for item in all_approved:
+        number = item["scope"].get("document_number")
+        entry = {
+            "id": item["id"], "predicate": item["predicate"],
+            "object": (item["object"] if not item["document_evidence"] else
+                       f"Federal Register document {number}" if item["predicate"] == "AMENDS" else
+                       f"{item['object']} (Federal Register document {number})"),
+            "quote": item["quote"] or "\n[...]\n".join(e["quote"] for e in item["document_evidence"]) or None,
             "grounded_in": item["provision_version_id"], "source_legal_status": item["source_legal_status"],
-            "stale_grounding": item["stale_grounding"], "validity_known": item["validity_known"]})
-    for item in workflow.queue():
-        pending[item["subject"]] = pending.get(item["subject"], 0) + 1
+            "stale_grounding": item["stale_grounding"], "validity_known": item["validity_known"]}
+        for target in shown_under(item):
+            approved.setdefault(target, []).append(entry)
+    queued = workflow.queue()
+    for item in queued:
+        for target in shown_under(item):
+            pending[target] = pending.get(target, 0) + 1
     known = {r[0]: r[1] for r in store.con.execute("SELECT id, citation FROM provisions")}
     parts = []
     for part in store.con.execute("SELECT id, citation FROM provisions WHERE kind='part' ORDER BY id").fetchall():
@@ -90,8 +107,7 @@ def collect(store, workflow) -> dict:
     return {"notice": NOTICE, "parts": parts,
             "counts": {"parts": len(parts), "sections": sum(len(p["sections"]) for p in parts),
                        "versions": len({v["id"] for p in parts for s in p["sections"] for v in s["versions"]}),
-                       "approved_assertions": sum(len(v) for v in approved.values()),
-                       "unapproved_assertions": sum(pending.values())}}
+                       "approved_assertions": len(all_approved), "unapproved_assertions": len(queued)}}
 
 
 def embed(data: dict) -> str:

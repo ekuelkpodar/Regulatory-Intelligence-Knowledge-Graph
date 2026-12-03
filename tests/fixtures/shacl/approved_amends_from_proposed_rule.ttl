@@ -1,0 +1,14 @@
+@prefix regkg: <https://example.org/regkg/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix x: <https://example.org/regkg/id/> .
+
+# Synthetic. Invalid on purpose: an approved link quoted from a proposed rule.
+x:a a regkg:Assertion ; regkg:assertionSubject x:doc ; regkg:assertionPredicate regkg:AMENDS ;
+    regkg:assertionObject "/us/cfr/t99/s900.3" ; regkg:reviewStatus "approved" ; regkg:sourceLegalStatus "codified" ;
+    regkg:method "manual" ; regkg:extractedBy "analyst:n" ; regkg:reviewedBy "reviewer:a" ; regkg:approvedBy "approver:b" ;
+    regkg:recordedAt "2026-12-03T00:00:00Z"^^xsd:dateTime ; regkg:documentEvidence x:e .
+x:e a regkg:DocumentEvidence ; regkg:evidenceRole "amendatory_instruction" ; regkg:evidenceSource "govinfo_fr_html" ;
+    regkg:documentNumber "2026-00010" ; regkg:documentClass "proposed_rule" ;
+    regkg:artifactSha256 "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" ;
+    regkg:textMethod "govinfo_pre_text" ; regkg:evidenceTextSha256 "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc" ;
+    regkg:evidenceQuote "2. In Sec.  900.3, revise paragraph (c)." ; regkg:evidenceStart 10 ; regkg:evidenceEnd 50 .

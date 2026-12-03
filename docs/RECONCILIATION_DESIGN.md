@@ -66,7 +66,7 @@ Added in migration `0002`:
 - The right tolerance window, and whether it should depend on the agency.
 - Which source is authoritative when the eCFR and the Federal Register disagree on a date. The working assumption is that the Federal Register document governs the legal effective date and the eCFR governs what its own snapshots contain; this needs confirmation from someone qualified.
 - Whether the annual CFR edition on GovInfo should be ingested as the official checkpoint for each year. It uses a different XML schema that the current parser does not read.
-- Full text of Federal Register documents: fetched from GovInfo since the thirteenth session (ADR 0014). Step 5 now has its evidence in one packet; recording a confirmed link still needs assertions that can quote a Federal Register document.
+- Full text of Federal Register documents: fetched from GovInfo since the thirteenth session (ADR 0014). Step 5 now has its evidence in one packet. Since the fourteenth session a person can record the result (ADR 0015): `propose-link` and `propose-date` create candidates that quote the rule by raw-artifact hash and offsets, and the usual review and approval follow. None has been recorded for the real corpus.
 
 ## Follow-ups as built (seventh session, 2026-12-03)
 

@@ -49,7 +49,9 @@ def _write(path: Path, fields, rows) -> int:
     return len(rows)
 
 
-def _assertion_rows(item: dict, known_versions: set) -> tuple:
+def _assertion_rows(item: dict, known_versions: set, provision_ids: set = frozenset()) -> tuple:
+    """Nodes and edges for one assertion. The first node is the assertion; a claim that quotes an amending
+    document also gets a node for that document, so its subject edge has something to point at."""
     node = (item["id"], "Assertion", f"{item['predicate']} ({item['status']})", _props(
         predicate=item["predicate"], object=_json_or_text(item["object"]), status=item["status"], scope=item["scope"],
         jurisdiction=item["jurisdiction"], source_legal_status=item["source_legal_status"], method=item["method"],
@@ -61,7 +63,19 @@ def _assertion_rows(item: dict, known_versions: set) -> tuple:
                       _props(span_start=item["span_start"], span_end=item["span_end"])))
     if item["supersedes"]:
         edges.append((item["id"], "SUPERSEDES_ASSERTION", item["supersedes"], _props()))
-    return node, edges
+    nodes = [node]
+    evidence = item.get("document_evidence") or []
+    if evidence:
+        nodes.append((item["subject"], "FrDocument", evidence[0]["document_number"], _props(
+            document_number=evidence[0]["document_number"], document_class=evidence[0]["document_class"],
+            publication_date=(item["scope"] or {}).get("publication_date"))))
+        for row in evidence:
+            edges.append((item["id"], "QUOTES_DOCUMENT", item["subject"], _props(
+                role=row["role"], artifact_sha256=row["artifact_sha256"], text_sha256=row["text_sha256"],
+                span_start=row["span_start"], span_end=row["span_end"])))
+        if item["predicate"] == "AMENDS" and item["object"] in provision_ids:
+            edges.append((item["id"], "ASSERTION_OBJECT", item["object"], _props(predicate=item["predicate"])))
+    return nodes, edges
 
 
 def export(store, workflow, out_dir) -> dict:
@@ -110,13 +124,14 @@ def export(store, workflow, out_dir) -> dict:
     approved_ids = {a["id"] for a in workflow.approved()}
     for (aid,) in store.con.execute("SELECT id FROM assertions ORDER BY id").fetchall():
         item = workflow.get(aid)
-        node, item_edges = _assertion_rows(item, versions)
+        item_nodes, item_edges = _assertion_rows(item, versions, provision_ids)
         if aid in approved_ids:
-            approved_nodes.append(node)
+            approved_nodes += item_nodes
             approved_edges += item_edges
         else:
-            other_nodes.append(node)
+            other_nodes += item_nodes
             other_edges += item_edges
+    approved_nodes, other_nodes = sorted(set(approved_nodes)), sorted(set(other_nodes))
     counts = {
         "nodes": _write(out_dir / "nodes.csv", NODE_FIELDS, nodes + approved_nodes),
         "edges": _write(out_dir / "edges.csv", EDGE_FIELDS, edges + approved_edges),
@@ -126,6 +141,7 @@ def export(store, workflow, out_dir) -> dict:
     known = {n[0] for n in nodes + approved_nodes + other_nodes}
     dangling = sorted({e[2] for e in edges + approved_edges + other_edges if e[2] not in known}
                       | {e[0] for e in edges + approved_edges + other_edges if e[0] not in known})
-    return {"out_dir": str(out_dir), **counts, "approved_assertions": len(approved_nodes),
-            "unapproved_assertions": len(other_nodes), "cites_edges": sum(e[1] == "CITES" for e in edges),
+    return {"out_dir": str(out_dir), **counts,
+            "approved_assertions": sum(n[1] == "Assertion" for n in approved_nodes),
+            "unapproved_assertions": sum(n[1] == "Assertion" for n in other_nodes), "cites_edges": sum(e[1] == "CITES" for e in edges),
             "citations_to_provisions_outside_the_corpus": cites_outside, "dangling_references": dangling}

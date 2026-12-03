@@ -49,6 +49,11 @@ def render(store, raw, documents, text_records, *, title, part, tolerance_days: 
                 if entry.get(key):
                     lines.append(f"- {label}: " + ", ".join(f"`{p}`" for p in entry[key]) + ".")
             lines.append("")
+        if proposal["outcome_any"] != "log_start":
+            events = {e["id"]: e for e in reconcile.change_events(store, part_id)}
+            lines += ["Change events in the source's log (the number is what `propose-link --change-event` takes): "
+                      + "; ".join(f"{i} § {events[i]['identifier']}" + (" (removed)" if events[i]["removed"] else "")
+                                  for i in proposal["change_event_ids"]) + ".", ""]
         lines += [f"Possible causes by effective date: {proposal['outcome_effective']}; "
                   f"by effective or publication date: {proposal['outcome_any']}.", ""]
         if not proposal["candidates"]:
@@ -86,4 +91,15 @@ def render(store, raw, documents, text_records, *, title, part, tolerance_days: 
             if block and block["sections_printed"]:
                 lines += [f"Section headings printed under part {part} in this document: "
                           + ", ".join(f"§ {s}" for s in sorted(block["sections_printed"], key=_section_order)) + ".", ""]
+    lines += ["## Recording a decision", "",
+              "A link is a person's claim, quoted from the rule. The character numbers above are what the commands take. "
+              "Each command checks and shows the quote; add `--commit` to record a candidate under your name. Someone "
+              "else then reviews it and an approver approves it (`review-packet`, `decide`).", "",
+              "```sh",
+              "python -m regkg --workdir <workdir> propose-link --document <number> --fr-text <fr-text file> \\",
+              "    --provision <provision id> --start <n> --end <n> --change-event <n> --resulting-version <version id> --actor <your name>",
+              "python -m regkg --workdir <workdir> propose-date --document <number> --fr-text <fr-text file> \\",
+              "    --kind effective --date <YYYY-MM-DD> --start <n> --end <n> --whole-document --actor <your name>",
+              "python -m regkg --workdir <workdir> as-of <provision id> <date>     # shows the version ID observed on a date",
+              "```", ""]
     return "\n".join(lines)

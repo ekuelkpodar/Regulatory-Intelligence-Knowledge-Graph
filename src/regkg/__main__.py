@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import citations, corpus, ids, impact, linkpacket, naics, onboard, pilot, reconcile, retrieval, search
+from . import citations, corpus, ids, impact, linkpacket, links, naics, onboard, pilot, reconcile, retrieval, search
 from .extract import modal
 from .graph import property_graph
 from .graph import rdf_export
@@ -114,6 +114,31 @@ def main(argv=None) -> int:
     p.add_argument("--documents", required=True, type=Path, help="documents.jsonl written by the stager")
     p.add_argument("--fr-text", required=True, type=Path, help="records written by fetch-fr-text")
     p.add_argument("--out", required=True, type=Path, help="must be inside the working directory")
+    for name, text in (("propose-link", "check a claim that a final rule amends a provision; record it only with --commit"),
+                       ("propose-date", "check a claim that a final rule states a date; record it only with --commit")):
+        p = sub.add_parser(name, help=text)
+        p.add_argument("--document", required=True, help="Federal Register document number")
+        p.add_argument("--fr-text", required=True, type=Path, help="records written by fetch-fr-text")
+        p.add_argument("--start", required=True, type=int, help="first character of the quoted passage in the document text")
+        p.add_argument("--end", required=True, type=int, help="one past its last character")
+        p.add_argument("--actor", required=True, help="the person making the claim; they cannot review or approve it")
+        p.add_argument("--documents", type=Path, help="documents.jsonl written by the stager, to warn about later documents")
+        p.add_argument("--commit", action="store_true", help="record the candidate; without it nothing is written")
+        if name == "propose-link":
+            p.add_argument("--provision", required=True, help="the provision amended, e.g. /us/cfr/t21/s820.3")
+            p.add_argument("--change-event", type=int, action="append", default=[], help="a change event this explains")
+            p.add_argument("--resulting-version", help="the provision version the person says resulted")
+            p.add_argument("--role", default="amendatory_instruction", choices=["amendatory_instruction", "other"])
+        else:
+            p.add_argument("--kind", required=True, choices=["effective", "compliance"])
+            p.add_argument("--date", required=True, help="the date as the person read it, YYYY-MM-DD")
+            p.add_argument("--provision", action="append", default=[], help="a provision the date covers (repeatable)")
+            p.add_argument("--whole-document", action="store_true", help="the date covers everything the document amends")
+            p.add_argument("--role", default="dates_statement", choices=["dates_statement", "other"])
+    p = sub.add_parser("link-status", help="where the links of a part stand: recorded claims by review status (no text)")
+    p.add_argument("--title", required=True, type=int)
+    p.add_argument("--part", required=True)
+    p.add_argument("--out", type=Path)
     p = sub.add_parser("review-worksheet", help="write the review queue as a CSV to fill in (contains provision text)")
     p.add_argument("--out", required=True, type=Path, help="must be inside the working directory")
     p.add_argument("--part", help="limit to one part ID, e.g. /us/cfr/t21/pt803")
@@ -295,14 +320,14 @@ def main(argv=None) -> int:
             if not day:
                 _emit({"status": "failed", "error": f"no snapshot of {part_id} has been ingested"})
                 return 1
-            report = modal.propose_for_part(store, ReviewWorkflow(store), part_id, as_of=day)
+            report = modal.propose_for_part(store, ReviewWorkflow(store, raw), part_id, as_of=day)
             if args.out:
                 _write_json(args.out, report)
             _emit({k: report[k] for k in ("part_id", "as_of", "method", "sections", "paragraphs", "counts",
                                           "skipped", "note")})
             return 0
         if args.command == "review-packet":
-            workflow = ReviewWorkflow(store)
+            workflow = ReviewWorkflow(store, raw)
             args.out.parent.mkdir(parents=True, exist_ok=True)
             args.out.write_text(packet.render(store, workflow, part_id=args.part, workdir=args.workdir), encoding="utf-8")
             _emit({"packet": str(args.out), "note": "Contains provision text. Keep it out of Git."})
@@ -337,13 +362,42 @@ def main(argv=None) -> int:
             _emit({"packet": str(args.out), "note": "Contains text. Keep it out of Git. It selects no rule and "
                                                     "records nothing."})
             return 0
+        if args.command in ("propose-link", "propose-date"):
+            from .ingest.federal_register import FederalRegisterStager
+            try:
+                records = json.loads(args.fr_text.read_text(encoding="utf-8")).get("documents", [])
+                documents = (list(FederalRegisterStager.load_documents(args.documents).values())
+                             if args.documents else None)
+                common = dict(text_records=records, document_number=args.document, span=(args.start, args.end),
+                              created_by=args.actor, role=args.role, documents=documents, commit=args.commit)
+                if args.command == "propose-link":
+                    report = links.propose_amends(ReviewWorkflow(store, raw), raw, provision_id=args.provision,
+                                                  change_event_ids=args.change_event,
+                                                  resulting_version_id=args.resulting_version, **common)
+                else:
+                    report = links.propose_date(ReviewWorkflow(store, raw), raw, kind=args.kind, date=args.date,
+                                                provision_ids=args.provision, whole_document=args.whole_document,
+                                                **common)
+            except (OSError, ValueError) as exc:                  # LinkError and a malformed file are both ValueError
+                _emit({"status": "refused", "error": str(exc)})
+                return 1
+            if not report["committed"]:
+                report["note"] = "Nothing recorded: this was a check. Read the quote, then run again with --commit. " + report["note"]
+            _emit(report)
+            return 0
+        if args.command == "link-status":
+            report = links.status(store, ReviewWorkflow(store, raw), ids.cfr_part_id(args.title, args.part))
+            if args.out:
+                _write_json(args.out, report)
+            _emit(report)
+            return 0
         if args.command == "review-worksheet":
             out, root = args.out.resolve(), Path(args.workdir).resolve()
             if root not in out.parents:
                 _emit({"status": "refused", "error": "the worksheet contains provision text; write it inside the "
                                                      f"working directory ({root})"})
                 return 1
-            items = worksheet.rows(store, ReviewWorkflow(store), part_id=args.part,
+            items = worksheet.rows(store, ReviewWorkflow(store, raw), part_id=args.part,
                                    statuses=tuple(args.status or ("candidate", "reviewed")))
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(worksheet.to_csv(items), encoding="utf-8")
@@ -357,7 +411,7 @@ def main(argv=None) -> int:
             except (OSError, ReviewError) as exc:
                 _emit({"status": "refused", "error": str(exc)})
                 return 1
-            report = worksheet.apply(ReviewWorkflow(store), sheet, actor=args.actor, role=args.role, commit=args.commit)
+            report = worksheet.apply(ReviewWorkflow(store, raw), sheet, actor=args.actor, role=args.role, commit=args.commit)
             report.pop("decisions")
             report["note"] = ("recorded" if report["committed"] else
                               "nothing recorded: fix the problems listed" if report["problems"] else
@@ -366,7 +420,7 @@ def main(argv=None) -> int:
             _emit(report)
             return 0 if not report["problems"] else 1
         if args.command == "decide":
-            workflow = ReviewWorkflow(store)
+            workflow = ReviewWorkflow(store, raw)
             try:
                 workflow.transition(args.assertion, args.to, actor=args.actor, role=args.role, reason=args.reason)
             except KeyError:
@@ -383,7 +437,7 @@ def main(argv=None) -> int:
             _emit(result)
             return 0 if not result["problems"] else 1
         if args.command == "structure-changes":
-            result = impact.restructured(store, ReviewWorkflow(store))
+            result = impact.restructured(store, ReviewWorkflow(store, raw))
             if args.out:
                 args.out.write_text(json.dumps(result, indent=1, sort_keys=True) + "\n", encoding="utf-8")
             _emit(result)
@@ -436,7 +490,7 @@ def main(argv=None) -> int:
             _emit(citations.for_version(store, state["version"]["id"]))
             return 0
         if args.command == "impact":
-            report = impact.assess(store, ReviewWorkflow(store), args.part, args.date_a, args.date_b)
+            report = impact.assess(store, ReviewWorkflow(store, raw), args.part, args.date_a, args.date_b)
             if args.out:
                 _write_json(args.out, report)
             _emit({k: report[k] for k in ("part_id", "from", "to", "status", "counts", "change_events",
@@ -444,11 +498,11 @@ def main(argv=None) -> int:
             return 0
         if args.command == "digest":
             args.out.parent.mkdir(parents=True, exist_ok=True)
-            args.out.write_text(impact.digest(store, ReviewWorkflow(store), args.part), encoding="utf-8")
+            args.out.write_text(impact.digest(store, ReviewWorkflow(store, raw), args.part), encoding="utf-8")
             _emit({"digest": str(args.out)})
             return 0
         if args.command == "export-graph":
-            result = property_graph.export(store, ReviewWorkflow(store), args.out or Path(args.workdir) / "graph")
+            result = property_graph.export(store, ReviewWorkflow(store, raw), args.out or Path(args.workdir) / "graph")
             _emit(result)
             return 0 if not result["dangling_references"] else 1
         if args.command == "fetch-naics":
@@ -488,7 +542,7 @@ def main(argv=None) -> int:
             return 0 if not report["not_found"] else 1
         if args.command == "build-explorer":
             from . import explorer
-            _emit(explorer.build(store, ReviewWorkflow(store), args.out or Path(args.workdir) / "explorer.html"))
+            _emit(explorer.build(store, ReviewWorkflow(store, raw), args.out or Path(args.workdir) / "explorer.html"))
             return 0
         if args.command == "check-references":
             report = citations.internal_summary(store)
@@ -528,12 +582,12 @@ def main(argv=None) -> int:
             _emit(report)
             return 0 if report["ok"] else 1
         elif args.command == "queue":
-            _emit(ReviewWorkflow(store).queue())
+            _emit(ReviewWorkflow(store, raw).queue())
         elif args.command == "approved":
-            _emit(ReviewWorkflow(store).approved())
+            _emit(ReviewWorkflow(store, raw).approved())
         elif args.command == "export-rdf":
             out = args.out or Path(args.workdir) / "export"
-            result = rdf_export.export(store, ReviewWorkflow(store), out)
+            result = rdf_export.export(store, ReviewWorkflow(store, raw), out)
             result["shacl"] = {n: rdf_export.validate(result[n]["path"]) for n in ("approved", "unapproved")}
             _emit(result)
         return 0
