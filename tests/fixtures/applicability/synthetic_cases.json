@@ -1,0 +1,28 @@
+{
+  "_comment": "SYNTHETIC rule and entity facts over the invented Title 99 fixtures. Positive, negative, unknown, exception and conflict cases.",
+  "rule": {
+    "id": "rule-900.3-quality-records", "provision": "/us/cfr/t99/s900.3",
+    "valid_from": "2026-01-01", "valid_to": null, "valid_to_open": true,
+    "conditions": {"all": [{"fact": "role", "op": "eq", "value": "manufacturer"},
+                           {"fact": "product_is_finished_widget", "op": "eq", "value": true}]},
+    "exceptions": [{"id": "small-volume", "when": {"fact": "annual_finished_widgets", "op": "lt", "value": 100}}]
+  },
+  "cases": [
+    {"name": "positive", "as_of": "2026-06-01", "expect": "applicable",
+     "facts": {"role": [{"value": "manufacturer", "source": "synthetic"}], "product_is_finished_widget": [{"value": true, "source": "synthetic"}], "annual_finished_widgets": [{"value": 5000, "source": "synthetic"}]}},
+    {"name": "negative_role", "as_of": "2026-06-01", "expect": "not_applicable",
+     "facts": {"role": [{"value": "distributor", "source": "synthetic"}], "product_is_finished_widget": [{"value": true, "source": "synthetic"}], "annual_finished_widgets": [{"value": 5000, "source": "synthetic"}]}},
+    {"name": "exception_applies", "as_of": "2026-06-01", "expect": "not_applicable",
+     "facts": {"role": [{"value": "manufacturer", "source": "synthetic"}], "product_is_finished_widget": [{"value": true, "source": "synthetic"}], "annual_finished_widgets": [{"value": 40, "source": "synthetic"}]}},
+    {"name": "missing_volume_fact", "as_of": "2026-06-01", "expect": "unknown", "expect_missing": ["annual_finished_widgets"],
+     "facts": {"role": [{"value": "manufacturer", "source": "synthetic"}], "product_is_finished_widget": [{"value": true, "source": "synthetic"}]}},
+    {"name": "no_facts_at_all", "as_of": "2026-06-01", "expect": "unknown", "expect_missing": ["role", "product_is_finished_widget", "annual_finished_widgets"],
+     "facts": {}},
+    {"name": "conflicting_role_evidence", "as_of": "2026-06-01", "expect": "unknown", "expect_conflict": ["role"],
+     "facts": {"role": [{"value": "manufacturer", "source": "filing A"}, {"value": "distributor", "source": "filing B"}], "product_is_finished_widget": [{"value": true, "source": "synthetic"}], "annual_finished_widgets": [{"value": 5000, "source": "synthetic"}]}},
+    {"name": "before_effective_date", "as_of": "2025-12-31", "expect": "not_applicable",
+     "facts": {"role": [{"value": "manufacturer", "source": "synthetic"}], "product_is_finished_widget": [{"value": true, "source": "synthetic"}], "annual_finished_widgets": [{"value": 5000, "source": "synthetic"}]}},
+    {"name": "missing_fact_but_decided_by_role", "as_of": "2026-06-01", "expect": "not_applicable",
+     "facts": {"role": [{"value": "distributor", "source": "synthetic"}]}}
+  ]
+}

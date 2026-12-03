@@ -1,0 +1,321 @@
+"""Deterministic parser for eCFR-style XML (DIV1..DIV9 hierarchy, flat <P> paragraphs).
+
+Handles both shapes seen from official sources: the eCFR versioner API
+(``N="820.10"``) and the GovInfo bulk ECFR file (``N="§ 820.10"``). The annual
+CFR edition on GovInfo uses a different schema and is NOT handled here.
+
+The parser records, for every section, the byte span of its element in the raw
+artifact, so a provision can always be traced back to exact raw bytes. It never
+fills in dates: an XML file does not say when its text took effect.
+"""
+from __future__ import annotations
+
+import html
+import re
+import xml.parsers.expat
+
+from .. import ids
+from . import paragraphs as para
+
+PARSER_NAME = "regkg.ecfr_xml"
+PARSER_VERSION = "1.0.0"
+
+DIV_TYPES = {"TITLE": "title", "SUBTITLE": "subtitle", "CHAPTER": "chapter", "SUBCHAP": "subchapter",
+             "PART": "part", "SUBPART": "subpart", "SUBJGRP": "subject_group", "SECTION": "section",
+             "APPENDIX": "appendix"}
+ITALIC_TAGS = {"I"}
+NOTE_TAGS = {"CITA": "citation_note", "AUTH": "authority", "SOURCE": "source_note", "EDNOTE": "editorial_note",
+             "EFFDNOT": "effective_date_note", "NOTE": "note"}
+PARA_TAGS = {"P", "FP", "PSPACE"}
+_WS = re.compile(r"\s+")
+_META_TITLE = re.compile(r'"citation"\s*:\s*"(\d+) CFR ')
+_SECTION_N = re.compile(r"^(?:§+\s*)?([0-9]+[a-zA-Z]?\.[0-9A-Za-z]+(?:-[0-9A-Za-z]+)*)$")
+
+
+class ParseError(ValueError):
+    """The input is not usable; the caller should quarantine the artifact."""
+
+
+class Node:
+    __slots__ = ("tag", "attrs", "children", "start", "end", "parent")
+
+    def __init__(self, tag, attrs, start, parent):
+        self.tag, self.attrs, self.start, self.end, self.parent = tag, attrs, start, None, parent
+        self.children = []  # str | Node, in document order
+
+    def find_all(self, tag):
+        return [c for c in self.children if isinstance(c, Node) and c.tag == tag]
+
+    def first(self, tag):
+        found = self.find_all(tag)
+        return found[0] if found else None
+
+
+def _build_tree(data: bytes) -> Node:
+    if not isinstance(data, (bytes, bytearray)):
+        raise TypeError("parse raw bytes so that byte offsets are meaningful")
+    head = bytes(data[:4096]).lstrip().lower()
+    if head.startswith(b"<!doctype html") or head.startswith(b"<html"):
+        raise ParseError("HTML received where XML was expected (block page or error page?)")
+    if b"<!DOCTYPE" in data or b"<!ENTITY" in data:
+        raise ParseError("DTD / entity declarations are not accepted")
+    parser = xml.parsers.expat.ParserCreate()
+    parser.buffer_text = True
+    root = Node("#document", {}, 0, None)
+    current = [root]
+
+    def start(tag, attrs):
+        node = Node(tag, attrs, parser.CurrentByteIndex, current[0])
+        current[0].children.append(node)
+        current[0] = node
+
+    def end(tag):
+        node = current[0]
+        idx = parser.CurrentByteIndex
+        # CurrentByteIndex is the start of the end tag, or of the whole tag when self-closing
+        close = data.find(b">", idx)
+        node.end = close + 1 if close != -1 else len(data)
+        current[0] = node.parent
+
+    def chars(text):
+        current[0].children.append(text)
+
+    parser.StartElementHandler, parser.EndElementHandler, parser.CharacterDataHandler = start, end, chars
+    try:
+        parser.Parse(bytes(data), True)
+    except xml.parsers.expat.ExpatError as exc:
+        raise ParseError(f"malformed XML: {exc}") from exc
+    elements = [c for c in root.children if isinstance(c, Node)]
+    if len(elements) != 1:
+        raise ParseError("expected exactly one root element")
+    return elements[0]
+
+
+def _marked_text(node: Node) -> str:
+    """Flatten inline markup; italic runs are bracketed with control marks for designator detection."""
+    out = []
+    for child in node.children:
+        if isinstance(child, str):
+            out.append(child)
+        elif child.tag in ITALIC_TAGS or (child.tag == "E" and child.attrs.get("T") == "03"):
+            out.append(para.ITALIC_OPEN + _marked_text(child) + para.ITALIC_CLOSE)
+        else:
+            out.append(_marked_text(child))
+    return "".join(out)
+
+
+def _clean(text: str) -> str:
+    return _WS.sub(" ", text.replace(" ", " ")).strip()
+
+
+def _plain(node: Node) -> str:
+    return _clean(para.strip_marks(_marked_text(node)))
+
+
+def _div_kind(node: Node):
+    if re.fullmatch(r"DIV[1-9]", node.tag):
+        return DIV_TYPES.get(node.attrs.get("TYPE", "").upper(), "unknown_division")
+    return None
+
+
+def _table_text(node: Node) -> str:
+    rows = []
+    def walk(n):
+        if n.tag == "TR":
+            cells = [_plain(c) for c in n.children if isinstance(c, Node) and c.tag in ("TD", "TH")]
+            rows.append(" | ".join(cells))
+        else:
+            for c in n.children:
+                if isinstance(c, Node):
+                    walk(c)
+    walk(node)
+    return "\n".join(r for r in rows if r)
+
+
+def _section_record(node: Node, context: dict, data: bytes, warnings: list) -> dict:
+    raw_n = _clean(node.attrs.get("N", ""))
+    match = _SECTION_N.match(raw_n)
+    head = node.first("HEAD")
+    heading = _plain(head) if head else ""
+    if not match:
+        # e.g. reserved ranges ("§§ 820.2-820.9") or unnumbered sections: reported, never guessed at
+        warnings.append(f"section designation {raw_n!r} is not a single section number; skipped")
+        return None
+    number = match.group(1)
+    title = context.get("title")
+    if title is None:
+        raise ParseError(f"section {number} is not inside a TITLE division; cannot build a citation")
+    part = context.get("part")
+    if part and number.split(".")[0] != part:
+        warnings.append(f"section {number} sits under part {part}")
+
+    raw_paras, notes, extra = [], [], []
+    for child in node.children:
+        if not isinstance(child, Node) or child.tag == "HEAD":
+            continue
+        if child.tag in PARA_TAGS:
+            marked = _WS.sub(" ", _marked_text(child).replace(" ", " ")).strip()
+            if marked:
+                # flush paragraphs (FP, PSPACE) never open a new designator
+                tokens = para.split_designators(marked) if child.tag == "P" else []
+                raw_paras.append((tokens, _clean(para.strip_marks(marked)), child))
+        elif child.tag in NOTE_TAGS:
+            notes.append({"kind": NOTE_TAGS[child.tag], "text": _plain(child)})
+        elif child.tag in ("TABLE", "GPOTABLE") or child.find_all("TABLE"):
+            text = _table_text(child)
+            if text:
+                raw_paras.append(([], text, child))
+                extra.append("table")
+        elif _div_kind(child):
+            warnings.append(f"nested division inside section {number} ignored")
+        else:
+            text = _plain(child)
+            if text:
+                raw_paras.append(([], text, child))
+                extra.append(child.tag)
+
+    items, para_warnings = para.resolve([(tokens, text) for tokens, text, _n in raw_paras])
+    warnings.extend(f"§ {number}: {w}" for w in para_warnings)
+
+    section_id = ids.cfr_section_id(title, number)
+    lines, out_paras, offset, seen = [], [], 0, set()
+    reliable = not any(i["ambiguous"] for i in items)
+    for item, (_t, _x, pnode) in zip(items, raw_paras):
+        text = item["text"]
+        entry = {"path": item["path"], "char_start": offset, "char_end": offset + len(text),
+                 "raw_start": pnode.start, "raw_end": pnode.end,
+                 "continuation": item["continuation"], "ambiguous": item["ambiguous"], "id": None}
+        if item["path"] and not item["continuation"]:
+            key = tuple(item["path"])
+            if key in seen:
+                warnings.append(f"§ {number}: duplicate paragraph path {'/'.join(key)}")
+                reliable = False
+            else:
+                seen.add(key)
+                if not item["ambiguous"]:
+                    entry["id"] = ids.paragraph_id(section_id, item["path"])
+        out_paras.append(entry)
+        lines.append(text)
+        offset += len(text) + 1
+    text = "\n".join(lines)
+    reserved = "[reserved]" in heading.lower() and not text
+
+    return {
+        "id": section_id, "kind": "section", "jurisdiction": "us", "corpus": "cfr",
+        "citation": f"{int(title)} CFR {number}",
+        "title": str(int(title)), "part": number.split(".")[0], "section": number,
+        "parent_id": ids.cfr_part_id(title, number.split(".")[0]),
+        "hierarchy": {k: context.get(k) for k in ("title", "chapter", "subchapter", "part", "subpart", "subject_group")},
+        "heading": heading, "text": text, "text_sha256": ids.text_digest(heading, text),
+        "paragraphs": out_paras, "notes": notes, "reserved": reserved,
+        "hierarchy_reliable": reliable, "non_paragraph_content": sorted(set(extra)),
+        "raw_start": node.start, "raw_end": node.end,
+        "raw_sha256": ids.sha256_hex(bytes(data[node.start:node.end])),
+    }
+
+
+def _metadata_title(node: Node):
+    """Title number from an element's ``hierarchy_metadata`` citation, if it has one.
+
+    The attribute is JSON that arrives escaped once or twice depending on the
+    element, so it is unescaped until stable before matching.
+    """
+    value = node.attrs.get("hierarchy_metadata", "")
+    for _ in range(3):
+        unescaped = html.unescape(value)
+        if unescaped == value:
+            break
+        value = unescaped
+    match = _META_TITLE.search(value)
+    return match.group(1) if match else None
+
+
+def parse(data: bytes, title=None) -> dict:
+    """Parse one XML document. Returns ``{"sections", "parts", "warnings", "parser", "title_basis"}``.
+
+    Part-level responses from the eCFR API have no enclosing TITLE element. The
+    title number is then taken from the document's own ``hierarchy_metadata``
+    citation, or from ``title`` (the title the caller requested). If both are
+    available they must agree; if neither is, the document is rejected rather
+    than given a guessed citation.
+
+    Raises :class:`ParseError` for malformed input and for *conflicting* duplicate
+    sections. Byte-identical duplicates are dropped with a warning.
+    """
+    root = _build_tree(data)
+    warnings, sections, parts = [], {}, {}
+    start_context, title_basis = {}, "title_element"
+    if _div_kind(root) != "title":
+        declared = _metadata_title(root)
+        if title is not None and declared is not None and int(title) != int(declared):
+            raise ParseError(f"document says title {declared} but title {title} was requested")
+        if declared is not None:
+            start_context, title_basis = {"title": declared}, "hierarchy_metadata"
+        elif title is not None:
+            start_context, title_basis = {"title": str(int(title))}, "caller_supplied"
+    elif title is not None and _clean(root.attrs.get("N", "")).isdigit() and int(root.attrs["N"]) != int(title):
+        raise ParseError(f"document is title {root.attrs['N']} but title {title} was requested")
+
+    def walk(node: Node, context: dict):
+        kind = _div_kind(node)
+        if kind == "section":
+            record = _section_record(node, context, data, warnings)
+            if record is None:
+                return
+            previous = sections.get(record["id"])
+            if previous is None:
+                sections[record["id"]] = record
+            elif previous["text_sha256"] == record["text_sha256"]:
+                warnings.append(f"duplicate section {record['citation']} (identical text) dropped")
+            else:
+                raise ParseError(f"conflicting duplicate section {record['citation']} in one document")
+            return
+        if kind in ("title", "subtitle", "chapter", "subchapter", "part", "subpart", "subject_group"):
+            context = dict(context)
+            number = _clean(node.attrs.get("N", ""))
+            if kind == "subject_group":
+                head = node.first("HEAD")
+                number = _plain(head) if head else number
+            context[kind] = number
+            for lower in ("subtitle", "chapter", "subchapter", "part", "subpart", "subject_group"):
+                # entering a division resets everything beneath it
+                order = ["title", "subtitle", "chapter", "subchapter", "part", "subpart", "subject_group"]
+                if order.index(lower) > order.index(kind):
+                    context.pop(lower, None)
+            if kind == "title" and not number.isdigit():
+                raise ParseError(f"TITLE division has no numeric N attribute: {number!r}")
+            if kind == "part":
+                title = context.get("title")
+                if title is None:
+                    raise ParseError(f"part {number} is not inside a TITLE division")
+                head = node.first("HEAD")
+                pid = ids.cfr_part_id(title, number)
+                if pid in parts:
+                    raise ParseError(f"duplicate part {number} in one document")
+                parts[pid] = {
+                    "id": pid, "kind": "part", "jurisdiction": "us", "corpus": "cfr",
+                    "citation": f"{int(title)} CFR part {number}", "title": str(int(title)), "part": number,
+                    "heading": _plain(head) if head else "",
+                    "notes": [{"kind": NOTE_TAGS[c.tag], "text": _plain(c)} for c in node.children
+                              if isinstance(c, Node) and c.tag in NOTE_TAGS],
+                    "raw_start": node.start, "raw_end": node.end,
+                }
+        elif kind == "appendix":
+            warnings.append(f"appendix {node.attrs.get('N', '')!r} not parsed (appendices are out of scope for v1)")
+            return
+        elif kind == "unknown_division":
+            warnings.append(f"unknown division type {node.attrs.get('TYPE')!r} traversed")
+        for child in node.children:
+            if isinstance(child, Node):
+                walk(child, context)
+
+    walk(root, start_context)
+    if not sections and not parts:
+        raise ParseError("no CFR parts or sections found; unexpected document shape")
+    return {
+        "title_basis": title_basis,
+        "sections": [sections[k] for k in sorted(sections)],
+        "parts": [parts[k] for k in sorted(parts)],
+        "warnings": warnings,
+        "parser": {"name": PARSER_NAME, "version": PARSER_VERSION},
+    }

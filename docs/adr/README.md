@@ -1,0 +1,12 @@
+# Architecture decision records
+
+| ADR | Decision |
+|---|---|
+| [0001](0001-canonical-records-and-layers.md) | Canonical records and the raw → normalized → candidate → approved layers |
+| [0002](0002-canonical-identifiers.md) | Identifier strategy and the legacy ID map |
+| [0003](0003-temporal-model.md) | Observations, versions and separately sourced dates |
+| [0004](0004-qualified-assertions-and-review.md) | Assertion nodes, review state machine, enforcement in three places |
+| [0005](0005-raw-storage-and-manifest.md) | Content-addressed raw store and manifest |
+| [0006](0006-dependencies-and-stack.md) | Standard library core, optional semantic stack, what is deferred |
+
+Each record states its status. All are "accepted for the first sprint" and are meant to be revisited at each roadmap gate.

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/regkg/schemas/staged_fr_document.schema.json",
+  "title": "Staged Federal Register document (publication metadata; never law in force)",
+  "type": "object",
+  "required": ["document_number", "document_class", "is_proposed", "treat_as_effective_law", "reconciliation_status",
+               "review_status", "publication_date", "effective_on_as_published", "compliance_date", "source",
+               "raw_artifact_sha256"],
+  "additionalProperties": false,
+  "properties": {
+    "document_number": {"type": "string", "minLength": 1},
+    "document_class": {"enum": ["final_rule", "proposed_rule", "notice", "presidential_document", "unknown"]},
+    "is_proposed": {"type": "boolean"},
+    "treat_as_effective_law": {"const": false},
+    "reconciliation_status": {"enum": ["not_started", "not_applicable"]},
+    "review_status": {"const": "staged"},
+    "publication_date": {"type": ["string", "null"]},
+    "effective_on_as_published": {"type": ["string", "null"]},
+    "compliance_date": {"type": "null"},
+    "source": {"type": "object"},
+    "raw_artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "allOf": [
+    {"if": {"properties": {"document_class": {"const": "proposed_rule"}}},
+     "then": {"properties": {"is_proposed": {"const": true}}},
+     "else": {"properties": {"is_proposed": {"const": false}}}}
+  ]
+}

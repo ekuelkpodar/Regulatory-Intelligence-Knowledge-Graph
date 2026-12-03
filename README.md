@@ -1,0 +1,107 @@
+# Applied Insight — Regulatory Intelligence Knowledge Graph
+
+US-focused research prototype. Two layers live side by side:
+
+- **Seed layer (v0.1)** — a curated table of 45 industry categories, 34 oversight and standards bodies, 57 instruments and 59 industry–instrument mappings, with CSV, JSON, RDF and SQLite exports and an offline explorer.
+- **Canonical layer (first sprint)** — a pipeline that stores raw legal text immutably, parses it into provisions, keeps every version, and holds claims about that text in a candidate → reviewed → approved workflow.
+
+This is a research and decision-support tool. It is not legal advice, not a compliance determination, and nothing in it has been reviewed by counsel. The canonical layer has been exercised on synthetic fixtures and on one small live sample; it does not yet hold a reviewed corpus.
+
+The v0.1 archive itself was not available when this repository was created. The seed layer was reconstructed from the supplied `explorer.html`; `docs/BASELINE_AUDIT.md` says exactly what matches the original and what does not.
+
+## Start
+
+Open `explorer.html` in a browser (offline filtering; source links need internet). Or, with Python 3.9+ and no other dependencies:
+
+```sh
+python scripts/test.py                          # 3 baseline checks
+python scripts/query.py --industry Healthcare
+python scripts/query.py --authority FDA
+python scripts/query.py --risk 'Money laundering'
+python scripts/build.py                         # regenerate every seed export from data/seed.psv
+python scripts/make_explorer.py
+```
+
+`scripts/build.py` deletes and recreates `data/regulatory_kg.sqlite`. Use it for the seed only.
+
+The full test suite needs the development extras:
+
+```sh
+pip install '.[dev]'
+python -m pytest
+```
+
+## The canonical pipeline
+
+```sh
+export PYTHONPATH=src
+python -m regkg --workdir var/pilot pilot-fixture     # end-to-end run on synthetic "Title 99" fixtures
+python -m regkg --workdir var/pilot history /us/cfr/t99/s900.3
+python -m regkg --workdir var/pilot as-of   /us/cfr/t99/s900.3 2026-04-10
+python -m regkg --workdir var/pilot diff 2026-01-15 2026-03-01 --part /us/cfr/t99/pt900
+python -m regkg --workdir var/pilot approved          # approved assertions only
+python -m regkg --workdir var/pilot queue             # everything awaiting a human decision
+python -m regkg --workdir var/pilot verify-raw        # re-hash every stored artifact
+python -m regkg --workdir var/pilot export-rdf        # approved.ttl / unapproved.ttl + SHACL validation
+```
+
+Network access is always explicit:
+
+```sh
+python -m regkg --workdir var/live health --live
+python -m regkg --workdir var/live fetch-ecfr --title 21 --part 803 --date 2026-12-01 --live
+python scripts/fetch_federal_register.py --start 2026-11-01 --end 2026-11-30 --max-pages 30
+```
+
+`var/` and `data/staged/` are ignored by Git. Corpora are not committed.
+
+### What the pipeline guarantees
+
+| Property | How |
+|---|---|
+| Raw bytes are immutable and traceable | content-addressed files, re-hashed on read, with a manifest line per retrieval |
+| A provision ID survives a heading change | IDs come from the citation (`/us/cfr/t21/s803.10`), not the label |
+| Changed text makes a new version; nothing is erased | versions are content-addressed and the tables reject UPDATE and DELETE |
+| Identical input gives identical output | no timestamps in IDs; results do not depend on ingestion order |
+| Dates are never invented | a snapshot date is an observation; effective, compliance and publication dates are separate sourced facts, null when unknown |
+| Unknown is not "no" | temporal queries and applicability both return `unknown` when evidence is missing or conflicting |
+| Unreviewed claims never appear as approved | status comes from an append-only event log; approved items are read through one view; RDF export splits approved from everything else |
+| Proposed rules are not treated as law | staged Federal Register documents carry `treat_as_effective_law: false`; a binding claim can be approved only from codified text |
+| A quote must be real | a claim is rejected unless its quote equals the stored text at the given offsets |
+| The author cannot approve their own claim | checked in Python and again in SHACL on the export |
+
+### Layout
+
+```
+data/               seed.psv, generated seed exports, sources.csv, canonical/ (ID registry, legacy map)
+ontology/           schema.ttl (seed), regkg-core.ttl (provisions, versions, assertions), shapes.ttl (SHACL)
+scripts/            seed build, explorer, query, Federal Register staging CLI, baseline tests, legacy map
+src/regkg/          ids, registry, storage/raw, normalize (eCFR XML parser), store, review, applicability,
+                    ingest (http, ecfr, federal_register), graph/rdf_export, pilot, schemas/
+migrations/         canonical store schema (additive SQL)
+queries/            sample SQL, SPARQL and Cypher for the seed
+tests/              unit tests and synthetic fixtures
+docs/               BASELINE_AUDIT, IMPLEMENTATION_PLAN, adr/, RECONCILIATION_DESIGN, OPEN_QUESTIONS, sessions/, handoff/
+reports/            research report behind the design choices; research_notes/ holds the underlying notes
+```
+
+## Seed layer: provenance and limitations
+
+SQLite: `data/regulatory_kg.sqlite`, with `queries/examples.sql`. RDF/Turtle uses reified statements only, with `queries/examples.rq`. Neo4j: copy `data/nodes.csv` and `data/edges.csv` to the import directory and use `queries/neo4j.cypher`; this import has never been run against a live Neo4j instance. The namespace `https://example.org/regkg/` is a placeholder; replace it before publishing linked data. `POTENTIALLY_SUBJECT_TO` deliberately does not assert unconditional applicability.
+
+`source_family_checked` means the relevant rule family or program was checked against official pages, not that every provision or summary was legally validated. `part_level_pointer_unverified` means a reference is a curated candidate whose exact applicability and current text need review. Risks and evidence are analyst suggestions (`analyst_inference`), not required controls. The seed has no verified section-level obligations, company records, enforcement events, state-specific rules, EU laws or restriction scores, and no publication or effective dates. No industry ranking is asserted. NAICS hints are approximate, not a crosswalk.
+
+## Canonical layer: limitations
+
+- **No reviewed content.** Every fixture is synthetic and labelled so. No assertion about real law has been created or reviewed.
+- **Paragraph hierarchy is inferred.** The XML has flat paragraphs. The parser flags what it cannot place and assigns no ID there, but a clean parse is not an expert-verified one. Appendices are skipped, and reserved section ranges are reported and skipped.
+- **eCFR is not an official legal edition**, and the date it shows a change can differ from the Federal Register effective date. See `docs/adr/0003-temporal-model.md`.
+- **Only the eCFR XML shape is parsed.** The annual CFR edition on GovInfo uses another schema.
+- **Federal Register staging is metadata only**, tested against a simulated API. Linking rules to codified text is designed (`docs/RECONCILIATION_DESIGN.md`) but not built.
+- **No authentication.** Reviewer and approver roles are strings supplied by the caller.
+- **Not built:** API, Neo4j projection, search, GraphRAG, LLM extraction, NAICS crosswalk, RegData import, company or enforcement data.
+- API field meanings for eCFR and the Federal Register were inferred from live responses; the official documentation pages refused automated access. See `reports/`.
+
+## Where next
+
+`docs/IMPLEMENTATION_PLAN.md` has the phased plan and the next task. `docs/OPEN_QUESTIONS.md` lists what is unresolved.

@@ -1,0 +1,302 @@
+"""Canonical store (SQLite locally; schema kept portable to PostgreSQL).
+
+This is the system of record for normalized provisions, their versions,
+observations, qualified assertions and review events. Graph, RDF and search
+indexes are projections rebuilt from here. The store is append-only: the schema
+rejects UPDATE and DELETE on every content table.
+
+Unlike scripts/build.py, nothing here ever drops data.
+"""
+from __future__ import annotations
+
+import difflib
+import json
+import sqlite3
+from pathlib import Path
+
+from . import ids
+from .storage.raw import utc_now
+
+MIGRATIONS_DIR = Path(__file__).resolve().parents[2] / "migrations"
+
+
+class StoreError(RuntimeError):
+    pass
+
+
+class CanonicalStore:
+    def __init__(self, path, migrations_dir: Path = None):
+        self.path = str(path)
+        self.con = sqlite3.connect(self.path)
+        self.con.row_factory = sqlite3.Row
+        self.con.execute("PRAGMA foreign_keys = ON")
+        self._migrate(Path(migrations_dir or MIGRATIONS_DIR))
+
+    def close(self) -> None:
+        self.con.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
+    def _migrate(self, directory: Path) -> None:
+        has_table = self.con.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='schema_migrations'").fetchone()
+        applied = {r[0] for r in self.con.execute("SELECT name FROM schema_migrations")} if has_table else set()
+        for script in sorted(directory.glob("*.sql")):
+            if script.name in applied:
+                continue
+            self.con.executescript("BEGIN;\n" + script.read_text(encoding="utf-8") + "\nCOMMIT;")
+            self.con.execute("INSERT INTO schema_migrations VALUES (?, ?)", (script.name, utc_now()))
+            self.con.commit()
+
+    # -- ingestion of parsed snapshots -------------------------------------
+    def record_snapshot(self, parsed: dict, *, artifact_sha256: str, source_id: str, snapshot_date: str,
+                        snapshot_basis: str, recorded_at: str = None) -> dict:
+        """Record what one parsed artifact showed at ``snapshot_date``. Idempotent.
+
+        Earlier versions are never touched. A section that is missing from an
+        artifact covering its part is reported as absent by the queries; nothing
+        is written for it, so the result does not depend on ingestion order.
+        """
+        _check_date(snapshot_date)
+        recorded_at = recorded_at or utc_now()
+        parser = parsed["parser"]
+        cur = self.con.cursor()
+        existing = cur.execute(
+            "SELECT id FROM parse_runs WHERE artifact_sha256=? AND snapshot_date=? AND parser_version=?",
+            (artifact_sha256, snapshot_date, parser["version"])).fetchone()
+        if existing:
+            return {"parse_run_id": existing["id"], "already_recorded": True, "new_provisions": 0,
+                    "new_versions": 0, "observations": 0}
+        stats = {"already_recorded": False, "new_provisions": 0, "new_versions": 0, "observations": 0}
+        try:
+            cur.execute(
+                "INSERT INTO parse_runs (artifact_sha256, source_id, snapshot_date, snapshot_basis, parser, "
+                "parser_version, warnings, recorded_at) VALUES (?,?,?,?,?,?,?,?)",
+                (artifact_sha256, source_id, snapshot_date, snapshot_basis, parser["name"], parser["version"],
+                 json.dumps(parsed["warnings"]), recorded_at))
+            run_id = cur.lastrowid
+            for part in parsed["parts"]:
+                stats["new_provisions"] += self._ensure_provision(cur, part, recorded_at)
+                cur.execute("INSERT INTO snapshot_coverage VALUES (?,?,?,?)",
+                            (part["id"], snapshot_date, artifact_sha256, run_id))
+            for sec in parsed["sections"]:
+                stats["new_provisions"] += self._ensure_provision(cur, sec, recorded_at)
+                vid = ids.version_id(sec["id"], sec["text_sha256"])
+                if not cur.execute("SELECT 1 FROM provision_versions WHERE id=?", (vid,)).fetchone():
+                    cur.execute(
+                        "INSERT INTO provision_versions VALUES (?,?,?,?,?,?,?,?,?,?)",
+                        (vid, sec["id"], sec["text_sha256"], sec["heading"], sec["text"],
+                         json.dumps(sec["paragraphs"], sort_keys=True), json.dumps(sec["notes"], sort_keys=True),
+                         json.dumps(sec["hierarchy"], sort_keys=True), int(sec["hierarchy_reliable"]), recorded_at))
+                    stats["new_versions"] += 1
+                cur.execute("INSERT INTO observations VALUES (?,?,?,?,?,?,?,?)",
+                            (sec["id"], snapshot_date, vid, artifact_sha256, sec["raw_start"], sec["raw_end"],
+                             run_id, recorded_at))
+                stats["observations"] += 1
+            self.con.commit()
+        except BaseException:
+            self.con.rollback()
+            raise
+        stats["parse_run_id"] = run_id
+        return stats
+
+    @staticmethod
+    def _ensure_provision(cur, rec: dict, recorded_at: str) -> int:
+        if cur.execute("SELECT 1 FROM provisions WHERE id=?", (rec["id"],)).fetchone():
+            return 0
+        cur.execute("INSERT INTO provisions VALUES (?,?,?,?,?,?,?,?,?,?)",
+                    (rec["id"], rec["kind"], rec["jurisdiction"], rec["corpus"], rec["citation"], rec["title"],
+                     rec["part"], rec.get("section"), rec.get("parent_id"), recorded_at))
+        return 1
+
+    def add_dated_fact(self, *, provision_id: str, date_kind: str, date_value: str, source_id: str,
+                       source_ref: str, version_id: str = None, note: str = None, recorded_at: str = None) -> int:
+        _check_date(date_value)
+        cur = self.con.execute(
+            "INSERT INTO dated_facts (provision_id, version_id, date_kind, date_value, source_id, source_ref, note, "
+            "recorded_at) VALUES (?,?,?,?,?,?,?,?)",
+            (provision_id, version_id, date_kind, date_value, source_id, source_ref, note, recorded_at or utc_now()))
+        self.con.commit()
+        return cur.lastrowid
+
+    # -- temporal queries ---------------------------------------------------
+    def snapshot_dates(self, provision_id: str = None) -> list:
+        """Dates for which some ingested artifact covered the provision's part (or any part)."""
+        if provision_id:
+            rows = self.con.execute(
+                "SELECT DISTINCT c.snapshot_date FROM snapshot_coverage c JOIN provisions p ON p.parent_id = c.part_id "
+                "WHERE p.id=? ORDER BY 1", (provision_id,))
+        else:
+            rows = self.con.execute("SELECT DISTINCT snapshot_date FROM snapshot_coverage ORDER BY 1")
+        return [r[0] for r in rows]
+
+    def get_version(self, version_id: str) -> dict:
+        row = self.con.execute("SELECT * FROM provision_versions WHERE id=?", (version_id,)).fetchone()
+        if not row:
+            raise KeyError(version_id)
+        out = dict(row)
+        for key in ("paragraphs", "notes", "hierarchy"):
+            out[key] = json.loads(out[key])
+        out["hierarchy_reliable"] = bool(out["hierarchy_reliable"])
+        return out
+
+    def _state_at_snapshot(self, provision_id: str, part_id: str, snapshot_date: str) -> dict:
+        """State of a provision in the artifact(s) covering its part at exactly ``snapshot_date``."""
+        artifacts = [r[0] for r in self.con.execute(
+            "SELECT artifact_sha256 FROM snapshot_coverage WHERE part_id=? AND snapshot_date=? ORDER BY 1",
+            (part_id, snapshot_date))]
+        seen = {r["artifact_sha256"]: r for r in self.con.execute(
+            "SELECT * FROM observations WHERE provision_id=? AND snapshot_date=?", (provision_id, snapshot_date))}
+        readings = {seen[a]["version_id"] if a in seen else None for a in artifacts}
+        if len(readings) != 1:
+            return {"state": "unknown", "version_id": None, "artifacts": artifacts, "conflict": True}
+        version_id = readings.pop()
+        if version_id is None:
+            return {"state": "absent", "version_id": None, "artifacts": artifacts, "conflict": False}
+        first = seen[artifacts[0]]
+        return {"state": "present", "version_id": version_id, "artifacts": artifacts, "conflict": False,
+                "raw_span": [first["raw_start"], first["raw_end"]], "artifact": artifacts[0]}
+
+    def as_of(self, provision_id: str, date: str) -> dict:
+        """What the ingested sources showed for a provision on ``date``.
+
+        The answer is an *observation*, not a statement of what was legally in
+        force: ``state`` is 'present', 'absent' or 'unknown'. It is 'unknown'
+        before the first covering snapshot, when the provision was never observed,
+        and when artifacts for the same date disagree. ``caveats`` lists reasons
+        the observation may differ from the law in force.
+        """
+        _check_date(date)
+        prov = self.con.execute("SELECT * FROM provisions WHERE id=?", (provision_id,)).fetchone()
+        result = {"provision_id": provision_id, "as_of": date, "state": "unknown", "version": None,
+                  "observed_snapshot_date": None, "artifact_sha256": None, "basis": None, "raw_span": None,
+                  "caveats": []}
+        if not prov:
+            result["caveats"].append("provision has never been observed in any ingested source")
+            return result
+        result["citation"] = prov["citation"]
+        dates = self.snapshot_dates(provision_id)
+        earlier = [d for d in dates if d <= date]
+        if not earlier:
+            result["caveats"].append("requested date precedes the earliest ingested snapshot; no evidence either way")
+            return result
+        snapshot = earlier[-1]
+        state = self._state_at_snapshot(provision_id, prov["parent_id"], snapshot)
+        result["observed_snapshot_date"] = snapshot
+        if state["conflict"]:
+            result["caveats"].append(f"conflicting artifacts for snapshot {snapshot}; state is unknown")
+            return result
+        basis = self.con.execute(
+            "SELECT r.snapshot_basis FROM snapshot_coverage c JOIN parse_runs r ON r.id = c.parse_run_id "
+            "WHERE c.part_id=? AND c.snapshot_date=? ORDER BY c.artifact_sha256 LIMIT 1",
+            (prov["parent_id"], snapshot)).fetchone()[0]
+        result.update(state=state["state"], artifact_sha256=state["artifacts"][0], basis=basis)
+        if state["state"] == "present":
+            result["version"] = self.get_version(state["version_id"])
+            result["raw_span"] = state["raw_span"]
+        if snapshot != date:
+            later = [d for d in dates if d > date]
+            if later:
+                result["caveats"].append(
+                    f"no snapshot for {date}; using {snapshot}. The next snapshot is {later[0]}; "
+                    "a change between snapshots would not be visible")
+            else:
+                result["caveats"].append(
+                    f"latest ingested snapshot is {snapshot}; later amendments would not be visible (stale data)")
+        # Sourced dates that disagree with what the snapshot shows.
+        facts = self.con.execute(
+            "SELECT * FROM dated_facts WHERE provision_id=? AND date_kind IN ('legal_effective','removal_effective') "
+            "AND date_value<=? ORDER BY date_value, id", (provision_id, date)).fetchall()
+        for fact in facts:
+            if fact["date_kind"] == "legal_effective" and fact["version_id"] and fact["version_id"] != state["version_id"]:
+                shown_already = self.con.execute(
+                    "SELECT 1 FROM observations WHERE provision_id=? AND version_id=? AND snapshot_date<=?",
+                    (provision_id, fact["version_id"], date)).fetchone()
+                if not shown_already:
+                    result["caveats"].append(
+                        f"source conflict: {fact['source_id']} ({fact['source_ref']}) gives a legal effective date of "
+                        f"{fact['date_value']} for version {fact['version_id']}, but the snapshot still shows other text")
+            if fact["date_kind"] == "removal_effective" and state["state"] == "present":
+                result["caveats"].append(
+                    f"source conflict: {fact['source_id']} ({fact['source_ref']}) gives a removal effective date of "
+                    f"{fact['date_value']}, but the snapshot still shows the provision")
+        return result
+
+    def history(self, provision_id: str) -> list:
+        """Observed timeline: consecutive snapshots with the same state collapse into one entry.
+
+        ``first_observed`` is the first snapshot in which we saw that state. It is
+        not an effective date, and ``effective_date`` stays None unless separately sourced.
+        """
+        prov = self.con.execute("SELECT parent_id FROM provisions WHERE id=?", (provision_id,)).fetchone()
+        if not prov:
+            return []
+        timeline = []
+        for snapshot in self.snapshot_dates(provision_id):
+            state = self._state_at_snapshot(provision_id, prov["parent_id"], snapshot)
+            key = (state["state"], state["version_id"])
+            if timeline and timeline[-1]["_key"] == key:
+                timeline[-1]["last_observed"] = snapshot
+                timeline[-1]["artifacts"] = sorted(set(timeline[-1]["artifacts"]) | set(state["artifacts"]))
+            else:
+                timeline.append({"_key": key, "state": state["state"], "version_id": state["version_id"],
+                                 "first_observed": snapshot, "last_observed": snapshot,
+                                 "artifacts": list(state["artifacts"]), "effective_date": None})
+        while timeline and timeline[0]["state"] == "absent":
+            timeline.pop(0)   # absence before the first sighting says nothing about the provision
+        for entry in timeline:
+            del entry["_key"]
+        return timeline
+
+    def diff(self, date_a: str, date_b: str, part_id: str = None) -> dict:
+        """Compare what the sources showed at two dates. Unknown states are reported, not guessed."""
+        _check_date(date_a)
+        _check_date(date_b)
+        query = "SELECT id FROM provisions WHERE kind='section'"
+        params = []
+        if part_id:
+            query += " AND parent_id=?"
+            params.append(part_id)
+        out = {"from": date_a, "to": date_b, "added": [], "removed": [], "changed": [], "unchanged": [], "unknown": []}
+        for (pid,) in self.con.execute(query + " ORDER BY id", params).fetchall():
+            a, b = self.as_of(pid, date_a), self.as_of(pid, date_b)
+            if "unknown" in (a["state"], b["state"]):
+                out["unknown"].append({"provision_id": pid, "from_state": a["state"], "to_state": b["state"]})
+                continue
+            if a["state"] == "absent" and b["state"] == "absent":
+                continue
+            if a["state"] == "absent":
+                out["added"].append({"provision_id": pid, "to_version": b["version"]["id"]})
+            elif b["state"] == "absent":
+                out["removed"].append({"provision_id": pid, "from_version": a["version"]["id"]})
+            elif a["version"]["id"] == b["version"]["id"]:
+                out["unchanged"].append(pid)
+            else:
+                va, vb = a["version"], b["version"]
+                text_diff = list(difflib.unified_diff(
+                    (va["heading"] + "\n" + va["text"]).split("\n"), (vb["heading"] + "\n" + vb["text"]).split("\n"),
+                    fromfile=f"{pid} @ {a['observed_snapshot_date']}", tofile=f"{pid} @ {b['observed_snapshot_date']}",
+                    lineterm=""))
+                out["changed"].append({"provision_id": pid, "from_version": va["id"], "to_version": vb["id"],
+                                       "heading_changed": va["heading"] != vb["heading"],
+                                       "text_changed": va["text"] != vb["text"], "diff": text_diff})
+        return out
+
+    def integrity(self) -> dict:
+        check = self.con.execute("PRAGMA integrity_check").fetchone()[0]
+        fk = self.con.execute("PRAGMA foreign_key_check").fetchall()
+        return {"integrity": check, "foreign_key_violations": len(fk), "ok": check == "ok" and not fk}
+
+
+def _check_date(value: str) -> None:
+    from datetime import date
+    try:
+        if not isinstance(value, str) or len(value) != 10:
+            raise ValueError
+        date.fromisoformat(value)
+    except ValueError:
+        raise StoreError(f"expected an ISO date (YYYY-MM-DD), got {value!r}") from None
