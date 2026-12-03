@@ -1,0 +1,184 @@
+{
+ "corpus_id": "/us/cfr/t21/pt830",
+ "follow_ups": [
+  {
+   "action": "Final rule; technical amendment.",
+   "citation": "81 FR 11428",
+   "document_number": "2016-04707",
+   "later_documents": [],
+   "publication_date": "2016-03-04",
+   "review_status": "staged",
+   "warning": null
+  },
+  {
+   "action": "Notification of availability.",
+   "citation": "83 FR 2057",
+   "document_number": "2018-00550",
+   "later_documents": [],
+   "publication_date": "2018-01-16",
+   "review_status": "staged",
+   "warning": null
+  },
+  {
+   "action": "Final rule; technical amendments.",
+   "citation": "85 FR 18439",
+   "document_number": "2020-06354",
+   "later_documents": [],
+   "publication_date": "2020-04-02",
+   "review_status": "staged",
+   "warning": null
+  }
+ ],
+ "log_against_text": [
+  {
+   "amendment_date": "2016-12-30",
+   "log_rows": 26,
+   "log_rows_without_a_single_section": [],
+   "reason": "a snapshot for the date or the day before is missing",
+   "status": "not_comparable"
+  },
+  {
+   "added": 0,
+   "amendment_date": "2020-04-02",
+   "changed": 2,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 4,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  },
+  {
+   "added": 0,
+   "amendment_date": "2023-07-14",
+   "changed": 1,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 1,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  }
+ ],
+ "method": "date_window_v2",
+ "note": "Unreviewed. Candidates are listed, never selected. Dates are copied from the sources; none is a reviewed legal effective date.",
+ "proposals": [
+  {
+   "amendment_date": "2016-12-30",
+   "candidates": [],
+   "change_event_ids": [
+    173,
+    184,
+    185,
+    188,
+    189,
+    176,
+    190,
+    191,
+    192,
+    171,
+    193,
+    194,
+    195,
+    198,
+    199,
+    200,
+    201,
+    178,
+    180,
+    182,
+    177,
+    179,
+    181,
+    183,
+    174,
+    172
+   ],
+   "documents_considered": 3,
+   "method": "date_window_v2",
+   "outcome_any": "log_start",
+   "outcome_effective": "log_start",
+   "part_id": "/us/cfr/t21/pt830",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2020-04-02",
+   "candidates": [
+    {
+     "action": "Final rule; technical amendments.",
+     "basis": [
+      "effective_on",
+      "publication_date"
+     ],
+     "citation": "85 FR 18439",
+     "document_number": "2020-06354",
+     "effective_delta_days": -1,
+     "effective_on_as_published": "2020-04-01",
+     "later_documents": [],
+     "pages": [
+      18439,
+      18444
+     ],
+     "publication_date": "2020-04-02",
+     "publication_delta_days": 0,
+     "raw_artifact_sha256": "78f79376550134c84592ce5ea034f121c308b3168bfdde4d38ed5d8b2ccbb0f5",
+     "source_amendment_links": [],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    186,
+    196,
+    187,
+    197
+   ],
+   "documents_considered": 3,
+   "method": "date_window_v2",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "one_candidate",
+   "part_id": "/us/cfr/t21/pt830",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2023-07-14",
+   "candidates": [],
+   "change_event_ids": [
+    175
+   ],
+   "documents_considered": 3,
+   "method": "date_window_v2",
+   "outcome_any": "no_candidate",
+   "outcome_effective": "no_candidate",
+   "part_id": "/us/cfr/t21/pt830",
+   "review_status": "staged",
+   "tolerance_days": 7
+  }
+ ],
+ "proposed_rules_naming_the_part": [],
+ "review_status": "staged",
+ "staged_documents": 3,
+ "summary": {
+  "amendment_dates": 3,
+  "by_effective_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 1,
+   "one_candidate": 1
+  },
+  "by_effective_or_publication_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 1,
+   "one_candidate": 1
+  },
+  "change_events": 5,
+  "changes": 2,
+  "note": "Proposals only. Nothing is selected, and no date here is a reviewed legal effective date."
+ },
+ "tolerance_days": 7
+}

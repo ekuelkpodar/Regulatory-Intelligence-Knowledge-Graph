@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import citations, corpus, ids, impact, naics, pilot, reconcile, retrieval, search
+from . import citations, corpus, ids, impact, naics, onboard, pilot, reconcile, retrieval, search
 from .extract import modal
 from .graph import property_graph
 from .graph import rdf_export
@@ -67,6 +67,13 @@ def main(argv=None) -> int:
     p.add_argument("--manifest", type=Path, help="where to write the manifest (hashes and dates, no text)")
     p.add_argument("--live", action="store_true", help="required: confirms network requests are intended")
     p.add_argument("--retry-unavailable", action="store_true", help="request dates again that returned 404 before")
+    p = sub.add_parser("add-part", help="run every stage for one CFR part and write its committed records (unreviewed)")
+    p.add_argument("--title", required=True, type=int)
+    p.add_argument("--part", required=True)
+    p.add_argument("--out", type=Path, default=Path("data/corpus"))
+    p.add_argument("--live", action="store_true", help="required: confirms network requests are intended")
+    p = sub.add_parser("corpus-status", help="summarise the committed records of every part (files only)")
+    p.add_argument("--dir", type=Path, default=Path("data/corpus"))
     p = sub.add_parser("write-manifest", help="write a part's corpus manifest from the local stores (no network)")
     p.add_argument("--title", required=True, type=int)
     p.add_argument("--part", required=True)
@@ -174,12 +181,21 @@ def main(argv=None) -> int:
     if args.command == "pilot-fixture":
         _emit(pilot.run(Path(args.workdir), validate=not args.no_validate))
         return 0
-    if args.command in ("fetch-ecfr", "health", "build-corpus", "fetch-naics") and not args.live:
+    if args.command in ("fetch-ecfr", "health", "build-corpus", "fetch-naics", "add-part") and not args.live:
         print("refusing to use the network without --live", file=sys.stderr)
         return 2
 
+    if args.command == "corpus-status":
+        _emit(onboard.status(args.dir))
+        return 0
+
     raw, store = _open(args)
     try:
+        if args.command == "add-part":
+            report = onboard.add_part(args.workdir, raw, store, args.title, args.part, out_dir=args.out,
+                                      ecfr_client=HttpClient(min_interval=1.5), fr_client=HttpClient())
+            _emit(report)
+            return 0 if report["complete"] else 1
         if args.command == "ingest-xml":
             result = ecfr.normalize(args.file.read_bytes(), raw=raw, store=store, snapshot_date=args.snapshot_date,
                                     snapshot_basis=args.snapshot_basis, source_url=args.source_url,
@@ -244,18 +260,8 @@ def main(argv=None) -> int:
         if args.command == "propose-links":
             from .ingest.federal_register import FederalRegisterStager
             documents = list(FederalRegisterStager.load_documents(args.documents).values())
-            proposals = reconcile.propose_links(store, documents, title=args.title, part=args.part,
-                                                tolerance_days=args.tolerance_days)
-            report = {"corpus_id": proposals[0]["part_id"] if proposals else None, "review_status": "staged",
-                      "staged_documents": len(documents), "summary": reconcile.summarize(proposals),
-                      "tolerance_days": args.tolerance_days, "method": reconcile.METHOD,
-                      "note": ("Unreviewed. Candidates are listed, never selected. Dates are copied from the "
-                               "sources; none is a reviewed legal effective date."),
-                      "log_against_text": reconcile.compare_log_with_text(
-                          store, proposals[0]["part_id"]) if proposals else [],
-                      "follow_ups": reconcile.follow_ups(documents, title=args.title, part=args.part),
-                      "proposed_rules_naming_the_part": reconcile.proposed_rules(documents, title=args.title, part=args.part),
-                      "proposals": proposals}
+            report = onboard.links_report(store, documents, title=args.title, part=args.part,
+                                          tolerance_days=args.tolerance_days)
             if args.out:
                 _write_json(args.out, report)
             _emit(report)
@@ -320,17 +326,15 @@ def main(argv=None) -> int:
                 return 2
             try:
                 if args.cases:
-                    cases, kind = json.loads(args.cases.read_text(encoding="utf-8")), "case_file"
+                    cases = json.loads(args.cases.read_text(encoding="utf-8"))
+                    result = {"benchmark": "case_file", "part_id": args.part,
+                              **retrieval.evaluate(index, store, cases, part_id=args.part),
+                              "note": "Cases supplied by the caller."}
                 else:
-                    cases, kind = retrieval.heading_cases(store, args.part), "heading_to_text"
-                result = retrieval.evaluate(index, store, cases, part_id=args.part)
+                    result = onboard.baseline_report(index, store, args.part)
             except search.SearchError as exc:
                 _emit({"status": "failed", "error": str(exc)})
                 return 1
-            result = {"benchmark": kind, "part_id": args.part, **result,
-                      "note": ("heading_to_text asks whether a section's own text is found from its heading. It is "
-                               "not a relevance judgement by a person and says nothing about legal questions."
-                               if kind == "heading_to_text" else "Cases supplied by the caller.")}
             if args.out:
                 _write_json(args.out, result)
             _emit({k: v for k, v in result.items() if k != "per_case"})

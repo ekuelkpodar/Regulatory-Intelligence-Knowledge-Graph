@@ -402,8 +402,8 @@ def test_committed_link_proposals_are_staged_and_select_nothing(path):
 
 
 def test_pilot_corpus_is_present():
-    assert [p.name for p in COMMITTED] == ["us-cfr-t21-pt803.manifest.json", "us-cfr-t21-pt807.manifest.json",
-                                           "us-cfr-t21-pt820.manifest.json"]
+    assert {"us-cfr-t21-pt803.manifest.json", "us-cfr-t21-pt807.manifest.json",
+            "us-cfr-t21-pt820.manifest.json"} <= {p.name for p in COMMITTED}
 
 
 # -- step 7: follow-up documents -------------------------------------------------
