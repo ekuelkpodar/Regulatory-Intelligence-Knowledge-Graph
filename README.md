@@ -106,6 +106,8 @@ scripts/neo4j_check.sh var/corpus/graph                                         
 
 `retrieve` returns paragraphs verbatim with citation, version and offsets, plus the provisions they cross-reference. It writes no answer, and abstains when the best passage covers under half of the question's content words. `impact` is a draft for a reviewer: it lists what the snapshots show changed and every assertion that quotes replaced or removed text, and draws no legal conclusion.
 
+After a parser upgrade, `rebuild-store` on the existing store records the new paragraph structure beside the old one, and `structure-changes` lists the assertions that need another look; text, version IDs and assertions are not altered.
+
 `extract-candidates` matches phrases ("must", "shall", "does not apply", …) and quotes the whole paragraph. It decides nothing: every result is a `candidate` until a reviewer and then an approver accept it with `decide`. The review packet contains provision text and stays out of Git.
 
 The API is GET only and serves `/health`, `/v1/provisions`, `/v1/provision?id=…&as_of=…`, `/v1/history`, `/v1/diff`, `/v1/changes`, `/v1/search` and `/v1/assertions/approved`. It has two modes.

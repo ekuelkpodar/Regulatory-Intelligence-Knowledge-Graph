@@ -14,5 +14,6 @@
 | [0010](0010-api-tokens-and-explorer.md) | API tokens with reader and reviewer roles, reviewer-only queue, offline explorer, range and internal references |
 | [0011](0011-naics-reference.md) | NAICS 2022 as hash-checked reference data; existence check of seed hints; no link from codes to provisions |
 | [0012](0012-observation-notes-and-parser-upgrades.md) | Source notes kept per observation; a logged note change named as one; parser upgrades applied by rebuild while nothing is reviewed |
+| [0013](0013-parser-upgrades-in-place.md) | A newer parser's paragraph structure is recorded beside the old one; text changes are refused in place; affected assertions are listed, never rewritten |
 
 Each record states its status and the session that accepted it. All are meant to be revisited at each roadmap gate.

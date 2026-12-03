@@ -8,7 +8,7 @@ The seed is `data/seed.psv` (45 industry categories, 34 bodies, 57 instruments, 
 
 **The original v0.1 archive was never supplied.** The seed, scripts, ontology and queries here were reconstructed from the supplied `explorer.html` and README. The reconstruction has 358 nodes and 403 edges; the handoff documents 361 and 409. The gap is 3 Source nodes and 6 `HAS_SOURCE` edges that could not be recovered. Do not "fix" the counts by inventing sources. Details: `docs/BASELINE_AUDIT.md`.
 
-## Current state (after the tenth session)
+## Current state (after the eleventh session)
 - Canonical pipeline in `src/regkg/`: raw store, eCFR XML parser, versioned store, review workflow, applicability engine, Federal Register stager, RDF export with SHACL. Run it with `PYTHONPATH=src python -m regkg --workdir var/pilot pilot-fixture`.
 - Tests: `python scripts/test.py` (standard library only) and `python -m pytest` (needs `pip install '.[dev]'`).
 - Fixtures are synthetic ("Title 99") and must stay obviously synthetic. Never commit real legal text as a fixture without recording its source, retrieval date and hash.
@@ -43,7 +43,8 @@ The seed is `data/seed.psv` (45 industry categories, 34 bodies, 57 instruments, 
 - The eCFR can show an amendment before its effective date and later take it back (§ 807.87, `data/corpus/README.md`). Never read a first-observed date as an effective date, and do not "clean up" a version that reappears.
 - A shortened designator ("paragraphs (c)(1) through (4)") is completed from the one before it in the same run; the level's kind comes from its depth, and the parse decides when both readings exist. Do not carry a prefix across runs.
 - Source notes are kept per observation (`observation_notes`, `store.notes_at`); a version's own `notes` are only the ones first seen. A log row with no text change may be a note change (§ 801.55): it is reported as `in_log_with_only_a_note_change` and never creates a version.
-- A parser change that alters paragraph structure does not reach version rows already stored. Bump `PARSER_VERSION`, rebuild the store from raw (`rebuild-store` into an empty workdir), re-extract candidates and regenerate `data/corpus/`. That is acceptable only while no review decision exists (open question 33).
+- A parser change that alters paragraph structure: bump `PARSER_VERSION` and run `rebuild-store` on the existing store. It records the new structure in `version_structures` beside the old one and touches nothing else; `structure-changes` lists the assertions to re-review. Never rewrite a version row or an assertion for it, and never rebuild a store that holds review decisions. A parser change that alters text is refused in place (`ReparseError`); do not work around it (ADR 0013).
+- Read paragraph structure through `store.get_version`, never from `provision_versions.paragraphs` directly: the column is only the first parser's reading.
 - A retrieval score belongs to the index it was measured on; baseline files record it (`index`). Re-measure every part when the index changes, and do not compare across index sizes.
 - An internal reference to a paragraph that exists only as a container ("(b)(1) …" with no bare "(b)") resolves; do not invent a paragraph record for the container.
 - A link proposal is not an assertion. `reconcile.propose_links` lists candidates and selects none; turning one into an `AMENDS` assertion is a reviewer's act.

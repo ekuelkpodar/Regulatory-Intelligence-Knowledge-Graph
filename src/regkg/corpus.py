@@ -90,16 +90,21 @@ def manifest(raw, store, title, part) -> dict:
             "WHERE c.part_id=? AND c.snapshot_date=? AND r.source_id=? ORDER BY c.artifact_sha256",
             (part_id, day, ecfr.SOURCE_ID)).fetchall()
         for row in covered:
+            # an artifact parsed again by a newer parser: report the parser whose reading is in force
+            latest_run = store.con.execute(
+                "SELECT parser, parser_version, warnings FROM parse_runs WHERE artifact_sha256=? AND snapshot_date=? "
+                "ORDER BY id DESC LIMIT 1", (row["artifact_sha256"], day)).fetchone()
             got = [r for r in records if r.get("artifact_sha256") == row["artifact_sha256"] and r.get("source_url") == url]
             first = min(got, key=lambda r: r["retrieved_at"]) if got else {}
             snapshots.append({
                 "snapshot_date": day, "roles": item["roles"], "source_url": url,
                 "artifact_sha256": row["artifact_sha256"], "byte_length": first.get("byte_length"),
                 "retrieved_at": first.get("retrieved_at"), "http_status": first.get("http_status"),
-                "snapshot_basis": row["snapshot_basis"], "parser": row["parser"], "parser_version": row["parser_version"],
+                "snapshot_basis": row["snapshot_basis"], "parser": latest_run["parser"],
+                "parser_version": latest_run["parser_version"],
                 "sections": store.con.execute("SELECT COUNT(*) FROM observations WHERE parse_run_id=?",
                                               (row["id"],)).fetchone()[0],
-                "parser_warnings": len(json.loads(row["warnings"]))})
+                "parser_warnings": len(json.loads(latest_run["warnings"]))})
         if not covered:
             tried = [r for r in records if r.get("source_url") == url]
             last = tried[-1] if tried else {}
@@ -185,8 +190,14 @@ def rebuild_from_raw(raw, store) -> dict:
     IDs as the one the artifacts were first ingested into. Assertions and review
     decisions are human records and cannot be rebuilt this way. Replaying into a
     store that already holds the same data changes nothing.
+
+    Replaying with a newer parser into a store that holds the artifacts records
+    the new paragraph structure beside the old one (``versions_restructured``)
+    and touches nothing else. If the newer parser reads different text, that
+    artifact is reported as a problem and left alone.
     """
-    out = {"snapshots": 0, "change_logs": 0, "new_versions": 0, "new_events": 0, "skipped": 0, "problems": []}
+    out = {"snapshots": 0, "change_logs": 0, "new_versions": 0, "new_events": 0, "skipped": 0, "problems": [],
+           "reparsed_snapshots": 0, "versions_restructured": []}
     for record in raw.manifest():
         sha, url = record.get("artifact_sha256"), record.get("source_url") or ""
         if not sha or record.get("source_id") != ecfr.SOURCE_ID:
@@ -203,6 +214,8 @@ def rebuild_from_raw(raw, store) -> dict:
                     recorded_at=record["retrieved_at"])
                 out["snapshots"] += 1
                 out["new_versions"] += stats["new_versions"]
+                out["reparsed_snapshots"] += bool(stats.get("reparsed"))
+                out["versions_restructured"] += stats.get("structures_changed", [])
             elif log:
                 rows = json.loads(data.decode("utf-8"))["content_versions"]
                 stats = reconcile.record_change_events(store, rows, title=log.group(1), part=log.group(2),

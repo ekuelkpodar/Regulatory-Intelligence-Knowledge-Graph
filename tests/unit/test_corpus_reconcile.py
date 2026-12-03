@@ -425,6 +425,151 @@ def test_notes_are_added_to_a_store_recorded_before_they_were_kept(raw, store):
     assert store.con.execute("SELECT COUNT(*) FROM provision_versions").fetchone()[0] == versions
 
 
+# -- a parser upgrade reaches a store that already holds the text --------------------
+RUN_IN = (b"<I>Applicability.</I> This part applies to",
+          b"<I>Applicability</I>&#x2014;(1) <I>General.</I> Each maker must register. This part applies to")
+OLD_HEADING = __import__("re").compile(r" ?\x01[^\x01\x02]{1,300}\.\x02 ?")       # what parser 1.1.0 recognised
+
+
+def run_in_api():
+    api = FakeEcfr(log_rows())
+    real = api.__call__
+
+    def serve(url, headers, timeout):
+        status, hdrs, body = real(url, headers, timeout)
+        if "/full/" in url and status == 200:
+            assert body.count(RUN_IN[0]) == 1
+            body = body.replace(*RUN_IN)
+        return status, hdrs, body
+    return serve
+
+
+@pytest.fixture
+def upgraded(raw, store, monkeypatch):
+    """A store built by an older parser, with a candidate on it, then replayed with the current one."""
+    from regkg.extract import modal
+    from regkg.normalize import ecfr_xml, paragraphs
+    from regkg.review import ReviewWorkflow
+    with monkeypatch.context() as old:
+        old.setattr(paragraphs, "_HEADING", OLD_HEADING)
+        old.setattr(ecfr_xml, "PARSER_VERSION", "1.1.0")
+        corpus.build(client(run_in_api()), raw, store, 99, "900")
+        modal.propose_for_part(store, ReviewWorkflow(store), PART, as_of="2026-06-01")
+    before = {name: store.con.execute(f"SELECT * FROM {name} ORDER BY 1,2,3").fetchall()
+              for name in ("provision_versions", "observations", "snapshot_coverage", "assertions", "observation_notes")}
+    replay = corpus.rebuild_from_raw(raw, store)
+    return {"before": before, "replay": replay, "workflow": ReviewWorkflow(store)}
+
+
+def test_a_newer_parser_adds_its_structure_and_changes_nothing_else(raw, store, upgraded):
+    from regkg import impact
+    replay, section = upgraded["replay"], "/us/cfr/t99/s900.1"
+    assert replay["problems"] == [] and replay["new_versions"] == 0 and replay["new_events"] == 0
+    assert replay["reparsed_snapshots"] == replay["snapshots"] > 0
+    for name, rows in upgraded["before"].items():                    # every existing record is byte-for-byte the same
+        assert [tuple(r) for r in store.con.execute(f"SELECT * FROM {name} ORDER BY 1,2,3")] == [tuple(r) for r in rows], name
+    restructured = set(replay["versions_restructured"])
+    assert restructured and all(v.startswith(section + "@") for v in restructured)
+
+    version = store.as_of(section, "2026-06-01")["version"]
+    assert version["id"] in restructured and version["structure_parser_version"] == "1.2.0"
+    assert ["a", "1"] in [p["path"] for p in version["paragraphs"]] and ["a"] not in [p["path"] for p in version["paragraphs"]]
+    history = store.structure_history(version["id"])
+    assert [h["parser_version"] for h in history] == [None, "1.2.0"]
+    assert ["a"] in [p["path"] for p in history[0]["paragraphs"]]    # the earlier reading is still there
+    untouched = store.as_of("/us/cfr/t99/s900.2", "2026-06-01")["version"]
+    assert untouched["structure_parser_version"] is None and len(store.structure_history(untouched["id"])) == 1
+
+    # the candidate made on paragraph (a) is listed for re-review and is otherwise left alone
+    report = impact.restructured(store, upgraded["workflow"])
+    flagged = [a for a in report["assertions_to_re_review"] if a["version_id"] == version["id"]]
+    assert [a["paragraph"] for a in flagged] == [section + "/a"] and flagged[0]["status"] == "candidate"
+    assert flagged[0]["reason"] == "its paragraph is not in the current structure"
+    assert report["counts"]["versions_restructured"] == len(restructured)
+    assert upgraded["workflow"].approved() == []
+    assert '"text"' not in json.dumps(report) and '"quote"' not in json.dumps(report)
+
+    # the manifest names the parser whose reading is in force; version IDs in it are the same
+    assert {s["parser_version"] for s in corpus.manifest(raw, store, 99, "900")["snapshots"]} == {"1.2.0"}
+    again = corpus.rebuild_from_raw(raw, store)                      # a second replay adds nothing
+    assert again["reparsed_snapshots"] == 0 and again["versions_restructured"] == []
+    for statement in ("UPDATE version_structures SET paragraphs='[]'", "DELETE FROM version_structures"):
+        with pytest.raises(Exception, match="append-only"):
+            store.con.execute(statement)
+
+
+def test_an_assertion_whose_paragraph_kept_its_span_is_not_flagged(store, upgraded):
+    from regkg import impact
+    report = impact.restructured(store, upgraded["workflow"])
+    on_restructured = sum(1 for (n,) in store.con.execute(
+        "SELECT COUNT(*) FROM assertions WHERE provision_version_id IN (SELECT version_id FROM version_structures)") for _ in range(n))
+    assert report["counts"]["assertions_unaffected"] + report["counts"]["assertions_to_re_review"] == on_restructured
+    assert report["counts"]["assertions_unaffected"] >= 1            # (b) and later paragraphs did not move
+
+
+def test_a_paragraph_that_kept_its_id_but_not_its_span_is_flagged(store, upgraded, monkeypatch):
+    from regkg import impact
+    clean = impact.restructured(store, upgraded["workflow"])
+    real = store.structure_history
+
+    def moved(version_id):
+        history = real(version_id)
+        history[-1]["paragraphs"] = [dict(p, char_end=p["char_end"] + 1) for p in history[-1]["paragraphs"]]
+        return history
+    monkeypatch.setattr(store, "structure_history", moved)
+    report = impact.restructured(store, upgraded["workflow"])
+    assert report["counts"]["assertions_unaffected"] == 0
+    assert report["counts"]["assertions_to_re_review"] == (
+        clean["counts"]["assertions_to_re_review"] + clean["counts"]["assertions_unaffected"])
+    assert "its paragraph now covers a different span of the text" in {a["reason"] for a in report["assertions_to_re_review"]}
+
+
+def test_projections_use_the_structure_in_force(tmp_path, store, upgraded):
+    from regkg import search
+    from regkg.graph import property_graph
+    index = tmp_path / "search.sqlite"
+    search.build(store, index)
+    con = sqlite3.connect(index)
+    indexed = {r[0] for r in con.execute("SELECT paragraph_id FROM paragraphs WHERE provision_id='/us/cfr/t99/s900.1'")}
+    con.close()
+    assert "/us/cfr/t99/s900.1/a/1" in indexed and "/us/cfr/t99/s900.1/a" not in indexed
+    # a version the newer parser could not structure is exported as unreliable, whatever the first parser thought
+    version_id = sorted(upgraded["replay"]["versions_restructured"])[0]
+    store.con.execute("DROP TRIGGER version_structures_no_update")
+    store.con.execute("UPDATE version_structures SET hierarchy_reliable=0 WHERE version_id=?", (version_id,))
+    store.con.commit()
+    out = tmp_path / "graph"
+    property_graph.export(store, upgraded["workflow"], out)
+    row = next(line for line in (out / "nodes.csv").read_text(encoding="utf-8").splitlines() if line.startswith(version_id) or f'"{version_id}"' in line)
+    assert "hierarchy_reliable" in row and "false" in row.lower()
+
+
+def test_a_parser_that_reads_different_text_is_refused_in_place(raw, store, monkeypatch):
+    from regkg.normalize import ecfr_xml
+    from regkg.store import ReparseError
+    corpus.build(client(FakeEcfr(log_rows())), raw, store, 99, "900")
+    counts = [store.con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+              for t in ("parse_runs", "provision_versions", "observations", "version_structures")]
+    real = ecfr_xml.parse
+
+    def reads_other_text(data, **kw):
+        parsed = real(data, **kw)
+        parsed["parser"] = {**parsed["parser"], "version": "9.9.9"}
+        parsed["sections"][0]["text_sha256"] = "0" * 64
+        return parsed
+    monkeypatch.setattr(ecfr_xml, "parse", reads_other_text)
+    replay = corpus.rebuild_from_raw(raw, store)
+    assert replay["problems"] and all("reads different text" in p for p in replay["problems"])
+    assert replay["reparsed_snapshots"] == 0
+    assert counts == [store.con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+                      for t in ("parse_runs", "provision_versions", "observations", "version_structures")]
+    parsed = reads_other_text(fixture_bytes("title-99_2026-01-15.xml"), title=99)
+    with pytest.raises(ReparseError):
+        store.record_snapshot(parsed, artifact_sha256=store.con.execute(
+            "SELECT artifact_sha256 FROM parse_runs WHERE snapshot_date='2026-01-15'").fetchone()[0],
+            source_id="x", snapshot_date="2026-01-15", snapshot_basis="fixture_declared")
+
+
 # -- the committed pilot corpus records ---------------------------------------
 COMMITTED = sorted((ROOT / "data" / "corpus").glob("*.manifest.json"))
 

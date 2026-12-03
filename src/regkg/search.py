@@ -51,8 +51,7 @@ def build(store, index_path) -> dict:
                     "last_observed UNINDEXED, is_latest UNINDEXED, tokenize='unicode61')")
         paragraphs = 0
         for vid, pid, _heading, text, part_id, citation, first, last in rows:
-            for para in json.loads(store.con.execute(
-                    "SELECT paragraphs FROM provision_versions WHERE id=?", (vid,)).fetchone()[0]):
+            for para in store.get_version(vid)["paragraphs"]:        # the structure in force, not the first recorded
                 body = text[para["char_start"]:para["char_end"]]
                 if not body.strip():
                     continue

@@ -110,6 +110,8 @@ def main(argv=None) -> int:
     p.add_argument("--role", required=True, choices=["reviewer", "approver"])
     p.add_argument("--reason")
     sub.add_parser("rebuild-store", help="re-create provisions, versions and change events from the raw store (no network)")
+    p = sub.add_parser("structure-changes", help="versions a later parser structured differently, and the assertions to re-review")
+    p.add_argument("--out", type=Path, help="write the report (IDs and counts; no text) to this file")
     sub.add_parser("build-search", help="rebuild the lexical search index from the canonical store")
     p = sub.add_parser("search", help="search provision text (matches, not applicability)")
     p.add_argument("query")
@@ -301,6 +303,12 @@ def main(argv=None) -> int:
             result = corpus.rebuild_from_raw(raw, store)
             _emit(result)
             return 0 if not result["problems"] else 1
+        if args.command == "structure-changes":
+            result = impact.restructured(store, ReviewWorkflow(store))
+            if args.out:
+                args.out.write_text(json.dumps(result, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+            _emit(result)
+            return 0
         if args.command == "build-search":
             _emit(search.build(store, Path(args.workdir) / "search.sqlite"))
             return 0

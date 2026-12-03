@@ -1,6 +1,6 @@
 # ADR 0012 — Source notes per observation; parser upgrades by rebuild, for now
 
-Status: accepted for the tenth session (2026-12-03)
+Status: accepted for the tenth session (2026-12-03). The rebuild decision is replaced by ADR 0013
 
 ## Context
 

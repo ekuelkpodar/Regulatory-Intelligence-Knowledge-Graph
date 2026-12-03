@@ -24,6 +24,15 @@ class StoreError(RuntimeError):
     pass
 
 
+def _shape(paragraphs: list) -> list:
+    """A paragraph list without the byte offsets, which belong to one artifact and not to the text."""
+    return [{k: v for k, v in p.items() if k not in ("raw_start", "raw_end")} for p in paragraphs]
+
+
+class ReparseError(Exception):
+    """A newer parser read something other than paragraph structure differently."""
+
+
 class CanonicalStore:
     def __init__(self, path, migrations_dir: Path = None):
         self.path = str(path)
@@ -76,6 +85,11 @@ class CanonicalStore:
                 self.con.commit()
             return {"parse_run_id": existing["id"], "already_recorded": True, "new_provisions": 0,
                     "new_versions": 0, "observations": 0, "notes_backfilled": added}
+        earlier = cur.execute(
+            "SELECT id, parser_version FROM parse_runs WHERE artifact_sha256=? AND snapshot_date=? ORDER BY id",
+            (artifact_sha256, snapshot_date)).fetchall()
+        if earlier:
+            return self._record_reparse(cur, parsed, artifact_sha256, source_id, snapshot_date, snapshot_basis, recorded_at)
         stats = {"already_recorded": False, "new_provisions": 0, "new_versions": 0, "observations": 0}
         try:
             cur.execute(
@@ -119,6 +133,77 @@ class CanonicalStore:
             raise
         stats["parse_run_id"] = run_id
         return stats
+
+    def _record_reparse(self, cur, parsed: dict, artifact_sha256: str, source_id: str, snapshot_date: str,
+                        snapshot_basis: str, recorded_at: str) -> dict:
+        """Record what a different parser version makes of an artifact that is already in the store.
+
+        Only paragraph structure may differ. If the new parser reads different
+        text, a different set of sections or different parts, nothing is written
+        and :class:`ReparseError` is raised: that would change what was observed,
+        which an in-place upgrade must never do. Observations, versions, notes
+        and coverage are left exactly as they are.
+        """
+        parser = parsed["parser"]
+        stored = {r[0]: r[1] for r in cur.execute(
+            "SELECT provision_id, version_id FROM observations WHERE artifact_sha256=? AND snapshot_date=?",
+            (artifact_sha256, snapshot_date))}
+        read = {sec["id"]: ids.version_id(sec["id"], sec["text_sha256"]) for sec in parsed["sections"]}
+        if read != stored:
+            differing = sorted(set(read) ^ set(stored)) + sorted(k for k in set(read) & set(stored) if read[k] != stored[k])
+            raise ReparseError(
+                f"parser {parser['version']} reads different text from artifact {artifact_sha256[:12]} at {snapshot_date} "
+                f"({len(differing)} sections, first: {differing[0]}); an in-place re-parse may change paragraph "
+                "structure only. Rebuild into an empty store instead.")
+        covered = {r[0] for r in cur.execute(
+            "SELECT part_id FROM snapshot_coverage WHERE artifact_sha256=? AND snapshot_date=?", (artifact_sha256, snapshot_date))}
+        if covered != {part["id"] for part in parsed["parts"]}:
+            raise ReparseError(f"parser {parser['version']} finds different parts in artifact {artifact_sha256[:12]}")
+        stats = {"already_recorded": False, "reparsed": True, "new_provisions": 0, "new_versions": 0, "observations": 0,
+                 "structures_recorded": 0, "structures_changed": []}
+        try:
+            cur.execute(
+                "INSERT INTO parse_runs (artifact_sha256, source_id, snapshot_date, snapshot_basis, parser, "
+                "parser_version, warnings, recorded_at) VALUES (?,?,?,?,?,?,?,?)",
+                (artifact_sha256, source_id, snapshot_date, snapshot_basis, parser["name"], parser["version"],
+                 json.dumps(parsed["warnings"]), recorded_at))
+            run_id = cur.lastrowid
+            for sec in parsed["sections"]:
+                vid = read[sec["id"]]
+                if cur.execute("SELECT 1 FROM version_structures WHERE version_id=? AND parser_version=?",
+                               (vid, parser["version"])).fetchone():
+                    continue
+                current = self.get_version(vid)
+                paragraphs = json.dumps(sec["paragraphs"], sort_keys=True)
+                if (_shape(current["paragraphs"]) == _shape(sec["paragraphs"])
+                        and current["hierarchy_reliable"] == bool(sec["hierarchy_reliable"])):
+                    continue                                  # the structure in force already says this
+                cur.execute(
+                    "INSERT INTO version_structures (version_id, parser, parser_version, paragraphs, hierarchy_reliable, "
+                    "parse_run_id, recorded_at) VALUES (?,?,?,?,?,?,?)",
+                    (vid, parser["name"], parser["version"], paragraphs, int(sec["hierarchy_reliable"]), run_id, recorded_at))
+                stats["structures_recorded"] += 1
+                stats["structures_changed"].append(vid)
+            self.con.commit()
+        except BaseException:
+            self.con.rollback()
+            raise
+        stats["parse_run_id"] = run_id
+        return stats
+
+    def structure_history(self, version_id: str) -> list:
+        """Every paragraph structure recorded for a version, oldest first. The last one is in force."""
+        row = self.con.execute("SELECT paragraphs, hierarchy_reliable, first_recorded_at FROM provision_versions WHERE id=?",
+                               (version_id,)).fetchone()
+        if not row:
+            raise KeyError(version_id)
+        out = [{"parser_version": None, "paragraphs": json.loads(row[0]), "hierarchy_reliable": bool(row[1]),
+                "recorded_at": row[2], "basis": "as first recorded"}]
+        for r in self.con.execute("SELECT parser_version, paragraphs, hierarchy_reliable, recorded_at FROM version_structures "
+                                  "WHERE version_id=? ORDER BY id", (version_id,)):
+            out.append({"parser_version": r[0], "paragraphs": json.loads(r[1]), "hierarchy_reliable": bool(r[2]),
+                        "recorded_at": r[3], "basis": "re-parse"})
+        return out
 
     @staticmethod
     def _record_notes(cur, parsed: dict, snapshot_date: str, artifact_sha256: str, run_id: int, recorded_at: str) -> int:
@@ -180,6 +265,12 @@ class CanonicalStore:
         for key in ("paragraphs", "notes", "hierarchy"):
             out[key] = json.loads(out[key])
         out["hierarchy_reliable"] = bool(out["hierarchy_reliable"])
+        out["structure_parser_version"] = None            # None: the structure recorded with the text
+        later = self.con.execute(
+            "SELECT parser_version, paragraphs, hierarchy_reliable FROM version_structures WHERE version_id=? "
+            "ORDER BY id DESC LIMIT 1", (version_id,)).fetchone()
+        if later:
+            out.update(paragraphs=json.loads(later[1]), hierarchy_reliable=bool(later[2]), structure_parser_version=later[0])
         return out
 
     def _state_at_snapshot(self, provision_id: str, part_id: str, snapshot_date: str) -> dict:

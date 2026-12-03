@@ -33,6 +33,46 @@ def _assertions_on(workflow, version_id: str) -> list:
     return [workflow.get(r[0]) for r in rows.fetchall()]
 
 
+def restructured(store, workflow) -> dict:
+    """Versions whose paragraph structure a later parser read differently, and the assertions on them.
+
+    The text of such a version is unchanged, so every quote still matches. What
+    can change is which paragraph a quote belongs to. An assertion is listed as
+    ``unaffected`` only when its paragraph still exists with the same character
+    span; otherwise it is listed for re-review with the reason. Nothing is
+    altered: an assertion keeps its paragraph ID, its quote and its status.
+    """
+    report = {"status": STATUS, "versions": [], "assertions_to_re_review": [], "assertions_unaffected": 0,
+              "note": ("Paragraph structure only; the text and version IDs are unchanged. An assertion listed here was "
+                       "made against a structure that is no longer in force and needs a person to look at it again.")}
+    rows = store.con.execute("SELECT DISTINCT version_id FROM version_structures ORDER BY version_id").fetchall()
+    for (version_id,) in rows:
+        history = store.structure_history(version_id)
+        first, current = history[0], history[-1]
+        now = {p["id"]: (p["char_start"], p["char_end"]) for p in current["paragraphs"] if p.get("id")}
+        before = {p["id"] for p in first["paragraphs"] if p.get("id")}
+        report["versions"].append({
+            "version_id": version_id, "parser_version": current["parser_version"],
+            "hierarchy_reliable": {"before": first["hierarchy_reliable"], "now": current["hierarchy_reliable"]},
+            "paragraph_ids": {"before": len(before), "now": len(now), "no_longer_present": sorted(before - set(now)),
+                              "new": sorted(set(now) - before)}})
+        for assertion in _assertions_on(workflow, version_id):
+            paragraph = (assertion.get("scope") or {}).get("paragraph")
+            span = (assertion.get("span_start"), assertion.get("span_end"))
+            if paragraph in now and now[paragraph] == span:
+                report["assertions_unaffected"] += 1
+                continue
+            reason = ("its paragraph is not in the current structure" if paragraph not in now
+                      else "its paragraph now covers a different span of the text")
+            report["assertions_to_re_review"].append({
+                "assertion_id": assertion["id"], "status": assertion["status"], "version_id": version_id,
+                "paragraph": paragraph, "reason": reason})
+    report["counts"] = {"versions_restructured": len(report["versions"]),
+                        "assertions_to_re_review": len(report["assertions_to_re_review"]),
+                        "assertions_unaffected": report["assertions_unaffected"]}
+    return report
+
+
 def assess(store, workflow, part_id: str, date_a: str, date_b: str) -> dict:
     """Compare ``part_id`` at two dates and list the assertions affected."""
     diff = store.diff(date_a, date_b, part_id)

@@ -83,7 +83,8 @@ def export(store, workflow, out_dir) -> dict:
             "FROM provision_versions v JOIN observations o ON o.version_id = v.id GROUP BY v.id ORDER BY v.id"):
         versions.add(row["id"])
         nodes.append((row["id"], "ProvisionVersion", row["heading"], _props(
-            heading=row["heading"], text_sha256=row["text_sha256"], hierarchy_reliable=bool(row["hierarchy_reliable"]))))
+            heading=row["heading"], text_sha256=row["text_sha256"],
+            hierarchy_reliable=store.get_version(row["id"])["hierarchy_reliable"])))
         edges.append((row["provision_id"], "HAS_VERSION", row["id"], _props(
             first_observed=row["first_observed"], last_observed=row["last_observed"],
             date_meaning="observation dates, not effective dates")))
