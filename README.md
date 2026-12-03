@@ -109,6 +109,16 @@ The tokens are shared secrets, not user accounts, and the server speaks plain HT
 
 `build-explorer` writes one self-contained HTML page over the canonical store: text as observed, version history with differences, change-log rows, cross-references and approved assertions. Unapproved assertions appear as a count only. The page contains provision text, so it stays in the git-ignored working directory. The original `explorer.html` (seed data) is unchanged.
 
+### NAICS reference data
+
+```sh
+python -m regkg fetch-naics --live        # Census 2022 code list -> data/reference/ (one request)
+python -m regkg verify-naics              # CSV against its manifest and, if held, the raw workbook
+python -m regkg check-naics               # do the seed's naics_hint values exist in that vintage?
+```
+
+`data/reference/naics-2022.csv` holds the 2,125 codes of the 2022 vintage with level and parent; its manifest records the source URL, retrieval time and hashes. All 43 distinct `naics_hint` values in the seed exist in that vintage (`data/reference/seed-naics-check.json`). That is an existence check: nobody has judged whether each seed industry label matches the official title, and a code never establishes that a regulation applies.
+
 ### What the pipeline guarantees
 
 | Property | How |
@@ -160,7 +170,8 @@ SQLite: `data/regulatory_kg.sqlite`, with `queries/examples.sql`. RDF/Turtle use
 - **Retrieval is lexical only** (SQLite FTS5), with no generated answers and no semantic search. The only measurement is a heading-to-text baseline (`data/corpus/README.md`): the right section ranked first for 14 of 26 headings in part 803. That is not a relevance judgement by a person and says nothing about legal questions.
 - **Cross-references cover the standard written forms only** ("§ 803.33", "part 807", "21 CFR 820.30"). "Section 5", "this subpart" and statute cites are not resolved. Adding cited sections to results did not improve the baseline.
 - **Impact reports are drafts.** They compare text; they do not say what a change means or when it took effect.
-- **Not built:** generated answers, LLM extraction, semantic retrieval, NAICS crosswalk, RegData import, company or enforcement data, user accounts.
+- **The NAICS data is a reference, not a crosswalk.** The seed's hints are confirmed to be real 2022 codes; the pairing of industry label and code is unreviewed, and several labels are narrower than the official title they point to (for example "Cannabis" at 1114, "Firearms manufacturing" at 3329). No provision is linked to a code. Other vintages and concordances between vintages are not loaded.
+- **Not built:** generated answers, LLM extraction, semantic retrieval, a reviewed industry-to-provision crosswalk, RegData import, company or enforcement data, user accounts.
 - API field meanings for eCFR and the Federal Register were inferred from live responses; the official documentation pages refused automated access. See `reports/`.
 
 ## Where next

@@ -12,5 +12,6 @@
 | [0008](0008-candidates-and-projections.md) | Pattern-matched candidates, review commands, search / graph / API as projections |
 | [0009](0009-retrieval-and-impact.md) | Evidence-only retrieval with abstention, cross-references, self-supervised baseline, draft impact reports |
 | [0010](0010-api-tokens-and-explorer.md) | API tokens with reader and reviewer roles, reviewer-only queue, offline explorer, range and internal references |
+| [0011](0011-naics-reference.md) | NAICS 2022 as hash-checked reference data; existence check of seed hints; no link from codes to provisions |
 
 Each record states its status and the session that accepted it. All are meant to be revisited at each roadmap gate.

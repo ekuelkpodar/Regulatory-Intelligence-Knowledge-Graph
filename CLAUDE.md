@@ -8,7 +8,7 @@ The seed is `data/seed.psv` (45 industry categories, 34 bodies, 57 instruments, 
 
 **The original v0.1 archive was never supplied.** The seed, scripts, ontology and queries here were reconstructed from the supplied `explorer.html` and README. The reconstruction has 358 nodes and 403 edges; the handoff documents 361 and 409. The gap is 3 Source nodes and 6 `HAS_SOURCE` edges that could not be recovered. Do not "fix" the counts by inventing sources. Details: `docs/BASELINE_AUDIT.md`.
 
-## Current state (after the fifth session)
+## Current state (after the sixth session)
 - Canonical pipeline in `src/regkg/`: raw store, eCFR XML parser, versioned store, review workflow, applicability engine, Federal Register stager, RDF export with SHACL. Run it with `PYTHONPATH=src python -m regkg --workdir var/pilot pilot-fixture`.
 - Tests: `python scripts/test.py` (standard library only) and `python -m pytest` (needs `pip install '.[dev]'`).
 - Fixtures are synthetic ("Title 99") and must stay obviously synthetic. Never commit real legal text as a fixture without recording its source, retrieval date and hash.
@@ -21,7 +21,8 @@ The seed is `data/seed.psv` (45 industry categories, 34 bodies, 57 instruments, 
 - `rebuild-store` replays the raw store into a canonical store; it reproduces the committed manifests exactly. Assertions and review decisions are not rebuildable.
 - Phase 5 mechanics: cross-reference extraction (`citations.py`, `CITES` edges in the graph), cited retrieval with abstention (`retrieval.py`; no generated answers), a heading-to-text retrieval baseline (`benchmark`, results in `data/corpus/*.retrieval-baseline.json`), draft impact reports and a change digest (`impact.py`).
 - The Neo4j loader was run once against Neo4j 5 community with `scripts/neo4j_check.sh` (needs Docker); counts matched.
-- Not built: generated answers, LLM extraction, semantic retrieval, NAICS crosswalk, review of candidates or amendment links, user accounts, TLS, an independent security review.
+- NAICS 2022 reference (`naics.py`; `data/reference/naics-2022.csv` with manifest; `fetch-naics --live`, `verify-naics`, `check-naics`). All 43 seed hints exist in that vintage; the label-to-code pairing is unreviewed.
+- Not built: generated answers, LLM extraction, semantic retrieval, a reviewed industry-to-provision crosswalk, review of candidates or amendment links, user accounts, TLS, an independent security review.
 - Plan and next task: `docs/IMPLEMENTATION_PLAN.md`. Decisions: `docs/adr/`. Unresolved: `docs/OPEN_QUESTIONS.md`. Session reports: `docs/sessions/`.
 
 ## Non-negotiable engineering rules
@@ -44,6 +45,8 @@ The seed is `data/seed.psv` (45 industry categories, 34 bodies, 57 instruments, 
 - A projection (search index, graph CSV, RDF, API response) never holds anything the canonical store does not, and never mixes approved with unapproved assertions. Unapproved assertions leave the store only through `/v1/review/queue` for a reviewer token, labelled unapproved, and as a bare count in the explorer. Do not widen either.
 - The API never writes and never takes a token from the command line or a URL. Without tokens it must refuse non-loopback addresses.
 - Explorer text reaches the page through `textContent` only; keep `innerHTML` and network loads out of the template.
+- A NAICS code is a fact about an establishment at most. Do not link codes to provisions, and do not add an applicability operator on codes, without reviewed assertions behind it.
+- `data/reference/` files are generated and hash-checked on load; regenerate them with the commands, never by hand.
 - Retrieval returns evidence or abstains; it never writes an answer. Do not add generation before a reviewed gold set exists to measure it.
 - An impact report flags every assertion on replaced text for re-review, also when its paragraph reads the same. Do not let code clear that flag.
 - Keep `\"` and `\\` out of the graph CSV (`property_graph._props`): Neo4j's LOAD CSV fails on them.

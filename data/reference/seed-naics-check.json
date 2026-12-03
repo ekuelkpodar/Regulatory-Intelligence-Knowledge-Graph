@@ -1,0 +1,591 @@
+{
+ "distinct_hints": 43,
+ "found": 43,
+ "items": [
+  {
+   "ancestors": [],
+   "found": true,
+   "level": "sector",
+   "naics_hint": "11",
+   "official_code": "11",
+   "official_title": "Agriculture, Forestry, Fishing and Hunting",
+   "seed_industries": [
+    "Agriculture"
+   ]
+  },
+  {
+   "ancestors": [
+    "111",
+    "11"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "1114",
+   "official_code": "1114",
+   "official_title": "Greenhouse, Nursery, and Floriculture Production",
+   "seed_industries": [
+    "Cannabis"
+   ]
+  },
+  {
+   "ancestors": [],
+   "found": true,
+   "level": "sector",
+   "naics_hint": "21",
+   "official_code": "21",
+   "official_title": "Mining, Quarrying, and Oil and Gas Extraction",
+   "seed_industries": [
+    "Mining"
+   ]
+  },
+  {
+   "ancestors": [
+    "21"
+   ],
+   "found": true,
+   "level": "subsector",
+   "naics_hint": "211",
+   "official_code": "211",
+   "official_title": "Oil and Gas Extraction",
+   "seed_industries": [
+    "Oil and gas"
+   ]
+  },
+  {
+   "ancestors": [
+    "221",
+    "22"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "2211",
+   "official_code": "2211",
+   "official_title": "Electric Power Generation, Transmission and Distribution",
+   "seed_industries": [
+    "Electric utilities"
+   ]
+  },
+  {
+   "ancestors": [
+    "22111",
+    "2211",
+    "221",
+    "22"
+   ],
+   "found": true,
+   "level": "national_industry",
+   "naics_hint": "221113",
+   "official_code": "221113",
+   "official_title": "Nuclear Electric Power Generation",
+   "seed_industries": [
+    "Nuclear energy"
+   ]
+  },
+  {
+   "ancestors": [
+    "221",
+    "22"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "2213",
+   "official_code": "2213",
+   "official_title": "Water, Sewage and Other Systems",
+   "seed_industries": [
+    "Water and wastewater"
+   ]
+  },
+  {
+   "ancestors": [],
+   "found": true,
+   "level": "sector",
+   "naics_hint": "23",
+   "official_code": "23",
+   "official_title": "Construction",
+   "seed_industries": [
+    "Construction and engineering"
+   ]
+  },
+  {
+   "ancestors": [
+    "31-33"
+   ],
+   "found": true,
+   "level": "subsector",
+   "naics_hint": "311",
+   "official_code": "311",
+   "official_title": "Food Manufacturing",
+   "seed_industries": [
+    "Food and beverage"
+   ]
+  },
+  {
+   "ancestors": [
+    "312",
+    "31-33"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "3121",
+   "official_code": "3121",
+   "official_title": "Beverage Manufacturing",
+   "seed_industries": [
+    "Alcohol manufacturing"
+   ]
+  },
+  {
+   "ancestors": [
+    "312",
+    "31-33"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "3122",
+   "official_code": "3122",
+   "official_title": "Tobacco Manufacturing",
+   "seed_industries": [
+    "Tobacco"
+   ]
+  },
+  {
+   "ancestors": [
+    "31-33"
+   ],
+   "found": true,
+   "level": "subsector",
+   "naics_hint": "325",
+   "official_code": "325",
+   "official_title": "Chemical Manufacturing",
+   "seed_industries": [
+    "Chemical manufacturing"
+   ]
+  },
+  {
+   "ancestors": [
+    "325",
+    "31-33"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "3254",
+   "official_code": "3254",
+   "official_title": "Pharmaceutical and Medicine Manufacturing",
+   "seed_industries": [
+    "Pharmaceuticals"
+   ]
+  },
+  {
+   "ancestors": [
+    "332",
+    "31-33"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "3329",
+   "official_code": "3329",
+   "official_title": "Other Fabricated Metal Product Manufacturing",
+   "seed_industries": [
+    "Firearms manufacturing"
+   ]
+  },
+  {
+   "ancestors": [
+    "333",
+    "31-33"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "3339",
+   "official_code": "3339",
+   "official_title": "Other General Purpose Machinery Manufacturing",
+   "seed_industries": [
+    "Robotics and autonomous systems"
+   ]
+  },
+  {
+   "ancestors": [
+    "31-33"
+   ],
+   "found": true,
+   "level": "subsector",
+   "naics_hint": "334",
+   "official_code": "334",
+   "official_title": "Computer and Electronic Product Manufacturing",
+   "seed_industries": [
+    "Consumer electronics"
+   ]
+  },
+  {
+   "ancestors": [
+    "334",
+    "31-33"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "3344",
+   "official_code": "3344",
+   "official_title": "Semiconductor and Other Electronic Component Manufacturing",
+   "seed_industries": [
+    "Semiconductors"
+   ]
+  },
+  {
+   "ancestors": [
+    "336",
+    "31-33"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "3361",
+   "official_code": "3361",
+   "official_title": "Motor Vehicle Manufacturing",
+   "seed_industries": [
+    "Automotive manufacturing"
+   ]
+  },
+  {
+   "ancestors": [
+    "336",
+    "31-33"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "3364",
+   "official_code": "3364",
+   "official_title": "Aerospace Product and Parts Manufacturing",
+   "seed_industries": [
+    "Defense contracting"
+   ]
+  },
+  {
+   "ancestors": [
+    "339",
+    "31-33"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "3391",
+   "official_code": "3391",
+   "official_title": "Medical Equipment and Supplies Manufacturing",
+   "seed_industries": [
+    "Medical devices"
+   ]
+  },
+  {
+   "ancestors": [
+    "48-49"
+   ],
+   "found": true,
+   "level": "subsector",
+   "naics_hint": "481",
+   "official_code": "481",
+   "official_title": "Air Transportation",
+   "seed_industries": [
+    "Aviation"
+   ]
+  },
+  {
+   "ancestors": [
+    "48-49"
+   ],
+   "found": true,
+   "level": "subsector",
+   "naics_hint": "482",
+   "official_code": "482",
+   "official_title": "Rail Transportation",
+   "seed_industries": [
+    "Railroads"
+   ]
+  },
+  {
+   "ancestors": [
+    "48-49"
+   ],
+   "found": true,
+   "level": "subsector",
+   "naics_hint": "483",
+   "official_code": "483",
+   "official_title": "Water Transportation",
+   "seed_industries": [
+    "Maritime shipping"
+   ]
+  },
+  {
+   "ancestors": [
+    "48-49"
+   ],
+   "found": true,
+   "level": "subsector",
+   "naics_hint": "484",
+   "official_code": "484",
+   "official_title": "Truck Transportation",
+   "seed_industries": [
+    "Trucking and logistics"
+   ]
+  },
+  {
+   "ancestors": [
+    "51"
+   ],
+   "found": true,
+   "level": "subsector",
+   "naics_hint": "517",
+   "official_code": "517",
+   "official_title": "Telecommunications",
+   "seed_industries": [
+    "Telecommunications"
+   ]
+  },
+  {
+   "ancestors": [
+    "517",
+    "51"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "5174",
+   "official_code": "5174",
+   "official_title": "Satellite Telecommunications",
+   "seed_industries": [
+    "Space and satellites"
+   ]
+  },
+  {
+   "ancestors": [
+    "518",
+    "51"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "5182",
+   "official_code": "5182",
+   "official_title": "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",
+   "seed_industries": [
+    "Cloud computing"
+   ]
+  },
+  {
+   "ancestors": [
+    "522",
+    "52"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "5221",
+   "official_code": "5221",
+   "official_title": "Depository Credit Intermediation",
+   "seed_industries": [
+    "Banking"
+   ]
+  },
+  {
+   "ancestors": [
+    "522",
+    "52"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "5222",
+   "official_code": "5222",
+   "official_title": "Nondepository Credit Intermediation",
+   "seed_industries": [
+    "Real estate and mortgage lending"
+   ]
+  },
+  {
+   "ancestors": [
+    "522",
+    "52"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "5223",
+   "official_code": "5223",
+   "official_title": "Activities Related to Credit Intermediation",
+   "seed_industries": [
+    "Digital assets",
+    "Fintech and payments"
+   ]
+  },
+  {
+   "ancestors": [
+    "52"
+   ],
+   "found": true,
+   "level": "subsector",
+   "naics_hint": "523",
+   "official_code": "523",
+   "official_title": "Securities, Commodity Contracts, and Other Financial Investments and Related Activities",
+   "seed_industries": [
+    "Securities"
+   ]
+  },
+  {
+   "ancestors": [
+    "52"
+   ],
+   "found": true,
+   "level": "subsector",
+   "naics_hint": "524",
+   "official_code": "524",
+   "official_title": "Insurance Carriers and Related Activities",
+   "seed_industries": [
+    "Insurance"
+   ]
+  },
+  {
+   "ancestors": [
+    "541",
+    "54"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "5411",
+   "official_code": "5411",
+   "official_title": "Legal Services",
+   "seed_industries": [
+    "Legal services"
+   ]
+  },
+  {
+   "ancestors": [
+    "541",
+    "54"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "5412",
+   "official_code": "5412",
+   "official_title": "Accounting, Tax Preparation, Bookkeeping, and Payroll Services",
+   "seed_industries": [
+    "Accounting and auditing"
+   ]
+  },
+  {
+   "ancestors": [
+    "541",
+    "54"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "5415",
+   "official_code": "5415",
+   "official_title": "Computer Systems Design and Related Services",
+   "seed_industries": [
+    "Artificial intelligence",
+    "Cybersecurity services"
+   ]
+  },
+  {
+   "ancestors": [
+    "541",
+    "54"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "5417",
+   "official_code": "5417",
+   "official_title": "Scientific Research and Development Services",
+   "seed_industries": [
+    "Clinical research organizations"
+   ]
+  },
+  {
+   "ancestors": [
+    "54171",
+    "5417",
+    "541",
+    "54"
+   ],
+   "found": true,
+   "level": "national_industry",
+   "naics_hint": "541714",
+   "official_code": "541714",
+   "official_title": "Research and Development in Biotechnology (except Nanobiotechnology)",
+   "seed_industries": [
+    "Biotechnology and genomics"
+   ]
+  },
+  {
+   "ancestors": [
+    "541",
+    "54"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "5418",
+   "official_code": "5418",
+   "official_title": "Advertising, Public Relations, and Related Services",
+   "seed_industries": [
+    "Data brokers and advertising technology"
+   ]
+  },
+  {
+   "ancestors": [
+    "56"
+   ],
+   "found": true,
+   "level": "subsector",
+   "naics_hint": "562",
+   "official_code": "562",
+   "official_title": "Waste Management and Remediation Services",
+   "seed_industries": [
+    "Waste management"
+   ]
+  },
+  {
+   "ancestors": [],
+   "found": true,
+   "level": "sector",
+   "naics_hint": "61",
+   "official_code": "61",
+   "official_title": "Educational Services",
+   "seed_industries": [
+    "Education"
+   ]
+  },
+  {
+   "ancestors": [],
+   "found": true,
+   "level": "sector",
+   "naics_hint": "62",
+   "official_code": "62",
+   "official_title": "Health Care and Social Assistance",
+   "seed_industries": [
+    "Healthcare"
+   ]
+  },
+  {
+   "ancestors": [
+    "621",
+    "62"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "6215",
+   "official_code": "6215",
+   "official_title": "Medical and Diagnostic Laboratories",
+   "seed_industries": [
+    "Clinical laboratories"
+   ]
+  },
+  {
+   "ancestors": [
+    "713",
+    "71"
+   ],
+   "found": true,
+   "level": "industry_group",
+   "naics_hint": "7132",
+   "official_code": "7132",
+   "official_title": "Gambling Industries",
+   "seed_industries": [
+    "Gambling and casinos"
+   ]
+  }
+ ],
+ "not_found": [],
+ "note": "Existence check only. Whether a seed industry label matches the official title has not been reviewed, and a code never establishes that a regulation applies.",
+ "scheme": "naics",
+ "vintage": "2022"
+}

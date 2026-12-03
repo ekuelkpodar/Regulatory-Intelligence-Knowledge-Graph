@@ -6,11 +6,12 @@ explicit --live flag and report success or failure; nothing is fetched implicitl
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
 from pathlib import Path
 
-from . import citations, corpus, ids, impact, pilot, reconcile, retrieval, search
+from . import citations, corpus, ids, impact, naics, pilot, reconcile, retrieval, search
 from .extract import modal
 from .graph import property_graph
 from .graph import rdf_export
@@ -133,6 +134,19 @@ def main(argv=None) -> int:
     p.add_argument("--out", type=Path)
     sub.add_parser("check-references", help="count internal paragraph references and list those that do not resolve")
 
+    p = sub.add_parser("fetch-naics", help="fetch the Census NAICS code list and write the reference CSV and manifest")
+    p.add_argument("--vintage", default="2022", choices=sorted(naics.URLS))
+    p.add_argument("--out", type=Path, default=Path("data/reference"))
+    p.add_argument("--live", action="store_true", help="required: confirms network requests are intended")
+    p = sub.add_parser("check-naics", help="check the seed's naics_hint values against the reference (existence only)")
+    p.add_argument("--vintage", default="2022")
+    p.add_argument("--reference", type=Path, default=Path("data/reference"))
+    p.add_argument("--seed", type=Path, default=Path("data/seed.psv"))
+    p.add_argument("--out", type=Path)
+    p = sub.add_parser("verify-naics", help="check the reference CSV against its manifest and, if held, the raw workbook")
+    p.add_argument("--vintage", default="2022")
+    p.add_argument("--reference", type=Path, default=Path("data/reference"))
+
     p = sub.add_parser("health", help="check source endpoints")
     p.add_argument("--live", action="store_true")
 
@@ -155,7 +169,7 @@ def main(argv=None) -> int:
     if args.command == "pilot-fixture":
         _emit(pilot.run(Path(args.workdir), validate=not args.no_validate))
         return 0
-    if args.command in ("fetch-ecfr", "health", "build-corpus") and not args.live:
+    if args.command in ("fetch-ecfr", "health", "build-corpus", "fetch-naics") and not args.live:
         print("refusing to use the network without --live", file=sys.stderr)
         return 2
 
@@ -320,6 +334,41 @@ def main(argv=None) -> int:
             result = property_graph.export(store, ReviewWorkflow(store), args.out or Path(args.workdir) / "graph")
             _emit(result)
             return 0 if not result["dangling_references"] else 1
+        if args.command == "fetch-naics":
+            url = naics.URLS[args.vintage]
+            try:
+                status, _, body = HttpClient().get(url, accept="*/*")
+                _emit(naics.ingest(body, raw, vintage=args.vintage, source_url=url, out_dir=args.out, http_status=status))
+            except FetchError as exc:
+                raw.record_failure(source_id=naics.SOURCE_ID, source_url=url, error=str(exc), http_status=exc.status)
+                _emit({"status": "failed", "error": str(exc), "http_status": exc.status})
+                return 1
+            except naics.NaicsError as exc:
+                raw.quarantine(body, reason=str(exc), source_id=naics.SOURCE_ID, source_url=url)
+                _emit({"status": "quarantined", "error": str(exc)})
+                return 1
+            return 0
+        if args.command in ("check-naics", "verify-naics"):
+            try:
+                reference = naics.Reference.load(args.reference, args.vintage)
+            except (OSError, naics.NaicsError, KeyError, ValueError) as exc:
+                _emit({"status": "failed", "error": str(exc)})
+                return 1
+            if args.command == "verify-naics":
+                info = json.loads((args.reference / f"naics-{args.vintage}.manifest.json").read_text(encoding="utf-8"))
+                report = {"csv_matches_manifest": True, "codes": len(reference.records),
+                          "raw_workbook_held": raw.has(info["source_artifact_sha256"]), "csv_matches_raw_workbook": None}
+                if report["raw_workbook_held"]:
+                    again = naics.to_csv(naics.build_records(naics.parse_xlsx(raw.get(info["source_artifact_sha256"]))))
+                    report["csv_matches_raw_workbook"] = naics.sha256_hex(again) == info["csv_sha256"]
+                _emit(report)
+                return 0 if report["csv_matches_raw_workbook"] is not False and report["codes"] == info["codes"] else 1
+            with args.seed.open(encoding="utf-8", newline="") as handle:
+                report = naics.check_hints(reference, list(csv.DictReader(handle, delimiter="|")))
+            if args.out:
+                _write_json(args.out, report)
+            _emit({k: report[k] for k in ("vintage", "distinct_hints", "found", "not_found", "note")})
+            return 0 if not report["not_found"] else 1
         if args.command == "build-explorer":
             from . import explorer
             _emit(explorer.build(store, ReviewWorkflow(store), args.out or Path(args.workdir) / "explorer.html"))
