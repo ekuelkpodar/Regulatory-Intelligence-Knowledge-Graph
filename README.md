@@ -3,9 +3,9 @@
 US-focused research prototype. Two layers live side by side:
 
 - **Seed layer (v0.1)** — a curated table of 45 industry categories, 34 oversight and standards bodies, 57 instruments and 59 industry–instrument mappings, with CSV, JSON, RDF and SQLite exports and an offline explorer.
-- **Canonical layer (first sprint)** — a pipeline that stores raw legal text immutably, parses it into provisions, keeps every version, and holds claims about that text in a candidate → reviewed → approved workflow.
+- **Canonical layer** — a pipeline that stores raw legal text immutably, parses it into provisions, keeps every version, and holds claims about that text in a candidate → reviewed → approved workflow.
 
-This is a research and decision-support tool. It is not legal advice, not a compliance determination, and nothing in it has been reviewed by counsel. The canonical layer has been exercised on synthetic fixtures and on one small live sample; it does not yet hold a reviewed corpus.
+This is a research and decision-support tool. It is not legal advice, not a compliance determination, and nothing in it has been reviewed by counsel. The canonical layer holds 14 CFR parts from six titles locally (718 sections, 7 appendices, 979 observed versions) with 3,122 pattern-matched candidates. None of it is reviewed: no candidate, amendment link or effective date has been confirmed by a person.
 
 The v0.1 archive itself was not available when this repository was created. The seed layer was reconstructed from the supplied `explorer.html`; `docs/BASELINE_AUDIT.md` says exactly what matches the original and what does not.
 
@@ -55,9 +55,9 @@ python scripts/fetch_federal_register.py --start 2026-11-01 --end 2026-11-30 --m
 
 `var/` and `data/staged/` are ignored by Git. Legal text is never committed.
 
-### Pilot corpus: 21 CFR parts 801, 803, 806, 807, 812, 820, 821 and 830
+### Corpus: 14 CFR parts
 
-`data/corpus/` holds a manifest and a link-proposal file for each part. They contain URLs, dates, hashes and version IDs, and no regulation text. To rebuild the corpus locally and check it against the committed manifest:
+Held parts: 21 CFR 801, 803, 806, 807, 812, 820, 821 and 830 (medical devices), and 18 CFR 39, 31 CFR 1020, 40 CFR 141, 42 CFR 493, 45 CFR 164 and 49 CFR 395 (a cross-title pilot). `data/corpus/` holds five files for each part: a manifest, link proposals, candidates, a retrieval baseline and Federal Register text records. They contain URLs, dates, hashes, offsets and version IDs, and no regulation text. The text itself lives in one git-ignored working directory, `var/all`. To rebuild the corpus locally and check it against the committed manifest:
 
 ```sh
 python -m regkg --workdir var/all build-corpus --title 21 --part 803 --live      # change log + every snapshot it implies
@@ -69,7 +69,7 @@ python -m regkg --workdir var/all follow-ups --title 21 --part 803 --documents <
 python -m regkg --workdir var/all changes --title 21 --part 803
 ```
 
-One command runs all of those stages for a part and writes its four files, stopping at the first stage that is incomplete:
+One command runs all of those stages for a part and writes its manifest, links, candidates and baseline files, stopping at the first stage that is incomplete:
 
 ```bash
 python -m regkg --workdir var/all add-part --title 21 --part 806 --live
@@ -163,9 +163,9 @@ python -m regkg industry-coverage --all                           # what is sele
 
 `config/` holds a taxonomy of 50 industry profiles (`regkg:industry-profile/us/<id>`), aliases for the 45 seed labels, 83 authorities and a registry of 32 sources, of which 4 have an adapter. A profile is a **discovery scope**: candidate CFR parts, authorities, themes and the facts an assessment would need. It does not say that a provision applies to anyone. Every target, alias and NAICS pairing is an unreviewed candidate typed from the expansion brief.
 
-All three commands read files only. `industry-plan` exists only as a dry run: a part named by several industries is one job (45 CFR 164 is named by five), and requests and storage are reported as unknown. Coverage counts the part-level targets a profile names and nothing else: today 8 of 168 selected parts are held in full (21 CFR) and 6 more in part (the cross-title pilot: 18 CFR 39, 31 CFR 1020, 40 CFR 141, 42 CFR 493, 45 CFR 164, 49 CFR 395, without their Federal Register texts), and none is reviewed. `check-targets --live` asks the eCFR's table of contents whether each named part exists (`data/corpus/catalog-target-check.json`: all 168 do); it says nothing about relevance.
+All three commands read files only. `industry-plan` exists only as a dry run: a part named by several industries is one job (45 CFR 164 is named by five), and requests and storage are reported as unknown. Coverage counts the part-level targets a profile names and nothing else: today 14 of 168 selected parts are held with every record on file, and none is reviewed. `check-targets --live` asks the eCFR's table of contents whether each named part exists (`data/corpus/catalog-target-check.json`: all 168 do); it says nothing about relevance.
 
-Since parser 1.3.0 an image (a formula or figure) is marked in the text as `[image not reproduced: <file name>]` and appendices are provisions of their own kind with unstructured text (ADR 0021). A marked section is known to be incomplete: its image is not read. All 14 held parts are in one store, `var/all`, rebuilt from the raw artifacts (`adopt-raw`, `rebuild-store`, `rederive-part`; none uses the network). Ranges, statutes and state law in the brief are listed as unresolved and are outside the count. `build-explorer` adds an Industries view from the same report. Decisions: ADRs 0018–0020.
+Since parser 1.3.0 an image (a formula or figure) is marked in the text as `[image not reproduced: <file name>]` and appendices are provisions of their own kind with unstructured text (ADR 0021). A marked section is known to be incomplete: its image is not read. All 14 held parts are in one store, `var/all`, rebuilt from the raw artifacts (`adopt-raw`, `rebuild-store`, `rederive-part`; none uses the network). Ranges, statutes and state law in the brief are listed as unresolved and are outside the count. `build-explorer` adds an Industries view from the same report. Decisions: ADRs 0018–0021.
 
 ### NAICS reference data
 
@@ -219,22 +219,24 @@ SQLite: `data/regulatory_kg.sqlite`, with `queries/examples.sql`. RDF/Turtle use
 ## Canonical layer: limitations
 
 - **No reviewed content.** Every fixture is synthetic and labelled so. The pilot corpus is real text held locally. The only assertions about real law are unreviewed, pattern-matched candidates; none is approved.
-- **Paragraph hierarchy is inferred.** The XML has flat paragraphs. The parser flags what it cannot place and assigns no ID there, but a clean parse is not an expert-verified one. Appendices are skipped, and reserved section ranges are reported and skipped.
+- **Paragraph hierarchy is inferred.** The XML has flat paragraphs. The parser flags what it cannot place and assigns no ID there, but a clean parse is not an expert-verified one. 56 sections are kept as unstructured text. Appendices are held as unstructured text with no paragraph addresses. Reserved section ranges are reported and skipped.
+- **Images are marked, not read.** Where the source gives a formula or figure as an image, the text has `[image not reproduced: <file name>]` (160 markers in 17 provisions). Those provisions are incomplete. Subscripts and superscripts are flattened into the neighbouring word, and tables into rows.
 - **eCFR is not an official legal edition**, and the date it shows a change can differ from the Federal Register effective date. See `docs/adr/0003-temporal-model.md`.
 - **Only the eCFR XML shape is parsed.** The annual CFR edition on GovInfo uses another schema.
-- **Federal Register staging is metadata only.** It has been run live twice, narrowed to one CFR part each time (6 and 4 documents); a broad date-range run has only been tested against a simulated API.
+- **Federal Register staging is metadata only.** It has been run live once per held part, narrowed to that part; a broad date-range run has only been tested against a simulated API.
+- **Federal Register text is located, not interpreted.** 102 documents are held (27 for the device parts, 75 for the others). The locator found an amendatory instruction for the part in only 7 of those 75, and many documents typed "Rule" by the API are notifications, waivers or guidance by their own ACTION line. Proposed rules are not fetched.
 - **Follow-up warnings are keyword and identifier matches.** A later document is listed because it shares a docket or RIN, not because anyone confirmed it modifies the rule. Only staged documents can be found (rules and proposed rules listed under the same CFR part), so no warning does not mean no follow-up. Notices are not staged.
 - **Links between rules and codified text are proposals.** `propose-links` lists candidates from dates and from the eCFR's own amendment pointers. The means to record a confirmed link and a date exist since the fourteenth session; none has been recorded, so no link has been reviewed and no legal effective date is held. An approved link or date would appear in `as-of` answers, with a caveat where it disagrees with a snapshot; with none approved, the answer says so. Removals, corrections, delays and stays have no record of their own.
-- **The pilot corpus starts in 2020.** The eCFR change log begins at 2016-12-30 but the eCFR did not serve that date or the day before, so the earliest text held is the 2020-04-01 snapshot.
-- **Candidates are pattern matches.** 584 exist on current text for eight parts and none has been reviewed. Two sections whose paragraph structure the parser could not establish (§§ 801.3, 830.3) have none. A duty stated without one of the matched phrases is not found; how many are missed or wrong is unmeasured.
+- **The device corpus starts in 2020.** The eCFR change log begins at 2016-12-30 but the eCFR did not serve that date or the day before, so the earliest text held is the 2020-04-01 snapshot.
+- **Candidates are pattern matches.** 584 exist on current text for the eight device parts and 2,538 for the six others; none has been reviewed. Appendices and unstructured sections yield none. Two sections whose paragraph structure the parser could not establish (§§ 801.3, 830.3) have none. A duty stated without one of the matched phrases is not found; how many are missed or wrong is unmeasured.
 - **The ledger is a backup, not proof.** Its digest shows a file is complete, not who wrote it. It is only as safe as the place it is kept, and no off-machine copy is made by the software.
 - **Authentication is two shared tokens.** No user accounts, expiry, rate limiting, audit log of reads, or TLS. Reviewer and approver identities in the `decide` command are still strings supplied by the caller. The security review in `docs/SECURITY_REVIEW.md` was done by the author of the code, not independently.
 - **The Neo4j loader is lightly verified.** `queries/neo4j_canonical.cypher` was run against Neo4j 5 community in a local container (again in the fourteenth session, after it gained two edge types); node and relationship counts matched the CSV for the real export and for a synthetic one holding an approved link. No other version, no large graph, no query workload.
-- **Retrieval is lexical only** (SQLite FTS5), with no generated answers and no semantic search. The only measurement is a heading-to-text baseline (`data/corpus/README.md`): the right section ranked first for 14 of 26 headings in part 803. That is not a relevance judgement by a person and says nothing about legal questions.
+- **Retrieval is lexical only** (SQLite FTS5), with no generated answers and no semantic search. The only measurement is a heading-to-text baseline (`data/corpus/README.md`): on the 14-part index the right section ranked first for 12 of 26 headings in part 803, and for between 16% and 66% of headings across the parts. That is not a relevance judgement by a person and says nothing about legal questions.
 - **Cross-references cover the standard written forms only** ("§ 803.33", "part 807", "21 CFR 820.30"). "Section 5", "this subpart" and statute cites are not resolved. Adding cited sections to results did not improve the baseline.
 - **Impact reports are drafts.** They compare text; they do not say what a change means or when it took effect.
 - **The NAICS data is a reference, not a crosswalk.** The seed's hints are confirmed to be real 2022 codes; the pairing of industry label and code is unreviewed, and several labels are narrower than the official title they point to (for example "Cannabis" at 1114, "Firearms manufacturing" at 3329). No provision is linked to a code. Other vintages and concordances between vintages are not loaded.
-- **Not built:** generated answers, LLM extraction, semantic retrieval, a reviewed industry-to-provision crosswalk, RegData import, company or enforcement data, user accounts.
+- **Not built:** a job runner for the industry plan, the content of images, LLM extraction, semantic retrieval, a reviewed industry-to-provision crosswalk, RegData import, company or enforcement data, user accounts.
 - API field meanings for eCFR and the Federal Register were inferred from live responses; the official documentation pages refused automated access. See `reports/`.
 
 ## Where next
