@@ -271,3 +271,21 @@ Every file here was written again from one store, `var/all`, rebuilt from the ra
 - **Candidates**: 584 for the eight device parts and 2,538 for the six others, as before; those on changed text have new IDs. None is reviewed.
 - **Retrieval baselines** were measured on the one index of 14 parts and 979 versions. Do not compare them with earlier values, which came from smaller indexes.
 - Change events of appendices now name the appendix, so their keys differ from any computed before.
+
+## Federal Register text for the six non-device parts (2026-12-04)
+
+`fetch-fr-text --live` was run once per part against the staged documents. 75 documents typed "Rule" by the Federal Register API were fetched from GovInfo into the raw store of `var/all` (about 12 MB; none rejected, none unavailable); the records here hold hashes, URLs, offsets and counts, no text.
+
+| Part | Documents | No DATES statement located | No amendatory instruction located |
+|---|---|---|---|
+| 18 CFR 39 | 2 | 0 | 2 |
+| 31 CFR 1020 | 3 | 0 | 0 |
+| 45 CFR 164 | 8 | 0 | 8 |
+| 42 CFR 493 | 14 | 0 | 13 |
+| 49 CFR 395 | 20 | 0 | 19 |
+| 40 CFR 141 | 28 | 3 | 26 |
+
+- **The locator finds almost no amendatory instructions for the part in these documents** (7 of 75). That is a statement about the locator, not about the rules: it was written against device rules, many of these documents amend several parts at once, and many are not rules. Nobody has read them.
+- **Many are not final rules by their own ACTION line.** 34 say "Final rule."; the rest include corrections, interim final rules, notifications of enforcement discretion, waivers, regulatory determinations and guidance, and 3 have no ACTION line the header reader found. The line is copied as printed and classifies nothing.
+- Proposed rules (89 staged) were not fetched, as for the device parts.
+- Nothing is linked: no `AMENDS` or date claim exists for any part.

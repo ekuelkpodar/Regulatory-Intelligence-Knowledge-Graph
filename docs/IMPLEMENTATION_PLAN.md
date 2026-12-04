@@ -215,6 +215,10 @@ Findings that change the plan: images (formulas, figures) are dropped from 14 se
 
 Tests: 567 pytest tests and 3 baseline tests pass. Report: `docs/sessions/2026-12-04-session-20.md`.
 
+## Twenty-first session (2026-12-04): Federal Register text for the six non-device parts
+
+`fetch-fr-text --live` for 18 CFR 39, 31 CFR 1020, 40 CFR 141, 42 CFR 493, 45 CFR 164 and 49 CFR 395: 75 documents held, none rejected or unavailable; records in `data/corpus/*.fr-text.json`. All 14 parts now have every record on file. The locator found a DATES statement in 72 and an amendatory instruction for the part in only 7; about 40 of the 75 are not plain final rules by their ACTION line. No link is proposed as a claim and nothing is reviewed. Details: `data/corpus/README.md`.
+
 ## Next tasks, in order
 
 0. **Have a person review the industry catalog**: aliases, new NAICS codes, ecosystem grouping, 36 unresolved targets, starting from `data/corpus/catalog-target-check.json`. The parser gaps are marked and the 14 parts are in one store (session 20); review capacity is still unanswered, so no further part should be ingested. This does not replace task 1, which the pilot made five times larger.

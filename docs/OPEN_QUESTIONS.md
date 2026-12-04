@@ -68,3 +68,4 @@ Maintained across sessions. Each entry says what is currently assumed and what w
 | 62 | Why do the change log and the text disagree on one amendment date each in parts 1020, 395 and 493? | Not investigated; listed in the links files | A person reading those dates |
 | 63 | Should subscripts and superscripts be kept apart from the word beside them? | Flattened ("NO3", a footnote mark glued to a word). No source word is missing | A decision; it changes text, so ADR 0013 applies again |
 | 64 | Do the 17 provisions with image markers read correctly otherwise? | Not checked by a person | Comparison with the eCFR's rendering |
+| 65 | Why does the instruction locator find an amendatory instruction in only 7 of the 75 documents for the six non-device parts? | Not investigated. Likely causes: multi-part rules, documents that are not rules, a locator tuned on device rules | A person reading a sample; then a locator revision with fixtures |

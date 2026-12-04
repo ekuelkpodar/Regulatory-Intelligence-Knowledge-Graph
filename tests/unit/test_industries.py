@@ -396,13 +396,12 @@ def test_what_cannot_be_planned_is_listed_and_never_becomes_a_job(real):
 PILOT = ["18 CFR part 39", "31 CFR part 1020", "40 CFR part 141", "42 CFR part 493", "45 CFR part 164", "49 CFR part 395"]
 
 
-def test_the_plan_for_the_committed_corpus_tells_the_device_parts_from_the_cross_title_pilot(real):
+def test_the_plan_for_the_committed_corpus_finds_every_record_of_the_fourteen_held_parts(real):
     report = plan.build(real, None, CORPUS)
     held = sorted(j["citation"] for j in report["jobs"] if j["state"] == "succeeded")
-    assert held == [f"21 CFR part {n}" for n in (801, 803, 806, 807, 812, 820, 821, 830)]
-    partial = {j["citation"]: j["committed"]["missing_files"] for j in report["jobs"] if j["state"] == "partial"}
-    assert sorted(partial) == PILOT and set(map(tuple, partial.values())) == {("fr-text",)}   # their rule texts were not fetched
-    assert report["totals"]["by_state"] == {"partial": 6, "planned": 154, "succeeded": 8}
+    assert held == sorted(PILOT + [f"21 CFR part {n}" for n in (801, 803, 806, 807, 812, 820, 821, 830)])
+    assert all(j["committed"]["missing_files"] == [] for j in report["jobs"] if j["state"] == "succeeded")
+    assert report["totals"]["by_state"] == {"planned": 154, "succeeded": 14}        # a state of the files, not of review
 
 
 def test_planning_opens_no_socket_and_writes_no_file(real, tmp_path, monkeypatch):
@@ -455,12 +454,12 @@ def test_coverage_of_the_committed_corpus(real):
     assert devices["targets"]["coverage"] == {"numerator": 8, "denominator": 10, "fraction": 0.8}
     assert devices["pattern_candidates"] == 584
     totals = report["totals"]
-    assert (totals["industries"], totals["unique_targets"], totals["unique_targets_complete"]) == (50, 168, 8)
-    assert totals["unique_targets_partial"] == 6 and totals["industries_with_no_part_level_target"] == 1
+    assert (totals["industries"], totals["unique_targets"], totals["unique_targets_complete"]) == (50, 168, 14)
+    assert totals["unique_targets_partial"] == 0 and totals["industries_with_no_part_level_target"] == 1
     assert totals["industries_with_a_held_target"] == 12
-    assert sum(i["targets"]["complete"] > 0 for i in report["industries"]) == 2          # a partly held part is not a held part
+    assert sum(i["targets"]["complete"] > 0 for i in report["industries"]) == 12
     hipaa = [i["industry_id"] for i in report["industries"]
-             if any(s["citation"] == "45 CFR part 164" and s["state"] == "partial" for s in i["slices"])]
+             if any(s["citation"] == "45 CFR part 164" and s["state"] == "complete" for s in i["slices"])]
     assert hipaa == ["healthcare", "cloud", "cybersecurity", "healthcare-it", "long-term-care"]   # held once, shown for five
 
 
