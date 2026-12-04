@@ -9,17 +9,41 @@ This is a research and decision-support tool. It is not legal advice, not a comp
 
 The v0.1 archive itself was not available when this repository was created. The seed layer was reconstructed from the supplied `explorer.html`; `docs/BASELINE_AUDIT.md` says exactly what matches the original and what does not.
 
-## What the explorer looks like
+## Screenshots
 
-`build-explorer` writes one offline page over the canonical store. The screenshots below were taken from the synthetic "Title 99" fixture corpus (`pilot-fixture`), not from real regulation text, so the three approved assertions they show are test data.
+### Canonical explorer
 
-| Overview | Changes between observed versions |
+`build-explorer` writes one offline page over the canonical store. These screenshots were taken from the synthetic "Title 99" fixture corpus (`pilot-fixture`), not from real regulation text, so the sections and the three approved assertions they show are test data. The Industries views read the committed catalog, so their figures are real.
+
+| Overview | Search |
 |---|---|
-| ![Overview: counts of parts, sections, observed versions and assertions, and the sections whose text changed](docs/images/explorer-overview.png) | ![Changes tab: a section's second observed version compared line by line with the first](docs/images/explorer-changes.png) |
+| ![Overview: counts of parts, sections, observed versions and assertions, and the sections whose text changed](docs/images/explorer-overview.png) | ![Search for "quality records": the section list narrows to the match, with the matched words highlighted](docs/images/explorer-search.png) |
+| Counts for the whole store, each held part, and the sections whose observed text changed. | Press `/` to search citations, headings and text across all parts. |
 
-| Industry profile | Dark theme |
+| Section text | Changes between observed versions |
 |---|---|
-| ![Industry profile for medical devices: the selected federal parts, which are held, and assertion counts](docs/images/explorer-industry.png) | ![A section's text with paragraph designators, in the dark theme](docs/images/explorer-dark.png) |
+| ![A section's text with paragraph designators, its observed versions and status badges](docs/images/explorer-section.png) | ![Changes tab: a section's second observed version compared line by line with the first](docs/images/explorer-changes.png) |
+| The text as observed, one card per version. Dates are observation dates, not effective dates. | Added lines in green, removed lines in red, against the version observed before. |
+
+| Timeline | Approved assertions |
+|---|---|
+| ![Timeline tab: when each version of the section was first and last observed](docs/images/explorer-timeline.png) | ![Assertions tab: two approved obligations with their quotes, flagged for re-review because the quoted text has since changed](docs/images/explorer-assertions.png) |
+| When each version was first and last seen in a snapshot. | Approved assertions only, each with its exact quote. One whose quoted text has since changed is flagged for re-review. |
+
+| Industries | One industry profile |
+|---|---|
+| ![Industries view: the 50 industry profiles with how many of their selected federal parts are held](docs/images/explorer-industries.png) | ![Industry profile for medical devices: the selected federal parts, which are held, and assertion counts](docs/images/explorer-industry.png) |
+| The 50 profiles and how many of each one's selected parts are held. A profile is a discovery scope, not applicability. | The parts a profile names, whether each is held, and counts of approved and not-approved assertions. |
+
+| Dark theme |
+|---|
+| ![A section's text in the dark theme](docs/images/explorer-dark.png) |
+
+### Seed explorer (v0.1)
+
+`explorer.html` at the repository root is the original offline page over the curated seed table.
+
+![Seed explorer: 45 industries, 34 authorities, 57 instruments and 59 mappings, with search and filters](docs/images/seed-explorer.png)
 
 ## Start
 
