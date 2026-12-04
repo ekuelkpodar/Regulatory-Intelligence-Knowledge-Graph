@@ -33,7 +33,9 @@ def ctx(built, raw, store):
     dates = record["located"]["dates_statement"]
     event = store.con.execute("SELECT id FROM change_events WHERE provision_id=? AND amendment_date=?",
                               (S3, CHANGE_1)).fetchone()[0]
-    return {"raw": raw, "store": store, "workflow": ReviewWorkflow(store, raw), "records": [record], "record": record,
+    from regkg import reconcile
+    key = reconcile.find_event(store, event)["key"]
+    return {"key": key, "raw": raw, "store": store, "workflow": ReviewWorkflow(store, raw), "records": [record], "record": record,
             "text": text, "instruction": (instruction["start"], instruction["end"]),
             "dates": (dates["start"], dates["end"]), "event": event,
             "version": store.as_of(S3, CHANGE_1)["version"]["id"]}
@@ -41,7 +43,7 @@ def ctx(built, raw, store):
 
 def link(ctx, commit=True, **kw):
     args = dict(text_records=ctx["records"], document_number=NUMBER, provision_id=S3, span=ctx["instruction"],
-                created_by=WHO, change_event_ids=[ctx["event"]], resulting_version_id=ctx["version"], documents=[],
+                created_by=WHO, change_events=[ctx["event"]], resulting_version_id=ctx["version"], documents=[],
                 commit=commit)
     args.update(kw)
     return links.propose_amends(ctx["workflow"], ctx["raw"], **args)
@@ -74,7 +76,8 @@ def test_commit_records_a_candidate_with_the_exact_quote_and_where_it_came_from(
     assert item["provision_version_id"] is None and item["quote"] is None       # it does not quote the CFR
     assert item["source_legal_status"] == "codified" and item["valid_from"] is None   # no date is implied
     assert item["scope"] == {"document_number": NUMBER, "publication_date": "2026-02-20",
-                             "change_event_ids": [ctx["event"]], "amendment_dates_in_source_log": [CHANGE_1],
+                             "action_as_printed": "Final rule.", "change_event_keys": [ctx["key"]],
+                             "amendment_dates_in_source_log": [CHANGE_1],
                              "resulting_version_id": ctx["version"]}
     [row] = item["document_evidence"]
     start, end = ctx["instruction"]
@@ -109,7 +112,7 @@ def test_a_link_is_confirmed_only_by_two_other_people(ctx):
 
 
 def test_without_a_resulting_version_the_rule_is_not_called_codified(ctx):
-    report = link(ctx, resulting_version_id=None, change_event_ids=[])
+    report = link(ctx, resulting_version_id=None, change_events=[])
     assert ctx["workflow"].get(report["assertion_id"])["source_legal_status"] == "final_rule_not_yet_codified"
     assert any("no change event is named" in w for w in report["warnings"])
     assert report["assertion_id"] != link(ctx, commit=False)["assertion_id"]
@@ -121,7 +124,7 @@ def test_without_a_resulting_version_the_rule_is_not_called_codified(ctx):
     (dict(span=(50, 50)), "outside the document text"),
     (dict(document_number="2026-00099"), "no text record"),
     (dict(provision_id="/us/cfr/t99/s900.99"), "unknown provision"),
-    (dict(change_event_ids=[10 ** 6]), "unknown change event"),
+    (dict(change_events=[10 ** 6]), "unknown change event"),
     (dict(resulting_version_id=S3 + "@sha256:" + "0" * 24), "unknown provision version"),
     (dict(created_by=" "), "created_by"),
 ])
@@ -144,13 +147,14 @@ def test_a_change_event_or_version_of_another_provision_is_refused(ctx):
     other = ctx["store"].con.execute("SELECT id FROM change_events WHERE provision_id=? AND amendment_date=?",
                                      ("/us/cfr/t99/s900.1", CHANGE_1)).fetchone()[0]
     with pytest.raises(links.LinkError, match="is about /us/cfr/t99/s900.1"):
-        link(ctx, change_event_ids=[other])
+        link(ctx, change_events=[other])
     other_version = ctx["store"].as_of("/us/cfr/t99/s900.1", CHANGE_1)["version"]["id"]
     with pytest.raises(links.LinkError, match="is not a version of"):
         link(ctx, resulting_version_id=other_version)
     # a part can be the thing amended; then any event of that part may be named, but not one of another part
-    report = link(ctx, provision_id=PART, change_event_ids=[other, ctx["event"]], resulting_version_id=None)
-    assert ctx["workflow"].get(report["assertion_id"])["scope"]["change_event_ids"] == sorted([other, ctx["event"]])
+    report = link(ctx, provision_id=PART, change_events=[other, ctx["event"]], resulting_version_id=None)
+    keys = ctx["workflow"].get(report["assertion_id"])["scope"]["change_event_keys"]
+    assert len(keys) == 2 and ctx["key"] in keys and keys == sorted(keys)
 
 
 def test_only_a_final_rule_supports_a_link(ctx):

@@ -171,6 +171,14 @@ Tests: 388 pytest tests and 3 baseline tests pass.
 
 Tests: 426 pytest tests and 3 baseline tests pass.
 
+## Fifteenth session (2026-12-04)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 3. Recording a confirmed link, continued | `as-of` and `/v1/provision` list approved links and dates beside the observation, with caveats where they disagree; change events have a key that survives a rebuild and links store it; each claim keeps the document's own ACTION line, and a document that does not call itself a final rule is pointed out; text records regenerated (locator 1.1.0) | Any link or date for the real corpus. Predicates for removals, corrections, delays and stays. A finer staged class |
+
+Tests: 446 pytest tests and 3 baseline tests pass.
+
 ## Next tasks, in order
 
 1. **Review the candidates**, starting with part 803 (87 rows). Run `review-worksheet`, fill in the decisions, then `apply-decisions`; or `review-packet` and `decide` for single ones. Needs a qualified reviewer. Phases 3 and 5 cannot close without one.

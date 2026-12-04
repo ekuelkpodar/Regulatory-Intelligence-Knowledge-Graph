@@ -33,7 +33,7 @@ from .http import FetchError
 
 SOURCE_ID = "govinfo_fr_html"
 BASE = "https://www.govinfo.gov/content/pkg"
-LOCATOR_VERSION = "1.0.0"
+LOCATOR_VERSION = "1.1.0"
 SOURCE_NOTE = ("GovInfo's HTML rendition of a Federal Register document. It is not the official edition (the PDF is) "
                "and its text is as served: e-mail addresses, for one, are replaced by a placeholder. Reuse of U.S. "
                "Government works is assumed to be unrestricted; that assumption is unconfirmed.")
@@ -47,6 +47,7 @@ _VOLUME = re.compile(r"\[Federal Register Volume (\d+), Number (\d+) \(([^)]+)\)
 # the labelled paragraphs of a preamble; DATES ends where the next one starts
 _LABEL = re.compile(r"\n\n(?=(?:ADDRESSES|FOR FURTHER INFORMATION CONTACT|SUPPLEMENTARY INFORMATION|SUMMARY|ACTION|AGENCY):)")
 _DATES = re.compile(r"(?:^|\n)DATES: ")
+_ACTION = re.compile(r"(?:^|\n)ACTION: ([^\n]+(?:\n[^\n]+)*)")
 _PART_HEADING = re.compile(r"\nPART (\d+[A-Za-z]?)--([^\n]+)")
 # GovInfo prints the Federal Register's instruction mark as a line holding "0"
 _INSTRUCTION = re.compile(r"\n0\n(\d+)\. ")
@@ -84,7 +85,10 @@ def extract_text(data: bytes) -> str:
 def header(text: str) -> dict:
     """What the page says about itself. Missing items are None, never guessed."""
     number, filed, pages, volume = _DOC_NO.search(text), _FILED.search(text), _PAGES.search(text), _VOLUME.search(text)
+    action = _ACTION.search(text)
     return {"document_number": number.group(1) if number else None,
+            # the document's own description of what it is, as printed; line breaks become single spaces
+            "action_as_printed": " ".join(action.group(1).split()) if action else None,
             "document_number_in_filing_line": filed.group(1) if filed else None,
             "volume": int(volume.group(1)) if volume else None,
             "issue_date_as_printed": volume.group(3) if volume else None,

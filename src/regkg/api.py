@@ -33,7 +33,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import ids, reconcile, search
+from . import ids, links, reconcile, search
 from .review import ReviewWorkflow
 from .store import CanonicalStore, StoreError
 
@@ -148,7 +148,7 @@ def handle(workdir, path: str, params: dict, role: str = "reader"):
                     raise ApiError(404, "provision has never been observed in any ingested source")
                 # Default to today, so the answer carries the caveat that the latest snapshot may be stale.
                 day = _one(params, "as_of", required=False) or datetime.now(timezone.utc).date().isoformat()
-                return store.as_of(pid, day)
+                return links.as_of(store, ReviewWorkflow(store), pid, day)
             if path == "/v1/history":
                 history = store.history(_one(params, "id"))
                 if not history:

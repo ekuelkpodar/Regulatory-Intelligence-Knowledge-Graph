@@ -126,7 +126,8 @@ def main(argv=None) -> int:
         p.add_argument("--commit", action="store_true", help="record the candidate; without it nothing is written")
         if name == "propose-link":
             p.add_argument("--provision", required=True, help="the provision amended, e.g. /us/cfr/t21/s820.3")
-            p.add_argument("--change-event", type=int, action="append", default=[], help="a change event this explains")
+            p.add_argument("--change-event", action="append", default=[],
+                           help="a change event this explains: its key (chg_...) or its number in this store")
             p.add_argument("--resulting-version", help="the provision version the person says resulted")
             p.add_argument("--role", default="amendatory_instruction", choices=["amendatory_instruction", "other"])
         else:
@@ -372,7 +373,7 @@ def main(argv=None) -> int:
                               created_by=args.actor, role=args.role, documents=documents, commit=args.commit)
                 if args.command == "propose-link":
                     report = links.propose_amends(ReviewWorkflow(store, raw), raw, provision_id=args.provision,
-                                                  change_event_ids=args.change_event,
+                                                  change_events=args.change_event,
                                                   resulting_version_id=args.resulting_version, **common)
                 else:
                     report = links.propose_date(ReviewWorkflow(store, raw), raw, kind=args.kind, date=args.date,
@@ -572,7 +573,7 @@ def main(argv=None) -> int:
                    FederalRegisterStager(Path(args.workdir) / "staged", client=client, raw_store=raw).health_check()])
             return 0
         if args.command == "as-of":
-            _emit(store.as_of(args.provision, args.date))
+            _emit(links.as_of(store, ReviewWorkflow(store, raw), args.provision, args.date))
         elif args.command == "history":
             _emit(store.history(args.provision))
         elif args.command == "diff":

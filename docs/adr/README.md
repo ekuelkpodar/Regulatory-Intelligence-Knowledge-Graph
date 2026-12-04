@@ -17,5 +17,6 @@
 | [0013](0013-parser-upgrades-in-place.md) | A newer parser's paragraph structure is recorded beside the old one; text changes are refused in place; affected assertions are listed, never rewritten |
 | [0014](0014-federal-register-text-from-govinfo.md) | Federal Register document text from GovInfo, checked against its document number; passages located by offset and not interpreted; a link packet for reviewers |
 | [0015](0015-document-evidence-and-amendment-links.md) | Claims about an amending document (AMENDS, effective and compliance dates) quote that document from the raw store; evidence is part of the claim and re-checked at approval; a person's reading, reviewed like any other |
+| [0016](0016-link-answers-event-keys-and-action-lines.md) | Approved links and dates are read into as-of answers, never copied; change events are named by a key that survives a rebuild; a document's own ACTION line is kept with the claim and pointed out when it is not a final rule |
 
 Each record states its status and the session that accepted it. All are meant to be revisited at each roadmap gate.

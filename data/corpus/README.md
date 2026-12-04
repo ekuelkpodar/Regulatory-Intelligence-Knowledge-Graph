@@ -237,7 +237,8 @@ The figures in the earlier sections of this file are as measured at the time.
 
 | | |
 |---|---|
-| Final rules staged across the eight parts (distinct) | 27 |
+| Documents staged as final rules across the eight parts (distinct; typed "Rule" by the API) | 27 |
+| Of those, whose own ACTION line does not say "final rule" (2018-00550, 2018-17770, 2020-14082, 2022-15828, 2022-17231, 2024-19414: guidance or notification announcements and orders) | 6 |
 | Fetched from GovInfo, first run | 27; none unavailable, none rejected; about 2.0 MB |
 | With a DATES statement found | 27 |
 | With amendatory instructions found | 17 (343 instructions), one of them a correction |
