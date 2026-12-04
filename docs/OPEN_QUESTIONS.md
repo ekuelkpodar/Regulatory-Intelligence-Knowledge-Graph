@@ -57,6 +57,12 @@ Maintained across sessions. Each entry says what is currently assumed and what w
 | 51 | Is the grouping into ten ecosystems useful and correct? | The author's proposal for navigation only | A user, and a reviewer |
 | 52 | How should the 36 unresolved targets (ranges, chapters, statutes, state law) be resolved? | Left as written. A range is not expanded into parts by code | A person choosing the parts, or a source for statutes and state law |
 | 53 | What are the eCFR's and Federal Register's request limits and terms? | Recorded as unverified for all 32 sources in the registry | A person reading each source's documentation |
-| 54 | Does the eCFR parser hold outside Title 21? | Unknown. It has only been run on eight device parts | The bounded cross-title pilot |
+| 54 | Does the eCFR parser hold outside Title 21? | Partly, per the nineteenth session's pilot: no failure in six parts of six titles, but see 57, 58 and the unstructured sections of 45 CFR 164 | A person comparing sections with the eCFR's rendering |
 | 55 | How is "this provision is relevant to this industry" recorded? | Not modelled. A profile's target is a place to look, not a claim | An ADR for a crosswalk predicate with evidence rules, and a reviewer |
-| 56 | What does a full part cost in requests, bytes and review items? | Unknown outside the device parts; plan estimates are null | The pilot's measurements |
+| 56 | What does a full part cost in requests, bytes and review items? | Measured for 14 parts in the nineteenth session: 3 to 63 eCFR requests, 44 KB to 108 MB, 43 to 137 candidates per 100 KB of current text. Not known for the other 154 | More parts; the change log of each part gives its snapshot count |
+| 57 | What should the parser do with an image (a formula or figure)? | It drops it without a warning. 14 sections in parts 141, 493 and 395 are affected; the stored text is incomplete and unmarked | A decision, then a parser version that at least marks the gap (ADR 0013 applies: it changes text) |
+| 58 | Are appendices in scope? | Skipped with a warning. 7 in parts 141, 164 and 395 | A decision; an identifier scheme for appendices |
+| 59 | What does the `size` field in the eCFR structure mean? | Unverified. It was within 1–8% of the latest snapshot's bytes for all 14 held parts | The source's documentation |
+| 60 | Should all held parts be in one store? | Yes by design; today the device parts are in `var/corpus` and the pilot parts in `var/xtitle` | A rebuild from both raw stores, checked against all 14 manifests |
+| 61 | Is 10 CFR 205 the right target for electricity? | Doubtful from its published heading ("Administrative Procedures and Sanctions"). Unchanged | The catalog reviewer |
+| 62 | Why do the change log and the text disagree on one amendment date each in parts 1020, 395 and 493? | Not investigated; listed in the links files | A person reading those dates |

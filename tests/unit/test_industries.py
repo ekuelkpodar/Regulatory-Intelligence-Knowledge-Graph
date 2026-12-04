@@ -393,11 +393,16 @@ def test_what_cannot_be_planned_is_listed_and_never_becomes_a_job(real):
         plan.build(real, ["no-such-industry"], CORPUS)
 
 
-def test_the_plan_for_the_committed_corpus_shows_the_eight_device_parts_as_held(real):
+PILOT = ["18 CFR part 39", "31 CFR part 1020", "40 CFR part 141", "42 CFR part 493", "45 CFR part 164", "49 CFR part 395"]
+
+
+def test_the_plan_for_the_committed_corpus_tells_the_device_parts_from_the_cross_title_pilot(real):
     report = plan.build(real, None, CORPUS)
     held = sorted(j["citation"] for j in report["jobs"] if j["state"] == "succeeded")
     assert held == [f"21 CFR part {n}" for n in (801, 803, 806, 807, 812, 820, 821, 830)]
-    assert report["totals"]["by_state"] == {"planned": 160, "succeeded": 8}
+    partial = {j["citation"]: j["committed"]["missing_files"] for j in report["jobs"] if j["state"] == "partial"}
+    assert sorted(partial) == PILOT and set(map(tuple, partial.values())) == {("fr-text",)}   # their rule texts were not fetched
+    assert report["totals"]["by_state"] == {"partial": 6, "planned": 154, "succeeded": 8}
 
 
 def test_planning_opens_no_socket_and_writes_no_file(real, tmp_path, monkeypatch):
@@ -451,8 +456,12 @@ def test_coverage_of_the_committed_corpus(real):
     assert devices["pattern_candidates"] == 584
     totals = report["totals"]
     assert (totals["industries"], totals["unique_targets"], totals["unique_targets_complete"]) == (50, 168, 8)
-    assert totals["industries_with_a_held_target"] == 2 and totals["industries_with_no_part_level_target"] == 1
-    assert sum(i["targets"]["attempted"] == 0 for i in report["industries"]) == 48
+    assert totals["unique_targets_partial"] == 6 and totals["industries_with_no_part_level_target"] == 1
+    assert totals["industries_with_a_held_target"] == 12
+    assert sum(i["targets"]["complete"] > 0 for i in report["industries"]) == 2          # a partly held part is not a held part
+    hipaa = [i["industry_id"] for i in report["industries"]
+             if any(s["citation"] == "45 CFR part 164" and s["state"] == "partial" for s in i["slices"])]
+    assert hipaa == ["healthcare", "cloud", "cybersecurity", "healthcare-it", "long-term-care"]   # held once, shown for five
 
 
 def test_with_a_store_coverage_counts_assertions_by_status_and_approved_ones_separately(real, loaded, tmp_path):
@@ -566,3 +575,59 @@ def test_build_explorer_reads_the_catalog_from_the_command_line(capsys, tmp_path
     assert code == 0 and out["industries"] == 50
     code, out = run(capsys, "--workdir", str(work), "build-explorer", "--config", str(tmp_path / "none"))
     assert code == 0 and out["industries"] is None
+
+
+# -- do the named parts exist? ---------------------------------------------------------------------
+class FakeStructure:
+    """A table of contents per title holding every part the catalog names, minus what a test removes."""
+
+    def __init__(self, catalog, missing=(), reserved=(), failing=()):
+        self.parts, self.missing, self.reserved, self.failing, self.calls = {}, set(missing), set(reserved), set(failing), []
+        for profile in catalog.profiles.values():
+            for t in profile["targets"]:
+                self.parts.setdefault(t["title"], set()).add(t["part"])
+
+    def __call__(self, url, headers, timeout):
+        self.calls.append(url)
+        if url.endswith("/titles.json"):
+            return 200, {}, json.dumps({"titles": [{"number": n, "up_to_date_as_of": "2026-01-15"} for n in range(1, 51)]}).encode()
+        title = int(url.rsplit("title-", 1)[1].split(".")[0])
+        if title in self.failing:
+            return 404, {}, b""
+        parts = [{"type": "part", "identifier": p, "label_description": f"Synthetic heading {title}-{p}",
+                  "reserved": (title, p) in self.reserved, "size": 10,
+                  "children": [{"type": "subpart", "children": [{"type": "section"}, {"type": "section"}]}]}
+                 for p in sorted(self.parts[title]) if (title, p) not in self.missing]
+        return 200, {}, json.dumps({"type": "title", "children": [{"type": "chapter", "children": parts}]}).encode()
+
+
+def test_the_target_check_finds_missing_and_reserved_parts_and_changes_no_status(real, raw):
+    from regkg.industries import targets
+    from regkg.ingest.http import HttpClient
+    api = FakeStructure(real, missing={(45, "164")}, reserved={(21, "814")})
+    report = targets.check(real, HttpClient(api, min_interval=0, sleep=lambda s: None), raw)
+    assert report["complete"] and report["counts"] == {"found": 166, "reserved": 1, "not_found": 1, "not_checked": 0, "targets": 168}
+    by = {t["citation"]: t for t in report["targets"]}
+    assert by["45 CFR part 164"]["result"] == "not_found" and by["45 CFR part 164"]["heading_as_published"] is None
+    assert by["45 CFR part 164"]["requested_by"] == ["cloud", "cybersecurity", "healthcare", "healthcare-it", "long-term-care"]
+    assert by["21 CFR part 814"]["result"] == "reserved"
+    assert by["21 CFR part 820"] == {**by["21 CFR part 820"], "result": "found", "sections_listed": 2,
+                                     "heading_as_published": "Synthetic heading 21-820"}
+    assert len(api.calls) == 1 + len(report["titles"]) == 25                     # the list of titles, then one request per title
+    assert all(t["artifact_sha256"] and t["as_of"] == "2026-01-15" for t in report["titles"].values())
+    assert all(t["status"] == "candidate" for p in real.profiles.values() for t in p["targets"])
+    assert "no target's status was changed" in report["note"]
+
+
+def test_a_title_that_cannot_be_read_leaves_its_targets_unchecked_not_missing(real, raw):
+    from regkg.industries import targets
+    from regkg.ingest.http import HttpClient
+    report = targets.check(real, HttpClient(FakeStructure(real, failing={21}), min_interval=0, sleep=lambda s: None), raw)
+    assert not report["complete"] and report["problems"] == [{"title": 21, "error": "HTTP 404"}]
+    states = {t["result"] for t in report["targets"] if t["citation"].startswith("21 CFR")}
+    assert states == {"not_checked"} and report["counts"]["not_found"] == 0 and report["counts"]["not_checked"] == 33      # 33 distinct parts of title 21
+
+
+def test_check_targets_needs_live(capsys, tmp_path):
+    assert main(["--workdir", str(tmp_path), "check-targets"]) == 2
+    assert "without --live" in capsys.readouterr().err and not list(tmp_path.iterdir())

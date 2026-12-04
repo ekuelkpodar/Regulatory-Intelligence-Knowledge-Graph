@@ -72,6 +72,7 @@ def main(argv=None) -> int:
     p.add_argument("--part", required=True)
     p.add_argument("--out", type=Path, default=Path("data/corpus"))
     p.add_argument("--live", action="store_true", help="required: confirms network requests are intended")
+    p.add_argument("--max-requests", type=int, help="stop after this many requests to each source (retries count); re-run to resume")
     p = sub.add_parser("corpus-status", help="summarise the committed records of every part (files only)")
     p.add_argument("--dir", type=Path, default=Path("data/corpus"))
     def catalog_options(p, corpus=True):
@@ -89,6 +90,11 @@ def main(argv=None) -> int:
     p.add_argument("--dry-run", action="store_true", help="required: executing a plan is not built")
     p = sub.add_parser("industry-coverage", help="selected, held and missing targets per industry (files only)")
     catalog_options(p)
+    p = sub.add_parser("check-targets", help="does each part the industry catalog names exist in the eCFR? one request per title")
+    catalog_options(p, corpus=False)
+    p.add_argument("--out", type=Path, default=Path("data/corpus/catalog-target-check.json"))
+    p.add_argument("--live", action="store_true", help="required: confirms network requests are intended")
+    p.add_argument("--max-requests", type=int, default=60)
     p = sub.add_parser("write-manifest", help="write a part's corpus manifest from the local stores (no network)")
     p.add_argument("--title", required=True, type=int)
     p.add_argument("--part", required=True)
@@ -255,7 +261,7 @@ def main(argv=None) -> int:
     if args.command == "pilot-fixture":
         _emit(pilot.run(Path(args.workdir), validate=not args.no_validate))
         return 0
-    if args.command in ("fetch-ecfr", "health", "build-corpus", "fetch-naics", "add-part", "fetch-fr-text") and not args.live:
+    if args.command in ("fetch-ecfr", "health", "build-corpus", "fetch-naics", "add-part", "fetch-fr-text", "check-targets") and not args.live:
         print("refusing to use the network without --live", file=sys.stderr)
         return 2
 
@@ -304,9 +310,25 @@ def main(argv=None) -> int:
 
     raw, store = _open(args)
     try:
+        if args.command == "check-targets":
+            from . import industries
+            from .industries import targets as industry_targets
+            try:
+                catalog = industries.load(args.config, args.reference)
+                report = industry_targets.check(catalog, HttpClient(min_interval=1.5, max_requests=args.max_requests), raw)
+            except industries.CatalogError as exc:
+                _emit({"status": "refused", "problems": exc.problems})
+                return 1
+            except FetchError as exc:
+                _emit({"status": "failed", "error": str(exc)})
+                return 1
+            _write_json(args.out, report)
+            _emit({k: v for k, v in report.items() if k != "targets"})
+            return 0 if report["complete"] else 1
         if args.command == "add-part":
             report = onboard.add_part(args.workdir, raw, store, args.title, args.part, out_dir=args.out,
-                                      ecfr_client=HttpClient(min_interval=1.5), fr_client=HttpClient())
+                                      ecfr_client=HttpClient(min_interval=1.5, max_requests=args.max_requests),
+                                      fr_client=HttpClient(max_requests=args.max_requests))
             _emit(report)
             return 0 if report["complete"] else 1
         if args.command == "ingest-xml":

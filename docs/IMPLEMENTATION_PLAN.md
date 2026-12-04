@@ -199,9 +199,17 @@ Tests: 478 pytest tests and 3 baseline tests pass.
 
 Tests: 530 pytest tests and 3 baseline tests pass. Report: `docs/sessions/2026-12-04-session-18.md`, which also holds the proposed cross-title pilot.
 
+## Nineteenth session (2026-12-04): the cross-title pilot
+
+| Asked | Delivered | Not delivered |
+|---|---|---|
+| Run the bounded pilot, then the other open items | Six parts in six titles ingested live, one at a time, capped at 120 requests per source (`add-part --max-requests`): 18 CFR 39, 31 CFR 1020, 45 CFR 164, 49 CFR 395, 42 CFR 493, 40 CFR 141. 524 sections, 708 versions, 2,538 unreviewed candidates; all six manifests verify. `check-targets --live`: all 168 catalog targets exist in the eCFR | Catalog review and legal review (people); Federal Register text for the pilot parts; a parser fix for dropped images and skipped appendices; one store for all 14 parts |
+
+Findings that change the plan: images (formulas, figures) are dropped from 14 sections without a warning; 7 appendices are skipped; 12 of 42 sections of 45 CFR 164 have no resolved paragraph structure; the 168 selected parts are about 96 MB of current text and would yield tens of thousands of pattern matches. Tests: 552 pytest tests and 3 baseline tests pass. Report: `docs/sessions/2026-12-04-session-19.md`.
+
 ## Next tasks, in order
 
-0. **Decide on the bounded cross-title pilot** (six parts in six titles, one at a time, proposed in the eighteenth session report) and **have a person review the industry catalog**: aliases, new NAICS codes, ecosystem grouping, 36 unresolved targets. Neither replaces task 1.
+0. **Decide what to do about the parser gaps the pilot found** (mark dropped images; appendices in or out of scope) before ingesting anything more, and **have a person review the industry catalog**: aliases, new NAICS codes, ecosystem grouping, 36 unresolved targets, starting from `data/corpus/catalog-target-check.json`. Then bring the 14 held parts into one store. Neither replaces task 1, which the pilot made five times larger.
 
 1. **Review the candidates**, starting with part 803 (87 rows). Run `review-worksheet`, fill in the decisions, then `apply-decisions`; or `review-packet` and `decide` for single ones. Needs a qualified reviewer. Phases 3 and 5 cannot close without one. Run `export-ledger` after each sitting and keep a copy outside the working directory.
 2. **Write a reviewed question set** for part 803. It replaces the heading-to-text baseline and is the precondition for any generated answer.
@@ -216,7 +224,7 @@ Tests: 530 pytest tests and 3 baseline tests pass. Report: `docs/sessions/2026-1
 ## Things that need a decision from the owner
 
 - Whether the original v0.1 archive can be supplied.
-- Whether to run the bounded cross-title pilot, with what request cap per part.
+- Whether appendices are in scope, and whether to ingest any further part before a reviewer exists.
 - Where the review ledger is kept once decisions exist (it quotes text, so not this repository).
 - Who the qualified reviewer is, and how reviewer identity will be established.
 - The contact identity for the HTTP User-Agent, and whether to register an api.data.gov key (needed for GovInfo and Regulations.gov).

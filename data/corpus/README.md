@@ -252,3 +252,12 @@ The figures in the earlier sections of this file are as measured at the time.
 - The Federal Register search was narrowed by the API's own CFR-part index. A rule that amends a part without being indexed under it would be missed; document 2025-21955 is indexed under part 803 and not part 820, for example.
 - The eCFR returned HTTP 403 on 5 of 38 requests during the run, on URLs that otherwise worked. Each build was re-run until complete; the failures are in the local raw manifest.
 - A re-fetch may not return byte-identical XML. `verify-corpus` reports a differing artifact for a date; the version IDs are the stable check.
+
+## Cross-title pilot (nineteenth session, 2026-12-04)
+
+Six more parts, each with a manifest, links, candidates and retrieval-baseline file and no Federal Register text file: 18 CFR 39, 31 CFR 1020, 40 CFR 141, 42 CFR 493, 45 CFR 164, 49 CFR 395. They were ingested into a separate working directory (`var/xtitle`), so `verify-corpus` for them runs against that store, and their retrieval baselines were measured on an index of those six parts only.
+
+Known gaps in these parts: the parser drops images (formulas and figures) without a warning in 14 sections of parts 141, 493 and 395; 7 appendices in parts 141, 164 and 395 are not parsed; 44 sections are kept as unstructured text. Details and measurements: `docs/sessions/2026-12-04-session-19.md`.
+
+`catalog-target-check.json` is a different kind of file: for each part the industry catalog names, whether the eCFR's table of contents lists it, under what heading, and with what reported size. It records existence on the date given and nothing about relevance.
+

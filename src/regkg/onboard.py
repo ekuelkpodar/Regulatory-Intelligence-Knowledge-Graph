@@ -80,6 +80,10 @@ def add_part(workdir, raw, store, title, part, *, ecfr_client, fr_client, out_di
     """Run every stage for one part. Returns a report; ``complete`` is False if a stage stopped the run."""
     workdir, out_dir = Path(workdir), Path(out_dir)
     part_id, stem = ids.cfr_part_id(title, part), file_stem(title, part)
+    def usage():
+        return {name: {"requests_sent": getattr(client, "requests_sent", None), "bytes_received": getattr(client, "bytes_received", None),
+                       "request_cap": getattr(client, "max_requests", None)}
+                for name, client in (("ecfr", ecfr_client), ("federal_register", fr_client))}
     report = {"part_id": part_id, "complete": False, "stopped_at": None, "files": {}, "review_status": "staged",
               "note": "Everything written is unreviewed. Candidates are pattern matches and link proposals select nothing."}
 
@@ -87,12 +91,14 @@ def add_part(workdir, raw, store, title, part, *, ecfr_client, fr_client, out_di
         built = corpus.build(ecfr_client, raw, store, title, part)
     except (FetchError, ValueError) as exc:
         report.update(stopped_at="corpus", error=str(exc))
+        report["network"] = usage()
         return report
     report["corpus"] = {"complete": built["complete"], "fetched": len(built["fetched"]),
                         "unavailable": [u["snapshot_date"] for u in built["unavailable"]], "failed": built["failed"],
                         "change_log_rows": built["change_log"]["rows"]}
     if not built["complete"]:
         report["stopped_at"] = "corpus"       # re-run to resume; nothing further is written for a partial corpus
+        report["network"] = usage()
         return report
     report["files"]["manifest"] = _write(out_dir / f"{stem}.manifest.json", corpus.manifest(raw, store, title, part))
 
@@ -102,11 +108,13 @@ def add_part(workdir, raw, store, title, part, *, ecfr_client, fr_client, out_di
             STAGE_FROM, until, types=("RULE", "PRORULE"), cfr=(title, part), window_days=4000)
     except FetchError as exc:
         report.update(stopped_at="federal_register", error=str(exc))
+        report["network"] = usage()
         return report
     report["federal_register"] = {k: staged[k] for k in ("completeness", "expected_documents", "staged_documents",
                                                          "proposed_rules_staged", "problems")}
     if staged["completeness"] != "complete":
         report["stopped_at"] = "federal_register"
+        report["network"] = usage()
         return report
     documents = list(FederalRegisterStager.load_documents(Path(staged["documents_path"])).values())
 
@@ -128,6 +136,7 @@ def add_part(workdir, raw, store, title, part, *, ecfr_client, fr_client, out_di
     report["files"]["retrieval_baseline"] = _write(out_dir / f"{stem}.retrieval-baseline.json", baseline)
     report["retrieval_baseline"] = {"cases": baseline["cases"], "lexical": baseline["lexical"]}
     report["complete"] = True
+    report["network"] = usage()
     return report
 
 
