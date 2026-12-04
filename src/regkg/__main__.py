@@ -73,6 +73,11 @@ def main(argv=None) -> int:
     p.add_argument("--out", type=Path, default=Path("data/corpus"))
     p.add_argument("--live", action="store_true", help="required: confirms network requests are intended")
     p.add_argument("--max-requests", type=int, help="stop after this many requests to each source (retries count); re-run to resume")
+    p = sub.add_parser("rederive-part", help="write a held part's committed records again from the local stores (no network)")
+    p.add_argument("--title", required=True, type=int)
+    p.add_argument("--part", required=True)
+    p.add_argument("--out", type=Path, default=Path("data/corpus"))
+    p.add_argument("--staged-until", required=True, help="end date of the Federal Register run already staged for the part")
     p = sub.add_parser("corpus-status", help="summarise the committed records of every part (files only)")
     p.add_argument("--dir", type=Path, default=Path("data/corpus"))
     def catalog_options(p, corpus=True):
@@ -184,6 +189,8 @@ def main(argv=None) -> int:
     p.add_argument("--actor", required=True)
     p.add_argument("--role", required=True, choices=["reviewer", "approver"])
     p.add_argument("--reason")
+    p = sub.add_parser("adopt-raw", help="copy another working directory's raw artifacts and staged documents into this one (no network)")
+    p.add_argument("source", type=Path, help="the other working directory")
     sub.add_parser("rebuild-store", help="re-create provisions, versions and change events from the raw store (no network)")
     p = sub.add_parser("structure-changes", help="versions a later parser structured differently, and the assertions to re-review")
     p.add_argument("--out", type=Path, help="write the report (IDs and counts; no text) to this file")
@@ -324,6 +331,11 @@ def main(argv=None) -> int:
                 return 1
             _write_json(args.out, report)
             _emit({k: v for k, v in report.items() if k != "targets"})
+            return 0 if report["complete"] else 1
+        if args.command == "rederive-part":
+            report = onboard.rederive(args.workdir, raw, store, args.title, args.part, out_dir=args.out,
+                                      stage_until=args.staged_until)
+            _emit(report)
             return 0 if report["complete"] else 1
         if args.command == "add-part":
             report = onboard.add_part(args.workdir, raw, store, args.title, args.part, out_dir=args.out,
@@ -553,6 +565,24 @@ def main(argv=None) -> int:
                 return 1
             _emit({"assertion": args.assertion, "status": workflow.status(args.assertion),
                    "history": workflow.history(args.assertion)})
+            return 0
+        if args.command == "adopt-raw":
+            import shutil
+            source = args.source
+            if not (source / "raw" / "manifest.jsonl").exists() or source.resolve() == Path(args.workdir).resolve():
+                _emit({"status": "refused", "error": "the source must be another working directory with a raw store"})
+                return 1
+            result = raw.adopt(RawStore(source / "raw"))
+            staged_raw = None
+            if (source / "staged" / "raw" / "manifest.jsonl").exists():      # the Federal Register API responses
+                staged_raw = RawStore(Path(args.workdir) / "staged" / "raw").adopt(RawStore(source / "staged" / "raw"))
+            staged = 0
+            for run in sorted((source / "staged" / "federal_register").glob("*")):
+                target = Path(args.workdir) / "staged" / "federal_register" / run.name
+                if run.is_dir() and not target.exists():
+                    shutil.copytree(run, target)
+                    staged += 1
+            _emit(dict(result, staged_raw=staged_raw, staged_runs_copied=staged, raw_store=raw.verify()))
             return 0
         if args.command == "rebuild-store":
             result = corpus.rebuild_from_raw(raw, store)

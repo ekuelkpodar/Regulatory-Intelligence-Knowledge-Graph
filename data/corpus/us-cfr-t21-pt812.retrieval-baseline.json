@@ -3,8 +3,9 @@
  "benchmark": "heading_to_text",
  "cases": 33,
  "index": {
-  "paragraphs": 2493,
+  "paragraphs": 23755,
   "parts": [
+   "/us/cfr/t18/pt39",
    "/us/cfr/t21/pt801",
    "/us/cfr/t21/pt803",
    "/us/cfr/t21/pt806",
@@ -12,24 +13,29 @@
    "/us/cfr/t21/pt812",
    "/us/cfr/t21/pt820",
    "/us/cfr/t21/pt821",
-   "/us/cfr/t21/pt830"
+   "/us/cfr/t21/pt830",
+   "/us/cfr/t31/pt1020",
+   "/us/cfr/t40/pt141",
+   "/us/cfr/t42/pt493",
+   "/us/cfr/t45/pt164",
+   "/us/cfr/t49/pt395"
   ],
-  "versions": 240
+  "versions": 979
  },
  "k": 5,
  "lexical": {
-  "mrr": 0.453,
-  "not_found": 12,
+  "mrr": 0.458,
+  "not_found": 11,
   "recall_at_1": 0.364,
   "recall_at_3": 0.485,
-  "recall_at_5": 0.576
+  "recall_at_5": 0.636
  },
  "lexical_plus_citations": {
-  "mrr": 0.46,
+  "mrr": 0.461,
   "not_found": 10,
   "recall_at_1": 0.364,
   "recall_at_3": 0.485,
-  "recall_at_5": 0.576
+  "recall_at_5": 0.636
  },
  "note": "heading_to_text asks whether a section's own text is found from its heading. It is not a relevance judgement by a person and says nothing about legal questions.",
  "part_id": "/us/cfr/t21/pt812",
@@ -183,8 +189,8 @@
     "/us/cfr/t21/s812.30"
    ],
    "rank": {
-    "lexical": 8,
-    "lexical_plus_citations": 8
+    "lexical": 4,
+    "lexical_plus_citations": 4
    }
   },
   {
@@ -210,8 +216,8 @@
     "/us/cfr/t21/s812.38"
    ],
    "rank": {
-    "lexical": 2,
-    "lexical_plus_citations": 2
+    "lexical": 3,
+    "lexical_plus_citations": 3
    }
   },
   {
@@ -255,8 +261,8 @@
     "/us/cfr/t21/s812.46"
    ],
    "rank": {
-    "lexical": null,
-    "lexical_plus_citations": 10
+    "lexical": 5,
+    "lexical_plus_citations": 5
    }
   },
   {

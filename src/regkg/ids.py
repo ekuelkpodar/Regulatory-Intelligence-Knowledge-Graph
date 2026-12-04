@@ -53,6 +53,18 @@ def cfr_section_id(title, section, jurisdiction: str = "us") -> str:
     return f"/{jurisdiction}/cfr/t{int(title)}/s{section}"
 
 
+def cfr_appendix_id(title, part, label: str, jurisdiction: str = "us") -> str:
+    """ID of an appendix, from the designation the source gives it ("Appendix A to Subpart C of Part 141").
+
+    An appendix has no number of its own, so the designation is slugged. It sits
+    under its part: ``/us/cfr/t40/pt141/app/appendix-a-to-subpart-c-of-part-141``.
+    """
+    label = re.sub(r"\s+", " ", str(label or "")).strip()
+    if not label.lower().startswith("appendix") or len(label) > 200:
+        raise IdentifierError(f"not an appendix designation: {label!r}")
+    return f"{cfr_part_id(title, part, jurisdiction)}/app/{slugify(label)}"
+
+
 def paragraph_id(section_id: str, path) -> str:
     path = list(path)
     if not path or not all(_PARA_RE.match(p) for p in path):

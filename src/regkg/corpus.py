@@ -142,7 +142,9 @@ def manifest(raw, store, title, part) -> dict:
                                            "removed")} for e in events]},
         "snapshots": snapshots, "unavailable": unavailable, "section_versions": versions,
         "counts": {"snapshots": len(snapshots), "unavailable": len(unavailable),
-                   "sections": len({v["provision_id"] for v in versions}), "section_versions": len(versions)},
+                   "sections": len({v["provision_id"] for v in versions if "/app/" not in v["provision_id"]}),
+                   "appendices": len({v["provision_id"] for v in versions if "/app/" in v["provision_id"]}),
+                   "section_versions": len(versions)},
     }
 
 

@@ -7,6 +7,14 @@ CFR edition on GovInfo uses a different schema and is NOT handled here.
 The parser records, for every section, the byte span of its element in the raw
 artifact, so a provision can always be traced back to exact raw bytes. It never
 fills in dates: an XML file does not say when its text took effect.
+
+Since 1.3.0: an image (the source holds formulas and figures as pictures) is
+never dropped silently. Its place in the text is marked with
+``[image not reproduced: <file name>]`` and the provision gets a warning; the
+picture itself is not fetched or interpreted. Appendices are parsed as
+provisions of their own kind, as unstructured text: their numbering follows no
+common scheme, so no paragraph gets a designator or an ID. A line break
+inside a table cell is a space, so the words on either side stay apart.
 """
 from __future__ import annotations
 
@@ -18,7 +26,7 @@ from .. import ids
 from . import paragraphs as para
 
 PARSER_NAME = "regkg.ecfr_xml"
-PARSER_VERSION = "1.2.0"
+PARSER_VERSION = "1.3.0"
 
 DIV_TYPES = {"TITLE": "title", "SUBTITLE": "subtitle", "CHAPTER": "chapter", "SUBCHAP": "subchapter",
              "PART": "part", "SUBPART": "subpart", "SUBJGRP": "subject_group", "SECTION": "section",
@@ -31,6 +39,9 @@ NOTE_TAGS = {"CITA": "citation_note", "AUTH": "authority", "SOURCE": "source_not
              # text: it comes and goes without the provision changing.
              "XREF": "amendment_link"}
 PARA_TAGS = {"P", "FP", "PSPACE"}
+IMAGE_TAGS = {"img", "IMG", "GPH", "GID"}
+IMAGE_MARK = "[image not reproduced: {}]"
+_IMAGE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,80}")
 _WS = re.compile(r"\s+")
 _META_TITLE = re.compile(r'"citation"\s*:\s*"(\d+) CFR ')
 _SECTION_N = re.compile(r"^(?:§+\s*)?([0-9]+[a-zA-Z]?\.[0-9A-Za-z]+(?:-[0-9A-Za-z]+)*)$")
@@ -102,12 +113,29 @@ def _build_tree(data: bytes) -> Node:
     return elements[0]
 
 
+def _image_mark(node: Node) -> str:
+    """The marker that stands where a picture was. Only the file name is kept, and only if it is a plain one."""
+    source = node.attrs.get("src") or node.attrs.get("SRC") or "".join(c for c in node.children if isinstance(c, str))
+    name = source.strip().rsplit("/", 1)[-1]
+    return IMAGE_MARK.format(name if _IMAGE_NAME.fullmatch(name) else "unnamed")
+
+
+def _count_images(node: Node) -> int:
+    return sum((1 if c.tag in IMAGE_TAGS else _count_images(c)) for c in node.children if isinstance(c, Node))
+
+
 def _marked_text(node: Node) -> str:
     """Flatten inline markup; italic runs are bracketed with control marks for designator detection."""
+    if node.tag in IMAGE_TAGS:
+        return _image_mark(node)
     out = []
     for child in node.children:
         if isinstance(child, str):
             out.append(child)
+        elif child.tag in IMAGE_TAGS:
+            out.append(" " + _image_mark(child) + " ")
+        elif child.tag in ("br", "BR"):
+            out.append(" ")                    # a line break inside a cell or heading separates words
         elif child.tag in ITALIC_TAGS or (child.tag == "E" and child.attrs.get("T") == "03"):
             out.append(para.ITALIC_OPEN + _marked_text(child) + para.ITALIC_CLOSE)
         else:
@@ -183,7 +211,11 @@ def _section_record(node: Node, context: dict, data: bytes, warnings: list) -> d
             text = _plain(child)
             if text:
                 raw_paras.append(([], text, child))
-                extra.append(child.tag)
+                extra.append("image" if child.tag in IMAGE_TAGS else child.tag)
+    images = _count_images(node)
+    if images:
+        extra.append("image")
+        warnings.append(f"§ {number}: {images} image(s) not reproduced; each is marked in the text")
 
     items, para_warnings = para.resolve([(tokens, text) for tokens, text, _n in raw_paras])
     warnings.extend(f"§ {number}: {w}" for w in para_warnings)
@@ -225,6 +257,74 @@ def _section_record(node: Node, context: dict, data: bytes, warnings: list) -> d
     }
 
 
+APPENDIX_CONTAINERS = {"DIV", "EXTRACT", "MATH", "BOXHD", "NOTE", "APPRO", "SECAUTH"}
+
+
+def _appendix_blocks(node: Node, notes: list, kinds: set, warnings: list, label: str):
+    """Blocks of an appendix in document order: (text, node). Containers are opened; nothing is designated."""
+    for child in node.children:
+        if not isinstance(child, Node) or child.tag == "HEAD":
+            continue
+        if child.tag in NOTE_TAGS and child.tag != "NOTE":
+            notes.append(_note(child))
+        elif child.tag in ("TABLE", "GPOTABLE"):
+            caption = child.first("CAPTION")
+            text = "\n".join(t for t in (_plain(caption) if caption else "", _table_text(child)) if t)
+            if text:
+                kinds.add("table")
+                yield text, child
+        elif _div_kind(child):
+            warnings.append(f"nested division inside {label} ignored")
+        elif child.tag in APPENDIX_CONTAINERS and any(isinstance(c, Node) and (
+                c.tag in PARA_TAGS or c.tag in APPENDIX_CONTAINERS or c.tag in IMAGE_TAGS or c.tag in ("TABLE", "GPOTABLE")
+                or re.fullmatch(r"HD[0-9]|HED", c.tag)) for c in child.children):
+            yield from _appendix_blocks(child, notes, kinds, warnings, label)
+        else:
+            text = _plain(child)
+            if text:
+                if child.tag not in PARA_TAGS:
+                    kinds.add("image" if child.tag in IMAGE_TAGS else child.tag)
+                yield text, child
+
+
+def _appendix_record(node: Node, context: dict, data: bytes, warnings: list):
+    label = _clean(node.attrs.get("N", ""))
+    title, part = context.get("title"), context.get("part")
+    if title is None or not part:
+        warnings.append(f"appendix {label!r} is not inside a part; skipped")
+        return None
+    try:
+        appendix_id = ids.cfr_appendix_id(title, part, label)
+    except ids.IdentifierError:
+        warnings.append(f"appendix designation {label!r} is not usable as an identifier; skipped")
+        return None
+    head = node.first("HEAD")
+    heading = _plain(head) if head else ""
+    notes, kinds, lines, out_paras, offset = [], set(), [], [], 0
+    for text, pnode in _appendix_blocks(node, notes, kinds, warnings, label):
+        out_paras.append({"path": [], "char_start": offset, "char_end": offset + len(text), "raw_start": pnode.start,
+                          "raw_end": pnode.end, "continuation": False, "ambiguous": False, "id": None})
+        lines.append(text)
+        offset += len(text) + 1
+    images = _count_images(node)
+    if images:
+        kinds.add("image")
+        warnings.append(f"{label}: {images} image(s) not reproduced; each is marked in the text")
+    text = "\n".join(lines)
+    return {
+        "id": appendix_id, "kind": "appendix", "jurisdiction": "us", "corpus": "cfr",
+        "citation": f"{int(title)} CFR {label}", "title": str(int(title)), "part": part, "section": None,
+        "appendix": label, "parent_id": ids.cfr_part_id(title, part),
+        "hierarchy": {k: context.get(k) for k in ("title", "chapter", "subchapter", "part", "subpart", "subject_group")},
+        "heading": heading, "text": text, "text_sha256": ids.text_digest(heading, text),
+        "paragraphs": out_paras, "notes": notes, "reserved": "[reserved]" in heading.lower() and not text,
+        # no designator is resolved in an appendix, so nothing may address a paragraph of one
+        "hierarchy_reliable": False, "non_paragraph_content": sorted(kinds),
+        "raw_start": node.start, "raw_end": node.end,
+        "raw_sha256": ids.sha256_hex(bytes(data[node.start:node.end])),
+    }
+
+
 def _metadata_title(node: Node):
     """Title number from an element's ``hierarchy_metadata`` citation, if it has one.
 
@@ -243,6 +343,9 @@ def _metadata_title(node: Node):
 
 def parse(data: bytes, title=None) -> dict:
     """Parse one XML document. Returns ``{"sections", "parts", "warnings", "parser", "title_basis"}``.
+
+    ``sections`` holds every provision with text: sections and, with ``kind``
+    ``"appendix"``, appendices.
 
     Part-level responses from the eCFR API have no enclosing TITLE element. The
     title number is then taken from the document's own ``hierarchy_metadata``
@@ -311,7 +414,16 @@ def parse(data: bytes, title=None) -> dict:
                     "raw_start": node.start, "raw_end": node.end,
                 }
         elif kind == "appendix":
-            warnings.append(f"appendix {node.attrs.get('N', '')!r} not parsed (appendices are out of scope for v1)")
+            record = _appendix_record(node, context, data, warnings)
+            if record is None:
+                return
+            previous = sections.get(record["id"])
+            if previous is None:
+                sections[record["id"]] = record
+            elif previous["text_sha256"] == record["text_sha256"]:
+                warnings.append(f"duplicate appendix {record['citation']} (identical text) dropped")
+            else:
+                raise ParseError(f"conflicting duplicate appendix {record['citation']} in one document")
             return
         elif kind == "unknown_division":
             warnings.append(f"unknown division type {node.attrs.get('TYPE')!r} traversed")

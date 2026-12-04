@@ -3,8 +3,9 @@
  "benchmark": "heading_to_text",
  "cases": 20,
  "index": {
-  "paragraphs": 2493,
+  "paragraphs": 23755,
   "parts": [
+   "/us/cfr/t18/pt39",
    "/us/cfr/t21/pt801",
    "/us/cfr/t21/pt803",
    "/us/cfr/t21/pt806",
@@ -12,23 +13,28 @@
    "/us/cfr/t21/pt812",
    "/us/cfr/t21/pt820",
    "/us/cfr/t21/pt821",
-   "/us/cfr/t21/pt830"
+   "/us/cfr/t21/pt830",
+   "/us/cfr/t31/pt1020",
+   "/us/cfr/t40/pt141",
+   "/us/cfr/t42/pt493",
+   "/us/cfr/t45/pt164",
+   "/us/cfr/t49/pt395"
   ],
-  "versions": 240
+  "versions": 979
  },
  "k": 5,
  "lexical": {
-  "mrr": 0.453,
+  "mrr": 0.514,
   "not_found": 3,
-  "recall_at_1": 0.25,
-  "recall_at_3": 0.55,
+  "recall_at_1": 0.35,
+  "recall_at_3": 0.65,
   "recall_at_5": 0.85
  },
  "lexical_plus_citations": {
-  "mrr": 0.453,
+  "mrr": 0.514,
   "not_found": 3,
-  "recall_at_1": 0.25,
-  "recall_at_3": 0.55,
+  "recall_at_1": 0.35,
+  "recall_at_3": 0.65,
   "recall_at_5": 0.85
  },
  "note": "heading_to_text asks whether a section's own text is found from its heading. It is not a relevance judgement by a person and says nothing about legal questions.",
@@ -48,8 +54,8 @@
     "/us/cfr/t21/s830.100"
    ],
    "rank": {
-    "lexical": 4,
-    "lexical_plus_citations": 4
+    "lexical": 3,
+    "lexical_plus_citations": 3
    }
   },
   {
@@ -75,8 +81,8 @@
     "/us/cfr/t21/s830.130"
    ],
    "rank": {
-    "lexical": 4,
-    "lexical_plus_citations": 4
+    "lexical": 3,
+    "lexical_plus_citations": 3
    }
   },
   {
@@ -102,8 +108,8 @@
     "/us/cfr/t21/s830.210"
    ],
    "rank": {
-    "lexical": 5,
-    "lexical_plus_citations": 5
+    "lexical": 4,
+    "lexical_plus_citations": 4
    }
   },
   {
@@ -129,8 +135,8 @@
     "/us/cfr/t21/s830.300"
    ],
    "rank": {
-    "lexical": 1,
-    "lexical_plus_citations": 1
+    "lexical": 3,
+    "lexical_plus_citations": 3
    }
   },
   {
@@ -138,8 +144,8 @@
     "/us/cfr/t21/s830.310"
    ],
    "rank": {
-    "lexical": 2,
-    "lexical_plus_citations": 2
+    "lexical": 1,
+    "lexical_plus_citations": 1
    }
   },
   {
@@ -147,8 +153,8 @@
     "/us/cfr/t21/s830.320"
    ],
    "rank": {
-    "lexical": 2,
-    "lexical_plus_citations": 2
+    "lexical": 1,
+    "lexical_plus_citations": 1
    }
   },
   {
@@ -192,8 +198,8 @@
     "/us/cfr/t21/s830.40"
    ],
    "rank": {
-    "lexical": 3,
-    "lexical_plus_citations": 3
+    "lexical": 1,
+    "lexical_plus_citations": 1
    }
   },
   {

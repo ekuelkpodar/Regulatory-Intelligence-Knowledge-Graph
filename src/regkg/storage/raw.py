@@ -125,6 +125,29 @@ class RawStore:
         with self.manifest_path.open(encoding="utf-8") as handle:
             return [json.loads(line) for line in handle if line.strip()]
 
+    def adopt(self, other: "RawStore") -> dict:
+        """Copy another raw store's artifacts and retrieval records into this one. Nothing is rewritten.
+
+        Every artifact is re-hashed as it is read. A manifest line this store
+        already holds, word for word, is not added again, so adopting twice
+        changes nothing. Records keep their own retrieval times and order.
+        """
+        have = {json.dumps(r, sort_keys=True) for r in self.manifest()}
+        copied = records = 0
+        for record in other.manifest():
+            digest = record.get("artifact_sha256")
+            if digest and not self.has(digest):
+                path = self.object_path(digest)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                atomic_write(path, other.get(digest))          # get() verifies the hash
+                copied += 1
+            line = json.dumps({k: record.get(k) for k in MANIFEST_FIELDS}, sort_keys=True)
+            if line not in have:
+                self._append(record)
+                have.add(line)
+                records += 1
+        return {"artifacts_copied": copied, "records_added": records, "records_in_source": len(other.manifest())}
+
     def retrievals(self, sha256: str) -> list[dict]:
         return [r for r in self.manifest() if r.get("artifact_sha256") == sha256]
 

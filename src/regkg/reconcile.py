@@ -63,6 +63,11 @@ def record_change_events(store, rows, *, title, part, artifact_sha256: str, sour
                 provision_id = ids.cfr_section_id(title, identifier)
             except ids.IdentifierError:
                 provision_id = None     # e.g. a reserved range "820.20-820.30": not one provision, kept as text
+        elif unit_type == "appendix":
+            try:
+                provision_id = ids.cfr_appendix_id(title, part, identifier)
+            except ids.IdentifierError:
+                provision_id = None
         prepared.append((part_id, provision_id, unit_type, str(identifier), row.get("name"),
                          _iso(row.get("amendment_date"), "amendment_date"), _iso(row.get("issue_date"), "issue_date"),
                          _flag(row.get("substantive")), _flag(row.get("removed"))))

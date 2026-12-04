@@ -261,3 +261,13 @@ Known gaps in these parts: the parser drops images (formulas and figures) withou
 
 `catalog-target-check.json` is a different kind of file: for each part the industry catalog names, whether the eCFR's table of contents lists it, under what heading, and with what reported size. It records existence on the date given and nothing about relevance.
 
+## Parser 1.3.0 and one store (twentieth session, 2026-12-04)
+
+Every file here was written again from one store, `var/all`, rebuilt from the raw artifacts of both earlier working directories with parser 1.3.0 (ADR 0021). Nothing was fetched. `verify-corpus <manifest> --workdir var/all` passes for all 14 manifests. The statements above about `var/corpus` and `var/xtitle` describe how the parts were first ingested.
+
+- **Images are marked.** Where the source holds a formula or figure as an image, the text has `[image not reproduced: <file name>]`. 160 markers in 17 provisions: 21 CFR 801.422 and 801.430; 40 CFR 141.2, .40, .72, .74, .75; 42 CFR 493.923, .927, .931, .933, .937, .941, .959, .1274; 49 CFR 395.8 and its appendix. The text of those provisions is incomplete.
+- **Appendices are held**: five in 40 CFR 141, one in 45 CFR 164, one in 49 CFR 395 (1,013 to 147,504 characters). Their text is unstructured and they yield no candidates. A manifest's `counts.appendices` counts them; `counts.sections` does not.
+- **Version IDs**: 879 of the 948 earlier IDs are unchanged. The others changed because a marker or a space (for a line break) was added: 2 sections in part 801, 32 in part 141, 8 in part 493, 1 in part 395.
+- **Candidates**: 584 for the eight device parts and 2,538 for the six others, as before; those on changed text have new IDs. None is reviewed.
+- **Retrieval baselines** were measured on the one index of 14 parts and 979 versions. Do not compare them with earlier values, which came from smaller indexes.
+- Change events of appendices now name the appendix, so their keys differ from any computed before.

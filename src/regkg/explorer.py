@@ -72,9 +72,11 @@ def collect(store, workflow) -> dict:
                                      "removed", "provision_id")}
                   for e in reconcile.change_events(store, part["id"])]
         sections = []
-        rows = store.con.execute("SELECT id, citation FROM provisions WHERE parent_id=? AND kind='section' ORDER BY id",
+        rows = store.con.execute("SELECT id, citation FROM provisions WHERE parent_id=? AND kind IN ('section','appendix') "
+                                  "ORDER BY kind DESC, id",
                                  (part["id"],)).fetchall()
-        for sec in sorted(rows, key=lambda r: (citations.section_key(r["id"]) or (0, "", 0, ""), r["id"])):
+        # sections in citation order, then appendices by designation
+        for sec in sorted(rows, key=lambda r: ("/app/" in r["id"], citations.section_key(r["id"]) or (0, "", 0, ""), r["id"])):
             history, versions, previous = store.history(sec["id"]), [], None
             for entry in history:
                 if entry["version_id"] is None:

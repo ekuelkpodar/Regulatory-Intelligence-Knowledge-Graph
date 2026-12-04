@@ -60,28 +60,28 @@ python scripts/fetch_federal_register.py --start 2026-11-01 --end 2026-11-30 --m
 `data/corpus/` holds a manifest and a link-proposal file for each part. They contain URLs, dates, hashes and version IDs, and no regulation text. To rebuild the corpus locally and check it against the committed manifest:
 
 ```sh
-python -m regkg --workdir var/corpus build-corpus --title 21 --part 803 --live      # change log + every snapshot it implies
-python -m regkg --workdir var/corpus verify-corpus data/corpus/us-cfr-t21-pt803.manifest.json
+python -m regkg --workdir var/all build-corpus --title 21 --part 803 --live      # change log + every snapshot it implies
+python -m regkg --workdir var/all verify-corpus data/corpus/us-cfr-t21-pt803.manifest.json
 python scripts/fetch_federal_register.py --start 2016-01-01 --end 2026-12-03 --types RULE PRORULE \
-       --cfr-title 21 --cfr-part 803 --window-days 4000 --out var/corpus/staged
-python -m regkg --workdir var/corpus propose-links --title 21 --part 803 --documents <documents.jsonl printed above>
-python -m regkg --workdir var/corpus follow-ups --title 21 --part 803 --documents <documents.jsonl printed above>
-python -m regkg --workdir var/corpus changes --title 21 --part 803
+       --cfr-title 21 --cfr-part 803 --window-days 4000 --out var/all/staged
+python -m regkg --workdir var/all propose-links --title 21 --part 803 --documents <documents.jsonl printed above>
+python -m regkg --workdir var/all follow-ups --title 21 --part 803 --documents <documents.jsonl printed above>
+python -m regkg --workdir var/all changes --title 21 --part 803
 ```
 
 One command runs all of those stages for a part and writes its four files, stopping at the first stage that is incomplete:
 
 ```bash
-python -m regkg --workdir var/corpus add-part --title 21 --part 806 --live
+python -m regkg --workdir var/all add-part --title 21 --part 806 --live
 python -m regkg corpus-status                                                      # what is committed, per part; no network
 ```
 
 To read what a rule itself says, fetch its text from GovInfo and print the link packet:
 
 ```bash
-python -m regkg --workdir var/corpus fetch-fr-text --documents <documents.jsonl> --out data/corpus/us-cfr-t21-pt820.fr-text.json --live
-python -m regkg --workdir var/corpus link-packet --title 21 --part 820 --documents <documents.jsonl> \
-       --fr-text data/corpus/us-cfr-t21-pt820.fr-text.json --out var/corpus/review/links-820.md
+python -m regkg --workdir var/all fetch-fr-text --documents <documents.jsonl> --out data/corpus/us-cfr-t21-pt820.fr-text.json --live
+python -m regkg --workdir var/all link-packet --title 21 --part 820 --documents <documents.jsonl> \
+       --fr-text data/corpus/us-cfr-t21-pt820.fr-text.json --out var/all/review/links-820.md
 ```
 
 `fetch-fr-text` keeps each page in the raw store and refuses a page whose document number is not the one asked for. The packet quotes each candidate rule's DATES statement and its amendatory instructions for the part; it selects no rule and records nothing.
@@ -91,38 +91,40 @@ python -m regkg --workdir var/corpus link-packet --title 21 --part 820 --documen
 ### Candidates, review, search, graph and API
 
 ```sh
-python -m regkg --workdir var/corpus rebuild-store                                # provisions and versions again from raw artifacts
-python -m regkg --workdir var/corpus extract-candidates --title 21 --part 803     # pattern-matched candidates, unreviewed
-python -m regkg --workdir var/corpus review-packet --out var/corpus/review_packet.md --part /us/cfr/t21/pt803
-python -m regkg --workdir var/corpus decide <assertion id> --to reviewed --actor <name> --role reviewer
-python -m regkg --workdir var/corpus review-worksheet --part /us/cfr/t21/pt803 --out var/corpus/review/part-803.csv
-python -m regkg --workdir var/corpus apply-decisions var/corpus/review/part-803.csv --actor <name> --role reviewer            # a check
-python -m regkg --workdir var/corpus apply-decisions var/corpus/review/part-803.csv --actor <name> --role reviewer --commit   # records
-python -m regkg --workdir var/corpus propose-link --document <FR number> --fr-text data/corpus/us-cfr-t21-pt820.fr-text.json \
+python -m regkg --workdir var/all rebuild-store                                # provisions and versions again from raw artifacts
+python -m regkg --workdir var/all adopt-raw <other working directory>         # copy its raw artifacts and staged documents in; no network
+python -m regkg --workdir var/all rederive-part --title 21 --part 803 --staged-until 2026-12-03   # committed records again; no network
+python -m regkg --workdir var/all extract-candidates --title 21 --part 803     # pattern-matched candidates, unreviewed
+python -m regkg --workdir var/all review-packet --out var/all/review_packet.md --part /us/cfr/t21/pt803
+python -m regkg --workdir var/all decide <assertion id> --to reviewed --actor <name> --role reviewer
+python -m regkg --workdir var/all review-worksheet --part /us/cfr/t21/pt803 --out var/all/review/part-803.csv
+python -m regkg --workdir var/all apply-decisions var/all/review/part-803.csv --actor <name> --role reviewer            # a check
+python -m regkg --workdir var/all apply-decisions var/all/review/part-803.csv --actor <name> --role reviewer --commit   # records
+python -m regkg --workdir var/all propose-link --document <FR number> --fr-text data/corpus/us-cfr-t21-pt820.fr-text.json \
     --provision /us/cfr/t21/s820.1 --start <n> --end <n> --change-event <chg_...> --actor <name>      # a check; --commit records a candidate
-python -m regkg --workdir var/corpus propose-date --document <FR number> --fr-text data/corpus/us-cfr-t21-pt820.fr-text.json \
+python -m regkg --workdir var/all propose-date --document <FR number> --fr-text data/corpus/us-cfr-t21-pt820.fr-text.json \
     --kind effective --date <YYYY-MM-DD> --start <n> --end <n> --whole-document --actor <name>
-python -m regkg --workdir var/corpus link-status --title 21 --part 820            # recorded links by review status; no text
-python -m regkg --workdir var/corpus export-ledger --out var/corpus/backup/ledger.jsonl   # assertions, evidence, review history
-python -m regkg --workdir var/corpus verify-ledger var/corpus/backup/ledger.jsonl        # digest and assertion IDs; needs no store
+python -m regkg --workdir var/all link-status --title 21 --part 820            # recorded links by review status; no text
+python -m regkg --workdir var/all export-ledger --out var/all/backup/ledger.jsonl   # assertions, evidence, review history
+python -m regkg --workdir var/all verify-ledger var/all/backup/ledger.jsonl        # digest and assertion IDs; needs no store
 python -m regkg --workdir <another> restore-ledger <ledger file>                         # a check; --commit records all or nothing
-python -m regkg --workdir var/corpus build-search
-python -m regkg --workdir var/corpus search "user facility annual report"
-python -m regkg --workdir var/corpus export-graph                                 # CSV for Neo4j; approved and unapproved apart
-python -m regkg --workdir var/corpus serve                                        # read-only API on 127.0.0.1:8000
-python -m regkg --workdir var/corpus build-explorer                               # offline page: var/corpus/explorer.html
-python -m regkg --workdir var/corpus check-references                             # internal paragraph references that do not resolve
+python -m regkg --workdir var/all build-search
+python -m regkg --workdir var/all search "user facility annual report"
+python -m regkg --workdir var/all export-graph                                 # CSV for Neo4j; approved and unapproved apart
+python -m regkg --workdir var/all serve                                        # read-only API on 127.0.0.1:8000
+python -m regkg --workdir var/all build-explorer                               # offline page: var/all/explorer.html
+python -m regkg --workdir var/all check-references                             # internal paragraph references that do not resolve
 ```
 
 Retrieval, measurement and change impact:
 
 ```sh
-python -m regkg --workdir var/corpus retrieve "When must a user facility submit an annual report?"
-python -m regkg --workdir var/corpus benchmark --part /us/cfr/t21/pt803           # heading-to-text baseline
-python -m regkg --workdir var/corpus cross-references /us/cfr/t21/s803.10
-python -m regkg --workdir var/corpus impact --part /us/cfr/t21/pt820 --from 2026-02-03 --to 2026-02-04
-python -m regkg --workdir var/corpus digest --part /us/cfr/t21/pt803 --out var/corpus/digest-803.md
-scripts/neo4j_check.sh var/corpus/graph                                           # needs Docker; throwaway local container
+python -m regkg --workdir var/all retrieve "When must a user facility submit an annual report?"
+python -m regkg --workdir var/all benchmark --part /us/cfr/t21/pt803           # heading-to-text baseline
+python -m regkg --workdir var/all cross-references /us/cfr/t21/s803.10
+python -m regkg --workdir var/all impact --part /us/cfr/t21/pt820 --from 2026-02-03 --to 2026-02-04
+python -m regkg --workdir var/all digest --part /us/cfr/t21/pt803 --out var/all/digest-803.md
+scripts/neo4j_check.sh var/all/graph                                           # needs Docker; throwaway local container
 ```
 
 `build-explorer` writes one self-contained page for reading the corpus: an overview, search across all parts, and for each section its observed text, the differences between observed versions, a timeline, cross-references, approved assertions and the source's change-log rows. It has light and dark themes, works from the keyboard (`/` to search, arrow keys in the list) and on a phone, and loads nothing from the network. It contains text, so it stays under `var/`.
@@ -163,7 +165,7 @@ python -m regkg industry-coverage --all                           # what is sele
 
 All three commands read files only. `industry-plan` exists only as a dry run: a part named by several industries is one job (45 CFR 164 is named by five), and requests and storage are reported as unknown. Coverage counts the part-level targets a profile names and nothing else: today 8 of 168 selected parts are held in full (21 CFR) and 6 more in part (the cross-title pilot: 18 CFR 39, 31 CFR 1020, 40 CFR 141, 42 CFR 493, 45 CFR 164, 49 CFR 395, without their Federal Register texts), and none is reviewed. `check-targets --live` asks the eCFR's table of contents whether each named part exists (`data/corpus/catalog-target-check.json`: all 168 do); it says nothing about relevance.
 
-The pilot found that the parser drops images (formulas, figures) without a warning and skips appendices; see `docs/sessions/2026-12-04-session-19.md` before relying on parts 141, 493, 395 or 164. Ranges, statutes and state law in the brief are listed as unresolved and are outside the count. `build-explorer` adds an Industries view from the same report. Decisions: ADRs 0018–0020.
+Since parser 1.3.0 an image (a formula or figure) is marked in the text as `[image not reproduced: <file name>]` and appendices are provisions of their own kind with unstructured text (ADR 0021). A marked section is known to be incomplete: its image is not read. All 14 held parts are in one store, `var/all`, rebuilt from the raw artifacts (`adopt-raw`, `rebuild-store`, `rederive-part`; none uses the network). Ranges, statutes and state law in the brief are listed as unresolved and are outside the count. `build-explorer` adds an Industries view from the same report. Decisions: ADRs 0018–0020.
 
 ### NAICS reference data
 

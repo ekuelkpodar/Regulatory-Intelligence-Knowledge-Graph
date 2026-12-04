@@ -207,9 +207,17 @@ Tests: 530 pytest tests and 3 baseline tests pass. Report: `docs/sessions/2026-1
 
 Findings that change the plan: images (formulas, figures) are dropped from 14 sections without a warning; 7 appendices are skipped; 12 of 42 sections of 45 CFR 164 have no resolved paragraph structure; the 168 selected parts are about 96 MB of current text and would yield tens of thousands of pattern matches. Tests: 552 pytest tests and 3 baseline tests pass. Report: `docs/sessions/2026-12-04-session-19.md`.
 
+## Twentieth session (2026-12-04): images, appendices, one store
+
+| Asked | Delivered | Not delivered |
+|---|---|---|
+| Fix the image gap and bring appendices into scope | Parser 1.3.0: every image is marked in the text and warned about (160 markers in 17 provisions); 7 appendices are provisions of kind `appendix` (migration 0006). One store for all 14 parts, `var/all`, rebuilt from both raw stores with no network; all 14 manifests verify; committed records regenerated and baselines re-measured on the one index (ADR 0021) | The content of an image; paragraph addresses inside an appendix; sub- and superscripts; any human comparison with the eCFR's rendering |
+
+Tests: 567 pytest tests and 3 baseline tests pass. Report: `docs/sessions/2026-12-04-session-20.md`.
+
 ## Next tasks, in order
 
-0. **Decide what to do about the parser gaps the pilot found** (mark dropped images; appendices in or out of scope) before ingesting anything more, and **have a person review the industry catalog**: aliases, new NAICS codes, ecosystem grouping, 36 unresolved targets, starting from `data/corpus/catalog-target-check.json`. Then bring the 14 held parts into one store. Neither replaces task 1, which the pilot made five times larger.
+0. **Have a person review the industry catalog**: aliases, new NAICS codes, ecosystem grouping, 36 unresolved targets, starting from `data/corpus/catalog-target-check.json`. The parser gaps are marked and the 14 parts are in one store (session 20); review capacity is still unanswered, so no further part should be ingested. This does not replace task 1, which the pilot made five times larger.
 
 1. **Review the candidates**, starting with part 803 (87 rows). Run `review-worksheet`, fill in the decisions, then `apply-decisions`; or `review-packet` and `decide` for single ones. Needs a qualified reviewer. Phases 3 and 5 cannot close without one. Run `export-ledger` after each sitting and keep a copy outside the working directory.
 2. **Write a reviewed question set** for part 803. It replaces the heading-to-text baseline and is the precondition for any generated answer.
@@ -224,7 +232,7 @@ Findings that change the plan: images (formulas, figures) are dropped from 14 se
 ## Things that need a decision from the owner
 
 - Whether the original v0.1 archive can be supplied.
-- Whether appendices are in scope, and whether to ingest any further part before a reviewer exists.
+- Whether to ingest any further part before a reviewer exists.
 - Where the review ledger is kept once decisions exist (it quotes text, so not this repository).
 - Who the qualified reviewer is, and how reviewer identity will be established.
 - The contact identity for the HTTP User-Agent, and whether to register an api.data.gov key (needed for GovInfo and Regulations.gov).

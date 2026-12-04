@@ -1,37 +1,54 @@
 {
- "abstained_at_default_threshold": 2,
+ "abstained_at_default_threshold": 3,
  "benchmark": "heading_to_text",
- "cases": 42,
+ "cases": 43,
  "index": {
-  "paragraphs": 14341,
+  "paragraphs": 23755,
   "parts": [
    "/us/cfr/t18/pt39",
+   "/us/cfr/t21/pt801",
+   "/us/cfr/t21/pt803",
+   "/us/cfr/t21/pt806",
+   "/us/cfr/t21/pt807",
+   "/us/cfr/t21/pt812",
+   "/us/cfr/t21/pt820",
+   "/us/cfr/t21/pt821",
+   "/us/cfr/t21/pt830",
    "/us/cfr/t31/pt1020",
    "/us/cfr/t40/pt141",
    "/us/cfr/t42/pt493",
    "/us/cfr/t45/pt164",
    "/us/cfr/t49/pt395"
   ],
-  "versions": 708
+  "versions": 979
  },
  "k": 5,
  "lexical": {
-  "mrr": 0.281,
+  "mrr": 0.293,
   "not_found": 19,
-  "recall_at_1": 0.143,
-  "recall_at_3": 0.357,
-  "recall_at_5": 0.548
+  "recall_at_1": 0.163,
+  "recall_at_3": 0.372,
+  "recall_at_5": 0.512
  },
  "lexical_plus_citations": {
-  "mrr": 0.29,
+  "mrr": 0.301,
   "not_found": 16,
-  "recall_at_1": 0.143,
-  "recall_at_3": 0.357,
-  "recall_at_5": 0.548
+  "recall_at_1": 0.163,
+  "recall_at_3": 0.372,
+  "recall_at_5": 0.512
  },
  "note": "heading_to_text asks whether a section's own text is found from its heading. It is not a relevance judgement by a person and says nothing about legal questions.",
  "part_id": "/us/cfr/t45/pt164",
  "per_case": [
+  {
+   "expected": [
+    "/us/cfr/t45/pt164/app/appendix-a-to-subpart-c-of-part-164"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
   {
    "expected": [
     "/us/cfr/t45/s164.102"
@@ -181,8 +198,8 @@
     "/us/cfr/t45/s164.404"
    ],
    "rank": {
-    "lexical": 4,
-    "lexical_plus_citations": 4
+    "lexical": 6,
+    "lexical_plus_citations": 6
    }
   },
   {
@@ -208,8 +225,8 @@
     "/us/cfr/t45/s164.410"
    ],
    "rank": {
-    "lexical": 4,
-    "lexical_plus_citations": 4
+    "lexical": 5,
+    "lexical_plus_citations": 5
    }
   },
   {
@@ -307,8 +324,8 @@
     "/us/cfr/t45/s164.512"
    ],
    "rank": {
-    "lexical": 5,
-    "lexical_plus_citations": 5
+    "lexical": 6,
+    "lexical_plus_citations": 6
    }
   },
   {
@@ -316,8 +333,8 @@
     "/us/cfr/t45/s164.514"
    ],
    "rank": {
-    "lexical": 4,
-    "lexical_plus_citations": 4
+    "lexical": 5,
+    "lexical_plus_citations": 5
    }
   },
   {

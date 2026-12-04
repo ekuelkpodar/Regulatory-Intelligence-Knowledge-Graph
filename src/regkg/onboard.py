@@ -25,7 +25,7 @@ from . import corpus, ids, reconcile, retrieval, search
 from .extract import modal
 from .ingest import ecfr
 from .ingest.federal_register import FederalRegisterStager
-from .ingest.http import FetchError
+from .ingest.http import FetchError, HttpClient
 from .review import ReviewWorkflow
 
 LINKS_NOTE = ("Unreviewed. Candidates are listed, never selected. Dates are copied from the sources; none is a "
@@ -76,8 +76,27 @@ def _write(path: Path, value) -> str:
     return str(path)
 
 
+def _no_network(url, headers, timeout):
+    raise OSError("offline: this run may not use the network")
+
+
+def rederive(workdir, raw, store, title, part, *, out_dir, stage_until: str) -> dict:
+    """Write a part's committed records again from what is already held. No network.
+
+    For a store rebuilt from raw (a new parser, or several working directories
+    brought together): the snapshots and the staged Federal Register run must
+    already be there. ``stage_until`` is the end date of that run.
+    """
+    offline = HttpClient(_no_network, max_attempts=1, min_interval=0, sleep=lambda s: None)
+    return add_part(workdir, raw, store, title, part, ecfr_client=None, fr_client=offline, out_dir=out_dir,
+                    stage_until=stage_until)
+
+
 def add_part(workdir, raw, store, title, part, *, ecfr_client, fr_client, out_dir, stage_until: str = None) -> dict:
-    """Run every stage for one part. Returns a report; ``complete`` is False if a stage stopped the run."""
+    """Run every stage for one part. Returns a report; ``complete`` is False if a stage stopped the run.
+
+    With ``ecfr_client`` None nothing is fetched from the eCFR: the part must already be held.
+    """
     workdir, out_dir = Path(workdir), Path(out_dir)
     part_id, stem = ids.cfr_part_id(title, part), file_stem(title, part)
     def usage():
@@ -87,12 +106,17 @@ def add_part(workdir, raw, store, title, part, *, ecfr_client, fr_client, out_di
     report = {"part_id": part_id, "complete": False, "stopped_at": None, "files": {}, "review_status": "staged",
               "note": "Everything written is unreviewed. Candidates are pattern matches and link proposals select nothing."}
 
-    try:
-        built = corpus.build(ecfr_client, raw, store, title, part)
-    except (FetchError, ValueError) as exc:
-        report.update(stopped_at="corpus", error=str(exc))
-        report["network"] = usage()
-        return report
+    if ecfr_client is None:
+        held = ecfr.checkpoint(store, part_id)["snapshot_dates"]
+        built = {"complete": bool(held), "fetched": [], "unavailable": [], "change_log": {"rows": None},
+                 "failed": [] if held else [{"error": "no snapshot of this part is held"}]}
+    else:
+        try:
+            built = corpus.build(ecfr_client, raw, store, title, part)
+        except (FetchError, ValueError) as exc:
+            report.update(stopped_at="corpus", error=str(exc))
+            report["network"] = usage()
+            return report
     report["corpus"] = {"complete": built["complete"], "fetched": len(built["fetched"]),
                         "unavailable": [u["snapshot_date"] for u in built["unavailable"]], "failed": built["failed"],
                         "change_log_rows": built["change_log"]["rows"]}

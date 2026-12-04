@@ -3,8 +3,9 @@
  "benchmark": "heading_to_text",
  "cases": 10,
  "index": {
-  "paragraphs": 2493,
+  "paragraphs": 23755,
   "parts": [
+   "/us/cfr/t18/pt39",
    "/us/cfr/t21/pt801",
    "/us/cfr/t21/pt803",
    "/us/cfr/t21/pt806",
@@ -12,22 +13,27 @@
    "/us/cfr/t21/pt812",
    "/us/cfr/t21/pt820",
    "/us/cfr/t21/pt821",
-   "/us/cfr/t21/pt830"
+   "/us/cfr/t21/pt830",
+   "/us/cfr/t31/pt1020",
+   "/us/cfr/t40/pt141",
+   "/us/cfr/t42/pt493",
+   "/us/cfr/t45/pt164",
+   "/us/cfr/t49/pt395"
   ],
-  "versions": 240
+  "versions": 979
  },
  "k": 5,
  "lexical": {
-  "mrr": 0.275,
+  "mrr": 0.325,
   "not_found": 6,
-  "recall_at_1": 0.2,
+  "recall_at_1": 0.3,
   "recall_at_3": 0.3,
   "recall_at_5": 0.4
  },
  "lexical_plus_citations": {
-  "mrr": 0.275,
+  "mrr": 0.325,
   "not_found": 6,
-  "recall_at_1": 0.2,
+  "recall_at_1": 0.3,
   "recall_at_3": 0.3,
   "recall_at_5": 0.4
  },
@@ -84,8 +90,8 @@
     "/us/cfr/t21/s821.30"
    ],
    "rank": {
-    "lexical": 2,
-    "lexical_plus_citations": 2
+    "lexical": 1,
+    "lexical_plus_citations": 1
    }
   },
   {

@@ -20,6 +20,9 @@ from .storage.raw import utc_now
 MIGRATIONS_DIR = Path(__file__).resolve().parents[2] / "migrations"
 
 
+REBUILD_MARKER = "-- regkg: rebuilds-a-table"
+
+
 class StoreError(RuntimeError):
     pass
 
@@ -57,9 +60,38 @@ class CanonicalStore:
         for script in sorted(directory.glob("*.sql")):
             if script.name in applied:
                 continue
-            self.con.executescript("BEGIN;\n" + script.read_text(encoding="utf-8") + "\nCOMMIT;")
+            text = script.read_text(encoding="utf-8")
+            if text.startswith(REBUILD_MARKER):
+                self._migrate_rebuilding(script.name, text)
+            else:
+                self.con.executescript("BEGIN;\n" + text + "\nCOMMIT;")
             self.con.execute("INSERT INTO schema_migrations VALUES (?, ?)", (script.name, utc_now()))
             self.con.commit()
+
+    def _migrate_rebuilding(self, name: str, text: str) -> None:
+        """Run a migration that replaces a table other tables refer to.
+
+        SQLite only allows that with foreign-key enforcement off, and the switch
+        cannot be changed inside a transaction. So enforcement is suspended, the
+        script runs in one transaction, and it is committed only if every
+        reference in the database still resolves and the file is intact.
+        """
+        self.con.commit()
+        self.con.execute("PRAGMA foreign_keys = OFF")
+        try:
+            self.con.executescript("BEGIN;\n" + text)
+            broken = self.con.execute("PRAGMA foreign_key_check").fetchall()
+            intact = [r[0] for r in self.con.execute("PRAGMA integrity_check")]
+            if broken or intact != ["ok"]:
+                self.con.execute("ROLLBACK")
+                raise StoreError(f"migration {name} would leave {len(broken)} broken references; nothing was changed")
+            self.con.execute("COMMIT")
+        except sqlite3.Error:
+            if self.con.in_transaction:
+                self.con.execute("ROLLBACK")
+            raise
+        finally:
+            self.con.execute("PRAGMA foreign_keys = ON")
 
     # -- ingestion of parsed snapshots -------------------------------------
     def record_snapshot(self, parsed: dict, *, artifact_sha256: str, source_id: str, snapshot_date: str,
@@ -387,7 +419,7 @@ class CanonicalStore:
         """Compare what the sources showed at two dates. Unknown states are reported, not guessed."""
         _check_date(date_a)
         _check_date(date_b)
-        query = "SELECT id FROM provisions WHERE kind='section'"
+        query = "SELECT id FROM provisions WHERE kind IN ('section','appendix')"
         params = []
         if part_id:
             query += " AND parent_id=?"
