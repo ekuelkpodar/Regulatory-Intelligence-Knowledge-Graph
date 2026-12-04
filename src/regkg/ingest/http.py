@@ -24,6 +24,10 @@ class FetchError(RuntimeError):
         self.status, self.attempts, self.retryable = status, attempts, retryable
 
 
+class RequestBudgetExceeded(FetchError):
+    """The client's own cap on requests was reached. Nothing was sent; a re-run with a fresh client resumes."""
+
+
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         return None
@@ -45,12 +49,15 @@ def urllib_transport(url, headers, timeout):
 class HttpClient:
     def __init__(self, transport=urllib_transport, *, max_attempts: int = 4, base_delay: float = 1.0,
                  max_delay: float = 60.0, max_retry_after: float = 120.0, timeout: float = 30.0,
-                 min_interval: float = 0.5, sleep=time.sleep, rng=None, clock=time.monotonic):
+                 min_interval: float = 0.5, sleep=time.sleep, rng=None, clock=time.monotonic,
+                 max_requests: int = None):
         self.transport, self.max_attempts = transport, max_attempts
         self.base_delay, self.max_delay, self.max_retry_after = base_delay, max_delay, max_retry_after
         self.timeout, self.min_interval = timeout, min_interval
         self.sleep, self.rng, self.clock = sleep, rng or random.Random(), clock
         self._last_request = None
+        self.max_requests = max_requests      # a cap on attempts sent, retries included; None means no cap
+        self.requests_sent, self.bytes_received = 0, 0
         self.log = []  # one entry per attempt: (url, status_or_error)
 
     def _backoff(self, attempt: int, headers: dict) -> float:
@@ -79,7 +86,11 @@ class HttpClient:
                 wait = self.min_interval - (self.clock() - self._last_request)
                 if wait > 0:
                     self.sleep(wait)
+            if self.max_requests is not None and self.requests_sent >= self.max_requests:
+                raise RequestBudgetExceeded(f"request budget of {self.max_requests} reached; nothing was sent for {url}",
+                                            attempts=attempt - 1)
             self._last_request = self.clock()
+            self.requests_sent += 1
             try:
                 status, resp_headers, body = self.transport(url, headers, self.timeout)
             except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as exc:
@@ -89,6 +100,7 @@ class HttpClient:
                     self.sleep(self._backoff(attempt, {}))
                 continue
             self.log.append((url, status))
+            self.bytes_received += len(body or b"")
             if status == 200:
                 return status, resp_headers, body
             if 300 <= status < 400:

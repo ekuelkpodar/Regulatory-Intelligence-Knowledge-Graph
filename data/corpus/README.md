@@ -237,7 +237,8 @@ The figures in the earlier sections of this file are as measured at the time.
 
 | | |
 |---|---|
-| Final rules staged across the eight parts (distinct) | 27 |
+| Documents staged as final rules across the eight parts (distinct; typed "Rule" by the API) | 27 |
+| Of those, whose own ACTION line does not say "final rule" (2018-00550, 2018-17770, 2020-14082, 2022-15828, 2022-17231, 2024-19414: guidance or notification announcements and orders) | 6 |
 | Fetched from GovInfo, first run | 27; none unavailable, none rejected; about 2.0 MB |
 | With a DATES statement found | 27 |
 | With amendatory instructions found | 17 (343 instructions), one of them a correction |
@@ -251,3 +252,22 @@ The figures in the earlier sections of this file are as measured at the time.
 - The Federal Register search was narrowed by the API's own CFR-part index. A rule that amends a part without being indexed under it would be missed; document 2025-21955 is indexed under part 803 and not part 820, for example.
 - The eCFR returned HTTP 403 on 5 of 38 requests during the run, on URLs that otherwise worked. Each build was re-run until complete; the failures are in the local raw manifest.
 - A re-fetch may not return byte-identical XML. `verify-corpus` reports a differing artifact for a date; the version IDs are the stable check.
+
+## Cross-title pilot (nineteenth session, 2026-12-04)
+
+Six more parts, each with a manifest, links, candidates and retrieval-baseline file and no Federal Register text file: 18 CFR 39, 31 CFR 1020, 40 CFR 141, 42 CFR 493, 45 CFR 164, 49 CFR 395. They were ingested into a separate working directory (`var/xtitle`), so `verify-corpus` for them runs against that store, and their retrieval baselines were measured on an index of those six parts only.
+
+Known gaps in these parts: the parser drops images (formulas and figures) without a warning in 14 sections of parts 141, 493 and 395; 7 appendices in parts 141, 164 and 395 are not parsed; 44 sections are kept as unstructured text. Details and measurements: `docs/sessions/2026-12-04-session-19.md`.
+
+`catalog-target-check.json` is a different kind of file: for each part the industry catalog names, whether the eCFR's table of contents lists it, under what heading, and with what reported size. It records existence on the date given and nothing about relevance.
+
+## Parser 1.3.0 and one store (twentieth session, 2026-12-04)
+
+Every file here was written again from one store, `var/all`, rebuilt from the raw artifacts of both earlier working directories with parser 1.3.0 (ADR 0021). Nothing was fetched. `verify-corpus <manifest> --workdir var/all` passes for all 14 manifests. The statements above about `var/corpus` and `var/xtitle` describe how the parts were first ingested.
+
+- **Images are marked.** Where the source holds a formula or figure as an image, the text has `[image not reproduced: <file name>]`. 160 markers in 17 provisions: 21 CFR 801.422 and 801.430; 40 CFR 141.2, .40, .72, .74, .75; 42 CFR 493.923, .927, .931, .933, .937, .941, .959, .1274; 49 CFR 395.8 and its appendix. The text of those provisions is incomplete.
+- **Appendices are held**: five in 40 CFR 141, one in 45 CFR 164, one in 49 CFR 395 (1,013 to 147,504 characters). Their text is unstructured and they yield no candidates. A manifest's `counts.appendices` counts them; `counts.sections` does not.
+- **Version IDs**: 879 of the 948 earlier IDs are unchanged. The others changed because a marker or a space (for a line break) was added: 2 sections in part 801, 32 in part 141, 8 in part 493, 1 in part 395.
+- **Candidates**: 584 for the eight device parts and 2,538 for the six others, as before; those on changed text have new IDs. None is reviewed.
+- **Retrieval baselines** were measured on the one index of 14 parts and 979 versions. Do not compare them with earlier values, which came from smaller indexes.
+- Change events of appendices now name the appendix, so their keys differ from any computed before.

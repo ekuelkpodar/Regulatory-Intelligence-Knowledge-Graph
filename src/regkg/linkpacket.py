@@ -51,8 +51,8 @@ def render(store, raw, documents, text_records, *, title, part, tolerance_days: 
             lines.append("")
         if proposal["outcome_any"] != "log_start":
             events = {e["id"]: e for e in reconcile.change_events(store, part_id)}
-            lines += ["Change events in the source's log (the number is what `propose-link --change-event` takes): "
-                      + "; ".join(f"{i} § {events[i]['identifier']}" + (" (removed)" if events[i]["removed"] else "")
+            lines += ["Change events in the source's log (the key is what `propose-link --change-event` takes): "
+                      + "; ".join(f"`{events[i]['key']}` § {events[i]['identifier']}" + (" (removed)" if events[i]["removed"] else "")
                                   for i in proposal["change_event_ids"]) + ".", ""]
         lines += [f"Possible causes by effective date: {proposal['outcome_effective']}; "
                   f"by effective or publication date: {proposal['outcome_any']}.", ""]
@@ -72,7 +72,11 @@ def render(store, raw, documents, text_records, *, title, part, tolerance_days: 
                 lines += ["- The text of this document is not held. Fetch it before deciding.", ""]
                 continue
             text, located = fr_text.text_of(raw, record), record["located"]
-            lines += [f"- Text from {record['source_url']} (SHA-256 `{record['artifact_sha256'][:16]}…`).", ""]
+            action = fr_text.header(text)["action_as_printed"]
+            lines += [f"- Text from {record['source_url']} (SHA-256 `{record['artifact_sha256'][:16]}…`).",
+                      f"- The document's own ACTION line: {action or 'none found'}"
+                      + ("" if action and "final rule" in action.lower() else
+                         " **Not a final rule by its own description**, though it is staged as one."), ""]
             if located["dates_statement"]:
                 span = located["dates_statement"]
                 lines += ["The rule's DATES statement" + ("" if span["ends_at_next_label"] else " (its end was not found; cut at 4,000 characters)")
@@ -97,7 +101,7 @@ def render(store, raw, documents, text_records, *, title, part, tolerance_days: 
               "else then reviews it and an approver approves it (`review-packet`, `decide`).", "",
               "```sh",
               "python -m regkg --workdir <workdir> propose-link --document <number> --fr-text <fr-text file> \\",
-              "    --provision <provision id> --start <n> --end <n> --change-event <n> --resulting-version <version id> --actor <your name>",
+              "    --provision <provision id> --start <n> --end <n> --change-event <chg_...> --resulting-version <version id> --actor <your name>",
               "python -m regkg --workdir <workdir> propose-date --document <number> --fr-text <fr-text file> \\",
               "    --kind effective --date <YYYY-MM-DD> --start <n> --end <n> --whole-document --actor <your name>",
               "python -m regkg --workdir <workdir> as-of <provision id> <date>     # shows the version ID observed on a date",

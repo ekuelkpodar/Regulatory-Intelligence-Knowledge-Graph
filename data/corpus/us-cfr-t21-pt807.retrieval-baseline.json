@@ -3,8 +3,9 @@
  "benchmark": "heading_to_text",
  "cases": 24,
  "index": {
-  "paragraphs": 2493,
+  "paragraphs": 23755,
   "parts": [
+   "/us/cfr/t18/pt39",
    "/us/cfr/t21/pt801",
    "/us/cfr/t21/pt803",
    "/us/cfr/t21/pt806",
@@ -12,24 +13,29 @@
    "/us/cfr/t21/pt812",
    "/us/cfr/t21/pt820",
    "/us/cfr/t21/pt821",
-   "/us/cfr/t21/pt830"
+   "/us/cfr/t21/pt830",
+   "/us/cfr/t31/pt1020",
+   "/us/cfr/t40/pt141",
+   "/us/cfr/t42/pt493",
+   "/us/cfr/t45/pt164",
+   "/us/cfr/t49/pt395"
   ],
-  "versions": 240
+  "versions": 979
  },
  "k": 5,
  "lexical": {
-  "mrr": 0.44,
-  "not_found": 6,
-  "recall_at_1": 0.292,
-  "recall_at_3": 0.5,
-  "recall_at_5": 0.667
+  "mrr": 0.41,
+  "not_found": 8,
+  "recall_at_1": 0.25,
+  "recall_at_3": 0.542,
+  "recall_at_5": 0.625
  },
  "lexical_plus_citations": {
-  "mrr": 0.448,
-  "not_found": 4,
-  "recall_at_1": 0.292,
-  "recall_at_3": 0.5,
-  "recall_at_5": 0.667
+  "mrr": 0.415,
+  "not_found": 7,
+  "recall_at_1": 0.25,
+  "recall_at_3": 0.542,
+  "recall_at_5": 0.625
  },
  "note": "heading_to_text asks whether a section's own text is found from its heading. It is not a relevance judgement by a person and says nothing about legal questions.",
  "part_id": "/us/cfr/t21/pt807",
@@ -39,8 +45,8 @@
     "/us/cfr/t21/s807.100"
    ],
    "rank": {
-    "lexical": 1,
-    "lexical_plus_citations": 1
+    "lexical": 2,
+    "lexical_plus_citations": 2
    }
   },
   {
@@ -76,7 +82,7 @@
    ],
    "rank": {
     "lexical": null,
-    "lexical_plus_citations": 9
+    "lexical_plus_citations": null
    }
   },
   {
@@ -85,7 +91,7 @@
    ],
    "rank": {
     "lexical": null,
-    "lexical_plus_citations": 10
+    "lexical_plus_citations": 8
    }
   },
   {
@@ -111,8 +117,8 @@
     "/us/cfr/t21/s807.34"
    ],
    "rank": {
-    "lexical": 4,
-    "lexical_plus_citations": 4
+    "lexical": 3,
+    "lexical_plus_citations": 3
    }
   },
   {
@@ -129,8 +135,8 @@
     "/us/cfr/t21/s807.37"
    ],
    "rank": {
-    "lexical": 7,
-    "lexical_plus_citations": 7
+    "lexical": null,
+    "lexical_plus_citations": null
    }
   },
   {
@@ -174,8 +180,8 @@
     "/us/cfr/t21/s807.81"
    ],
    "rank": {
-    "lexical": 8,
-    "lexical_plus_citations": 8
+    "lexical": null,
+    "lexical_plus_citations": null
    }
   },
   {
@@ -183,8 +189,8 @@
     "/us/cfr/t21/s807.85"
    ],
    "rank": {
-    "lexical": 5,
-    "lexical_plus_citations": 5
+    "lexical": 6,
+    "lexical_plus_citations": 6
    }
   },
   {

@@ -1,0 +1,2229 @@
+{
+ "check": "ecfr_structure_existence",
+ "complete": true,
+ "counts": {
+  "found": 168,
+  "not_checked": 0,
+  "not_found": 0,
+  "reserved": 0,
+  "targets": 168
+ },
+ "note": "Existence in the eCFR's table of contents on the date given, nothing more. It does not show that a part is relevant to an industry, and no target's status was changed. 'size' is copied from the source; what it measures has not been verified.",
+ "problems": [],
+ "targets": [
+  {
+   "citation": "7 CFR part 205",
+   "heading_as_published": "National Organic Program",
+   "requested_by": [
+    "agriculture"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 106,
+   "size_as_reported": 294052,
+   "target_id": "/us/cfr/t7/pt205"
+  },
+  {
+   "citation": "7 CFR part 340",
+   "heading_as_published": "Introduction of Organisms and Products Altered or Produced Through Genetic Engineering Which Are Plant Pests or Which There Is Reason to Believe Are Plant Pests",
+   "requested_by": [
+    "biotechnology"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 10,
+   "size_as_reported": 74850,
+   "target_id": "/us/cfr/t7/pt340"
+  },
+  {
+   "citation": "9 CFR part 416",
+   "heading_as_published": "Sanitation",
+   "requested_by": [
+    "food"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 13,
+   "size_as_reported": 19059,
+   "target_id": "/us/cfr/t9/pt416"
+  },
+  {
+   "citation": "9 CFR part 417",
+   "heading_as_published": "Hazard Analysis and Critical Control Point (HACCP) Systems",
+   "requested_by": [
+    "food"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 8,
+   "size_as_reported": 18461,
+   "target_id": "/us/cfr/t9/pt417"
+  },
+  {
+   "citation": "10 CFR part 20",
+   "heading_as_published": "Standards for Protection Against Radiation",
+   "requested_by": [
+    "nuclear-energy"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 72,
+   "size_as_reported": 323063,
+   "target_id": "/us/cfr/t10/pt20"
+  },
+  {
+   "citation": "10 CFR part 50",
+   "heading_as_published": "Domestic Licensing of Production and Utilization Facilities",
+   "requested_by": [
+    "nuclear-energy"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 89,
+   "size_as_reported": 1119169,
+   "target_id": "/us/cfr/t10/pt50"
+  },
+  {
+   "citation": "10 CFR part 52",
+   "heading_as_published": "Licenses, Certifications, and Approvals for Nuclear Power Plants",
+   "requested_by": [
+    "nuclear-energy"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 96,
+   "size_as_reported": 490362,
+   "target_id": "/us/cfr/t10/pt52"
+  },
+  {
+   "citation": "10 CFR part 72",
+   "heading_as_published": "Licensing Requirements for the Independent Storage of Spent Nuclear Fuel, High-Level Radioactive Waste, and Reactor-Related Greater Than Class C Waste",
+   "requested_by": [
+    "nuclear-energy"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 109,
+   "size_as_reported": 303620,
+   "target_id": "/us/cfr/t10/pt72"
+  },
+  {
+   "citation": "10 CFR part 73",
+   "heading_as_published": "Physical Protection of Plants and Materials",
+   "requested_by": [
+    "nuclear-energy"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 51,
+   "size_as_reported": 736010,
+   "target_id": "/us/cfr/t10/pt73"
+  },
+  {
+   "citation": "10 CFR part 205",
+   "heading_as_published": "Administrative Procedures and Sanctions",
+   "requested_by": [
+    "electricity"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 94,
+   "size_as_reported": 170949,
+   "target_id": "/us/cfr/t10/pt205"
+  },
+  {
+   "citation": "10 CFR part 430",
+   "heading_as_published": "Energy Conservation Program for Consumer Products",
+   "requested_by": [
+    "electronics"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 33,
+   "size_as_reported": 2423222,
+   "target_id": "/us/cfr/t10/pt430"
+  },
+  {
+   "citation": "12 CFR part 3",
+   "heading_as_published": "Capital Adequacy Standards",
+   "requested_by": [
+    "banking"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 102,
+   "size_as_reported": 1022570,
+   "target_id": "/us/cfr/t12/pt3"
+  },
+  {
+   "citation": "12 CFR part 30",
+   "heading_as_published": "Safety and Soundness Standards",
+   "requested_by": [
+    "banking"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 6,
+   "size_as_reported": 120290,
+   "target_id": "/us/cfr/t12/pt30"
+  },
+  {
+   "citation": "12 CFR part 208",
+   "heading_as_published": "Membership of State Banking Institutions in the Federal Reserve System (Regulation H)",
+   "requested_by": [
+    "banking"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 55,
+   "size_as_reported": 329922,
+   "target_id": "/us/cfr/t12/pt208"
+  },
+  {
+   "citation": "12 CFR part 217",
+   "heading_as_published": "Capital Adequacy of Bank Holding Companies, Savings and Loan Holding Companies, and State Member Banks (Regulation Q)",
+   "requested_by": [
+    "banking"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 107,
+   "size_as_reported": 1144213,
+   "target_id": "/us/cfr/t12/pt217"
+  },
+  {
+   "citation": "12 CFR part 225",
+   "heading_as_published": "Bank Holding Companies and Change in Bank Control (Regulation Y)",
+   "requested_by": [
+    "banking"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 117,
+   "size_as_reported": 923108,
+   "target_id": "/us/cfr/t12/pt225"
+  },
+  {
+   "citation": "12 CFR part 324",
+   "heading_as_published": "Capital Adequacy of FDIC-Supervised Institutions",
+   "requested_by": [
+    "banking"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 97,
+   "size_as_reported": 992169,
+   "target_id": "/us/cfr/t12/pt324"
+  },
+  {
+   "citation": "12 CFR part 1002",
+   "heading_as_published": "Equal Credit Opportunity Act (Regulation B)",
+   "requested_by": [
+    "property-finance"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 30,
+   "size_as_reported": 498444,
+   "target_id": "/us/cfr/t12/pt1002"
+  },
+  {
+   "citation": "12 CFR part 1005",
+   "heading_as_published": "Electronic Fund Transfers (Regulation E)",
+   "requested_by": [
+    "fintech"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 27,
+   "size_as_reported": 848177,
+   "target_id": "/us/cfr/t12/pt1005"
+  },
+  {
+   "citation": "12 CFR part 1022",
+   "heading_as_published": "Fair Credit Reporting (Regulation V)",
+   "requested_by": [
+    "data-brokers"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 45,
+   "size_as_reported": 266192,
+   "target_id": "/us/cfr/t12/pt1022"
+  },
+  {
+   "citation": "12 CFR part 1024",
+   "heading_as_published": "Real Estate Settlement Procedures Act (Regulation X)",
+   "requested_by": [
+    "property-finance"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 31,
+   "size_as_reported": 512387,
+   "target_id": "/us/cfr/t12/pt1024"
+  },
+  {
+   "citation": "12 CFR part 1026",
+   "heading_as_published": "Truth in Lending (Regulation Z)",
+   "requested_by": [
+    "fintech",
+    "property-finance"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 59,
+   "size_as_reported": 3889193,
+   "target_id": "/us/cfr/t12/pt1026"
+  },
+  {
+   "citation": "14 CFR part 21",
+   "heading_as_published": "Certification Procedures for Products and Articles",
+   "requested_by": [
+    "aviation"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 143,
+   "size_as_reported": 223212,
+   "target_id": "/us/cfr/t14/pt21"
+  },
+  {
+   "citation": "14 CFR part 25",
+   "heading_as_published": "Airworthiness Standards: Transport Category Airplanes",
+   "requested_by": [
+    "aviation"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 406,
+   "size_as_reported": 1115713,
+   "target_id": "/us/cfr/t14/pt25"
+  },
+  {
+   "citation": "14 CFR part 43",
+   "heading_as_published": "Maintenance, Preventive Maintenance, Rebuilding, and Alteration",
+   "requested_by": [
+    "aviation"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 13,
+   "size_as_reported": 83326,
+   "target_id": "/us/cfr/t14/pt43"
+  },
+  {
+   "citation": "14 CFR part 91",
+   "heading_as_published": "General Operating and Flight Rules",
+   "requested_by": [
+    "aviation"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 287,
+   "size_as_reported": 793111,
+   "target_id": "/us/cfr/t14/pt91"
+  },
+  {
+   "citation": "14 CFR part 107",
+   "heading_as_published": "Small Unmanned Aircraft Systems",
+   "requested_by": [
+    "robotics"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 61,
+   "size_as_reported": 76508,
+   "target_id": "/us/cfr/t14/pt107"
+  },
+  {
+   "citation": "14 CFR part 121",
+   "heading_as_published": "Operating Requirements: Domestic, Flag, and Supplemental Operations",
+   "requested_by": [
+    "aviation"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 391,
+   "size_as_reported": 1178701,
+   "target_id": "/us/cfr/t14/pt121"
+  },
+  {
+   "citation": "14 CFR part 135",
+   "heading_as_published": "Operating Requirements: Commuter and on Demand Operations and Rules Governing Persons on Board Such Aircraft",
+   "requested_by": [
+    "aviation"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 200,
+   "size_as_reported": 663218,
+   "target_id": "/us/cfr/t14/pt135"
+  },
+  {
+   "citation": "14 CFR part 450",
+   "heading_as_published": "Launch and Reentry License Requirements",
+   "requested_by": [
+    "space"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 69,
+   "size_as_reported": 165213,
+   "target_id": "/us/cfr/t14/pt450"
+  },
+  {
+   "citation": "15 CFR part 231",
+   "heading_as_published": "Clawbacks of Chips Funding",
+   "requested_by": [
+    "semiconductors"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 37,
+   "size_as_reported": 43591,
+   "target_id": "/us/cfr/t15/pt231"
+  },
+  {
+   "citation": "15 CFR part 960",
+   "heading_as_published": "Licensing of Private Remote Sensing Space Systems",
+   "requested_by": [
+    "space"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 19,
+   "size_as_reported": 77892,
+   "target_id": "/us/cfr/t15/pt960"
+  },
+  {
+   "citation": "16 CFR part 312",
+   "heading_as_published": "Children's Online Privacy Protection Rule (Coppa Rule)",
+   "requested_by": [
+    "data-brokers"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 13,
+   "size_as_reported": 48794,
+   "target_id": "/us/cfr/t16/pt312"
+  },
+  {
+   "citation": "16 CFR part 314",
+   "heading_as_published": "Standards for Safeguarding Customer Information",
+   "requested_by": [
+    "ai",
+    "cybersecurity",
+    "fintech"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 6,
+   "size_as_reported": 38234,
+   "target_id": "/us/cfr/t16/pt314"
+  },
+  {
+   "citation": "16 CFR part 316",
+   "heading_as_published": "Can-SPAM Rule",
+   "requested_by": [
+    "data-brokers"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 6,
+   "size_as_reported": 12679,
+   "target_id": "/us/cfr/t16/pt316"
+  },
+  {
+   "citation": "16 CFR part 318",
+   "heading_as_published": "Health Breach Notification Rule",
+   "requested_by": [
+    "healthcare-it"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 9,
+   "size_as_reported": 21742,
+   "target_id": "/us/cfr/t16/pt318"
+  },
+  {
+   "citation": "17 CFR part 1",
+   "heading_as_published": "General Regulations Under the Commodity Exchange Act",
+   "requested_by": [
+    "securities"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 71,
+   "size_as_reported": 805366,
+   "target_id": "/us/cfr/t17/pt1"
+  },
+  {
+   "citation": "17 CFR part 23",
+   "heading_as_published": "Swap Dealers and Major Swap Participants",
+   "requested_by": [
+    "securities"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 73,
+   "size_as_reported": 467241,
+   "target_id": "/us/cfr/t17/pt23"
+  },
+  {
+   "citation": "17 CFR part 210",
+   "heading_as_published": "Form and Content of and Requirements for Financial Statements, Securities Act of 1933, Securities Exchange Act of 1934, Investment Company Act of 1940, Investment Advisers Act of 1940, and Energy Policy and Conservation Act of 1975",
+   "requested_by": [
+    "accounting"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 118,
+   "size_as_reported": 568963,
+   "target_id": "/us/cfr/t17/pt210"
+  },
+  {
+   "citation": "17 CFR part 229",
+   "heading_as_published": "Standard Instructions for Filing Forms Under Securities Act of 1933, Securities Exchange Act of 1934 and Energy Policy and Conservation Act of 1975\u2014Regulation S-K",
+   "requested_by": [
+    "cybersecurity",
+    "securities"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 131,
+   "size_as_reported": 1303935,
+   "target_id": "/us/cfr/t17/pt229"
+  },
+  {
+   "citation": "17 CFR part 240",
+   "heading_as_published": "General Rules and Regulations, Securities Exchange Act of 1934",
+   "requested_by": [
+    "accounting",
+    "cybersecurity",
+    "securities"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 594,
+   "size_as_reported": 3792563,
+   "target_id": "/us/cfr/t17/pt240"
+  },
+  {
+   "citation": "17 CFR part 275",
+   "heading_as_published": "Rules and Regulations, Investment Advisers Act of 1940",
+   "requested_by": [
+    "securities"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 39,
+   "size_as_reported": 223205,
+   "target_id": "/us/cfr/t17/pt275"
+  },
+  {
+   "citation": "18 CFR part 35",
+   "heading_as_published": "Filing of Rate Schedules and Tariffs",
+   "requested_by": [
+    "electricity"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 50,
+   "size_as_reported": 356899,
+   "target_id": "/us/cfr/t18/pt35"
+  },
+  {
+   "citation": "18 CFR part 38",
+   "heading_as_published": "Standards for Public Utility Business Operations and Communications",
+   "requested_by": [
+    "electricity"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 2,
+   "size_as_reported": 5066,
+   "target_id": "/us/cfr/t18/pt38"
+  },
+  {
+   "citation": "18 CFR part 39",
+   "heading_as_published": "Rules Concerning Certification of the Electric Reliability Organization; and Procedures for the Establishment, Approval, and Enforcement of Electric Reliability Standards",
+   "requested_by": [
+    "electricity"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 13,
+   "size_as_reported": 39396,
+   "target_id": "/us/cfr/t18/pt39"
+  },
+  {
+   "citation": "21 CFR part 1",
+   "heading_as_published": "General Enforcement Regulations",
+   "requested_by": [
+    "food"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 251,
+   "size_as_reported": 703157,
+   "target_id": "/us/cfr/t21/pt1"
+  },
+  {
+   "citation": "21 CFR part 11",
+   "heading_as_published": "Electronic Records; Electronic Signatures",
+   "requested_by": [
+    "clinical-research",
+    "pharmaceuticals"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 10,
+   "size_as_reported": 19034,
+   "target_id": "/us/cfr/t21/pt11"
+  },
+  {
+   "citation": "21 CFR part 50",
+   "heading_as_published": "Protection of Human Subjects",
+   "requested_by": [
+    "clinical-research"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 15,
+   "size_as_reported": 53489,
+   "target_id": "/us/cfr/t21/pt50"
+  },
+  {
+   "citation": "21 CFR part 54",
+   "heading_as_published": "Financial Disclosure by Clinical Investigators",
+   "requested_by": [
+    "clinical-research"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 6,
+   "size_as_reported": 14604,
+   "target_id": "/us/cfr/t21/pt54"
+  },
+  {
+   "citation": "21 CFR part 56",
+   "heading_as_published": "Institutional Review Boards",
+   "requested_by": [
+    "clinical-research"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 20,
+   "size_as_reported": 42960,
+   "target_id": "/us/cfr/t21/pt56"
+  },
+  {
+   "citation": "21 CFR part 101",
+   "heading_as_published": "Food Labeling",
+   "requested_by": [
+    "food"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 50,
+   "size_as_reported": 780617,
+   "target_id": "/us/cfr/t21/pt101"
+  },
+  {
+   "citation": "21 CFR part 112",
+   "heading_as_published": "Standards for the Growing, Harvesting, Packing, and Holding of Produce for Human Consumption",
+   "requested_by": [
+    "agriculture"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 102,
+   "size_as_reported": 174750,
+   "target_id": "/us/cfr/t21/pt112"
+  },
+  {
+   "citation": "21 CFR part 117",
+   "heading_as_published": "Current Good Manufacturing Practice, Hazard Analysis, and Risk-Based Preventive Controls for Human Food",
+   "requested_by": [
+    "food"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 61,
+   "size_as_reported": 174336,
+   "target_id": "/us/cfr/t21/pt117"
+  },
+  {
+   "citation": "21 CFR part 210",
+   "heading_as_published": "Current Good Manufacturing Practice in Manufacturing, Processing, Packing, or Holding of Drugs; General",
+   "requested_by": [
+    "pharmaceuticals"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 3,
+   "size_as_reported": 11058,
+   "target_id": "/us/cfr/t21/pt210"
+  },
+  {
+   "citation": "21 CFR part 211",
+   "heading_as_published": "Current Good Manufacturing Practice for Finished Pharmaceuticals",
+   "requested_by": [
+    "pharmaceuticals"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 60,
+   "size_as_reported": 92240,
+   "target_id": "/us/cfr/t21/pt211"
+  },
+  {
+   "citation": "21 CFR part 312",
+   "heading_as_published": "Investigational New Drug Application",
+   "requested_by": [
+    "biotechnology",
+    "clinical-research",
+    "pharmaceuticals"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 60,
+   "size_as_reported": 186796,
+   "target_id": "/us/cfr/t21/pt312"
+  },
+  {
+   "citation": "21 CFR part 314",
+   "heading_as_published": "Applications for FDA Approval to Market a New Drug",
+   "requested_by": [
+    "pharmaceuticals"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 69,
+   "size_as_reported": 439864,
+   "target_id": "/us/cfr/t21/pt314"
+  },
+  {
+   "citation": "21 CFR part 510",
+   "heading_as_published": "New Animal Drugs",
+   "requested_by": [
+    "veterinary"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 24,
+   "size_as_reported": 73759,
+   "target_id": "/us/cfr/t21/pt510"
+  },
+  {
+   "citation": "21 CFR part 514",
+   "heading_as_published": "New Animal Drug Applications",
+   "requested_by": [
+    "veterinary"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 25,
+   "size_as_reported": 165057,
+   "target_id": "/us/cfr/t21/pt514"
+  },
+  {
+   "citation": "21 CFR part 530",
+   "heading_as_published": "Extralabel Drug Use in Animals",
+   "requested_by": [
+    "veterinary"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 18,
+   "size_as_reported": 25860,
+   "target_id": "/us/cfr/t21/pt530"
+  },
+  {
+   "citation": "21 CFR part 600",
+   "heading_as_published": "Biological Products: General",
+   "requested_by": [
+    "biotechnology",
+    "pharmaceuticals"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 15,
+   "size_as_reported": 83072,
+   "target_id": "/us/cfr/t21/pt600"
+  },
+  {
+   "citation": "21 CFR part 801",
+   "heading_as_published": "Labeling",
+   "requested_by": [
+    "medical-devices"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 38,
+   "size_as_reported": 131263,
+   "target_id": "/us/cfr/t21/pt801"
+  },
+  {
+   "citation": "21 CFR part 803",
+   "heading_as_published": "Medical Device Reporting",
+   "requested_by": [
+    "medical-devices"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 26,
+   "size_as_reported": 71722,
+   "target_id": "/us/cfr/t21/pt803"
+  },
+  {
+   "citation": "21 CFR part 806",
+   "heading_as_published": "Medical Devices; Reports of Corrections and Removals",
+   "requested_by": [
+    "medical-devices"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 6,
+   "size_as_reported": 16082,
+   "target_id": "/us/cfr/t21/pt806"
+  },
+  {
+   "citation": "21 CFR part 807",
+   "heading_as_published": "Establishment Registration and Device Listing for Manufacturers and Initial Importers of Devices",
+   "requested_by": [
+    "medical-devices"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 24,
+   "size_as_reported": 76608,
+   "target_id": "/us/cfr/t21/pt807"
+  },
+  {
+   "citation": "21 CFR part 812",
+   "heading_as_published": "Investigational Device Exemptions",
+   "requested_by": [
+    "clinical-research",
+    "medical-devices"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 33,
+   "size_as_reported": 93644,
+   "target_id": "/us/cfr/t21/pt812"
+  },
+  {
+   "citation": "21 CFR part 814",
+   "heading_as_published": "Premarket Approval of Medical Devices",
+   "requested_by": [
+    "medical-devices"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 33,
+   "size_as_reported": 105022,
+   "target_id": "/us/cfr/t21/pt814"
+  },
+  {
+   "citation": "21 CFR part 820",
+   "heading_as_published": "Quality Management System Regulation",
+   "requested_by": [
+    "medical-devices"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 9,
+   "size_as_reported": 19900,
+   "target_id": "/us/cfr/t21/pt820"
+  },
+  {
+   "citation": "21 CFR part 821",
+   "heading_as_published": "Medical Device Tracking Requirements",
+   "requested_by": [
+    "medical-devices"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 10,
+   "size_as_reported": 25882,
+   "target_id": "/us/cfr/t21/pt821"
+  },
+  {
+   "citation": "21 CFR part 830",
+   "heading_as_published": "Unique Device Identification",
+   "requested_by": [
+    "medical-devices"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 20,
+   "size_as_reported": 34841,
+   "target_id": "/us/cfr/t21/pt830"
+  },
+  {
+   "citation": "21 CFR part 860",
+   "heading_as_published": "Medical Device Classification Procedures",
+   "requested_by": [
+    "medical-devices"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 23,
+   "size_as_reported": 92271,
+   "target_id": "/us/cfr/t21/pt860"
+  },
+  {
+   "citation": "21 CFR part 1100",
+   "heading_as_published": "General",
+   "requested_by": [
+    "tobacco"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 7,
+   "size_as_reported": 9943,
+   "target_id": "/us/cfr/t21/pt1100"
+  },
+  {
+   "citation": "21 CFR part 1114",
+   "heading_as_published": "Premarket Tobacco Product Applications",
+   "requested_by": [
+    "tobacco"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 21,
+   "size_as_reported": 230196,
+   "target_id": "/us/cfr/t21/pt1114"
+  },
+  {
+   "citation": "21 CFR part 1140",
+   "heading_as_published": "Cigarettes, Smokeless Tobacco, and Covered Tobacco Products",
+   "requested_by": [
+    "tobacco"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 10,
+   "size_as_reported": 24063,
+   "target_id": "/us/cfr/t21/pt1140"
+  },
+  {
+   "citation": "21 CFR part 1143",
+   "heading_as_published": "Minimum Required Warning Statements",
+   "requested_by": [
+    "tobacco"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 7,
+   "size_as_reported": 21010,
+   "target_id": "/us/cfr/t21/pt1143"
+  },
+  {
+   "citation": "21 CFR part 1271",
+   "heading_as_published": "Human Cells, Tissues, and Cellular and Tissue-Based Products",
+   "requested_by": [
+    "biotechnology"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 49,
+   "size_as_reported": 118183,
+   "target_id": "/us/cfr/t21/pt1271"
+  },
+  {
+   "citation": "21 CFR part 1301",
+   "heading_as_published": "Registration of Manufacturers, Distributors, and Dispensers of Controlled Substances",
+   "requested_by": [
+    "pharmaceuticals"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 49,
+   "size_as_reported": 174920,
+   "target_id": "/us/cfr/t21/pt1301"
+  },
+  {
+   "citation": "21 CFR part 1308",
+   "heading_as_published": "Schedules of Controlled Substances",
+   "requested_by": [
+    "cannabis"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 28,
+   "size_as_reported": 177854,
+   "target_id": "/us/cfr/t21/pt1308"
+  },
+  {
+   "citation": "24 CFR part 100",
+   "heading_as_published": "Discriminatory Conduct Under the Fair Housing Act",
+   "requested_by": [
+    "property-finance"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 47,
+   "size_as_reported": 107485,
+   "target_id": "/us/cfr/t24/pt100"
+  },
+  {
+   "citation": "27 CFR part 1",
+   "heading_as_published": "Basic Permit Requirements Under the Federal Alcohol Administration Act, Nonindustrial Use of Distilled Spirits and Wine, Bulk Sales and Bottling of Distilled Spirits",
+   "requested_by": [
+    "alcohol"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 43,
+   "size_as_reported": 36881,
+   "target_id": "/us/cfr/t27/pt1"
+  },
+  {
+   "citation": "27 CFR part 4",
+   "heading_as_published": "Labeling and Advertising of Wine",
+   "requested_by": [
+    "alcohol"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 50,
+   "size_as_reported": 171780,
+   "target_id": "/us/cfr/t27/pt4"
+  },
+  {
+   "citation": "27 CFR part 5",
+   "heading_as_published": "Labeling and Advertising of Distilled Spirits",
+   "requested_by": [
+    "alcohol"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 106,
+   "size_as_reported": 217769,
+   "target_id": "/us/cfr/t27/pt5"
+  },
+  {
+   "citation": "27 CFR part 7",
+   "heading_as_published": "Labeling and Advertising of Malt Beverages",
+   "requested_by": [
+    "alcohol"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 78,
+   "size_as_reported": 134780,
+   "target_id": "/us/cfr/t27/pt7"
+  },
+  {
+   "citation": "27 CFR part 19",
+   "heading_as_published": "Distilled Spirits Plants",
+   "requested_by": [
+    "alcohol"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 441,
+   "size_as_reported": 684660,
+   "target_id": "/us/cfr/t27/pt19"
+  },
+  {
+   "citation": "27 CFR part 24",
+   "heading_as_published": "Wine",
+   "requested_by": [
+    "alcohol"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 228,
+   "size_as_reported": 450370,
+   "target_id": "/us/cfr/t27/pt24"
+  },
+  {
+   "citation": "27 CFR part 25",
+   "heading_as_published": "Beer",
+   "requested_by": [
+    "alcohol"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 146,
+   "size_as_reported": 240088,
+   "target_id": "/us/cfr/t27/pt25"
+  },
+  {
+   "citation": "27 CFR part 40",
+   "heading_as_published": "Manufacture of Tobacco Products, Cigarette Papers and Tubes, and Processed Tobacco",
+   "requested_by": [
+    "tobacco"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 208,
+   "size_as_reported": 295841,
+   "target_id": "/us/cfr/t27/pt40"
+  },
+  {
+   "citation": "27 CFR part 478",
+   "heading_as_published": "Commerce in Firearms and Ammunition",
+   "requested_by": [
+    "firearms"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 111,
+   "size_as_reported": 353902,
+   "target_id": "/us/cfr/t27/pt478"
+  },
+  {
+   "citation": "27 CFR part 479",
+   "heading_as_published": "Machine Guns, Destructive Devices, and Certain Other Firearms",
+   "requested_by": [
+    "firearms"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 88,
+   "size_as_reported": 152595,
+   "target_id": "/us/cfr/t27/pt479"
+  },
+  {
+   "citation": "29 CFR part 1607",
+   "heading_as_published": "Uniform Guidelines on Employee Selection Procedures (1978)",
+   "requested_by": [
+    "ai"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 18,
+   "size_as_reported": 111273,
+   "target_id": "/us/cfr/t29/pt1607"
+  },
+  {
+   "citation": "29 CFR part 1910",
+   "heading_as_published": "Occupational Safety and Health Standards",
+   "requested_by": [
+    "chemicals",
+    "emergency-security",
+    "robotics"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 204,
+   "size_as_reported": 6671393,
+   "target_id": "/us/cfr/t29/pt1910"
+  },
+  {
+   "citation": "29 CFR part 1926",
+   "heading_as_published": "Safety and Health Regulations for Construction",
+   "requested_by": [
+    "construction"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 304,
+   "size_as_reported": 3444790,
+   "target_id": "/us/cfr/t29/pt1926"
+  },
+  {
+   "citation": "29 CFR part 2560",
+   "heading_as_published": "Rules and Regulations for Administration and Enforcement",
+   "requested_by": [
+    "insurance"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 13,
+   "size_as_reported": 141022,
+   "target_id": "/us/cfr/t29/pt2560"
+  },
+  {
+   "citation": "30 CFR part 46",
+   "heading_as_published": "Training and Retraining of Miners Engaged in Shell Dredging or Employed at Sand, Gravel, Surface Stone, Surface Clay, Colloidal Phosphate, or Surface Limestone Mines.",
+   "requested_by": [
+    "mining"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 12,
+   "size_as_reported": 34868,
+   "target_id": "/us/cfr/t30/pt46"
+  },
+  {
+   "citation": "30 CFR part 48",
+   "heading_as_published": "Training and Retraining of Miners",
+   "requested_by": [
+    "mining"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 24,
+   "size_as_reported": 85245,
+   "target_id": "/us/cfr/t30/pt48"
+  },
+  {
+   "citation": "30 CFR part 56",
+   "heading_as_published": "Safety and Health Standards\u2014Surface Metal and Nonmetal Mines",
+   "requested_by": [
+    "mining"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 422,
+   "size_as_reported": 297663,
+   "target_id": "/us/cfr/t30/pt56"
+  },
+  {
+   "citation": "30 CFR part 57",
+   "heading_as_published": "Safety and Health Standards\u2014Underground Metal and Nonmetal Mines",
+   "requested_by": [
+    "mining"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 604,
+   "size_as_reported": 497456,
+   "target_id": "/us/cfr/t30/pt57"
+  },
+  {
+   "citation": "30 CFR part 75",
+   "heading_as_published": "Mandatory Safety Standards\u2014Underground Coal Mines",
+   "requested_by": [
+    "mining"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 486,
+   "size_as_reported": 816758,
+   "target_id": "/us/cfr/t30/pt75"
+  },
+  {
+   "citation": "30 CFR part 77",
+   "heading_as_published": "Mandatory Safety Standards, Surface Coal Mines and Surface Work Areas of Underground Coal Mines",
+   "requested_by": [
+    "mining"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 274,
+   "size_as_reported": 264261,
+   "target_id": "/us/cfr/t30/pt77"
+  },
+  {
+   "citation": "30 CFR part 250",
+   "heading_as_published": "Oil and Gas and Sulphur Operations in the Outer Continental Shelf",
+   "requested_by": [
+    "oil-gas"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 486,
+   "size_as_reported": 1071316,
+   "target_id": "/us/cfr/t30/pt250"
+  },
+  {
+   "citation": "30 CFR part 550",
+   "heading_as_published": "Oil and Gas and Sulfur Operations in the Outer Continental Shelf",
+   "requested_by": [
+    "oil-gas"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 170,
+   "size_as_reported": 309027,
+   "target_id": "/us/cfr/t30/pt550"
+  },
+  {
+   "citation": "31 CFR part 10",
+   "heading_as_published": "Practice Before the Internal Revenue Service",
+   "requested_by": [
+    "accounting",
+    "legal-services"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 60,
+   "size_as_reported": 179500,
+   "target_id": "/us/cfr/t31/pt10"
+  },
+  {
+   "citation": "31 CFR part 1010",
+   "heading_as_published": "General Provisions",
+   "requested_by": [
+    "digital-assets"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 81,
+   "size_as_reported": 359646,
+   "target_id": "/us/cfr/t31/pt1010"
+  },
+  {
+   "citation": "31 CFR part 1020",
+   "heading_as_published": "Rules for Banks",
+   "requested_by": [
+    "banking"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 24,
+   "size_as_reported": 68886,
+   "target_id": "/us/cfr/t31/pt1020"
+  },
+  {
+   "citation": "31 CFR part 1021",
+   "heading_as_published": "Rules for Casinos and Card Clubs",
+   "requested_by": [
+    "gaming"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 24,
+   "size_as_reported": 34776,
+   "target_id": "/us/cfr/t31/pt1021"
+  },
+  {
+   "citation": "31 CFR part 1022",
+   "heading_as_published": "Rules for Money Services Businesses",
+   "requested_by": [
+    "digital-assets",
+    "fintech"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 21,
+   "size_as_reported": 41166,
+   "target_id": "/us/cfr/t31/pt1022"
+  },
+  {
+   "citation": "32 CFR part 117",
+   "heading_as_published": "National Industrial Security Program Operating Manual (NISPOM)",
+   "requested_by": [
+    "defense"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 24,
+   "size_as_reported": 392946,
+   "target_id": "/us/cfr/t32/pt117"
+  },
+  {
+   "citation": "32 CFR part 170",
+   "heading_as_published": "Cybersecurity Maturity Model Certification (CMMC) Program",
+   "requested_by": [
+    "cloud",
+    "cybersecurity",
+    "defense"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 24,
+   "size_as_reported": 174701,
+   "target_id": "/us/cfr/t32/pt170"
+  },
+  {
+   "citation": "33 CFR part 104",
+   "heading_as_published": "Maritime Security: Vessels",
+   "requested_by": [
+    "maritime"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 44,
+   "size_as_reported": 111325,
+   "target_id": "/us/cfr/t33/pt104"
+  },
+  {
+   "citation": "33 CFR part 151",
+   "heading_as_published": "Vessels Carrying Oil, Noxious Liquid Substances, Garbage, Municipal or Commercial Waste, and Ballast Water",
+   "requested_by": [
+    "maritime"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 91,
+   "size_as_reported": 250780,
+   "target_id": "/us/cfr/t33/pt151"
+  },
+  {
+   "citation": "34 CFR part 99",
+   "heading_as_published": "Family Educational Rights and Privacy",
+   "requested_by": [
+    "education"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 32,
+   "size_as_reported": 93403,
+   "target_id": "/us/cfr/t34/pt99"
+  },
+  {
+   "citation": "34 CFR part 106",
+   "heading_as_published": "Nondiscrimination on the Basis of Sex in Education Programs or Activities Receiving Federal Financial Assistance",
+   "requested_by": [
+    "education"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 54,
+   "size_as_reported": 119857,
+   "target_id": "/us/cfr/t34/pt106"
+  },
+  {
+   "citation": "34 CFR part 600",
+   "heading_as_published": "Institutional Eligibility Under the Higher Education Act of 1965, as Amended",
+   "requested_by": [
+    "education"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 30,
+   "size_as_reported": 177143,
+   "target_id": "/us/cfr/t34/pt600"
+  },
+  {
+   "citation": "34 CFR part 668",
+   "heading_as_published": "Student Assistance General Provisions",
+   "requested_by": [
+    "education"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 208,
+   "size_as_reported": 1107048,
+   "target_id": "/us/cfr/t34/pt668"
+  },
+  {
+   "citation": "40 CFR part 60",
+   "heading_as_published": "Standards of Performance for New Stationary Sources",
+   "requested_by": [
+    "oil-gas"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 1808,
+   "size_as_reported": 14018443,
+   "target_id": "/us/cfr/t40/pt60"
+  },
+  {
+   "citation": "40 CFR part 68",
+   "heading_as_published": "Chemical Accident Prevention Provisions",
+   "requested_by": [
+    "chemicals"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 63,
+   "size_as_reported": 259608,
+   "target_id": "/us/cfr/t40/pt68"
+  },
+  {
+   "citation": "40 CFR part 86",
+   "heading_as_published": "Control of Emissions from New and In-Use Highway Vehicles and Engines",
+   "requested_by": [
+    "automotive"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 351,
+   "size_as_reported": 3583248,
+   "target_id": "/us/cfr/t40/pt86"
+  },
+  {
+   "citation": "40 CFR part 122",
+   "heading_as_published": "EPA Administered Permit Programs: the National Pollutant Discharge Elimination System",
+   "requested_by": [
+    "construction",
+    "water"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 39,
+   "size_as_reported": 597556,
+   "target_id": "/us/cfr/t40/pt122"
+  },
+  {
+   "citation": "40 CFR part 141",
+   "heading_as_published": "National Primary Drinking Water Regulations",
+   "requested_by": [
+    "water"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 199,
+   "size_as_reported": 1918441,
+   "target_id": "/us/cfr/t40/pt141"
+  },
+  {
+   "citation": "40 CFR part 143",
+   "heading_as_published": "Other Safe Drinking Water Act Regulations",
+   "requested_by": [
+    "water"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 16,
+   "size_as_reported": 43256,
+   "target_id": "/us/cfr/t40/pt143"
+  },
+  {
+   "citation": "40 CFR part 170",
+   "heading_as_published": "Worker Protection Standard",
+   "requested_by": [
+    "agriculture"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 54,
+   "size_as_reported": 247398,
+   "target_id": "/us/cfr/t40/pt170"
+  },
+  {
+   "citation": "40 CFR part 300",
+   "heading_as_published": "National Oil and Hazardous Substances Pollution Contingency Plan",
+   "requested_by": [
+    "waste"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 79,
+   "size_as_reported": 1644688,
+   "target_id": "/us/cfr/t40/pt300"
+  },
+  {
+   "citation": "40 CFR part 403",
+   "heading_as_published": "General Pretreatment Regulations for Existing and New Sources of Pollution",
+   "requested_by": [
+    "water"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 20,
+   "size_as_reported": 221418,
+   "target_id": "/us/cfr/t40/pt403"
+  },
+  {
+   "citation": "40 CFR part 725",
+   "heading_as_published": "Reporting Requirements and Review Processes for Microorganisms",
+   "requested_by": [
+    "biotechnology"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 75,
+   "size_as_reported": 202144,
+   "target_id": "/us/cfr/t40/pt725"
+  },
+  {
+   "citation": "40 CFR part 1037",
+   "heading_as_published": "Control of Emissions from New Heavy-Duty Motor Vehicles",
+   "requested_by": [
+    "automotive"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 76,
+   "size_as_reported": 630565,
+   "target_id": "/us/cfr/t40/pt1037"
+  },
+  {
+   "citation": "42 CFR part 410",
+   "heading_as_published": "Supplementary Medical Insurance (SMI) Benefits",
+   "requested_by": [
+    "emergency-security"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 96,
+   "size_as_reported": 440766,
+   "target_id": "/us/cfr/t42/pt410"
+  },
+  {
+   "citation": "42 CFR part 482",
+   "heading_as_published": "Conditions of Participation for Hospitals",
+   "requested_by": [
+    "healthcare"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 46,
+   "size_as_reported": 214052,
+   "target_id": "/us/cfr/t42/pt482"
+  },
+  {
+   "citation": "42 CFR part 483",
+   "heading_as_published": "Requirements for States and Long Term Care Facilities",
+   "requested_by": [
+    "long-term-care"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 82,
+   "size_as_reported": 438533,
+   "target_id": "/us/cfr/t42/pt483"
+  },
+  {
+   "citation": "42 CFR part 488",
+   "heading_as_published": "Survey, Certification, and Enforcement Procedures",
+   "requested_by": [
+    "long-term-care"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 148,
+   "size_as_reported": 461339,
+   "target_id": "/us/cfr/t42/pt488"
+  },
+  {
+   "citation": "42 CFR part 489",
+   "heading_as_published": "Provider Agreements and Supplier Approval",
+   "requested_by": [
+    "healthcare"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 49,
+   "size_as_reported": 150324,
+   "target_id": "/us/cfr/t42/pt489"
+  },
+  {
+   "citation": "42 CFR part 493",
+   "heading_as_published": "Laboratory Requirements",
+   "requested_by": [
+    "labs"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 220,
+   "size_as_reported": 527552,
+   "target_id": "/us/cfr/t42/pt493"
+  },
+  {
+   "citation": "42 CFR part 1001",
+   "heading_as_published": "Program Integrity\u2014Medicare and State Health Care Programs",
+   "requested_by": [
+    "healthcare"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 38,
+   "size_as_reported": 277109,
+   "target_id": "/us/cfr/t42/pt1001"
+  },
+  {
+   "citation": "45 CFR part 46",
+   "heading_as_published": "Protection of Human Subjects",
+   "requested_by": [
+    "biotechnology",
+    "clinical-research"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 50,
+   "size_as_reported": 121402,
+   "target_id": "/us/cfr/t45/pt46"
+  },
+  {
+   "citation": "45 CFR part 147",
+   "heading_as_published": "Health Insurance Reform Requirements for the Group and Individual Health Insurance Markets",
+   "requested_by": [
+    "insurance"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 25,
+   "size_as_reported": 349707,
+   "target_id": "/us/cfr/t45/pt147"
+  },
+  {
+   "citation": "45 CFR part 156",
+   "heading_as_published": "Health Insurance Issuer Standards Under the Affordable Care Act, Including Standards Related to Exchanges",
+   "requested_by": [
+    "insurance"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 115,
+   "size_as_reported": 384081,
+   "target_id": "/us/cfr/t45/pt156"
+  },
+  {
+   "citation": "45 CFR part 160",
+   "heading_as_published": "General Administrative Requirements",
+   "requested_by": [
+    "healthcare",
+    "healthcare-it"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 61,
+   "size_as_reported": 116375,
+   "target_id": "/us/cfr/t45/pt160"
+  },
+  {
+   "citation": "45 CFR part 164",
+   "heading_as_published": "Security and Privacy",
+   "requested_by": [
+    "cloud",
+    "cybersecurity",
+    "healthcare",
+    "healthcare-it",
+    "long-term-care"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 42,
+   "size_as_reported": 279684,
+   "target_id": "/us/cfr/t45/pt164"
+  },
+  {
+   "citation": "45 CFR part 170",
+   "heading_as_published": "Health Information Technology Standards, Implementation Specifications, and Certification Criteria and Certification Programs for Health Information Technology",
+   "requested_by": [
+    "healthcare-it"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 51,
+   "size_as_reported": 306385,
+   "target_id": "/us/cfr/t45/pt170"
+  },
+  {
+   "citation": "45 CFR part 171",
+   "heading_as_published": "Information Blocking",
+   "requested_by": [
+    "healthcare-it"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 24,
+   "size_as_reported": 67727,
+   "target_id": "/us/cfr/t45/pt171"
+  },
+  {
+   "citation": "46 CFR part 4",
+   "heading_as_published": "Marine Casualties and Investigations",
+   "requested_by": [
+    "maritime"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 85,
+   "size_as_reported": 83318,
+   "target_id": "/us/cfr/t46/pt4"
+  },
+  {
+   "citation": "46 CFR part 15",
+   "heading_as_published": "Manning Requirements",
+   "requested_by": [
+    "maritime"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 63,
+   "size_as_reported": 131034,
+   "target_id": "/us/cfr/t46/pt15"
+  },
+  {
+   "citation": "46 CFR part 160",
+   "heading_as_published": "Lifesaving Equipment",
+   "requested_by": [
+    "maritime"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 430,
+   "size_as_reported": 1063069,
+   "target_id": "/us/cfr/t46/pt160"
+  },
+  {
+   "citation": "47 CFR part 1",
+   "heading_as_published": "Practice and Procedure",
+   "requested_by": [
+    "telecom"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 600,
+   "size_as_reported": 2117373,
+   "target_id": "/us/cfr/t47/pt1"
+  },
+  {
+   "citation": "47 CFR part 2",
+   "heading_as_published": "Frequency Allocations and Radio Treaty Matters; General Rules and Regulations",
+   "requested_by": [
+    "electronics"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 91,
+   "size_as_reported": 943758,
+   "target_id": "/us/cfr/t47/pt2"
+  },
+  {
+   "citation": "47 CFR part 15",
+   "heading_as_published": "Radio Frequency Devices",
+   "requested_by": [
+    "electronics"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 117,
+   "size_as_reported": 564831,
+   "target_id": "/us/cfr/t47/pt15"
+  },
+  {
+   "citation": "47 CFR part 20",
+   "heading_as_published": "Commercial Mobile Services",
+   "requested_by": [
+    "telecom"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 14,
+   "size_as_reported": 134475,
+   "target_id": "/us/cfr/t47/pt20"
+  },
+  {
+   "citation": "47 CFR part 25",
+   "heading_as_published": "Satellite Communications",
+   "requested_by": [
+    "space",
+    "telecom"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 132,
+   "size_as_reported": 637481,
+   "target_id": "/us/cfr/t47/pt25"
+  },
+  {
+   "citation": "47 CFR part 52",
+   "heading_as_published": "Numbering",
+   "requested_by": [
+    "telecom"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 35,
+   "size_as_reported": 148860,
+   "target_id": "/us/cfr/t47/pt52"
+  },
+  {
+   "citation": "47 CFR part 64",
+   "heading_as_published": "Miscellaneous Rules Relating to Common Carriers",
+   "requested_by": [
+    "data-brokers",
+    "telecom"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 193,
+   "size_as_reported": 826908,
+   "target_id": "/us/cfr/t47/pt64"
+  },
+  {
+   "citation": "47 CFR part 90",
+   "heading_as_published": "Private Land Mobile Radio Services",
+   "requested_by": [
+    "emergency-security"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 263,
+   "size_as_reported": 2254635,
+   "target_id": "/us/cfr/t47/pt90"
+  },
+  {
+   "citation": "49 CFR part 192",
+   "heading_as_published": "Transportation of Natural and Other Gas by Pipeline: Minimum Federal Safety Standards",
+   "requested_by": [
+    "oil-gas"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 267,
+   "size_as_reported": 776234,
+   "target_id": "/us/cfr/t49/pt192"
+  },
+  {
+   "citation": "49 CFR part 195",
+   "heading_as_published": "Transportation of Hazardous Liquids by Pipeline",
+   "requested_by": [
+    "oil-gas"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 148,
+   "size_as_reported": 403619,
+   "target_id": "/us/cfr/t49/pt195"
+  },
+  {
+   "citation": "49 CFR part 213",
+   "heading_as_published": "Track Safety Standards",
+   "requested_by": [
+    "rail"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 85,
+   "size_as_reported": 372031,
+   "target_id": "/us/cfr/t49/pt213"
+  },
+  {
+   "citation": "49 CFR part 217",
+   "heading_as_published": "Railroad Operating Rules",
+   "requested_by": [
+    "rail"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 8,
+   "size_as_reported": 26058,
+   "target_id": "/us/cfr/t49/pt217"
+  },
+  {
+   "citation": "49 CFR part 225",
+   "heading_as_published": "Railroad Accidents/Incidents: Reports Classification, and Investigations",
+   "requested_by": [
+    "rail"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 24,
+   "size_as_reported": 107073,
+   "target_id": "/us/cfr/t49/pt225"
+  },
+  {
+   "citation": "49 CFR part 229",
+   "heading_as_published": "Railroad Locomotive Safety Standards",
+   "requested_by": [
+    "rail"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 96,
+   "size_as_reported": 290921,
+   "target_id": "/us/cfr/t49/pt229"
+  },
+  {
+   "citation": "49 CFR part 236",
+   "heading_as_published": "Rules, Standards, and Instructions Governing the Installation, Inspection, Maintenance, and Repair of Signal and Train Control Systems, Devices, and Appliances",
+   "requested_by": [
+    "rail"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 346,
+   "size_as_reported": 419416,
+   "target_id": "/us/cfr/t49/pt236"
+  },
+  {
+   "citation": "49 CFR part 382",
+   "heading_as_published": "Controlled Substances and Alcohol Use and Testing",
+   "requested_by": [
+    "trucking"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 55,
+   "size_as_reported": 123831,
+   "target_id": "/us/cfr/t49/pt382"
+  },
+  {
+   "citation": "49 CFR part 383",
+   "heading_as_published": "Commercial Driver's License Standards; Requirements and Penalties",
+   "requested_by": [
+    "trucking"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 38,
+   "size_as_reported": 202880,
+   "target_id": "/us/cfr/t49/pt383"
+  },
+  {
+   "citation": "49 CFR part 390",
+   "heading_as_published": "Federal Motor Carrier Safety Regulations; General",
+   "requested_by": [
+    "trucking"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 59,
+   "size_as_reported": 314548,
+   "target_id": "/us/cfr/t49/pt390"
+  },
+  {
+   "citation": "49 CFR part 391",
+   "heading_as_published": "Qualifications of Drivers and Longer Combination Vehicle (LCV) Driver Instructors",
+   "requested_by": [
+    "trucking"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 30,
+   "size_as_reported": 141594,
+   "target_id": "/us/cfr/t49/pt391"
+  },
+  {
+   "citation": "49 CFR part 395",
+   "heading_as_published": "Hours of Service of Drivers",
+   "requested_by": [
+    "trucking"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 21,
+   "size_as_reported": 258711,
+   "target_id": "/us/cfr/t49/pt395"
+  },
+  {
+   "citation": "49 CFR part 396",
+   "heading_as_published": "Inspection, Repair, and Maintenance",
+   "requested_by": [
+    "trucking"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 14,
+   "size_as_reported": 67258,
+   "target_id": "/us/cfr/t49/pt396"
+  },
+  {
+   "citation": "49 CFR part 567",
+   "heading_as_published": "Certification",
+   "requested_by": [
+    "automotive"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 8,
+   "size_as_reported": 37236,
+   "target_id": "/us/cfr/t49/pt567"
+  },
+  {
+   "citation": "49 CFR part 571",
+   "heading_as_published": "Federal Motor Vehicle Safety Standards",
+   "requested_by": [
+    "automotive",
+    "robotics"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 87,
+   "size_as_reported": 3340419,
+   "target_id": "/us/cfr/t49/pt571"
+  },
+  {
+   "citation": "49 CFR part 573",
+   "heading_as_published": "Defect and Noncompliance Responsibility and Reports",
+   "requested_by": [
+    "automotive"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 16,
+   "size_as_reported": 64934,
+   "target_id": "/us/cfr/t49/pt573"
+  },
+  {
+   "citation": "49 CFR part 1542",
+   "heading_as_published": "Airport Security",
+   "requested_by": [
+    "aviation"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 25,
+   "size_as_reported": 73462,
+   "target_id": "/us/cfr/t49/pt1542"
+  },
+  {
+   "citation": "49 CFR part 1544",
+   "heading_as_published": "Aircraft Operator Security: Air Carriers and Commercial Operators",
+   "requested_by": [
+    "aviation"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 37,
+   "size_as_reported": 114166,
+   "target_id": "/us/cfr/t49/pt1544"
+  }
+ ],
+ "taxonomy_version": "2.0.0",
+ "titles": {
+  "10": {
+   "artifact_sha256": "3e433ecb50fdf96bb9f37aa514102e8adfdff34e22e8c6310ab7843ef76a0a4c",
+   "as_of": "2026-12-02",
+   "parts_listed": 200,
+   "retrieved_at": "2026-12-04T08:54:16Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-10.json"
+  },
+  "12": {
+   "artifact_sha256": "26041eacb41b99b0e6f5bb929eb0620ac57ece21165c61d4655bd81e10c108b8",
+   "as_of": "2026-12-02",
+   "parts_listed": 451,
+   "retrieved_at": "2026-12-04T08:54:18Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-12.json"
+  },
+  "14": {
+   "artifact_sha256": "044f69e5fb30100c7d6b1570dd716a5be334f136140ca818d62990e7be5e2ab1",
+   "as_of": "2026-12-02",
+   "parts_listed": 226,
+   "retrieved_at": "2026-12-04T08:54:19Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-14.json"
+  },
+  "15": {
+   "artifact_sha256": "463284e0f8cec3b9888cbce9b866f5147d965644368c054de412934358a20bb4",
+   "as_of": "2026-12-02",
+   "parts_listed": 180,
+   "retrieved_at": "2026-12-04T08:54:20Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-15.json"
+  },
+  "16": {
+   "artifact_sha256": "0505e76df381d8d6ce4ee709d635027bf951a2b9358cefd61877ff400f988114",
+   "as_of": "2026-12-02",
+   "parts_listed": 228,
+   "retrieved_at": "2026-12-04T08:54:22Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-16.json"
+  },
+  "17": {
+   "artifact_sha256": "cadd2c4960620ac2ebf0e590aa46330b0fef7456750709dcc2dd24176753a189",
+   "as_of": "2026-12-02",
+   "parts_listed": 130,
+   "retrieved_at": "2026-12-04T08:54:23Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-17.json"
+  },
+  "18": {
+   "artifact_sha256": "1716b5a71ca0eb42e9f920ccfb314ea2818376e86f075a3a64be30b511bc127f",
+   "as_of": "2026-12-02",
+   "parts_listed": 137,
+   "retrieved_at": "2026-12-04T08:54:25Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-18.json"
+  },
+  "21": {
+   "artifact_sha256": "427185afa5470a7656503741b6df7bb61d3a41129e0647c60cffe126c44283f6",
+   "as_of": "2026-12-02",
+   "parts_listed": 275,
+   "retrieved_at": "2026-12-04T08:54:26Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-21.json"
+  },
+  "24": {
+   "artifact_sha256": "7a569b62c85235aa17f9221d660011e3eb79944e940935c399e211b580ba3fd3",
+   "as_of": "2026-12-02",
+   "parts_listed": 177,
+   "retrieved_at": "2026-12-04T08:54:28Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-24.json"
+  },
+  "27": {
+   "artifact_sha256": "a18f2b130c1d0edb7f2b144d839d5dd83a307f11f7b1c7dcd00e960ddeef2e39",
+   "as_of": "2026-12-02",
+   "parts_listed": 48,
+   "retrieved_at": "2026-12-04T08:54:29Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-27.json"
+  },
+  "29": {
+   "artifact_sha256": "00cac2fb1184f143c0a793c1e71097f1ee423441633d3d240daa52d79aba345e",
+   "as_of": "2026-12-02",
+   "parts_listed": 328,
+   "retrieved_at": "2026-12-04T08:54:31Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-29.json"
+  },
+  "30": {
+   "artifact_sha256": "3fcb24986b247012b68024f0ec76cff1acc8ba084169135a07436a163f2ba56a",
+   "as_of": "2026-12-02",
+   "parts_listed": 220,
+   "retrieved_at": "2026-12-04T08:54:32Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-30.json"
+  },
+  "31": {
+   "artifact_sha256": "eada988253b29a952e3d2b772891cc47dfcce4efb8c580849e4306b008591711",
+   "as_of": "2026-12-02",
+   "parts_listed": 213,
+   "retrieved_at": "2026-12-04T08:54:34Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-31.json"
+  },
+  "32": {
+   "artifact_sha256": "20440571cf528e7d8fdf9f9781bd85a7710f049f48dea0bcfa40b5f5efe06026",
+   "as_of": "2026-12-02",
+   "parts_listed": 269,
+   "retrieved_at": "2026-12-04T08:54:35Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-32.json"
+  },
+  "33": {
+   "artifact_sha256": "c7cf5401bc9fd7ed81bad1e96d2ab67c6a3f31bcf36a48f89cf683afd095b47a",
+   "as_of": "2026-12-02",
+   "parts_listed": 151,
+   "retrieved_at": "2026-12-04T08:54:37Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-33.json"
+  },
+  "34": {
+   "artifact_sha256": "57a2f275bdc6aff27de89c94cc8e47a4a299b0893fcbf0935599476e4a1053d0",
+   "as_of": "2026-12-02",
+   "parts_listed": 141,
+   "retrieved_at": "2026-12-04T08:54:38Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-34.json"
+  },
+  "40": {
+   "artifact_sha256": "9d0f307028858d0c832c3abe58754b41e0e1e8d9c5b953d9c5b59da2b96b00ed",
+   "as_of": "2026-12-02",
+   "parts_listed": 379,
+   "retrieved_at": "2026-12-04T08:54:40Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-40.json"
+  },
+  "42": {
+   "artifact_sha256": "5dff5f87500953caf2dff05068a961cd4fe6fa792a30fd48a93b3b4e89a8c7a2",
+   "as_of": "2026-12-02",
+   "parts_listed": 162,
+   "retrieved_at": "2026-12-04T08:54:41Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-42.json"
+  },
+  "45": {
+   "artifact_sha256": "3c7a341f5ffae3991923012f1d021f42bff46c5e9db4df72f5facc04698ab8c5",
+   "as_of": "2026-12-02",
+   "parts_listed": 372,
+   "retrieved_at": "2026-12-04T08:54:43Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-45.json"
+  },
+  "46": {
+   "artifact_sha256": "69e0e1f00429891351a687c1a1d91b98e193ab1b0f12def32b217cc6d00eaf0c",
+   "as_of": "2026-12-02",
+   "parts_listed": 242,
+   "retrieved_at": "2026-12-04T08:54:45Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-46.json"
+  },
+  "47": {
+   "artifact_sha256": "f08fcebc880ec916974f6632a13838b7f25962b4d8e1761d0e8f176313f0c227",
+   "as_of": "2026-12-02",
+   "parts_listed": 77,
+   "retrieved_at": "2026-12-04T08:54:46Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-47.json"
+  },
+  "49": {
+   "artifact_sha256": "f8b0a13c148bbfa1b1c74d17f915b8dd53ccc108ee3b94707f05cb66985d80ec",
+   "as_of": "2026-12-02",
+   "parts_listed": 420,
+   "retrieved_at": "2026-12-04T08:54:48Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-49.json"
+  },
+  "7": {
+   "artifact_sha256": "3d3e1a6a65b9bf29af09d05394cdf95681e7ee1f8ab1392d9afa187c26a45b31",
+   "as_of": "2026-12-02",
+   "parts_listed": 547,
+   "retrieved_at": "2026-12-04T08:54:13Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-7.json"
+  },
+  "9": {
+   "artifact_sha256": "a369403ff13b5629bae7e170b2ce8afe25f30eaed8e0feef7acd4690daef3e9f",
+   "as_of": "2026-12-02",
+   "parts_listed": 153,
+   "retrieved_at": "2026-12-04T08:54:14Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-9.json"
+  }
+ }
+}

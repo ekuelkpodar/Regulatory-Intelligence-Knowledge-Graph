@@ -171,9 +171,55 @@ Tests: 388 pytest tests and 3 baseline tests pass.
 
 Tests: 426 pytest tests and 3 baseline tests pass.
 
+## Fifteenth session (2026-12-04)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 3. Recording a confirmed link, continued | `as-of` and `/v1/provision` list approved links and dates beside the observation, with caveats where they disagree; change events have a key that survives a rebuild and links store it; each claim keeps the document's own ACTION line, and a document that does not call itself a final rule is pointed out; text records regenerated (locator 1.1.0) | Any link or date for the real corpus. Predicates for removals, corrections, delays and stays. A finer staged class |
+
+## Sixteenth session (2026-12-04)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 1. Review needs a backup before it starts | A review ledger (`ledger.py`, ADR 0017): `export-ledger`, `verify-ledger`, `restore-ledger`. A restore re-checks every quote and every decision and writes all or nothing. The real store's 688 records were restored into a store rebuilt from raw in a scratch directory and came back byte-identical | An off-machine copy; signing; carrying decisions across a parser change that alters text |
+
+## Seventeenth session (2026-12-04)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 8. An explorer a first user can find their way in | The offline explorer page redesigned (`explorer.py`, template only; the data it shows is unchanged): overview with counts, parts and observed changes; search across all parts with highlighted matches; a section view with tabs for text, changes, timeline, references, approved assertions and the change log; light and dark themes; keyboard use; addresses that survive back and forward; one column on a phone | A first user. An automated browser test in CI (checked by hand with a headless browser). A served version behind the API |
+
+Tests: 478 pytest tests and 3 baseline tests pass.
+
+## Eighteenth session (2026-12-04): 50-industry expansion, first sprint
+
+| Brief item | Delivered | Not delivered |
+|---|---|---|
+| Taxonomy, configuration schema, source registry, coverage model, compatibility tests, dry-run onboarding | 50 profiles under `config/` with stable IDs and aliases for all 45 seed labels; a loader that fails closed and two JSON Schemas; a 32-source registry (4 adapters); `list-industries`, `industry-plan --dry-run` (168 jobs for 195 references), `industry-coverage` (8 of 168 selected parts held); an Industries view in the canonical explorer; ADRs 0018–0020 | Any ingestion outside 21 CFR; plan execution and a job runner; the relevance crosswalk; review of anything in the catalog; RegData, statutes, state law, semantic retrieval |
+
+Tests: 530 pytest tests and 3 baseline tests pass. Report: `docs/sessions/2026-12-04-session-18.md`, which also holds the proposed cross-title pilot.
+
+## Nineteenth session (2026-12-04): the cross-title pilot
+
+| Asked | Delivered | Not delivered |
+|---|---|---|
+| Run the bounded pilot, then the other open items | Six parts in six titles ingested live, one at a time, capped at 120 requests per source (`add-part --max-requests`): 18 CFR 39, 31 CFR 1020, 45 CFR 164, 49 CFR 395, 42 CFR 493, 40 CFR 141. 524 sections, 708 versions, 2,538 unreviewed candidates; all six manifests verify. `check-targets --live`: all 168 catalog targets exist in the eCFR | Catalog review and legal review (people); Federal Register text for the pilot parts; a parser fix for dropped images and skipped appendices; one store for all 14 parts |
+
+Findings that change the plan: images (formulas, figures) are dropped from 14 sections without a warning; 7 appendices are skipped; 12 of 42 sections of 45 CFR 164 have no resolved paragraph structure; the 168 selected parts are about 96 MB of current text and would yield tens of thousands of pattern matches. Tests: 552 pytest tests and 3 baseline tests pass. Report: `docs/sessions/2026-12-04-session-19.md`.
+
+## Twentieth session (2026-12-04): images, appendices, one store
+
+| Asked | Delivered | Not delivered |
+|---|---|---|
+| Fix the image gap and bring appendices into scope | Parser 1.3.0: every image is marked in the text and warned about (160 markers in 17 provisions); 7 appendices are provisions of kind `appendix` (migration 0006). One store for all 14 parts, `var/all`, rebuilt from both raw stores with no network; all 14 manifests verify; committed records regenerated and baselines re-measured on the one index (ADR 0021) | The content of an image; paragraph addresses inside an appendix; sub- and superscripts; any human comparison with the eCFR's rendering |
+
+Tests: 567 pytest tests and 3 baseline tests pass. Report: `docs/sessions/2026-12-04-session-20.md`.
+
 ## Next tasks, in order
 
-1. **Review the candidates**, starting with part 803 (87 rows). Run `review-worksheet`, fill in the decisions, then `apply-decisions`; or `review-packet` and `decide` for single ones. Needs a qualified reviewer. Phases 3 and 5 cannot close without one.
+0. **Have a person review the industry catalog**: aliases, new NAICS codes, ecosystem grouping, 36 unresolved targets, starting from `data/corpus/catalog-target-check.json`. The parser gaps are marked and the 14 parts are in one store (session 20); review capacity is still unanswered, so no further part should be ingested. This does not replace task 1, which the pilot made five times larger.
+
+1. **Review the candidates**, starting with part 803 (87 rows). Run `review-worksheet`, fill in the decisions, then `apply-decisions`; or `review-packet` and `decide` for single ones. Needs a qualified reviewer. Phases 3 and 5 cannot close without one. Run `export-ledger` after each sitting and keep a copy outside the working directory.
 2. **Write a reviewed question set** for part 803. It replaces the heading-to-text baseline and is the precondition for any generated answer.
 3. **Review the link proposals** (45 changes across eight parts) with `link-packet`, recording each confirmed link with `propose-link` and each date read from a rule with `propose-date` (a second person reviews, an approver approves), starting with the ones that carry a follow-up warning (part 820, and the five-times-delayed rule in part 801) and with § 807.87, where the eCFR showed an amendment a year before its published effective date and then withdrew it.
 4. **Have an analyst read `data/reference/seed-naics-check.json`** and confirm or correct each pairing.
@@ -186,6 +232,8 @@ Tests: 426 pytest tests and 3 baseline tests pass.
 ## Things that need a decision from the owner
 
 - Whether the original v0.1 archive can be supplied.
+- Whether to ingest any further part before a reviewer exists.
+- Where the review ledger is kept once decisions exist (it quotes text, so not this repository).
 - Who the qualified reviewer is, and how reviewer identity will be established.
 - The contact identity for the HTTP User-Agent, and whether to register an api.data.gov key (needed for GovInfo and Regulations.gov).
 - Whether to license ISO 13485 or keep its clauses as opaque references.

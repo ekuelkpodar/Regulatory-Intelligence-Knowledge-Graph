@@ -1,0 +1,94 @@
+{
+  "industry_id": "food",
+  "taxonomy_version": "2.0.0",
+  "name": "Food and beverage",
+  "rank": 15,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "agriculture-food"
+  ],
+  "legacy_aliases": [
+    "Food and beverage"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "311",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "fda",
+    "usda-fsis",
+    "state-agencies"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "1",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "101",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "117",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 9,
+      "part": "416",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 9,
+      "part": "417",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "Food safety",
+    "labeling",
+    "preventive controls",
+    "HACCP where required"
+  ],
+  "data_source_leads": [
+    "FDA recalls",
+    "FSIS establishments",
+    "inspection data"
+  ],
+  "required_facts": [
+    "food_category",
+    "establishment_type",
+    "supply_chain_role",
+    "exemptions"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

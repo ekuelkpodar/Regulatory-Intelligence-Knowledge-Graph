@@ -1,0 +1,400 @@
+{
+ "corpus_id": "/us/cfr/t31/pt1020",
+ "follow_ups": [
+  {
+   "action": "Final rules.",
+   "citation": "81 FR 29398",
+   "document_number": "2016-10567",
+   "later_documents": [],
+   "publication_date": "2016-05-11",
+   "review_status": "staged",
+   "warning": null
+  },
+  {
+   "action": "Final rule.",
+   "citation": "81 FR 76863",
+   "document_number": "2016-26557",
+   "later_documents": [],
+   "publication_date": "2016-11-04",
+   "review_status": "staged",
+   "warning": null
+  },
+  {
+   "action": "Final rule.",
+   "citation": "85 FR 57129",
+   "document_number": "2020-20325",
+   "later_documents": [],
+   "publication_date": "2020-09-15",
+   "review_status": "staged",
+   "warning": null
+  }
+ ],
+ "log_against_text": [
+  {
+   "amendment_date": "2016-12-23",
+   "log_rows": 26,
+   "log_rows_without_a_single_section": [],
+   "reason": "a snapshot for the date or the day before is missing",
+   "status": "not_comparable"
+  },
+  {
+   "added": 0,
+   "amendment_date": "2020-09-03",
+   "changed": 1,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 1,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  },
+  {
+   "added": 0,
+   "amendment_date": "2020-09-15",
+   "changed": 1,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [
+    "/us/cfr/t31/s1020.100",
+    "/us/cfr/t31/s1020.210",
+    "/us/cfr/t31/s1020.220"
+   ],
+   "log_rows": 4,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  },
+  {
+   "added": 0,
+   "amendment_date": "2020-11-16",
+   "changed": 3,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 4,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  },
+  {
+   "added": 0,
+   "amendment_date": "2022-02-11",
+   "changed": 0,
+   "in_log_but_text_unchanged": [
+    "/us/cfr/t31/s1020.410"
+   ],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 2,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "differs",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  }
+ ],
+ "method": "date_window_v2",
+ "note": "Unreviewed. Candidates are listed, never selected. Dates are copied from the sources; none is a reviewed legal effective date.",
+ "proposals": [
+  {
+   "amendment_date": "2016-12-23",
+   "candidates": [],
+   "change_event_ids": [
+    347,
+    350,
+    351,
+    354,
+    358,
+    359,
+    360,
+    361,
+    362,
+    363,
+    364,
+    366,
+    368,
+    369,
+    374,
+    375,
+    376,
+    377,
+    378,
+    379,
+    380,
+    381,
+    382,
+    383,
+    365,
+    367
+   ],
+   "documents_considered": 3,
+   "method": "date_window_v2",
+   "outcome_any": "log_start",
+   "outcome_effective": "log_start",
+   "part_id": "/us/cfr/t31/pt1020",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2020-09-03",
+   "candidates": [],
+   "change_event_ids": [
+    370
+   ],
+   "documents_considered": 3,
+   "method": "date_window_v2",
+   "outcome_any": "no_candidate",
+   "outcome_effective": "no_candidate",
+   "part_id": "/us/cfr/t31/pt1020",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2020-09-15",
+   "candidates": [
+    {
+     "action": "Final rule.",
+     "basis": [
+      "publication_date",
+      "source_amendment_link"
+     ],
+     "citation": "85 FR 57129",
+     "document_number": "2020-20325",
+     "effective_delta_days": 62,
+     "effective_on_as_published": "2020-11-16",
+     "later_documents": [],
+     "pages": [
+      57129,
+      57138
+     ],
+     "publication_date": "2020-09-15",
+     "publication_delta_days": 0,
+     "raw_artifact_sha256": "b883d7de9e0c9b6176a6001840f577d617194fa9d08f49da8166f29ae3967da2",
+     "source_amendment_links": [
+      "Link to an amendment published at 85 FR 57137, Sept. 15, 2020.",
+      "Link to an amendment published at 85 FR 57138, Sept. 15, 2020."
+     ],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    348,
+    352,
+    355,
+    371
+   ],
+   "documents_considered": 3,
+   "method": "date_window_v2",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "no_candidate",
+   "part_id": "/us/cfr/t31/pt1020",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2020-11-16",
+   "candidates": [
+    {
+     "action": "Final rule.",
+     "basis": [
+      "effective_on",
+      "source_amendment_link"
+     ],
+     "citation": "85 FR 57129",
+     "document_number": "2020-20325",
+     "effective_delta_days": 0,
+     "effective_on_as_published": "2020-11-16",
+     "later_documents": [],
+     "pages": [
+      57129,
+      57138
+     ],
+     "publication_date": "2020-09-15",
+     "publication_delta_days": -62,
+     "raw_artifact_sha256": "b883d7de9e0c9b6176a6001840f577d617194fa9d08f49da8166f29ae3967da2",
+     "source_amendment_links": [
+      "Link to an amendment published at 85 FR 57137, Sept. 15, 2020.",
+      "Link to an amendment published at 85 FR 57138, Sept. 15, 2020."
+     ],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    349,
+    353,
+    356,
+    357
+   ],
+   "documents_considered": 3,
+   "method": "date_window_v2",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "one_candidate",
+   "part_id": "/us/cfr/t31/pt1020",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2022-02-11",
+   "candidates": [],
+   "change_event_ids": [
+    372,
+    373
+   ],
+   "documents_considered": 3,
+   "method": "date_window_v2",
+   "outcome_any": "no_candidate",
+   "outcome_effective": "no_candidate",
+   "part_id": "/us/cfr/t31/pt1020",
+   "review_status": "staged",
+   "tolerance_days": 7
+  }
+ ],
+ "proposed_rules_naming_the_part": [
+  {
+   "action": "Notice of proposed rulemaking.",
+   "citation": "81 FR 58425",
+   "comments_close_on": "2016-10-24",
+   "docket_ids": [],
+   "document_number": "2016-20219",
+   "publication_date": "2016-08-25",
+   "regulation_id_numbers": [
+    "1506-AB28"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Joint notice of proposed rulemaking.",
+   "citation": "85 FR 68005",
+   "comments_close_on": "2020-11-27",
+   "docket_ids": [
+    "Docket No. FINCEN-2020-0002",
+    "RIN 1506-AB41"
+   ],
+   "document_number": "2020-23756",
+   "publication_date": "2020-10-27",
+   "regulation_id_numbers": [],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Notice of proposed rulemaking.",
+   "citation": "85 FR 83840",
+   "comments_close_on": "2021-01-04",
+   "docket_ids": [],
+   "document_number": "2020-28437",
+   "publication_date": "2020-12-23",
+   "regulation_id_numbers": [
+    "1506-AB47"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Notice of proposed rulemaking; reopening of comment period.",
+   "citation": "86 FR 3897",
+   "comments_close_on": "2021-03-01",
+   "docket_ids": [],
+   "document_number": "2021-01016",
+   "publication_date": "2021-01-15",
+   "regulation_id_numbers": [
+    "1506-AB47"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Notice of proposed rulemaking; extension of comment period.",
+   "citation": "86 FR 7352",
+   "comments_close_on": "2021-03-29",
+   "docket_ids": [],
+   "document_number": "2021-01918",
+   "publication_date": "2021-01-28",
+   "regulation_id_numbers": [
+    "1506-AB47"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Notice of proposed rulemaking.",
+   "citation": "89 FR 55428",
+   "comments_close_on": "2024-09-03",
+   "docket_ids": [],
+   "document_number": "2024-14414",
+   "publication_date": "2024-07-03",
+   "regulation_id_numbers": [
+    "1506-AB52"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Proposed rule.",
+   "citation": "91 FR 18704",
+   "comments_close_on": "2026-06-09",
+   "docket_ids": [],
+   "document_number": "2026-07033",
+   "publication_date": "2026-04-10",
+   "regulation_id_numbers": [
+    "1506-AB72"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Proposed rule; withdrawal.",
+   "citation": "91 FR 63514",
+   "comments_close_on": null,
+   "docket_ids": [],
+   "document_number": "2026-20430",
+   "publication_date": "2026-10-06",
+   "regulation_id_numbers": [
+    "1506-AB47"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Proposed rule; withdrawal.",
+   "citation": "91 FR 70824",
+   "comments_close_on": null,
+   "docket_ids": [],
+   "document_number": "2026-22809",
+   "publication_date": "2026-11-09",
+   "regulation_id_numbers": [
+    "1506-AB41"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  }
+ ],
+ "review_status": "staged",
+ "staged_documents": 12,
+ "summary": {
+  "amendment_dates": 5,
+  "by_effective_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 3,
+   "one_candidate": 1
+  },
+  "by_effective_or_publication_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 2,
+   "one_candidate": 2
+  },
+  "change_events": 11,
+  "changes": 4,
+  "note": "Proposals only. Nothing is selected, and no date here is a reviewed legal effective date."
+ },
+ "tolerance_days": 7
+}

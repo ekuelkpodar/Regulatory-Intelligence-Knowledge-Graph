@@ -267,6 +267,19 @@ def test_hostile_text_cannot_leave_the_data_block():
     assert explorer.TEMPLATE.count("__DATA__") == 1
 
 
+def test_the_page_keeps_its_safety_properties_and_its_standing_statements():
+    page = explorer.TEMPLATE
+    for forbidden in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval(", "http://", "https://",
+                      "<link", "<img", "<iframe", "@import", "url(", "fetch(", "XMLHttpRequest"):
+        assert forbidden not in page, forbidden
+    assert page.count("<script") == 2 and "default-src 'none'" in page          # the data block and one script
+    for statement in ("These are observation dates, not effective dates.", "Effective date: unknown (not sourced)",
+                      "Unreviewed candidates are not shown on this page.", "It loads nothing from the network."):
+        assert statement in page, statement
+    # a version is addressed by its position: the same text can be observed again, so an ID can occur twice in a section
+    assert "v.id === state.version" not in page and 'go(s.id, i + 1, state.tab)' in page
+
+
 def test_commands_build_the_explorer_and_check_references(served, capsys):
     assert main(["--workdir", str(served), "build-explorer"]) == 0
     out = json.loads(capsys.readouterr().out)

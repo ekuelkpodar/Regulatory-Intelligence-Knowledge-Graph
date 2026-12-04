@@ -1,0 +1,85 @@
+{
+  "industry_id": "accounting",
+  "taxonomy_version": "2.0.0",
+  "name": "Accounting and auditing",
+  "rank": 41,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "professional-services"
+  ],
+  "legacy_aliases": [
+    "Accounting and auditing"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "5412",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "sec",
+    "pcaob",
+    "irs",
+    "state-boards"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 17,
+      "part": "210",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 17,
+      "part": "240",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 31,
+      "part": "10",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "26 CFR applicable tax rules",
+      "kind": "unspecified"
+    }
+  ],
+  "regulatory_themes": [
+    "Independence",
+    "audit standards",
+    "licensing",
+    "tax practice"
+  ],
+  "data_source_leads": [
+    "PCAOB standards and inspections",
+    "state boards"
+  ],
+  "required_facts": [
+    "issuer_audit",
+    "tax_practice",
+    "license",
+    "engagement_type"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

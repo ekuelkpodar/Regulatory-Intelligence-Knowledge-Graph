@@ -1,0 +1,87 @@
+{
+  "industry_id": "electricity",
+  "taxonomy_version": "2.0.0",
+  "name": "Electricity and utilities",
+  "rank": 11,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "energy-environment"
+  ],
+  "legacy_aliases": [
+    "Electric utilities"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "2211",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "ferc",
+    "nerc",
+    "doe",
+    "state-commissions"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 18,
+      "part": "35",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 18,
+      "part": "38",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 18,
+      "part": "39",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 10,
+      "part": "205",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "Grid reliability",
+    "rate filings",
+    "applicable NERC CIP"
+  ],
+  "data_source_leads": [
+    "FERC eLibrary",
+    "NERC standards",
+    "EIA-860/861"
+  ],
+  "required_facts": [
+    "registered_function",
+    "bes_assets",
+    "wholesale_retail",
+    "geography"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

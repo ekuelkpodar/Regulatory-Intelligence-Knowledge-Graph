@@ -1,0 +1,77 @@
+{
+  "industry_id": "long-term-care",
+  "taxonomy_version": "2.0.0",
+  "name": "Long-term care and senior living",
+  "rank": 47,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "life-sciences-health"
+  ],
+  "legacy_aliases": [],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "623",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "proposed_unreviewed"
+    }
+  ],
+  "authorities": [
+    "cms",
+    "hhs",
+    "state-health-agencies"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 42,
+      "part": "483",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 42,
+      "part": "488",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 45,
+      "part": "164",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "Nursing facility participation",
+    "inspections",
+    "resident rights",
+    "state licensing"
+  ],
+  "data_source_leads": [
+    "CMS Care Compare",
+    "state assisted living registries"
+  ],
+  "required_facts": [
+    "facility_type",
+    "medicare_medicaid_participation",
+    "state",
+    "service_level"
+  ],
+  "state_primary": true,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

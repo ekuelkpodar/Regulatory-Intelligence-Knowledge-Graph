@@ -1,0 +1,504 @@
+{
+  "taxonomy_version": "2.0.0",
+  "note": "Labels as the expansion brief names them. 'kind' separates federal bodies from collective references to state bodies and from self-regulatory or standards bodies; an authority's role towards a given instrument (issuer, enforcer, publisher) is not recorded here.",
+  "authorities": [
+    {
+      "authority_id": "accreditors",
+      "label": "accreditors",
+      "kind": "self_regulatory_or_standards",
+      "registry_id": null
+    },
+    {
+      "authority_id": "aphis",
+      "label": "APHIS",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "astp-onc",
+      "label": "ASTP/ONC",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "atf",
+      "label": "ATF",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/atf"
+    },
+    {
+      "authority_id": "bis",
+      "label": "BIS",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/bis"
+    },
+    {
+      "authority_id": "blm",
+      "label": "BLM",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "boem",
+      "label": "BOEM",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "bsee",
+      "label": "BSEE",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/bsee"
+    },
+    {
+      "authority_id": "carb",
+      "label": "CARB",
+      "kind": "state_collective",
+      "registry_id": null
+    },
+    {
+      "authority_id": "cbp",
+      "label": "CBP",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "cfpb",
+      "label": "CFPB",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/cfpb"
+    },
+    {
+      "authority_id": "cftc",
+      "label": "CFTC",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "cisa",
+      "label": "CISA",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "cms",
+      "label": "CMS",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "courts",
+      "label": "courts",
+      "kind": "unspecified_group",
+      "registry_id": null
+    },
+    {
+      "authority_id": "cpsc",
+      "label": "CPSC",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "dcsa",
+      "label": "DCSA",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "ddtc",
+      "label": "DDTC",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/ddtc"
+    },
+    {
+      "authority_id": "dea",
+      "label": "DEA",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/dea"
+    },
+    {
+      "authority_id": "department-of-education",
+      "label": "Department of Education",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "dod",
+      "label": "DoD",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/dod"
+    },
+    {
+      "authority_id": "doe",
+      "label": "DOE",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "dol",
+      "label": "DOL",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "dot",
+      "label": "DOT",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "eeoc",
+      "label": "EEOC",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "epa",
+      "label": "EPA",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/epa"
+    },
+    {
+      "authority_id": "faa",
+      "label": "FAA",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/faa"
+    },
+    {
+      "authority_id": "fcc",
+      "label": "FCC",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/fcc"
+    },
+    {
+      "authority_id": "fda",
+      "label": "FDA",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/fda"
+    },
+    {
+      "authority_id": "fda-cvm",
+      "label": "FDA CVM",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "fdic",
+      "label": "FDIC",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "federal-agencies",
+      "label": "federal agencies",
+      "kind": "unspecified_group",
+      "registry_id": null
+    },
+    {
+      "authority_id": "federal-reserve",
+      "label": "Federal Reserve",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "ferc",
+      "label": "FERC",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/ferc"
+    },
+    {
+      "authority_id": "fhfa",
+      "label": "FHFA",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "fincen",
+      "label": "FinCEN",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/fincen"
+    },
+    {
+      "authority_id": "finra",
+      "label": "FINRA",
+      "kind": "self_regulatory_or_standards",
+      "registry_id": null
+    },
+    {
+      "authority_id": "fmc",
+      "label": "FMC",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "fmcsa",
+      "label": "FMCSA",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/fmcsa"
+    },
+    {
+      "authority_id": "fra",
+      "label": "FRA",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/fra"
+    },
+    {
+      "authority_id": "ftc",
+      "label": "FTC",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/ftc"
+    },
+    {
+      "authority_id": "gsa-fedramp",
+      "label": "GSA/FedRAMP",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "hhs",
+      "label": "HHS",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "hhs-ohrp",
+      "label": "HHS OHRP",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "hud",
+      "label": "HUD",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "irs",
+      "label": "IRS",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "marad",
+      "label": "MARAD",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "msha",
+      "label": "MSHA",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/msha"
+    },
+    {
+      "authority_id": "nerc",
+      "label": "NERC",
+      "kind": "self_regulatory_or_standards",
+      "registry_id": "regkg:authority/us/nerc"
+    },
+    {
+      "authority_id": "nhtsa",
+      "label": "NHTSA",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/nhtsa"
+    },
+    {
+      "authority_id": "nigc",
+      "label": "NIGC",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "nih",
+      "label": "NIH",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "noaa",
+      "label": "NOAA",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "nrc",
+      "label": "NRC",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/nrc"
+    },
+    {
+      "authority_id": "ntsb",
+      "label": "NTSB",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "occ",
+      "label": "OCC",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/occ"
+    },
+    {
+      "authority_id": "ocr",
+      "label": "OCR",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "ofac",
+      "label": "OFAC",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "osha",
+      "label": "OSHA",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/osha"
+    },
+    {
+      "authority_id": "osmre",
+      "label": "OSMRE",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "pcaob",
+      "label": "PCAOB",
+      "kind": "self_regulatory_or_standards",
+      "registry_id": "regkg:authority/us/pcaob"
+    },
+    {
+      "authority_id": "phmsa",
+      "label": "PHMSA",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/phmsa"
+    },
+    {
+      "authority_id": "sec",
+      "label": "SEC",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/sec"
+    },
+    {
+      "authority_id": "sector-authorities",
+      "label": "sector authorities",
+      "kind": "unspecified_group",
+      "registry_id": null
+    },
+    {
+      "authority_id": "state-agencies",
+      "label": "state agencies",
+      "kind": "state_collective",
+      "registry_id": null
+    },
+    {
+      "authority_id": "state-bank-regulators",
+      "label": "state/bank regulators",
+      "kind": "state_collective",
+      "registry_id": null
+    },
+    {
+      "authority_id": "state-bars",
+      "label": "state bars",
+      "kind": "state_collective",
+      "registry_id": "regkg:authority/us/state-bars"
+    },
+    {
+      "authority_id": "state-boards",
+      "label": "state boards",
+      "kind": "state_collective",
+      "registry_id": null
+    },
+    {
+      "authority_id": "state-commissions",
+      "label": "state commissions",
+      "kind": "state_collective",
+      "registry_id": null
+    },
+    {
+      "authority_id": "state-courts",
+      "label": "State courts",
+      "kind": "state_collective",
+      "registry_id": null
+    },
+    {
+      "authority_id": "state-ems-security-boards",
+      "label": "State EMS/security boards",
+      "kind": "state_collective",
+      "registry_id": null
+    },
+    {
+      "authority_id": "state-gaming-commissions",
+      "label": "State gaming commissions",
+      "kind": "state_collective",
+      "registry_id": null
+    },
+    {
+      "authority_id": "state-health-agencies",
+      "label": "state health agencies",
+      "kind": "state_collective",
+      "registry_id": null
+    },
+    {
+      "authority_id": "state-insurance-departments",
+      "label": "State insurance departments",
+      "kind": "state_collective",
+      "registry_id": null
+    },
+    {
+      "authority_id": "state-local-authorities",
+      "label": "state/local authorities",
+      "kind": "state_collective",
+      "registry_id": null
+    },
+    {
+      "authority_id": "stb",
+      "label": "STB",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "treasury",
+      "label": "Treasury",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "tsa",
+      "label": "TSA",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "ttb",
+      "label": "TTB",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/ttb"
+    },
+    {
+      "authority_id": "uscg",
+      "label": "USCG",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/uscg"
+    },
+    {
+      "authority_id": "usda",
+      "label": "USDA",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "usda-aphis",
+      "label": "USDA APHIS",
+      "kind": "federal",
+      "registry_id": null
+    },
+    {
+      "authority_id": "usda-fsis",
+      "label": "USDA FSIS",
+      "kind": "federal",
+      "registry_id": "regkg:authority/us/usda-fsis"
+    }
+  ]
+}

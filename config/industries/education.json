@@ -1,0 +1,87 @@
+{
+  "industry_id": "education",
+  "taxonomy_version": "2.0.0",
+  "name": "Education",
+  "rank": 25,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "professional-services"
+  ],
+  "legacy_aliases": [
+    "Education"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "61",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "department-of-education",
+    "state-agencies",
+    "accreditors"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 34,
+      "part": "99",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 34,
+      "part": "106",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 34,
+      "part": "600",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 34,
+      "part": "668",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "FERPA",
+    "Title IX",
+    "federal student aid",
+    "accreditation"
+  ],
+  "data_source_leads": [
+    "NCES",
+    "College Scorecard",
+    "accreditation directories"
+  ],
+  "required_facts": [
+    "institution_type",
+    "federal_funding",
+    "student_data",
+    "program"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

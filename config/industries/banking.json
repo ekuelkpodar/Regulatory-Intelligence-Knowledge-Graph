@@ -1,0 +1,111 @@
+{
+  "industry_id": "banking",
+  "taxonomy_version": "2.0.0",
+  "name": "Banking and financial services",
+  "rank": 2,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "financial-services"
+  ],
+  "legacy_aliases": [
+    "Banking"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "5221",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "federal-reserve",
+    "occ",
+    "fdic",
+    "cfpb",
+    "fincen"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 12,
+      "part": "3",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 12,
+      "part": "30",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 12,
+      "part": "208",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 12,
+      "part": "217",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 12,
+      "part": "225",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 12,
+      "part": "324",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 31,
+      "part": "1020",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "Capital and safety/soundness",
+    "BSA/AML",
+    "consumer protection"
+  ],
+  "data_source_leads": [
+    "FDIC BankFind",
+    "FFIEC",
+    "FinCEN",
+    "agency orders"
+  ],
+  "required_facts": [
+    "charter",
+    "regulator",
+    "assets",
+    "deposit_insurance",
+    "activity"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

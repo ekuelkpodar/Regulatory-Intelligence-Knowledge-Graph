@@ -1,0 +1,90 @@
+{
+  "industry_id": "fintech",
+  "taxonomy_version": "2.0.0",
+  "name": "Fintech and payment processing",
+  "rank": 30,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "financial-services",
+    "digital-infrastructure"
+  ],
+  "legacy_aliases": [
+    "Fintech and payments"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "5223",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "cfpb",
+    "fincen",
+    "ftc",
+    "state-bank-regulators"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 12,
+      "part": "1005",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 12,
+      "part": "1026",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 16,
+      "part": "314",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 31,
+      "part": "1022",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "Electronic funds",
+    "consumer credit",
+    "AML",
+    "licensing",
+    "PCI DSS by contract"
+  ],
+  "data_source_leads": [
+    "CFPB data",
+    "state licensing",
+    "PCI SSC materials"
+  ],
+  "required_facts": [
+    "payment_role",
+    "credit_activity",
+    "money_transmission",
+    "data"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

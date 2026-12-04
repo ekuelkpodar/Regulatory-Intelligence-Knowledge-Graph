@@ -63,6 +63,11 @@ def record_change_events(store, rows, *, title, part, artifact_sha256: str, sour
                 provision_id = ids.cfr_section_id(title, identifier)
             except ids.IdentifierError:
                 provision_id = None     # e.g. a reserved range "820.20-820.30": not one provision, kept as text
+        elif unit_type == "appendix":
+            try:
+                provision_id = ids.cfr_appendix_id(title, part, identifier)
+            except ids.IdentifierError:
+                provision_id = None
         prepared.append((part_id, provision_id, unit_type, str(identifier), row.get("name"),
                          _iso(row.get("amendment_date"), "amendment_date"), _iso(row.get("issue_date"), "issue_date"),
                          _flag(row.get("substantive")), _flag(row.get("removed"))))
@@ -87,9 +92,42 @@ def record_change_events(store, rows, *, title, part, artifact_sha256: str, sour
     return {"part_id": part_id, "rows": len(prepared), "new_events": new}
 
 
+_KEY_FIELDS = ("part_id", "provision_id", "unit_type", "identifier", "name", "amendment_date", "issue_date",
+               "substantive", "removed", "source_id")
+
+
+def event_key(event) -> str:
+    """A name for a change event that does not depend on the store it is in.
+
+    A row number is local: a rebuilt store numbers its events afresh. The key is
+    a hash of exactly the fields that make two log rows the same event (the ones
+    ``record_change_events`` compares), so the same row of the source's log has
+    the same key in every store.
+    """
+    return "chg_" + ids.sha256_hex(ids.canonical_json({k: event[k] for k in _KEY_FIELDS}).encode("utf-8"))[:20]
+
+
 def change_events(store, part_id: str) -> list:
-    return [dict(r) for r in store.con.execute(
+    rows = [dict(r) for r in store.con.execute(
         "SELECT * FROM change_events WHERE part_id=? ORDER BY amendment_date, issue_date, identifier, id", (part_id,))]
+    for row in rows:
+        row["key"] = event_key(row)
+    return rows
+
+
+def find_event(store, reference) -> dict:
+    """One change event by its key ("chg_...") or, within this store only, by its row number. KeyError if absent."""
+    reference = str(reference).strip()
+    if reference.startswith("chg_"):
+        found = [dict(r) for r in store.con.execute("SELECT * FROM change_events ORDER BY id")
+                 if event_key(r) == reference]
+    elif reference.isdigit():
+        found = [dict(r) for r in store.con.execute("SELECT * FROM change_events WHERE id=?", (int(reference),))]
+    else:
+        found = []
+    if not found:
+        raise KeyError(reference)
+    return {**found[0], "key": event_key(found[0])}
 
 
 def amendment_dates(store, part_id: str) -> list:

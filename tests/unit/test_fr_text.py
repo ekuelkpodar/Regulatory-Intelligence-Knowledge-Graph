@@ -57,7 +57,7 @@ def test_passages_are_located_by_offset_and_not_interpreted():
     text, located = fr_text.extract_text(PAGE), facts["located"]
     assert facts["header"] == {"document_number": "2026-00010", "document_number_in_filing_line": "2026-00010",
                                "volume": 0, "issue_date_as_printed": "Friday, February 20, 2026",
-                               "first_page": 100, "last_page": 103}
+                               "first_page": 100, "last_page": 103, "action_as_printed": "Final rule."}
     span = located["dates_statement"]
     assert text[span["start"]:span["end"]] == ("DATES: This rule is effective March 1, 2026. Compliance with Sec.  \n"
                                               "900.3(c) is required by June 1, 2026.")

@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Industry profile",
+  "description": "A discovery scope for one industry category. It names where to look; it never states that a provision applies. The loader (regkg.industries.catalog) checks what a schema cannot: that sources, authorities, NAICS codes and aliases exist and agree across files.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "industry_id",
+    "taxonomy_version",
+    "name",
+    "rank",
+    "jurisdiction",
+    "ecosystems",
+    "legacy_aliases",
+    "subindustries",
+    "naics_candidates",
+    "authorities",
+    "targets",
+    "unresolved_targets",
+    "regulatory_themes",
+    "data_source_leads",
+    "required_facts",
+    "state_primary",
+    "jurisdiction_layers_not_covered",
+    "review_policy"
+  ],
+  "properties": {
+    "industry_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "taxonomy_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rank": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "jurisdiction": {
+      "const": "US"
+    },
+    "ecosystems": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+    },
+    "legacy_aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "subindustries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subindustry_id",
+          "name"
+        ],
+        "properties": {
+          "subindustry_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "naics_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "vintage",
+          "status",
+          "fit",
+          "origin"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{2,6}$"
+          },
+          "vintage": {
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "reviewed",
+              "rejected"
+            ]
+          },
+          "fit": {
+            "enum": [
+              "unreviewed",
+              "exact",
+              "broad",
+              "narrow",
+              "partial",
+              "unknown"
+            ]
+          },
+          "origin": {
+            "enum": [
+              "seed_hint",
+              "expansion_brief",
+              "proposed_unreviewed"
+            ]
+          }
+        }
+      }
+    },
+    "authorities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "title",
+          "part",
+          "status",
+          "verified_at"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "title": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "part": {
+            "type": "string",
+            "pattern": "^[0-9]+[A-Za-z]?$"
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "verified",
+              "rejected"
+            ]
+          },
+          "verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          }
+        }
+      }
+    },
+    "unresolved_targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "kind"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "range",
+              "chapter",
+              "section",
+              "statute",
+              "non_federal",
+              "unspecified"
+            ]
+          }
+        }
+      }
+    },
+    "regulatory_themes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "data_source_leads": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required_facts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+      }
+    },
+    "state_primary": {
+      "type": "boolean"
+    },
+    "jurisdiction_layers_not_covered": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "state",
+          "tribal",
+          "territorial",
+          "local"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "review_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "human_approval",
+        "primary_source"
+      ],
+      "properties": {
+        "human_approval": {
+          "const": true
+        },
+        "primary_source": {
+          "const": true
+        }
+      }
+    }
+  }
+}

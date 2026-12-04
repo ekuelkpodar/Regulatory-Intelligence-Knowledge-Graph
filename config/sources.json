@@ -1,0 +1,930 @@
+{
+  "registry_version": "1.0.0",
+  "issued": "2026-12-04",
+  "note": "Candidate entry points. Listing a source does not mean it is open, verified or free to redistribute: 'unverified' means nobody has read its terms, limits or documentation for this project. Only the sources whose adapter is 'implemented' have ever been fetched. No credential is stored here; 'credential_ref' may name an environment variable and never holds a value.",
+  "sources": [
+    {
+      "source_id": "ecfr_versioner_v1",
+      "name": "eCFR",
+      "entry_point": "https://www.ecfr.gov/",
+      "publisher": "Office of the Federal Register and GPO",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "codified_rule"
+      ],
+      "planned_use": "Point-in-time text and change log of CFR parts",
+      "adapter": {
+        "module": "regkg.ingest.ecfr",
+        "status": "implemented"
+      },
+      "access": {
+        "auth": "none",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "assumed_public_unconfirmed",
+        "note": "An editorial compilation, not an official legal edition."
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": "No published limit was found; intermittent HTTP 403 observed. Requests are sequential with retries."
+      },
+      "owner": null
+    },
+    {
+      "source_id": "federal_register_api_v1",
+      "name": "Federal Register API",
+      "entry_point": "https://www.federalregister.gov/developers/api/v1",
+      "publisher": "Office of the Federal Register",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "final_rule",
+        "proposed_rule",
+        "notice"
+      ],
+      "planned_use": "Rule metadata staged per CFR part; never treated as law in effect",
+      "adapter": {
+        "module": "regkg.ingest.federal_register",
+        "status": "implemented"
+      },
+      "access": {
+        "auth": "none",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "assumed_public_unconfirmed",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": "API semantics were inferred from live responses; the documentation pages refused automated access."
+      },
+      "owner": null
+    },
+    {
+      "source_id": "govinfo_fr_html",
+      "name": "GovInfo Federal Register text",
+      "entry_point": "https://www.govinfo.gov/",
+      "publisher": "GPO",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "final_rule"
+      ],
+      "planned_use": "Reading copy of staged rules, quoted by offset",
+      "adapter": {
+        "module": "regkg.ingest.fr_text",
+        "status": "implemented"
+      },
+      "access": {
+        "auth": "none",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "assumed_public_unconfirmed",
+        "note": "The HTML rendition is not the official edition."
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "census_naics",
+      "name": "Census NAICS",
+      "entry_point": "https://www.census.gov/naics/",
+      "publisher": "U.S. Census Bureau",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "classification_reference"
+      ],
+      "planned_use": "Code list per vintage; a reference, never a legal claim",
+      "adapter": {
+        "module": "regkg.naics",
+        "status": "implemented"
+      },
+      "access": {
+        "auth": "none",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "assumed_public_unconfirmed",
+        "note": "Only the 2022 vintage is loaded; no concordance."
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "govinfo_bulk",
+      "name": "GovInfo bulk data",
+      "entry_point": "https://www.govinfo.gov/bulkdata/",
+      "publisher": "GPO",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "codified_rule",
+        "statute",
+        "final_rule"
+      ],
+      "planned_use": "Annual CFR, public laws and Federal Register packages; each format needs its own parser",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "us_code",
+      "name": "U.S. Code",
+      "entry_point": "https://uscode.house.gov/",
+      "publisher": "Office of the Law Revision Counsel",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "statute"
+      ],
+      "planned_use": "Statutory authority, citations and amendment notes",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "regulations_gov",
+      "name": "Regulations.gov",
+      "entry_point": "https://open.gsa.gov/api/regulationsgov/",
+      "publisher": "GSA",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "docket",
+        "public_comment"
+      ],
+      "planned_use": "Dockets and proceedings; comments are not law",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "api_key",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "regdata_quantgov",
+      "name": "RegData / QuantGov",
+      "entry_point": "https://www.quantgov.org/",
+      "publisher": "Mercatus Center",
+      "jurisdiction": "US",
+      "content_kinds": [
+        "statistical_dataset"
+      ],
+      "planned_use": "Restriction counts and industry-relevance probabilities as discovery signals only",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": "Licence and citation terms must be read before any import."
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "sec_data",
+      "name": "SEC data",
+      "entry_point": "https://data.sec.gov/",
+      "publisher": "SEC",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "company_record",
+        "filing"
+      ],
+      "planned_use": "Public company identity and filings; the fair-access policy applies",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "usaspending",
+      "name": "USAspending",
+      "entry_point": "https://www.usaspending.gov/",
+      "publisher": "Department of the Treasury",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "award_record"
+      ],
+      "planned_use": "Award and agency data; contract context without inferring which clauses apply",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "sam_gov",
+      "name": "SAM.gov",
+      "entry_point": "https://sam.gov/",
+      "publisher": "GSA",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "entity_record",
+        "procurement_record"
+      ],
+      "planned_use": "Procurement and entity records, subject to access restrictions",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "openfda",
+      "name": "openFDA",
+      "entry_point": "https://open.fda.gov/apis/",
+      "publisher": "FDA",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "recall",
+        "product_record",
+        "adverse_event"
+      ],
+      "planned_use": "Recalls, drug and device records, adverse events; no automatic causality",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "cms_provider_data",
+      "name": "CMS Provider Data",
+      "entry_point": "https://data.cms.gov/provider-data/",
+      "publisher": "CMS",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "facility_record",
+        "inspection_record"
+      ],
+      "planned_use": "Provider and facility identifiers, participation and inspection datasets, with data vintage",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "clinicaltrials_gov",
+      "name": "ClinicalTrials.gov",
+      "entry_point": "https://clinicaltrials.gov/",
+      "publisher": "National Library of Medicine",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "study_record"
+      ],
+      "planned_use": "Studies, sponsors and phases; a registry record is not an approval",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "epa_echo",
+      "name": "EPA ECHO",
+      "entry_point": "https://echo.epa.gov/",
+      "publisher": "EPA",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "inspection_record",
+        "enforcement_record"
+      ],
+      "planned_use": "Inspection, compliance and enforcement records with facility IDs and case status",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "epa_frs",
+      "name": "EPA Facility Registry Service",
+      "entry_point": "https://www.epa.gov/frs",
+      "publisher": "EPA",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "facility_record"
+      ],
+      "planned_use": "Facility identity crosswalk, geography and program relationships",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "fdic_bankfind",
+      "name": "FDIC BankFind",
+      "entry_point": "https://banks.data.fdic.gov/bankfind-suite/",
+      "publisher": "FDIC",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "company_record"
+      ],
+      "planned_use": "Bank identifiers, institutions and financial records",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "cfpb_data",
+      "name": "CFPB data and research",
+      "entry_point": "https://www.consumerfinance.gov/data-research/",
+      "publisher": "CFPB",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "complaint_record",
+        "statistical_dataset"
+      ],
+      "planned_use": "Complaints, market datasets and supervisory materials as available",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "nerc",
+      "name": "NERC",
+      "entry_point": "https://www.nerc.com/",
+      "publisher": "NERC",
+      "jurisdiction": "US",
+      "content_kinds": [
+        "standard"
+      ],
+      "planned_use": "Reliability standards and applicability; binding scope must be distinguished",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": "Standards text may carry its own terms."
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "eia_opendata",
+      "name": "EIA open data",
+      "entry_point": "https://www.eia.gov/opendata/",
+      "publisher": "EIA",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "facility_record",
+        "statistical_dataset"
+      ],
+      "planned_use": "Energy facilities and infrastructure data",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "api_key",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "ferc",
+      "name": "FERC",
+      "entry_point": "https://www.ferc.gov/",
+      "publisher": "FERC",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "order",
+        "docket",
+        "tariff"
+      ],
+      "planned_use": "Proceedings, orders, tariffs and regulated entities",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "fmcsa",
+      "name": "FMCSA",
+      "entry_point": "https://www.fmcsa.dot.gov/",
+      "publisher": "FMCSA",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "company_record",
+        "inspection_record"
+      ],
+      "planned_use": "Carrier registration, safety and inspection data",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "nhtsa",
+      "name": "NHTSA datasets and APIs",
+      "entry_point": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+      "publisher": "NHTSA",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "recall",
+        "product_record"
+      ],
+      "planned_use": "Vehicle safety, recalls and manufacturer data",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "faa",
+      "name": "FAA",
+      "entry_point": "https://www.faa.gov/",
+      "publisher": "FAA",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "registry_record",
+        "directive"
+      ],
+      "planned_use": "Aircraft and commercial operation records and directives",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "fcc",
+      "name": "FCC",
+      "entry_point": "https://www.fcc.gov/",
+      "publisher": "FCC",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "license_record",
+        "product_record"
+      ],
+      "planned_use": "Spectrum licensing and equipment authorization",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "osha",
+      "name": "OSHA",
+      "entry_point": "https://www.osha.gov/",
+      "publisher": "OSHA",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "inspection_record",
+        "enforcement_record"
+      ],
+      "planned_use": "Workplace inspections, violations and dispositions",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "msha",
+      "name": "MSHA",
+      "entry_point": "https://www.msha.gov/",
+      "publisher": "MSHA",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "inspection_record",
+        "enforcement_record"
+      ],
+      "planned_use": "Mine inspections, violations and dispositions",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "cpsc",
+      "name": "CPSC",
+      "entry_point": "https://www.cpsc.gov/",
+      "publisher": "CPSC",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "recall"
+      ],
+      "planned_use": "Consumer product recalls and safety notices",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "nist",
+      "name": "NIST",
+      "entry_point": "https://www.nist.gov/",
+      "publisher": "NIST",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "guidance",
+        "voluntary_standard"
+      ],
+      "planned_use": "Technical frameworks and standards; guidance unless incorporated or required",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "fedramp",
+      "name": "FedRAMP",
+      "entry_point": "https://www.fedramp.gov/",
+      "publisher": "GSA",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "authorization_record",
+        "guidance"
+      ],
+      "planned_use": "Cloud authorization programme, marketplace and scope",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "acquisition_gov",
+      "name": "Acquisition.gov",
+      "entry_point": "https://www.acquisition.gov/",
+      "publisher": "GSA",
+      "jurisdiction": "US-federal",
+      "content_kinds": [
+        "contract_clause",
+        "codified_rule"
+      ],
+      "planned_use": "FAR and DFARS clauses; applicability depends on the contract and its dates",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    },
+    {
+      "source_id": "state_official_sources",
+      "name": "State official sources",
+      "entry_point": "",
+      "publisher": "individual states",
+      "jurisdiction": "US-state",
+      "content_kinds": [
+        "statute",
+        "codified_rule",
+        "license_record",
+        "enforcement_record"
+      ],
+      "planned_use": "One verified adapter per state per pilot; nothing is selected yet",
+      "adapter": {
+        "module": null,
+        "status": "not_implemented"
+      },
+      "access": {
+        "auth": "unverified",
+        "credential_ref": null
+      },
+      "rights": {
+        "status": "unverified",
+        "note": null
+      },
+      "rate_policy": {
+        "status": "unverified",
+        "note": null
+      },
+      "owner": null
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "industry_id": "digital-assets",
+  "taxonomy_version": "2.0.0",
+  "name": "Cryptocurrency and digital assets",
+  "rank": 29,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "financial-services",
+    "digital-infrastructure"
+  ],
+  "legacy_aliases": [
+    "Digital assets"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "5223",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "sec",
+    "cftc",
+    "fincen",
+    "ofac",
+    "state-agencies"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 31,
+      "part": "1010",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 31,
+      "part": "1022",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "17 CFR relevant instruments",
+      "kind": "unspecified"
+    },
+    {
+      "text": "sanctions rules",
+      "kind": "unspecified"
+    }
+  ],
+  "regulatory_themes": [
+    "AML",
+    "licensing",
+    "sanctions",
+    "applicable digital asset statutes"
+  ],
+  "data_source_leads": [
+    "FinCEN",
+    "state licenses",
+    "SEC/CFTC",
+    "Congress.gov"
+  ],
+  "required_facts": [
+    "activity",
+    "asset_characteristics",
+    "custody",
+    "customer",
+    "jurisdiction"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

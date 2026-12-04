@@ -1,0 +1,95 @@
+{
+  "industry_id": "healthcare",
+  "taxonomy_version": "2.0.0",
+  "name": "Healthcare",
+  "rank": 4,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "life-sciences-health"
+  ],
+  "legacy_aliases": [
+    "Healthcare"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "62",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "hhs",
+    "cms",
+    "ocr",
+    "state-agencies"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 42,
+      "part": "482",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 42,
+      "part": "489",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 42,
+      "part": "1001",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 45,
+      "part": "160",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 45,
+      "part": "164",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "Participation",
+    "HIPAA",
+    "fraud and abuse",
+    "patient rights"
+  ],
+  "data_source_leads": [
+    "CMS Provider Data",
+    "OIG exclusions",
+    "HHS OCR"
+  ],
+  "required_facts": [
+    "provider_type",
+    "payer_participation",
+    "covered_entity",
+    "facility_location"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

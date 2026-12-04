@@ -1,0 +1,322 @@
+{
+  "taxonomy_version": "2.0.0",
+  "legacy_taxonomy": "v0.1 seed (data/seed.psv)",
+  "note": "Each of the 45 seed labels and the category that carries it forward. 'relabelled' means the name changed; whether the scope changed with it has not been reviewed. The seed and its exports are unchanged.",
+  "aliases": [
+    {
+      "legacy_label": "Accounting and auditing",
+      "legacy_registry_id": "regkg:industry/us/accounting-and-auditing",
+      "industry_id": "accounting",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Agriculture",
+      "legacy_registry_id": "regkg:industry/us/agriculture",
+      "industry_id": "agriculture",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Alcohol manufacturing",
+      "legacy_registry_id": "regkg:industry/us/alcohol-manufacturing",
+      "industry_id": "alcohol",
+      "relation": "relabelled",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Artificial intelligence",
+      "legacy_registry_id": "regkg:industry/us/artificial-intelligence",
+      "industry_id": "ai",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Automotive manufacturing",
+      "legacy_registry_id": "regkg:industry/us/automotive-manufacturing",
+      "industry_id": "automotive",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Aviation",
+      "legacy_registry_id": "regkg:industry/us/aviation",
+      "industry_id": "aviation",
+      "relation": "relabelled",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Banking",
+      "legacy_registry_id": "regkg:industry/us/banking",
+      "industry_id": "banking",
+      "relation": "relabelled",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Biotechnology and genomics",
+      "legacy_registry_id": "regkg:industry/us/biotechnology-and-genomics",
+      "industry_id": "biotechnology",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Cannabis",
+      "legacy_registry_id": "regkg:industry/us/cannabis",
+      "industry_id": "cannabis",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Chemical manufacturing",
+      "legacy_registry_id": "regkg:industry/us/chemical-manufacturing",
+      "industry_id": "chemicals",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Clinical laboratories",
+      "legacy_registry_id": "regkg:industry/us/clinical-laboratories",
+      "industry_id": "labs",
+      "relation": "relabelled",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Clinical research organizations",
+      "legacy_registry_id": "regkg:industry/us/clinical-research-organizations",
+      "industry_id": "clinical-research",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Cloud computing",
+      "legacy_registry_id": "regkg:industry/us/cloud-computing",
+      "industry_id": "cloud",
+      "relation": "relabelled",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Construction and engineering",
+      "legacy_registry_id": "regkg:industry/us/construction-and-engineering",
+      "industry_id": "construction",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Consumer electronics",
+      "legacy_registry_id": "regkg:industry/us/consumer-electronics",
+      "industry_id": "electronics",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Cybersecurity services",
+      "legacy_registry_id": "regkg:industry/us/cybersecurity-services",
+      "industry_id": "cybersecurity",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Data brokers and advertising technology",
+      "legacy_registry_id": "regkg:industry/us/data-brokers-and-advertising-technology",
+      "industry_id": "data-brokers",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Defense contracting",
+      "legacy_registry_id": "regkg:industry/us/defense-contracting",
+      "industry_id": "defense",
+      "relation": "relabelled",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Digital assets",
+      "legacy_registry_id": "regkg:industry/us/digital-assets",
+      "industry_id": "digital-assets",
+      "relation": "relabelled",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Education",
+      "legacy_registry_id": "regkg:industry/us/education",
+      "industry_id": "education",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Electric utilities",
+      "legacy_registry_id": "regkg:industry/us/electric-utilities",
+      "industry_id": "electricity",
+      "relation": "relabelled",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Fintech and payments",
+      "legacy_registry_id": "regkg:industry/us/fintech-and-payments",
+      "industry_id": "fintech",
+      "relation": "relabelled",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Firearms manufacturing",
+      "legacy_registry_id": "regkg:industry/us/firearms-manufacturing",
+      "industry_id": "firearms",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Food and beverage",
+      "legacy_registry_id": "regkg:industry/us/food-and-beverage",
+      "industry_id": "food",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Gambling and casinos",
+      "legacy_registry_id": "regkg:industry/us/gambling-and-casinos",
+      "industry_id": "gaming",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Healthcare",
+      "legacy_registry_id": "regkg:industry/us/healthcare",
+      "industry_id": "healthcare",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Insurance",
+      "legacy_registry_id": "regkg:industry/us/insurance",
+      "industry_id": "insurance",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Legal services",
+      "legacy_registry_id": "regkg:industry/us/legal-services",
+      "industry_id": "legal-services",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Maritime shipping",
+      "legacy_registry_id": "regkg:industry/us/maritime-shipping",
+      "industry_id": "maritime",
+      "relation": "relabelled",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Medical devices",
+      "legacy_registry_id": "regkg:industry/us/medical-devices",
+      "industry_id": "medical-devices",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Mining",
+      "legacy_registry_id": "regkg:industry/us/mining",
+      "industry_id": "mining",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Nuclear energy",
+      "legacy_registry_id": "regkg:industry/us/nuclear-energy",
+      "industry_id": "nuclear-energy",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Oil and gas",
+      "legacy_registry_id": "regkg:industry/us/oil-and-gas",
+      "industry_id": "oil-gas",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Pharmaceuticals",
+      "legacy_registry_id": "regkg:industry/us/pharmaceuticals",
+      "industry_id": "pharmaceuticals",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Railroads",
+      "legacy_registry_id": "regkg:industry/us/railroads",
+      "industry_id": "rail",
+      "relation": "relabelled",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Real estate and mortgage lending",
+      "legacy_registry_id": "regkg:industry/us/real-estate-and-mortgage-lending",
+      "industry_id": "property-finance",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Robotics and autonomous systems",
+      "legacy_registry_id": "regkg:industry/us/robotics-and-autonomous-systems",
+      "industry_id": "robotics",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Securities",
+      "legacy_registry_id": "regkg:industry/us/securities",
+      "industry_id": "securities",
+      "relation": "relabelled",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Semiconductors",
+      "legacy_registry_id": "regkg:industry/us/semiconductors",
+      "industry_id": "semiconductors",
+      "relation": "relabelled",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Space and satellites",
+      "legacy_registry_id": "regkg:industry/us/space-and-satellites",
+      "industry_id": "space",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Telecommunications",
+      "legacy_registry_id": "regkg:industry/us/telecommunications",
+      "industry_id": "telecom",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Tobacco",
+      "legacy_registry_id": "regkg:industry/us/tobacco",
+      "industry_id": "tobacco",
+      "relation": "relabelled",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Trucking and logistics",
+      "legacy_registry_id": "regkg:industry/us/trucking-and-logistics",
+      "industry_id": "trucking",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Waste management",
+      "legacy_registry_id": "regkg:industry/us/waste-management",
+      "industry_id": "waste",
+      "relation": "same_label",
+      "status": "unreviewed"
+    },
+    {
+      "legacy_label": "Water and wastewater",
+      "legacy_registry_id": "regkg:industry/us/water-and-wastewater",
+      "industry_id": "water",
+      "relation": "same_label",
+      "status": "unreviewed"
+    }
+  ]
+}

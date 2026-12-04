@@ -17,7 +17,7 @@ from datetime import date, timedelta
 
 from . import ids, reconcile
 from .ingest import ecfr
-from .ingest.http import FetchError
+from .ingest.http import FetchError, RequestBudgetExceeded
 from .normalize import ecfr_xml
 
 MANIFEST_VERSION = 1
@@ -59,6 +59,9 @@ def build(client, raw, store, title, part, *, retry_unavailable: bool = False) -
             continue
         try:
             got = ecfr.fetch(client, title, part, day)
+        except RequestBudgetExceeded as exc:      # our own cap, not the source: stop here and record no failure against it
+            failed.append({"snapshot_date": day, "error": str(exc), "budget": True})
+            break
         except FetchError as exc:
             raw.record_failure(source_id=ecfr.SOURCE_ID, source_url=ecfr.full_url(title, day, part),
                                error=str(exc), http_status=exc.status)
@@ -139,7 +142,9 @@ def manifest(raw, store, title, part) -> dict:
                                            "removed")} for e in events]},
         "snapshots": snapshots, "unavailable": unavailable, "section_versions": versions,
         "counts": {"snapshots": len(snapshots), "unavailable": len(unavailable),
-                   "sections": len({v["provision_id"] for v in versions}), "section_versions": len(versions)},
+                   "sections": len({v["provision_id"] for v in versions if "/app/" not in v["provision_id"]}),
+                   "appendices": len({v["provision_id"] for v in versions if "/app/" in v["provision_id"]}),
+                   "section_versions": len(versions)},
     }
 
 

@@ -1,0 +1,87 @@
+{
+  "industry_id": "agriculture",
+  "taxonomy_version": "2.0.0",
+  "name": "Agriculture",
+  "rank": 23,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "agriculture-food"
+  ],
+  "legacy_aliases": [
+    "Agriculture"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "11",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "usda",
+    "fda",
+    "epa",
+    "aphis"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 7,
+      "part": "205",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "112",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 40,
+      "part": "170",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "9 CFR relevant animal health rules",
+      "kind": "unspecified"
+    }
+  ],
+  "regulatory_themes": [
+    "Produce safety",
+    "pesticide worker protection",
+    "animal health",
+    "organic claims"
+  ],
+  "data_source_leads": [
+    "USDA NASS",
+    "APHIS",
+    "EPA pesticide data"
+  ],
+  "required_facts": [
+    "crop_livestock",
+    "farm_size",
+    "activity",
+    "certification",
+    "chemicals"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

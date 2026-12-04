@@ -1,0 +1,72 @@
+{
+  "industry_id": "cannabis",
+  "taxonomy_version": "2.0.0",
+  "name": "Cannabis",
+  "rank": 36,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "consumer-products"
+  ],
+  "legacy_aliases": [
+    "Cannabis"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "1114",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "dea",
+    "fda",
+    "irs",
+    "state-agencies"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "1308",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "applicable federal statutes and state rules",
+      "kind": "non_federal"
+    }
+  ],
+  "regulatory_themes": [
+    "Controlled substance status",
+    "state licensing",
+    "testing",
+    "taxes"
+  ],
+  "data_source_leads": [
+    "DEA scheduling",
+    "state cannabis boards",
+    "IRS"
+  ],
+  "required_facts": [
+    "substance_and_product",
+    "license",
+    "jurisdiction",
+    "current_scheduling"
+  ],
+  "state_primary": true,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

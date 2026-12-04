@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import citations, corpus, ids, impact, linkpacket, links, naics, onboard, pilot, reconcile, retrieval, search
+from . import citations, corpus, ids, impact, ledger, linkpacket, links, naics, onboard, pilot, reconcile, retrieval, search
 from .extract import modal
 from .graph import property_graph
 from .graph import rdf_export
@@ -72,8 +72,34 @@ def main(argv=None) -> int:
     p.add_argument("--part", required=True)
     p.add_argument("--out", type=Path, default=Path("data/corpus"))
     p.add_argument("--live", action="store_true", help="required: confirms network requests are intended")
+    p.add_argument("--max-requests", type=int, help="stop after this many requests to each source (retries count); re-run to resume")
+    p = sub.add_parser("rederive-part", help="write a held part's committed records again from the local stores (no network)")
+    p.add_argument("--title", required=True, type=int)
+    p.add_argument("--part", required=True)
+    p.add_argument("--out", type=Path, default=Path("data/corpus"))
+    p.add_argument("--staged-until", required=True, help="end date of the Federal Register run already staged for the part")
     p = sub.add_parser("corpus-status", help="summarise the committed records of every part (files only)")
     p.add_argument("--dir", type=Path, default=Path("data/corpus"))
+    def catalog_options(p, corpus=True):
+        p.add_argument("--config", type=Path, default=Path("config"), help="the industry catalog")
+        p.add_argument("--reference", type=Path, default=Path("data/reference"), help="NAICS reference files")
+        if corpus:
+            p.add_argument("--corpus", type=Path, default=Path("data/corpus"), help="committed corpus records")
+            p.add_argument("--industry", action="append", help="an industry ID, name or seed label; repeat for several")
+            p.add_argument("--all", action="store_true", help="every industry in the catalog")
+            p.add_argument("--out", type=Path, help="also write the report to this file")
+    p = sub.add_parser("list-industries", help="validate the industry catalog and list its categories (files only)")
+    catalog_options(p, corpus=False)
+    p = sub.add_parser("industry-plan", help="deduplicated ingestion plan for industries; a dry run that fetches and writes nothing")
+    catalog_options(p)
+    p.add_argument("--dry-run", action="store_true", help="required: executing a plan is not built")
+    p = sub.add_parser("industry-coverage", help="selected, held and missing targets per industry (files only)")
+    catalog_options(p)
+    p = sub.add_parser("check-targets", help="does each part the industry catalog names exist in the eCFR? one request per title")
+    catalog_options(p, corpus=False)
+    p.add_argument("--out", type=Path, default=Path("data/corpus/catalog-target-check.json"))
+    p.add_argument("--live", action="store_true", help="required: confirms network requests are intended")
+    p.add_argument("--max-requests", type=int, default=60)
     p = sub.add_parser("write-manifest", help="write a part's corpus manifest from the local stores (no network)")
     p.add_argument("--title", required=True, type=int)
     p.add_argument("--part", required=True)
@@ -126,7 +152,8 @@ def main(argv=None) -> int:
         p.add_argument("--commit", action="store_true", help="record the candidate; without it nothing is written")
         if name == "propose-link":
             p.add_argument("--provision", required=True, help="the provision amended, e.g. /us/cfr/t21/s820.3")
-            p.add_argument("--change-event", type=int, action="append", default=[], help="a change event this explains")
+            p.add_argument("--change-event", action="append", default=[],
+                           help="a change event this explains: its key (chg_...) or its number in this store")
             p.add_argument("--resulting-version", help="the provision version the person says resulted")
             p.add_argument("--role", default="amendatory_instruction", choices=["amendatory_instruction", "other"])
         else:
@@ -149,12 +176,21 @@ def main(argv=None) -> int:
     p.add_argument("--actor", required=True, help="the person who filled in the worksheet")
     p.add_argument("--role", required=True, choices=["reviewer", "approver"])
     p.add_argument("--commit", action="store_true", help="record the decisions; without it nothing is written")
+    p = sub.add_parser("export-ledger", help="back up assertions, their evidence and review history (contains text)")
+    p.add_argument("--out", required=True, type=Path, help="must be inside the working directory")
+    p = sub.add_parser("verify-ledger", help="check a ledger file's digest and assertion IDs; needs no store")
+    p.add_argument("ledger", type=Path)
+    p = sub.add_parser("restore-ledger", help="check a ledger against this store; add its records only with --commit")
+    p.add_argument("ledger", type=Path)
+    p.add_argument("--commit", action="store_true", help="add the records; without it nothing is written")
     p = sub.add_parser("decide", help="record a review decision on an assertion")
     p.add_argument("assertion")
     p.add_argument("--to", required=True, choices=["reviewed", "approved", "rejected", "disputed", "candidate"])
     p.add_argument("--actor", required=True)
     p.add_argument("--role", required=True, choices=["reviewer", "approver"])
     p.add_argument("--reason")
+    p = sub.add_parser("adopt-raw", help="copy another working directory's raw artifacts and staged documents into this one (no network)")
+    p.add_argument("source", type=Path, help="the other working directory")
     sub.add_parser("rebuild-store", help="re-create provisions, versions and change events from the raw store (no network)")
     p = sub.add_parser("structure-changes", help="versions a later parser structured differently, and the assertions to re-review")
     p.add_argument("--out", type=Path, help="write the report (IDs and counts; no text) to this file")
@@ -192,6 +228,9 @@ def main(argv=None) -> int:
                         "Otherwise REGKG_API_READER_TOKEN / REGKG_API_REVIEWER_TOKEN are used if set")
     p = sub.add_parser("build-explorer", help="write the offline explorer page for the canonical store (contains provision text)")
     p.add_argument("--out", type=Path)
+    p.add_argument("--config", type=Path, default=Path("config"), help="industry catalog; left out of the page if absent")
+    p.add_argument("--reference", type=Path, default=Path("data/reference"))
+    p.add_argument("--corpus", type=Path, default=Path("data/corpus"))
     sub.add_parser("check-references", help="count internal paragraph references and list those that do not resolve")
 
     p = sub.add_parser("fetch-naics", help="fetch the Census NAICS code list and write the reference CSV and manifest")
@@ -229,7 +268,7 @@ def main(argv=None) -> int:
     if args.command == "pilot-fixture":
         _emit(pilot.run(Path(args.workdir), validate=not args.no_validate))
         return 0
-    if args.command in ("fetch-ecfr", "health", "build-corpus", "fetch-naics", "add-part", "fetch-fr-text") and not args.live:
+    if args.command in ("fetch-ecfr", "health", "build-corpus", "fetch-naics", "add-part", "fetch-fr-text", "check-targets") and not args.live:
         print("refusing to use the network without --live", file=sys.stderr)
         return 2
 
@@ -237,11 +276,71 @@ def main(argv=None) -> int:
         _emit(onboard.status(args.dir))
         return 0
 
+    if args.command in ("list-industries", "industry-plan", "industry-coverage"):
+        from . import industries
+        from .industries import coverage as industry_coverage, plan as industry_plan
+        try:
+            catalog = industries.load(args.config, args.reference)
+        except industries.CatalogError as exc:
+            _emit({"status": "refused", "problems": exc.problems})
+            return 1
+        if args.command == "list-industries":
+            _emit({"taxonomy_version": catalog.version, "source_registry_version": catalog.registry_version,
+                   "counts": {"industries": len(catalog.profiles), "legacy_aliases": len(catalog.aliases),
+                              "authorities": len(catalog.authorities), "sources": len(catalog.sources),
+                              "sources_with_an_adapter": sum(s["adapter"]["status"] == "implemented"
+                                                             for s in catalog.sources.values())},
+                   "industries": [{"rank": p["rank"], "industry_id": p["industry_id"], "name": p["name"],
+                                   "canonical_id": catalog.canonical_id(p["industry_id"]),
+                                   "legacy_aliases": p["legacy_aliases"], "part_level_targets": len(p["targets"]),
+                                   "unresolved_targets": len(p["unresolved_targets"]), "state_primary": p["state_primary"]}
+                                  for p in catalog.profiles.values()],
+                   "note": catalog.taxonomy["note"]})
+            return 0
+        if bool(args.industry) == bool(args.all):
+            _emit({"status": "refused", "error": "name one or more industries with --industry, or pass --all"})
+            return 1
+        if args.command == "industry-plan" and not args.dry_run:
+            _emit({"status": "refused", "error": "only a dry run exists: pass --dry-run. Executing a plan is not built, "
+                                                 "and this command never fetches."})
+            return 1
+        try:
+            report = (industry_plan.build(catalog, args.industry, args.corpus) if args.command == "industry-plan"
+                      else industry_coverage.report(catalog, args.industry, args.corpus))
+        except KeyError as exc:
+            _emit({"status": "refused", "error": f"unknown industry {exc.args[0]!r}; see list-industries"})
+            return 1
+        if args.out:
+            _write_json(args.out, report)
+        _emit(report)
+        return 0
+
     raw, store = _open(args)
     try:
+        if args.command == "check-targets":
+            from . import industries
+            from .industries import targets as industry_targets
+            try:
+                catalog = industries.load(args.config, args.reference)
+                report = industry_targets.check(catalog, HttpClient(min_interval=1.5, max_requests=args.max_requests), raw)
+            except industries.CatalogError as exc:
+                _emit({"status": "refused", "problems": exc.problems})
+                return 1
+            except FetchError as exc:
+                _emit({"status": "failed", "error": str(exc)})
+                return 1
+            _write_json(args.out, report)
+            _emit({k: v for k, v in report.items() if k != "targets"})
+            return 0 if report["complete"] else 1
+        if args.command == "rederive-part":
+            report = onboard.rederive(args.workdir, raw, store, args.title, args.part, out_dir=args.out,
+                                      stage_until=args.staged_until)
+            _emit(report)
+            return 0 if report["complete"] else 1
         if args.command == "add-part":
             report = onboard.add_part(args.workdir, raw, store, args.title, args.part, out_dir=args.out,
-                                      ecfr_client=HttpClient(min_interval=1.5), fr_client=HttpClient())
+                                      ecfr_client=HttpClient(min_interval=1.5, max_requests=args.max_requests),
+                                      fr_client=HttpClient(max_requests=args.max_requests))
             _emit(report)
             return 0 if report["complete"] else 1
         if args.command == "ingest-xml":
@@ -372,7 +471,7 @@ def main(argv=None) -> int:
                               created_by=args.actor, role=args.role, documents=documents, commit=args.commit)
                 if args.command == "propose-link":
                     report = links.propose_amends(ReviewWorkflow(store, raw), raw, provision_id=args.provision,
-                                                  change_event_ids=args.change_event,
+                                                  change_events=args.change_event,
                                                   resulting_version_id=args.resulting_version, **common)
                 else:
                     report = links.propose_date(ReviewWorkflow(store, raw), raw, kind=args.kind, date=args.date,
@@ -419,6 +518,41 @@ def main(argv=None) -> int:
                               "nothing recorded: this was a check; run again with --commit")
             _emit(report)
             return 0 if not report["problems"] else 1
+        if args.command == "export-ledger":
+            out, root = args.out.resolve(), Path(args.workdir).resolve()
+            if root not in out.parents:
+                _emit({"status": "refused", "error": "the ledger contains provision and Federal Register text; write "
+                                                     f"it inside the working directory ({root})"})
+                return 1
+            text = ledger.export(store)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(text, encoding="utf-8")
+            summary = ledger.read(text)
+            _emit({"ledger": str(args.out), **summary["counts"], "sha256_of_the_records": summary["sha256"],
+                   "note": "Contains text. Keep it out of Git, and keep a copy somewhere other than this working "
+                           "directory: it is the only backup of what people recorded. The digest shows the file is "
+                           "complete; it is not a signature."})
+            return 0
+        if args.command in ("verify-ledger", "restore-ledger"):
+            try:
+                text = args.ledger.read_text(encoding="utf-8")
+                if args.command == "verify-ledger":
+                    summary = ledger.read(text)
+                    _emit({"status": "ok", **summary["counts"], "sha256_of_the_records": summary["sha256"],
+                           "note": "The file is complete and every assertion ID matches its claim. Quotes are checked "
+                                   "against text only by restore-ledger."})
+                    return 0
+                report = ledger.restore(store, raw, text, commit=args.commit)
+            except (OSError, ValueError) as exc:                  # LedgerError is a ValueError
+                _emit({"status": "refused", "error": str(exc)})
+                return 1
+            report["note"] = ("recorded" if report["committed"] else
+                              "nothing recorded: fix the problems listed" if report["problems"] else
+                              "nothing to record: the store already holds everything in the ledger"
+                              if not (report["counts"]["assertions_to_add"] or report["counts"]["review_events_to_add"])
+                              else "nothing recorded: this was a check; run again with --commit")
+            _emit(report)
+            return 0 if not report["problems"] else 1
         if args.command == "decide":
             workflow = ReviewWorkflow(store, raw)
             try:
@@ -431,6 +565,24 @@ def main(argv=None) -> int:
                 return 1
             _emit({"assertion": args.assertion, "status": workflow.status(args.assertion),
                    "history": workflow.history(args.assertion)})
+            return 0
+        if args.command == "adopt-raw":
+            import shutil
+            source = args.source
+            if not (source / "raw" / "manifest.jsonl").exists() or source.resolve() == Path(args.workdir).resolve():
+                _emit({"status": "refused", "error": "the source must be another working directory with a raw store"})
+                return 1
+            result = raw.adopt(RawStore(source / "raw"))
+            staged_raw = None
+            if (source / "staged" / "raw" / "manifest.jsonl").exists():      # the Federal Register API responses
+                staged_raw = RawStore(Path(args.workdir) / "staged" / "raw").adopt(RawStore(source / "staged" / "raw"))
+            staged = 0
+            for run in sorted((source / "staged" / "federal_register").glob("*")):
+                target = Path(args.workdir) / "staged" / "federal_register" / run.name
+                if run.is_dir() and not target.exists():
+                    shutil.copytree(run, target)
+                    staged += 1
+            _emit(dict(result, staged_raw=staged_raw, staged_runs_copied=staged, raw_store=raw.verify()))
             return 0
         if args.command == "rebuild-store":
             result = corpus.rebuild_from_raw(raw, store)
@@ -542,7 +694,17 @@ def main(argv=None) -> int:
             return 0 if not report["not_found"] else 1
         if args.command == "build-explorer":
             from . import explorer
-            _emit(explorer.build(store, ReviewWorkflow(store, raw), args.out or Path(args.workdir) / "explorer.html"))
+            coverage = None
+            if (args.config / "taxonomy.json").exists():
+                from . import industries
+                from .industries import coverage as industry_coverage
+                try:
+                    coverage = industry_coverage.report(industries.load(args.config, args.reference), None, args.corpus, store)
+                except industries.CatalogError as exc:
+                    _emit({"status": "refused", "problems": exc.problems})
+                    return 1
+            _emit(explorer.build(store, ReviewWorkflow(store, raw), args.out or Path(args.workdir) / "explorer.html",
+                                 industries=coverage))
             return 0
         if args.command == "check-references":
             report = citations.internal_summary(store)
@@ -572,7 +734,7 @@ def main(argv=None) -> int:
                    FederalRegisterStager(Path(args.workdir) / "staged", client=client, raw_store=raw).health_check()])
             return 0
         if args.command == "as-of":
-            _emit(store.as_of(args.provision, args.date))
+            _emit(links.as_of(store, ReviewWorkflow(store, raw), args.provision, args.date))
         elif args.command == "history":
             _emit(store.history(args.provision))
         elif args.command == "diff":

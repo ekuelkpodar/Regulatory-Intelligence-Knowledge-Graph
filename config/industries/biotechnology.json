@@ -1,0 +1,104 @@
+{
+  "industry_id": "biotechnology",
+  "taxonomy_version": "2.0.0",
+  "name": "Biotechnology and genomics",
+  "rank": 12,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "life-sciences-health"
+  ],
+  "legacy_aliases": [
+    "Biotechnology and genomics"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "541714",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "fda",
+    "nih",
+    "usda",
+    "epa",
+    "hhs"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "312",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "600",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "1271",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 7,
+      "part": "340",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 40,
+      "part": "725",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 45,
+      "part": "46",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "Biologics",
+    "biosafety",
+    "biotechnology",
+    "human subjects"
+  ],
+  "data_source_leads": [
+    "NIH guidelines",
+    "FDA biologics",
+    "USDA APHIS"
+  ],
+  "required_facts": [
+    "organism",
+    "intended_use",
+    "funding",
+    "human_samples",
+    "product_pathway"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

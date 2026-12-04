@@ -1,0 +1,94 @@
+{
+  "industry_id": "tobacco",
+  "taxonomy_version": "2.0.0",
+  "name": "Tobacco and nicotine products",
+  "rank": 34,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "consumer-products"
+  ],
+  "legacy_aliases": [
+    "Tobacco"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "3122",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "fda",
+    "ttb",
+    "ftc",
+    "state-agencies"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "1100",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "1140",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "1143",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "1114",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 27,
+      "part": "40",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "Premarket review",
+    "sales restrictions",
+    "labeling",
+    "taxation"
+  ],
+  "data_source_leads": [
+    "FDA tobacco product records",
+    "TTB"
+  ],
+  "required_facts": [
+    "product_type",
+    "distribution_role",
+    "claims",
+    "sale_jurisdiction"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "industry_id": "emergency-security",
+  "taxonomy_version": "2.0.0",
+  "name": "Emergency services and private security",
+  "rank": 48,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "defense-public-safety"
+  ],
+  "legacy_aliases": [],
+  "subindustries": [
+    {
+      "subindustry_id": "ambulance-ems",
+      "name": "Ambulance and emergency medical services"
+    },
+    {
+      "subindustry_id": "private-security",
+      "name": "Private security services"
+    }
+  ],
+  "naics_candidates": [
+    {
+      "code": "62191",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "proposed_unreviewed"
+    },
+    {
+      "code": "5616",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "proposed_unreviewed"
+    }
+  ],
+  "authorities": [
+    "state-ems-security-boards",
+    "osha",
+    "fcc",
+    "cms"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 42,
+      "part": "410",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 29,
+      "part": "1910",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 47,
+      "part": "90",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "EMS and security licensing",
+    "ambulance coverage",
+    "communications",
+    "workplace safety"
+  ],
+  "data_source_leads": [
+    "State EMS offices",
+    "state security boards",
+    "FCC"
+  ],
+  "required_facts": [
+    "ems_vs_security_activity",
+    "provider_role",
+    "license",
+    "service_geography"
+  ],
+  "state_primary": true,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

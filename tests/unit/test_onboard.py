@@ -123,3 +123,24 @@ def test_status_reports_missing_records_instead_of_guessing(tmp_path, raw, store
     (part,) = onboard.status(tmp_path / "out")["parts"]
     assert part["missing_files"] == ["candidates"] and part["candidates"] is None and part["changes"] == 2
     assert report["complete"]
+
+
+def test_a_request_cap_stops_the_run_without_blaming_the_source_and_a_rerun_resumes(tmp_path, raw, store):
+    from regkg.ingest.http import RequestBudgetExceeded
+    api = FakeEcfr()
+    capped = HttpClient(api, min_interval=0, sleep=lambda s: None, max_requests=2)
+    fr = HttpClient(FakeApi(fr_docs()), min_interval=0, sleep=lambda s: None)
+    report = onboard.add_part(tmp_path, raw, store, 99, "900", out_dir=tmp_path / "out", ecfr_client=capped, fr_client=fr,
+                              stage_until="2026-12-03")
+    assert not report["complete"] and report["stopped_at"] == "corpus" and report["files"] == {}
+    assert report["network"]["ecfr"] == {"requests_sent": 2, "bytes_received": capped.bytes_received, "request_cap": 2}
+    assert capped.bytes_received > 0 and len(capped.log) == 2 and len(report["corpus"]["failed"]) == 1
+    assert "request budget of 2 reached" in report["corpus"]["failed"][0]["error"]
+    assert not [r for r in raw.manifest() if "budget" in (r.get("error") or "")]   # our cap is not a source failure
+    with pytest.raises(RequestBudgetExceeded):
+        capped.get("fixture://anything")
+    assert capped.requests_sent == 2                                        # nothing more was sent
+
+    again = run(tmp_path, raw, store, ecfr_api=api)
+    assert again["complete"] and again["network"]["ecfr"]["request_cap"] is None
+    assert again["network"]["federal_register"]["requests_sent"] > 0

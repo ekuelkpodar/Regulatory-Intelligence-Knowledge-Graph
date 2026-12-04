@@ -1,0 +1,73 @@
+{
+  "industry_id": "legal-services",
+  "taxonomy_version": "2.0.0",
+  "name": "Legal services",
+  "rank": 40,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "professional-services"
+  ],
+  "legacy_aliases": [
+    "Legal services"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "5411",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "state-courts",
+    "state-bars",
+    "courts"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 31,
+      "part": "10",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "State professional rules",
+      "kind": "non_federal"
+    },
+    {
+      "text": "court rules",
+      "kind": "non_federal"
+    }
+  ],
+  "regulatory_themes": [
+    "Professional duties",
+    "trust accounts",
+    "conflicts",
+    "confidentiality"
+  ],
+  "data_source_leads": [
+    "State bar and court official rules"
+  ],
+  "required_facts": [
+    "admission",
+    "jurisdiction",
+    "practice_activity",
+    "client_funds"
+  ],
+  "state_primary": true,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

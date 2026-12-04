@@ -1,0 +1,98 @@
+{
+  "industry_id": "oil-gas",
+  "taxonomy_version": "2.0.0",
+  "name": "Oil and gas",
+  "rank": 10,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "energy-environment"
+  ],
+  "legacy_aliases": [
+    "Oil and gas"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "211",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "epa",
+    "ferc",
+    "phmsa",
+    "bsee",
+    "boem"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 30,
+      "part": "250",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 30,
+      "part": "550",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 40,
+      "part": "60",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 49,
+      "part": "192",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 49,
+      "part": "195",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "Drilling",
+    "offshore safety",
+    "emissions",
+    "pipeline integrity"
+  ],
+  "data_source_leads": [
+    "BSEE",
+    "BOEM",
+    "PHMSA",
+    "EPA ECHO",
+    "EIA"
+  ],
+  "required_facts": [
+    "onshore_offshore",
+    "commodity",
+    "pipeline_type",
+    "facility_jurisdiction"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

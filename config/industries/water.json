@@ -1,0 +1,86 @@
+{
+  "industry_id": "water",
+  "taxonomy_version": "2.0.0",
+  "name": "Water and wastewater",
+  "rank": 20,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "energy-environment"
+  ],
+  "legacy_aliases": [
+    "Water and wastewater"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "2213",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "epa",
+    "state-agencies"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 40,
+      "part": "122",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 40,
+      "part": "141",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 40,
+      "part": "143",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 40,
+      "part": "403",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "Drinking water",
+    "discharge permits",
+    "pretreatment"
+  ],
+  "data_source_leads": [
+    "EPA SDWIS",
+    "ECHO",
+    "state permit records"
+  ],
+  "required_facts": [
+    "system_type",
+    "population_served",
+    "discharge",
+    "contaminant",
+    "permit"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

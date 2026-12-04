@@ -1,0 +1,99 @@
+{
+  "industry_id": "rail",
+  "taxonomy_version": "2.0.0",
+  "name": "Railroad transportation",
+  "rank": 19,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "transportation"
+  ],
+  "legacy_aliases": [
+    "Railroads"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "482",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "fra",
+    "stb",
+    "phmsa",
+    "tsa"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 49,
+      "part": "213",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 49,
+      "part": "217",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 49,
+      "part": "225",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 49,
+      "part": "229",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 49,
+      "part": "236",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "49 CFR 172–180",
+      "kind": "range"
+    }
+  ],
+  "regulatory_themes": [
+    "Track and operating safety",
+    "accident reports",
+    "hazardous materials"
+  ],
+  "data_source_leads": [
+    "FRA safety data",
+    "STB decisions"
+  ],
+  "required_facts": [
+    "railroad_class",
+    "track",
+    "equipment",
+    "cargo",
+    "operations"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "industry_id": "aviation",
+  "taxonomy_version": "2.0.0",
+  "name": "Aerospace and aviation",
+  "rank": 5,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "transportation"
+  ],
+  "legacy_aliases": [
+    "Aviation"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "481",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "faa",
+    "dot",
+    "tsa",
+    "ntsb"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 14,
+      "part": "21",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 14,
+      "part": "25",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 14,
+      "part": "43",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 14,
+      "part": "91",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 14,
+      "part": "121",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 14,
+      "part": "135",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 49,
+      "part": "1542",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 49,
+      "part": "1544",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "Aircraft certification",
+    "operations",
+    "maintenance",
+    "security"
+  ],
+  "data_source_leads": [
+    "FAA registries",
+    "NTSB investigations",
+    "directives"
+  ],
+  "required_facts": [
+    "aircraft_type",
+    "operator_certificate",
+    "operation",
+    "airport_role"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

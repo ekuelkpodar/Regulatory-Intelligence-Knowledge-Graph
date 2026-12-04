@@ -1,0 +1,83 @@
+{
+  "industry_id": "veterinary",
+  "taxonomy_version": "2.0.0",
+  "name": "Veterinary medicine and animal health",
+  "rank": 49,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "life-sciences-health",
+    "agriculture-food"
+  ],
+  "legacy_aliases": [],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "54194",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "proposed_unreviewed"
+    }
+  ],
+  "authorities": [
+    "fda-cvm",
+    "usda-aphis",
+    "state-boards"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "510",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "514",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "530",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "9 CFR 101–124",
+      "kind": "range"
+    }
+  ],
+  "regulatory_themes": [
+    "Animal drugs",
+    "veterinary biologics",
+    "professional licensing"
+  ],
+  "data_source_leads": [
+    "FDA Green Book",
+    "USDA CVB",
+    "veterinary boards"
+  ],
+  "required_facts": [
+    "animal_species",
+    "drug_biologic",
+    "practice_role",
+    "jurisdiction"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

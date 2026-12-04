@@ -100,14 +100,15 @@ def test_malformed_change_log_is_rejected_whole(store, bad):
     assert reconcile.change_events(store, PART) == []
 
 
-def test_unknown_flags_stay_unknown_and_non_sections_keep_no_provision(store):
+def test_unknown_flags_stay_unknown_and_a_range_keeps_no_provision_while_an_appendix_is_named(store):
     rows = [{"identifier": "Appendix A to Part 900", "part": "900", "type": "appendix",
              "amendment_date": LOG_START, "issue_date": LOG_START},
             {"identifier": "900.20-900.30", "part": "900", "type": "section", "removed": True,
              "amendment_date": LOG_START, "issue_date": LOG_START}]
     reconcile.record_change_events(store, rows, title=99, part="900", artifact_sha256="f" * 64, source_id="x")
     appendix, section_range = sorted(reconcile.change_events(store, PART), key=lambda e: e["unit_type"])
-    assert appendix["provision_id"] is None and appendix["substantive"] is None and appendix["removed"] is None
+    assert appendix["provision_id"] == "/us/cfr/t99/pt900/app/appendix-a-to-part-900"      # named, held or not
+    assert appendix["substantive"] is None and appendix["removed"] is None
     assert section_range["provision_id"] is None and section_range["identifier"] == "900.20-900.30"
 
 
@@ -162,7 +163,7 @@ def test_a_failed_snapshot_makes_the_build_incomplete(raw, store):
 def test_manifest_carries_hashes_and_dates_but_no_text(built, raw, store):
     listed = corpus.manifest(raw, store, 99, "900")
     assert listed["corpus_id"] == PART and listed["counts"]["snapshots"] == 5
-    assert listed["counts"] == {"snapshots": 5, "unavailable": 1, "sections": 6, "section_versions": 8}
+    assert listed["counts"] == {"snapshots": 5, "unavailable": 1, "sections": 6, "appendices": 0, "section_versions": 8}
     assert listed["change_log"]["rows"] == 10 and raw.has(listed["change_log"]["artifact_sha256"])
     body = json.dumps(listed)
     for version in store.con.execute("SELECT text FROM provision_versions"):
@@ -463,6 +464,7 @@ def upgraded(raw, store, monkeypatch):
 
 def test_a_newer_parser_adds_its_structure_and_changes_nothing_else(raw, store, upgraded):
     from regkg import impact
+    from regkg.normalize.ecfr_xml import PARSER_VERSION as CURRENT
     replay, section = upgraded["replay"], "/us/cfr/t99/s900.1"
     assert replay["problems"] == [] and replay["new_versions"] == 0 and replay["new_events"] == 0
     assert replay["reparsed_snapshots"] == replay["snapshots"] > 0
@@ -472,10 +474,10 @@ def test_a_newer_parser_adds_its_structure_and_changes_nothing_else(raw, store, 
     assert restructured and all(v.startswith(section + "@") for v in restructured)
 
     version = store.as_of(section, "2026-06-01")["version"]
-    assert version["id"] in restructured and version["structure_parser_version"] == "1.2.0"
+    assert version["id"] in restructured and version["structure_parser_version"] == CURRENT
     assert ["a", "1"] in [p["path"] for p in version["paragraphs"]] and ["a"] not in [p["path"] for p in version["paragraphs"]]
     history = store.structure_history(version["id"])
-    assert [h["parser_version"] for h in history] == [None, "1.2.0"]
+    assert [h["parser_version"] for h in history] == [None, CURRENT]
     assert ["a"] in [p["path"] for p in history[0]["paragraphs"]]    # the earlier reading is still there
     untouched = store.as_of("/us/cfr/t99/s900.2", "2026-06-01")["version"]
     assert untouched["structure_parser_version"] is None and len(store.structure_history(untouched["id"])) == 1
@@ -490,7 +492,7 @@ def test_a_newer_parser_adds_its_structure_and_changes_nothing_else(raw, store, 
     assert '"text"' not in json.dumps(report) and '"quote"' not in json.dumps(report)
 
     # the manifest names the parser whose reading is in force; version IDs in it are the same
-    assert {s["parser_version"] for s in corpus.manifest(raw, store, 99, "900")["snapshots"]} == {"1.2.0"}
+    assert {s["parser_version"] for s in corpus.manifest(raw, store, 99, "900")["snapshots"]} == {CURRENT}
     again = corpus.rebuild_from_raw(raw, store)                      # a second replay adds nothing
     assert again["reparsed_snapshots"] == 0 and again["versions_restructured"] == []
     for statement in ("UPDATE version_structures SET paragraphs='[]'", "DELETE FROM version_structures"):

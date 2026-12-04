@@ -1,0 +1,86 @@
+{
+  "industry_id": "insurance",
+  "taxonomy_version": "2.0.0",
+  "name": "Insurance",
+  "rank": 8,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "financial-services"
+  ],
+  "legacy_aliases": [
+    "Insurance"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "524",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "state-insurance-departments",
+    "cms",
+    "dol"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 45,
+      "part": "147",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 45,
+      "part": "156",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 29,
+      "part": "2560",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "26 CFR relevant tax rules",
+      "kind": "unspecified"
+    }
+  ],
+  "regulatory_themes": [
+    "State solvency",
+    "licensing",
+    "health plan rules",
+    "ERISA as relevant"
+  ],
+  "data_source_leads": [
+    "State insurance codes",
+    "NAIC materials",
+    "CMS"
+  ],
+  "required_facts": [
+    "insurance_line",
+    "domicile",
+    "states_sold",
+    "plan_type",
+    "self_funded_status"
+  ],
+  "state_primary": true,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

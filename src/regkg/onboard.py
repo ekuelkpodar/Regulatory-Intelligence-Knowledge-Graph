@@ -25,7 +25,7 @@ from . import corpus, ids, reconcile, retrieval, search
 from .extract import modal
 from .ingest import ecfr
 from .ingest.federal_register import FederalRegisterStager
-from .ingest.http import FetchError
+from .ingest.http import FetchError, HttpClient
 from .review import ReviewWorkflow
 
 LINKS_NOTE = ("Unreviewed. Candidates are listed, never selected. Dates are copied from the sources; none is a "
@@ -76,23 +76,53 @@ def _write(path: Path, value) -> str:
     return str(path)
 
 
+def _no_network(url, headers, timeout):
+    raise OSError("offline: this run may not use the network")
+
+
+def rederive(workdir, raw, store, title, part, *, out_dir, stage_until: str) -> dict:
+    """Write a part's committed records again from what is already held. No network.
+
+    For a store rebuilt from raw (a new parser, or several working directories
+    brought together): the snapshots and the staged Federal Register run must
+    already be there. ``stage_until`` is the end date of that run.
+    """
+    offline = HttpClient(_no_network, max_attempts=1, min_interval=0, sleep=lambda s: None)
+    return add_part(workdir, raw, store, title, part, ecfr_client=None, fr_client=offline, out_dir=out_dir,
+                    stage_until=stage_until)
+
+
 def add_part(workdir, raw, store, title, part, *, ecfr_client, fr_client, out_dir, stage_until: str = None) -> dict:
-    """Run every stage for one part. Returns a report; ``complete`` is False if a stage stopped the run."""
+    """Run every stage for one part. Returns a report; ``complete`` is False if a stage stopped the run.
+
+    With ``ecfr_client`` None nothing is fetched from the eCFR: the part must already be held.
+    """
     workdir, out_dir = Path(workdir), Path(out_dir)
     part_id, stem = ids.cfr_part_id(title, part), file_stem(title, part)
+    def usage():
+        return {name: {"requests_sent": getattr(client, "requests_sent", None), "bytes_received": getattr(client, "bytes_received", None),
+                       "request_cap": getattr(client, "max_requests", None)}
+                for name, client in (("ecfr", ecfr_client), ("federal_register", fr_client))}
     report = {"part_id": part_id, "complete": False, "stopped_at": None, "files": {}, "review_status": "staged",
               "note": "Everything written is unreviewed. Candidates are pattern matches and link proposals select nothing."}
 
-    try:
-        built = corpus.build(ecfr_client, raw, store, title, part)
-    except (FetchError, ValueError) as exc:
-        report.update(stopped_at="corpus", error=str(exc))
-        return report
+    if ecfr_client is None:
+        held = ecfr.checkpoint(store, part_id)["snapshot_dates"]
+        built = {"complete": bool(held), "fetched": [], "unavailable": [], "change_log": {"rows": None},
+                 "failed": [] if held else [{"error": "no snapshot of this part is held"}]}
+    else:
+        try:
+            built = corpus.build(ecfr_client, raw, store, title, part)
+        except (FetchError, ValueError) as exc:
+            report.update(stopped_at="corpus", error=str(exc))
+            report["network"] = usage()
+            return report
     report["corpus"] = {"complete": built["complete"], "fetched": len(built["fetched"]),
                         "unavailable": [u["snapshot_date"] for u in built["unavailable"]], "failed": built["failed"],
                         "change_log_rows": built["change_log"]["rows"]}
     if not built["complete"]:
         report["stopped_at"] = "corpus"       # re-run to resume; nothing further is written for a partial corpus
+        report["network"] = usage()
         return report
     report["files"]["manifest"] = _write(out_dir / f"{stem}.manifest.json", corpus.manifest(raw, store, title, part))
 
@@ -102,11 +132,13 @@ def add_part(workdir, raw, store, title, part, *, ecfr_client, fr_client, out_di
             STAGE_FROM, until, types=("RULE", "PRORULE"), cfr=(title, part), window_days=4000)
     except FetchError as exc:
         report.update(stopped_at="federal_register", error=str(exc))
+        report["network"] = usage()
         return report
     report["federal_register"] = {k: staged[k] for k in ("completeness", "expected_documents", "staged_documents",
                                                          "proposed_rules_staged", "problems")}
     if staged["completeness"] != "complete":
         report["stopped_at"] = "federal_register"
+        report["network"] = usage()
         return report
     documents = list(FederalRegisterStager.load_documents(Path(staged["documents_path"])).values())
 
@@ -128,6 +160,7 @@ def add_part(workdir, raw, store, title, part, *, ecfr_client, fr_client, out_di
     report["files"]["retrieval_baseline"] = _write(out_dir / f"{stem}.retrieval-baseline.json", baseline)
     report["retrieval_baseline"] = {"cases": baseline["cases"], "lexical": baseline["lexical"]}
     report["complete"] = True
+    report["network"] = usage()
     return report
 
 

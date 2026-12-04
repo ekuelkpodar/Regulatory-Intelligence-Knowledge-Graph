@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Load a property-graph export into a throwaway local Neo4j container and compare counts with the CSV.
 #
-#   scripts/neo4j_check.sh var/corpus/graph
+#   scripts/neo4j_check.sh var/all/graph
 #
 # Needs Docker and the neo4j:5-community image. Starts a container with authentication off, bound to
 # no host port, and removes it afterwards. Local verification only; not a deployment.
