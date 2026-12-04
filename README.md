@@ -1,4 +1,4 @@
-# Applied Insight — Regulatory Intelligence Knowledge Graph
+# Regulatory Intelligence Knowledge Graph
 
 US-focused research prototype. Two layers live side by side:
 
