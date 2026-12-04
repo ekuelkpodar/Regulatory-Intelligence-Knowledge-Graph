@@ -286,3 +286,8 @@ def test_commands_build_the_explorer_and_check_references(served, capsys):
     assert out["contains_provision_text"] and (served / "explorer.html").exists() and out["sections"] == 6
     assert main(["--workdir", str(served), "check-references"]) == 0
     assert json.loads(capsys.readouterr().out)["unresolved"] == []
+
+
+def test_on_a_narrow_screen_the_search_box_takes_its_own_row():
+    narrow = explorer.TEMPLATE.split("@media (max-width: 860px)", 1)[1].split("@media print", 1)[0]
+    assert ".top { flex-wrap:wrap;" in narrow and ".search { order:5; flex:1 0 100%; max-width:none;" in narrow

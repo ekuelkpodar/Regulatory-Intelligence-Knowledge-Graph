@@ -303,3 +303,22 @@ def test_appendix_identifiers():
     for bad in ("", "Table 1", "appendix" + "x" * 300):
         with pytest.raises(ids.IdentifierError):
             ids.cfr_appendix_id(40, "141", bad)
+
+
+SYNTHETIC_14 = b"""<DIV1 N="99" TYPE="TITLE"><DIV5 N="900" TYPE="PART"><HEAD>PART 900-SYNTHETIC</HEAD>
+<DIV8 N="900.50" TYPE="SECTION"><HEAD>&#xA7; 900.50 Synthetic units.</HEAD>
+<P>(a) The synthetic limit is 10<sup>3</sup> units of Sy<sub>2</sub>O and CT<sub>99.9</sub>.<sup>1</sup></P>
+<P>(b) Compute x<sup>n - 1</sup> with the Electrode<SU>3</SU> method<sup> </sup>, or y<sub>a</sub><sup>2</sup>.</P>
+<P><sup>1</sup> A synthetic footnote.</P></DIV8>
+<DIV8 N="900.51" TYPE="SECTION"><HEAD>&#xA7; 900.51 Plain.</HEAD><P>(a) No raised text here.</P></DIV8></DIV5></DIV1>"""
+
+
+def test_raised_and_lowered_text_is_kept_apart_from_the_text_beside_it():
+    by = {s["citation"]: s for s in ecfr_xml.parse(SYNTHETIC_14)["sections"]}
+    assert by["99 CFR 900.50"]["text"].split("\n") == [
+        "(a) The synthetic limit is 10^3 units of Sy_{2}O and CT_99.9.^1",     # not 103, not Sy2O
+        "(b) Compute x^{n - 1} with the Electrode^3 method, or y_{a}^2.",       # an empty one leaves nothing behind
+        "^1 A synthetic footnote."]
+    assert [p["path"] for p in by["99 CFR 900.50"]["paragraphs"] if p["id"]] == [["a"], ["b"]]
+    assert by["99 CFR 900.51"]["text"] == "(a) No raised text here."
+    assert ecfr_xml.PARSER_VERSION >= "1.4.0"

@@ -21,16 +21,48 @@
    },
    "http_status": 200,
    "located": {
-    "amendment_kind": null,
-    "amendment_starts_at": null,
+    "amendment_kind": "instruction_marks",
+    "amendment_starts_at": 76891,
     "dates_statement": {
      "end": 1876,
      "ends_at_next_label": true,
      "start": 1603
     },
-    "instructions": [],
-    "locator_version": "1.1.0",
-    "parts": []
+    "instructions": [
+     {
+      "end": 77143,
+      "number": 1,
+      "part": "39",
+      "parts_named": [
+       "39"
+      ],
+      "sections_named": [],
+      "start": 77076
+     },
+     {
+      "end": 77233,
+      "number": 2,
+      "part": "39",
+      "parts_named": [],
+      "sections_named": [
+       "39.11"
+      ],
+      "start": 77180
+     }
+    ],
+    "locator_version": "1.2.0",
+    "parts": [
+     {
+      "block_end": 78731,
+      "heading_end": 76959,
+      "heading_start": 76891,
+      "instructions": 2,
+      "part": "39",
+      "sections_printed": [
+       "39.11"
+      ]
+     }
+    ]
    },
    "publication_date": "2016-07-12",
    "retrieved_at": "2026-12-04T10:05:14Z",
@@ -66,7 +98,7 @@
      "start": 1129
     },
     "instructions": [],
-    "locator_version": "1.1.0",
+    "locator_version": "1.2.0",
     "parts": []
    },
    "publication_date": "2017-02-02",
@@ -86,7 +118,6 @@
  "source_id": "govinfo_fr_html",
  "without_a_dates_statement": [],
  "without_amendatory_instructions": [
-  "2016-14760",
   "2017-02228"
  ]
 }

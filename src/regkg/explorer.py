@@ -327,8 +327,11 @@ td.mono { font-size:12px; }
 @media (max-width: 860px) {
   html, body { height:auto; } main { overflow:visible; }
   .shell { grid-template-columns:1fr; grid-template-rows:auto 1fr; } aside { max-height:42vh; border-right:0; border-bottom:1px solid var(--line); }
+  .top { flex-wrap:wrap; gap:8px 10px; padding:10px 14px; } .top .ghost { margin-left:auto; }
+  .search { order:5; flex:1 0 100%; max-width:none; margin:0; min-width:0; }
   .brand span, .search kbd { display:none; } .wrap { padding:20px 16px 48px; } .legal { padding:18px; } .rowbtn { grid-template-columns:96px 1fr; } .rowbtn .pill { display:none; }
 }
+@media (max-width: 480px) { .top { gap:8px 4px; } .brand { gap:6px; padding:4px 2px; } .nav button { padding:6px 8px; font-size:13px; } .top .ghost { padding:6px 9px; font-size:12px; } }
 @media print { .top .search, .ghost, aside, .tabs, .mini { display:none !important; } .shell { display:block; } main { overflow:visible; } body { background:#fff; } }
 @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
 </style>

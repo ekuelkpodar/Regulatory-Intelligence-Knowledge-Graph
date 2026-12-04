@@ -33,7 +33,7 @@ from .http import FetchError
 
 SOURCE_ID = "govinfo_fr_html"
 BASE = "https://www.govinfo.gov/content/pkg"
-LOCATOR_VERSION = "1.1.0"
+LOCATOR_VERSION = "1.2.0"
 SOURCE_NOTE = ("GovInfo's HTML rendition of a Federal Register document. It is not the official edition (the PDF is) "
                "and its text is as served: e-mail addresses, for one, are replaced by a placeholder. Reuse of U.S. "
                "Government works is assumed to be unrestricted; that assumption is unconfirmed.")
@@ -50,7 +50,7 @@ _DATES = re.compile(r"(?:^|\n)DATES: ")
 _ACTION = re.compile(r"(?:^|\n)ACTION: ([^\n]+(?:\n[^\n]+)*)")
 _PART_HEADING = re.compile(r"\nPART (\d+[A-Za-z]?)--([^\n]+)")
 # GovInfo prints the Federal Register's instruction mark as a line holding "0"
-_INSTRUCTION = re.compile(r"\n0\n(\d+)\. ")
+_INSTRUCTION = re.compile(r"\n0\n ?(\d+)\.(?: |(?=[A-Z]))")       # "1. In", and as printed now and then, " 1. In" and "13.Amend"
 _SUB_INSTRUCTION = re.compile(r"\n0\n[a-z]{1,3}\. ")
 _SECTION = re.compile(r"Sec(?:s)?\.\s+(\d+[A-Za-z]?\.\d+[A-Za-z]?)")
 _PART_NAMED = re.compile(r"\bparts? (\d+[A-Za-z]?)\b")
@@ -59,6 +59,11 @@ _SECTION_HEADING = re.compile(r"\nSec\.\s+(\d+[A-Za-z]?\.\d+[A-Za-z]?)\s{2}")
 # sentence can end in a period), or, in a correction, "the following correction is made:"
 _AMENDED = re.compile(r"(?:is|are)\s+(?:proposed\s+to\s+be\s+)?amended\s+as\s+follows[:.]")
 _CORRECTED = re.compile(r"the\s+following\s+corrections?\s+(?:is|are)\s+made:")
+# Most agencies word the opening sentence differently ("EPA amends 40 CFR part 141 as follows:", "... as set forth
+# below:", "adopts the interim final rule ... with the following changes"), so it cannot be the only way in. The
+# printed form is steadier: a part heading, or a heading ending "[Corrected]" or "[Amended]", directly followed by
+# a numbered instruction mark. A numbered mark anywhere else (a list in the preamble) is still not an instruction.
+_HEADED_MARK = re.compile(r"\n(?:PART \d+[A-Za-z]?--[^\n]+(?:\n[^\n]+)*|[^\n]*\[(?:Corrected|Amended|CORRECTED|AMENDED)\])\n+0\n ?\d+\.")
 
 
 class FrTextError(ValueError):
@@ -109,12 +114,20 @@ def locate(text: str) -> dict:
     amended, kind = _AMENDED.search(text), "amendment"
     if not amended:
         amended, kind = _CORRECTED.search(text), "correction"
-    if not amended:
+    headed = _HEADED_MARK.search(text)
+    if not amended and not headed:
         return out                                     # a delay or a notification amends nothing; that is not an error
-    out.update(amendment_starts_at=amended.start(), amendment_kind=kind)
-    headings = [m for m in _PART_HEADING.finditer(text, amended.end())]
+    if headed and (not amended or headed.start() < amended.start()):
+        # no opening sentence in the usual words, or the words first occur inside an instruction ("Section 9.9 is
+        # amended as follows:") after the regulatory text has begun
+        kind, scan_from = "instruction_marks", headed.start()
+        out.update(amendment_starts_at=headed.start() + 1, amendment_kind=kind)
+    else:
+        scan_from = amended.end()
+        out.update(amendment_starts_at=amended.start(), amendment_kind=kind)
+    headings = [m for m in _PART_HEADING.finditer(text, scan_from)]
     bounds = [m.start() + 1 for m in headings] + [len(text)]
-    marks = [m for m in _INSTRUCTION.finditer(text, amended.end())]
+    marks = [m for m in _INSTRUCTION.finditer(text, scan_from)]
     for index, mark in enumerate(marks):
         start = mark.start() + 3                        # past "\n0\n"
         end = marks[index + 1].start() if index + 1 < len(marks) else len(text)
@@ -166,13 +179,15 @@ def describe(data: bytes, *, document_number: str) -> dict:
             "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "located": locate(text)}
 
 
-def fetch(client, raw, document: dict, *, refetch: bool = False) -> dict:
+def fetch(client, raw, document: dict, *, refetch: bool = False, held_only: bool = False) -> dict:
     """Fetch one staged document's text into the raw store, or reuse what is there. Returns a text record.
 
     The record holds hashes, offsets and counts and no text. ``status`` is
     'fetched', 'already_held', 'unavailable' (the source refused or failed; the
     failure is in the raw manifest) or 'rejected' (the page was not the
-    document; the bytes are quarantined and never used).
+    document; the bytes are quarantined and never used). With ``held_only``
+    nothing is requested: a document that is not in the raw store is
+    'not_held', which is a fact about this store and is recorded nowhere.
     """
     number, published = document["document_number"], document.get("publication_date")
     url = document_url(published, number)
@@ -184,6 +199,8 @@ def fetch(client, raw, document: dict, *, refetch: bool = False) -> dict:
         latest = held[-1]
         data, status = raw.get(latest["artifact_sha256"]), "already_held"
         meta = latest
+    elif held_only:
+        return {**record, "status": "not_held"}
     else:
         try:
             http_status, headers, data = client.get(url, accept="text/html, */*;q=0.1")
@@ -210,15 +227,20 @@ def text_of(raw, record: dict) -> str:
     return extract_text(raw.get(record["artifact_sha256"]))
 
 
-def fetch_all(client, raw, documents, *, classes=("final_rule",), refetch: bool = False) -> dict:
-    """Fetch the text of every staged document of the given classes. One failure does not stop the rest."""
+def fetch_all(client, raw, documents, *, classes=("final_rule",), refetch: bool = False, held_only: bool = False) -> dict:
+    """Fetch the text of every staged document of the given classes. One failure does not stop the rest.
+
+    ``held_only`` reads what the raw store already has and locates again; it never uses ``client``.
+    """
     wanted = [d for d in documents if d.get("document_class") in classes]
-    records = [fetch(client, raw, d, refetch=refetch) for d in sorted(wanted, key=lambda d: d["document_number"])]
-    counts = {s: sum(r["status"] == s for r in records) for s in ("fetched", "already_held", "unavailable", "rejected")}
+    records = [fetch(client, raw, d, refetch=refetch and not held_only, held_only=held_only)
+               for d in sorted(wanted, key=lambda d: d["document_number"])]
+    counts = {s: sum(r["status"] == s for r in records)
+              for s in ("fetched", "already_held", "unavailable", "rejected", "not_held")}
     held = [r for r in records if r["status"] in ("fetched", "already_held")]
     return {"source_id": SOURCE_ID, "note": SOURCE_NOTE, "review_status": "staged", "classes": list(classes),
             "documents_considered": len(wanted), "counts": counts,
-            "complete": counts["unavailable"] == 0 and counts["rejected"] == 0,
+            "complete": counts["unavailable"] == 0 and counts["rejected"] == 0 and counts["not_held"] == 0,
             "without_a_dates_statement": sorted(r["document_number"] for r in held if not r["located"]["dates_statement"]),
             "without_amendatory_instructions": sorted(r["document_number"] for r in held if not r["located"]["instructions"]),
             "documents": records}

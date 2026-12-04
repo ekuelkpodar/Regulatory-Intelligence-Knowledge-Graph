@@ -5,7 +5,7 @@ US-focused research prototype. Two layers live side by side:
 - **Seed layer (v0.1)** — a curated table of 45 industry categories, 34 oversight and standards bodies, 57 instruments and 59 industry–instrument mappings, with CSV, JSON, RDF and SQLite exports and an offline explorer.
 - **Canonical layer** — a pipeline that stores raw legal text immutably, parses it into provisions, keeps every version, and holds claims about that text in a candidate → reviewed → approved workflow.
 
-This is a research and decision-support tool. It is not legal advice, not a compliance determination, and nothing in it has been reviewed by counsel. The canonical layer holds 14 CFR parts from six titles locally (718 sections, 7 appendices, 979 observed versions) with 3,122 pattern-matched candidates. None of it is reviewed: no candidate, amendment link or effective date has been confirmed by a person.
+This is a research and decision-support tool. It is not legal advice, not a compliance determination, and nothing in it has been reviewed by counsel. The canonical layer holds 14 CFR parts from six titles locally (718 sections, 7 appendices, 980 observed versions) with 3,122 pattern-matched candidates. None of it is reviewed: no candidate, amendment link or effective date has been confirmed by a person.
 
 The v0.1 archive itself was not available when this repository was created. The seed layer was reconstructed from the supplied `explorer.html`; `docs/BASELINE_AUDIT.md` says exactly what matches the original and what does not.
 
@@ -35,9 +35,9 @@ The v0.1 archive itself was not available when this repository was created. The 
 | ![Industries view: the 50 industry profiles with how many of their selected federal parts are held](docs/images/explorer-industries.png) | ![Industry profile for medical devices: the selected federal parts, which are held, and assertion counts](docs/images/explorer-industry.png) |
 | The 50 profiles and how many of each one's selected parts are held. A profile is a discovery scope, not applicability. | The parts a profile names, whether each is held, and counts of approved and not-approved assertions. |
 
-| Dark theme |
-|---|
-| ![A section's text in the dark theme](docs/images/explorer-dark.png) |
+| Dark theme | On a phone |
+|---|---|
+| ![A section's text in the dark theme](docs/images/explorer-dark.png) | <img src="docs/images/explorer-mobile.png" alt="The explorer at phone width: the search box on its own row under the header" width="300"> |
 
 ### Seed explorer (v0.1)
 
@@ -116,6 +116,7 @@ To read what a rule itself says, fetch its text from GovInfo and print the link 
 
 ```bash
 python -m regkg --workdir var/all fetch-fr-text --documents <documents.jsonl> --out data/corpus/us-cfr-t21-pt820.fr-text.json --live
+python -m regkg --workdir var/all fetch-fr-text --held-only --documents <documents.jsonl> --out data/corpus/us-cfr-t21-pt820.fr-text.json   # locate again; no network
 python -m regkg --workdir var/all link-packet --title 21 --part 820 --documents <documents.jsonl> \
        --fr-text data/corpus/us-cfr-t21-pt820.fr-text.json --out var/all/review/links-820.md
 ```
@@ -256,11 +257,11 @@ SQLite: `data/regulatory_kg.sqlite`, with `queries/examples.sql`. RDF/Turtle use
 
 - **No reviewed content.** Every fixture is synthetic and labelled so. The pilot corpus is real text held locally. The only assertions about real law are unreviewed, pattern-matched candidates; none is approved.
 - **Paragraph hierarchy is inferred.** The XML has flat paragraphs. The parser flags what it cannot place and assigns no ID there, but a clean parse is not an expert-verified one. 56 sections are kept as unstructured text. Appendices are held as unstructured text with no paragraph addresses. Reserved section ranges are reported and skipped.
-- **Images are marked, not read.** Where the source gives a formula or figure as an image, the text has `[image not reproduced: <file name>]` (160 markers in 17 provisions). Those provisions are incomplete. Subscripts and superscripts are flattened into the neighbouring word, and tables into rows.
+- **Images are marked, not read.** Where the source gives a formula or figure as an image, the text has `[image not reproduced: <file name>]` (160 markers in 17 provisions). Those provisions are incomplete. Superscripts and subscripts are written in plain-text form (`10^3`, `CT_99.9`, `H_{2}O`), so a search for "Cl2" does not match "Cl_2". Tables are flattened into rows.
 - **eCFR is not an official legal edition**, and the date it shows a change can differ from the Federal Register effective date. See `docs/adr/0003-temporal-model.md`.
 - **Only the eCFR XML shape is parsed.** The annual CFR edition on GovInfo uses another schema.
 - **Federal Register staging is metadata only.** It has been run live once per held part, narrowed to that part; a broad date-range run has only been tested against a simulated API.
-- **Federal Register text is located, not interpreted.** 102 documents are held (27 for the device parts, 75 for the others). The locator found an amendatory instruction for the part in only 7 of those 75, and many documents typed "Rule" by the API are notifications, waivers or guidance by their own ACTION line. Proposed rules are not fetched.
+- **Federal Register text is located, not interpreted.** 102 documents are held (27 for the device parts, 75 for the others). The locator finds amendatory instructions in 46 of those 75; 28 of the other 29 print no instruction mark at all, being notifications, waivers, determinations and the like that the API types "Rule". It finds passages and does not say what they do. Proposed rules are not fetched.
 - **Follow-up warnings are keyword and identifier matches.** A later document is listed because it shares a docket or RIN, not because anyone confirmed it modifies the rule. Only staged documents can be found (rules and proposed rules listed under the same CFR part), so no warning does not mean no follow-up. Notices are not staged.
 - **Links between rules and codified text are proposals.** `propose-links` lists candidates from dates and from the eCFR's own amendment pointers. The means to record a confirmed link and a date exist since the fourteenth session; none has been recorded, so no link has been reviewed and no legal effective date is held. An approved link or date would appear in `as-of` answers, with a caveat where it disagrees with a snapshot; with none approved, the answer says so. Removals, corrections, delays and stays have no record of their own.
 - **The device corpus starts in 2020.** The eCFR change log begins at 2016-12-30 but the eCFR did not serve that date or the day before, so the earliest text held is the 2020-04-01 snapshot.

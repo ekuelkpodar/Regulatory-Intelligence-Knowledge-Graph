@@ -21,14 +21,110 @@
    },
    "http_status": 200,
    "located": {
-    "amendment_kind": "amendment",
-    "amendment_starts_at": 218827,
+    "amendment_kind": "instruction_marks",
+    "amendment_starts_at": 208085,
     "dates_statement": {
      "end": 2456,
      "ends_at_next_label": true,
      "start": 2405
     },
     "instructions": [
+     {
+      "end": 208224,
+      "number": 1,
+      "part": "3",
+      "parts_named": [
+       "3"
+      ],
+      "sections_named": [],
+      "start": 208158
+     },
+     {
+      "end": 208352,
+      "number": 2,
+      "part": "3",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 208305
+     },
+     {
+      "end": 209228,
+      "number": 3,
+      "part": "402",
+      "parts_named": [
+       "402"
+      ],
+      "sections_named": [],
+      "start": 209160
+     },
+     {
+      "end": 209561,
+      "number": 4,
+      "part": "402",
+      "parts_named": [],
+      "sections_named": [
+       "402.105"
+      ],
+      "start": 209353
+     },
+     {
+      "end": 213937,
+      "number": 5,
+      "part": "403",
+      "parts_named": [
+       "403"
+      ],
+      "sections_named": [],
+      "start": 213869
+     },
+     {
+      "end": 214303,
+      "number": 6,
+      "part": "403",
+      "parts_named": [],
+      "sections_named": [
+       "403.912"
+      ],
+      "start": 214084
+     },
+     {
+      "end": 216584,
+      "number": 7,
+      "part": "411",
+      "parts_named": [
+       "411"
+      ],
+      "sections_named": [],
+      "start": 216516
+     },
+     {
+      "end": 216959,
+      "number": 8,
+      "part": "411",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 216799
+     },
+     {
+      "end": 218568,
+      "number": 12,
+      "part": "412",
+      "parts_named": [
+       "412"
+      ],
+      "sections_named": [],
+      "start": 218499
+     },
+     {
+      "end": 219237,
+      "number": 13,
+      "part": "412",
+      "parts_named": [
+       "102"
+      ],
+      "sections_named": [],
+      "start": 218807
+     },
      {
       "end": 219348,
       "number": 14,
@@ -368,8 +464,56 @@
       "start": 447292
      }
     ],
-    "locator_version": "1.1.0",
+    "locator_version": "1.2.0",
     "parts": [
+     {
+      "block_end": 209096,
+      "heading_end": 208146,
+      "heading_start": 208085,
+      "instructions": 2,
+      "part": "3",
+      "sections_printed": [
+       "3.404"
+      ]
+     },
+     {
+      "block_end": 213826,
+      "heading_end": 209156,
+      "heading_start": 209096,
+      "instructions": 2,
+      "part": "402",
+      "sections_printed": [
+       "402.105"
+      ]
+     },
+     {
+      "block_end": 216441,
+      "heading_end": 213865,
+      "heading_start": 213826,
+      "instructions": 2,
+      "part": "403",
+      "sections_printed": [
+       "403.912"
+      ]
+     },
+     {
+      "block_end": 218425,
+      "heading_end": 216504,
+      "heading_start": 216441,
+      "instructions": 2,
+      "part": "411",
+      "sections_printed": []
+     },
+     {
+      "block_end": 219239,
+      "heading_end": 218486,
+      "heading_start": 218425,
+      "instructions": 2,
+      "part": "412",
+      "sections_printed": [
+       "412.612"
+      ]
+     },
      {
       "block_end": 222337,
       "heading_end": 219275,
@@ -560,16 +704,46 @@
    },
    "http_status": 200,
    "located": {
-    "amendment_kind": null,
-    "amendment_starts_at": null,
+    "amendment_kind": "instruction_marks",
+    "amendment_starts_at": 17228,
     "dates_statement": {
      "end": 1072,
      "ends_at_next_label": true,
      "start": 1015
     },
-    "instructions": [],
-    "locator_version": "1.1.0",
-    "parts": []
+    "instructions": [
+     {
+      "end": 17333,
+      "number": 1,
+      "part": "493",
+      "parts_named": [
+       "493"
+      ],
+      "sections_named": [],
+      "start": 17265
+     },
+     {
+      "end": 17736,
+      "number": 2,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 17658
+     }
+    ],
+    "locator_version": "1.2.0",
+    "parts": [
+     {
+      "block_end": 18293,
+      "heading_end": 17261,
+      "heading_start": 17228,
+      "instructions": 2,
+      "part": "493",
+      "sections_printed": [
+       "493.15"
+      ]
+     }
+    ]
    },
    "publication_date": "2017-10-20",
    "retrieved_at": "2026-12-04T10:05:31Z",
@@ -605,7 +779,7 @@
      "start": 1408
     },
     "instructions": [],
-    "locator_version": "1.1.0",
+    "locator_version": "1.2.0",
     "parts": []
    },
    "publication_date": "2020-01-02",
@@ -634,16 +808,341 @@
    },
    "http_status": 200,
    "located": {
-    "amendment_kind": null,
-    "amendment_starts_at": null,
+    "amendment_kind": "instruction_marks",
+    "amendment_starts_at": 408285,
     "dates_statement": {
      "end": 3179,
      "ends_at_next_label": true,
      "start": 2520
     },
-    "instructions": [],
-    "locator_version": "1.1.0",
-    "parts": []
+    "instructions": [
+     {
+      "end": 408413,
+      "number": 1,
+      "part": "410",
+      "parts_named": [
+       "410"
+      ],
+      "sections_named": [],
+      "start": 408345
+     },
+     {
+      "end": 408564,
+      "number": 2,
+      "part": "410",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 408486
+     },
+     {
+      "end": 410362,
+      "number": 3,
+      "part": "413",
+      "parts_named": [
+       "413"
+      ],
+      "sections_named": [],
+      "start": 410294
+     },
+     {
+      "end": 410576,
+      "number": 4,
+      "part": "413",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 410497
+     },
+     {
+      "end": 411768,
+      "number": 5,
+      "part": "414",
+      "parts_named": [
+       "414"
+      ],
+      "sections_named": [],
+      "start": 411700
+     },
+     {
+      "end": 411958,
+      "number": 6,
+      "part": "414",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 411831
+     },
+     {
+      "end": 413857,
+      "number": 7,
+      "part": "422",
+      "parts_named": [
+       "422"
+      ],
+      "sections_named": [],
+      "start": 413789
+     },
+     {
+      "end": 413983,
+      "number": 8,
+      "part": "422",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 413905
+     },
+     {
+      "end": 414714,
+      "number": 9,
+      "part": "423",
+      "parts_named": [
+       "423"
+      ],
+      "sections_named": [],
+      "start": 414646
+     },
+     {
+      "end": 414877,
+      "number": 10,
+      "part": "423",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 414799
+     },
+     {
+      "end": 415605,
+      "number": 11,
+      "part": "482",
+      "parts_named": [
+       "482"
+      ],
+      "sections_named": [],
+      "start": 415536
+     },
+     {
+      "end": 415761,
+      "number": 12,
+      "part": "482",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 415687
+     },
+     {
+      "end": 416303,
+      "number": 13,
+      "part": "483",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 416247
+     },
+     {
+      "end": 416455,
+      "number": 14,
+      "part": "483",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 416381
+     },
+     {
+      "end": 418718,
+      "number": 15,
+      "part": "485",
+      "parts_named": [
+       "485"
+      ],
+      "sections_named": [],
+      "start": 418649
+     },
+     {
+      "end": 418841,
+      "number": 16,
+      "part": "485",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 418766
+     },
+     {
+      "end": 419373,
+      "number": 17,
+      "part": "488",
+      "parts_named": [
+       "488"
+      ],
+      "sections_named": [],
+      "start": 419304
+     },
+     {
+      "end": 419469,
+      "number": 18,
+      "part": "488",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 419421
+     },
+     {
+      "end": 420674,
+      "number": 19,
+      "part": "493",
+      "parts_named": [
+       "493"
+      ],
+      "sections_named": [],
+      "start": 420604
+     },
+     {
+      "end": 420899,
+      "number": 20,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 420787
+     },
+     {
+      "end": 421161,
+      "number": 21,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 421101
+     },
+     {
+      "end": 421712,
+      "number": 22,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 421634
+     },
+     {
+      "end": 422016,
+      "number": 23,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 421912
+     },
+     {
+      "end": 422648,
+      "number": 24,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 422567
+     },
+     {
+      "end": 423192,
+      "number": 25,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 423108
+     }
+    ],
+    "locator_version": "1.2.0",
+    "parts": [
+     {
+      "block_end": 410075,
+      "heading_end": 408341,
+      "heading_start": 408285,
+      "instructions": 2,
+      "part": "410",
+      "sections_printed": [
+       "410.32"
+      ]
+     },
+     {
+      "block_end": 411634,
+      "heading_end": 410142,
+      "heading_start": 410075,
+      "instructions": 2,
+      "part": "413",
+      "sections_printed": [
+       "413.178"
+      ]
+     },
+     {
+      "block_end": 413749,
+      "heading_end": 411696,
+      "heading_start": 411634,
+      "instructions": 2,
+      "part": "414",
+      "sections_printed": [
+       "414.1305"
+      ]
+     },
+     {
+      "block_end": 414588,
+      "heading_end": 413785,
+      "heading_start": 413749,
+      "instructions": 2,
+      "part": "422",
+      "sections_printed": [
+       "422.166"
+      ]
+     },
+     {
+      "block_end": 415481,
+      "heading_end": 414642,
+      "heading_start": 414588,
+      "instructions": 2,
+      "part": "423",
+      "sections_printed": [
+       "423.186"
+      ]
+     },
+     {
+      "block_end": 416180,
+      "heading_end": 415532,
+      "heading_start": 415481,
+      "instructions": 2,
+      "part": "482",
+      "sections_printed": [
+       "482.42"
+      ]
+     },
+     {
+      "block_end": 418585,
+      "heading_end": 416243,
+      "heading_start": 416180,
+      "instructions": 2,
+      "part": "483",
+      "sections_printed": [
+       "483.80"
+      ]
+     },
+     {
+      "block_end": 419241,
+      "heading_end": 418645,
+      "heading_start": 418585,
+      "instructions": 2,
+      "part": "485",
+      "sections_printed": [
+       "485.640"
+      ]
+     },
+     {
+      "block_end": 420567,
+      "heading_end": 419300,
+      "heading_start": 419241,
+      "instructions": 2,
+      "part": "488",
+      "sections_printed": [
+       "488.447"
+      ]
+     },
+     {
+      "block_end": 423746,
+      "heading_end": 420600,
+      "heading_start": 420567,
+      "instructions": 7,
+      "part": "493",
+      "sections_printed": [
+       "493.1100",
+       "493.1804",
+       "493.1834",
+       "493.2",
+       "493.41",
+       "493.555"
+      ]
+     }
+    ]
    },
    "publication_date": "2020-09-02",
    "retrieved_at": "2026-12-04T10:05:35Z",
@@ -679,7 +1178,7 @@
      "start": 1484
     },
     "instructions": [],
-    "locator_version": "1.1.0",
+    "locator_version": "1.2.0",
     "parts": []
    },
    "publication_date": "2020-09-08",
@@ -716,7 +1215,7 @@
      "start": 1435
     },
     "instructions": [],
-    "locator_version": "1.1.0",
+    "locator_version": "1.2.0",
     "parts": []
    },
    "publication_date": "2021-09-08",
@@ -745,16 +1244,48 @@
    },
    "http_status": 200,
    "located": {
-    "amendment_kind": null,
-    "amendment_starts_at": null,
+    "amendment_kind": "instruction_marks",
+    "amendment_starts_at": 21186,
     "dates_statement": {
      "end": 1948,
      "ends_at_next_label": true,
      "start": 1688
     },
-    "instructions": [],
-    "locator_version": "1.1.0",
-    "parts": []
+    "instructions": [
+     {
+      "end": 21320,
+      "number": 1,
+      "part": "102",
+      "parts_named": [
+       "102"
+      ],
+      "sections_named": [],
+      "start": 21252
+     },
+     {
+      "end": 21474,
+      "number": 2,
+      "part": "102",
+      "parts_named": [],
+      "sections_named": [
+       "102.3"
+      ],
+      "start": 21414
+     }
+    ],
+    "locator_version": "1.2.0",
+    "parts": [
+     {
+      "block_end": 22405,
+      "heading_end": 21248,
+      "heading_start": 21186,
+      "instructions": 2,
+      "part": "102",
+      "sections_printed": [
+       "102.3"
+      ]
+     }
+    ]
    },
    "publication_date": "2021-11-15",
    "retrieved_at": "2026-12-04T10:05:39Z",
@@ -782,16 +1313,139 @@
    },
    "http_status": 200,
    "located": {
-    "amendment_kind": null,
-    "amendment_starts_at": null,
+    "amendment_kind": "instruction_marks",
+    "amendment_starts_at": 103072,
     "dates_statement": {
      "end": 1466,
      "ends_at_next_label": true,
      "start": 1416
     },
-    "instructions": [],
-    "locator_version": "1.1.0",
-    "parts": []
+    "instructions": [
+     {
+      "end": 103200,
+      "number": 1,
+      "part": "410",
+      "parts_named": [
+       "410"
+      ],
+      "sections_named": [],
+      "start": 103132
+     },
+     {
+      "end": 103348,
+      "number": 2,
+      "part": "410",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 103274
+     },
+     {
+      "end": 103829,
+      "number": 3,
+      "part": "414",
+      "parts_named": [
+       "414"
+      ],
+      "sections_named": [],
+      "start": 103761
+     },
+     {
+      "end": 103966,
+      "number": 4,
+      "part": "414",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 103893
+     },
+     {
+      "end": 104402,
+      "number": 5,
+      "part": "488",
+      "parts_named": [
+       "488"
+      ],
+      "sections_named": [],
+      "start": 104334
+     },
+     {
+      "end": 104522,
+      "number": 6,
+      "part": "488",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 104451
+     },
+     {
+      "end": 115288,
+      "number": 7,
+      "part": "488",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 115213
+     },
+     {
+      "end": 115671,
+      "number": 8,
+      "part": "493",
+      "parts_named": [
+       "493"
+      ],
+      "sections_named": [],
+      "start": 115602
+     },
+     {
+      "end": 115858,
+      "number": 9,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 115784
+     }
+    ],
+    "locator_version": "1.2.0",
+    "parts": [
+     {
+      "block_end": 103695,
+      "heading_end": 103128,
+      "heading_start": 103072,
+      "instructions": 2,
+      "part": "410",
+      "sections_printed": [
+       "410.142"
+      ]
+     },
+     {
+      "block_end": 104271,
+      "heading_end": 103757,
+      "heading_start": 103695,
+      "instructions": 2,
+      "part": "414",
+      "sections_printed": [
+       "414.68"
+      ]
+     },
+     {
+      "block_end": 115565,
+      "heading_end": 104330,
+      "heading_start": 104271,
+      "instructions": 3,
+      "part": "488",
+      "sections_printed": [
+       "488.1030",
+       "488.5"
+      ]
+     },
+     {
+      "block_end": 116342,
+      "heading_end": 115598,
+      "heading_start": 115565,
+      "instructions": 2,
+      "part": "493",
+      "sections_printed": [
+       "493.553"
+      ]
+     }
+    ]
    },
    "publication_date": "2022-04-29",
    "retrieved_at": "2026-12-04T10:05:40Z",
@@ -819,15 +1473,36 @@
    },
    "http_status": 200,
    "located": {
-    "amendment_kind": null,
-    "amendment_starts_at": null,
+    "amendment_kind": "instruction_marks",
+    "amendment_starts_at": 4845,
     "dates_statement": {
      "end": 1028,
      "ends_at_next_label": true,
      "start": 978
     },
-    "instructions": [],
-    "locator_version": "1.1.0",
+    "instructions": [
+     {
+      "end": 4992,
+      "number": 1,
+      "part": null,
+      "parts_named": [],
+      "sections_named": [
+       "488.5"
+      ],
+      "start": 4874
+     },
+     {
+      "end": 5280,
+      "number": 2,
+      "part": null,
+      "parts_named": [],
+      "sections_named": [
+       "488.5"
+      ],
+      "start": 4995
+     }
+    ],
+    "locator_version": "1.2.0",
     "parts": []
    },
    "publication_date": "2022-06-17",
@@ -856,16 +1531,245 @@
    },
    "http_status": 200,
    "located": {
-    "amendment_kind": null,
-    "amendment_starts_at": null,
+    "amendment_kind": "instruction_marks",
+    "amendment_starts_at": 245378,
     "dates_statement": {
      "end": 1941,
      "ends_at_next_label": true,
      "start": 1751
     },
-    "instructions": [],
-    "locator_version": "1.1.0",
-    "parts": []
+    "instructions": [
+     {
+      "end": 245483,
+      "number": 1,
+      "part": "493",
+      "parts_named": [
+       "493"
+      ],
+      "sections_named": [],
+      "start": 245415
+     },
+     {
+      "end": 245817,
+      "number": 2,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.2"
+      ],
+      "start": 245595
+     },
+     {
+      "end": 247016,
+      "number": 3,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.20"
+      ],
+      "start": 246949
+     },
+     {
+      "end": 247490,
+      "number": 4,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.25"
+      ],
+      "start": 247423
+     },
+     {
+      "end": 248105,
+      "number": 5,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.801"
+      ],
+      "start": 247907
+     },
+     {
+      "end": 248431,
+      "number": 6,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.861"
+      ],
+      "start": 248363
+     },
+     {
+      "end": 249045,
+      "number": 7,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.901"
+      ],
+      "start": 248617
+     },
+     {
+      "end": 250820,
+      "number": 8,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.903"
+      ],
+      "start": 250572
+     },
+     {
+      "end": 251051,
+      "number": 9,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 251002
+     },
+     {
+      "end": 252194,
+      "number": 10,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 252144
+     },
+     {
+      "end": 260122,
+      "number": 11,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 260072
+     },
+     {
+      "end": 264950,
+      "number": 12,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 264900
+     },
+     {
+      "end": 269791,
+      "number": 13,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 269741
+     },
+     {
+      "end": 274780,
+      "number": 14,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [],
+      "start": 274730
+     },
+     {
+      "end": 278372,
+      "number": 15,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.923"
+      ],
+      "start": 278290
+     },
+     {
+      "end": 279408,
+      "number": 16,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.927"
+      ],
+      "start": 279315
+     },
+     {
+      "end": 284279,
+      "number": 17,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.931"
+      ],
+      "start": 284187
+     },
+     {
+      "end": 290515,
+      "number": 18,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.933"
+      ],
+      "start": 290422
+     },
+     {
+      "end": 295031,
+      "number": 19,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.937"
+      ],
+      "start": 294938
+     },
+     {
+      "end": 298914,
+      "number": 20,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.941"
+      ],
+      "start": 298822
+     },
+     {
+      "end": 302543,
+      "number": 21,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.959"
+      ],
+      "start": 302456
+     }
+    ],
+    "locator_version": "1.2.0",
+    "parts": [
+     {
+      "block_end": 304671,
+      "heading_end": 245411,
+      "heading_start": 245378,
+      "instructions": 21,
+      "part": "493",
+      "sections_printed": [
+       "493.2",
+       "493.20",
+       "493.25",
+       "493.801",
+       "493.861",
+       "493.901",
+       "493.903",
+       "493.905",
+       "493.911",
+       "493.913",
+       "493.915",
+       "493.917",
+       "493.919",
+       "493.923",
+       "493.927",
+       "493.931",
+       "493.933",
+       "493.937",
+       "493.941",
+       "493.959"
+      ]
+     }
+    ]
    },
    "publication_date": "2022-07-11",
    "retrieved_at": "2026-12-04T10:05:44Z",
@@ -901,7 +1805,7 @@
      "start": 1434
     },
     "instructions": [],
-    "locator_version": "1.1.0",
+    "locator_version": "1.2.0",
     "parts": []
    },
    "publication_date": "2022-11-17",
@@ -930,16 +1834,436 @@
    },
    "http_status": 200,
    "located": {
-    "amendment_kind": null,
-    "amendment_starts_at": null,
+    "amendment_kind": "instruction_marks",
+    "amendment_starts_at": 343086,
     "dates_statement": {
      "end": 3433,
      "ends_at_next_label": true,
      "start": 2823
     },
-    "instructions": [],
-    "locator_version": "1.1.0",
-    "parts": []
+    "instructions": [
+     {
+      "end": 343221,
+      "number": 1,
+      "part": "493",
+      "parts_named": [
+       "493"
+      ],
+      "sections_named": [],
+      "start": 343123
+     },
+     {
+      "end": 343474,
+      "number": 2,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.2"
+      ],
+      "start": 343300
+     },
+     {
+      "end": 344439,
+      "number": 3,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.2"
+      ],
+      "start": 344066
+     },
+     {
+      "end": 346263,
+      "number": 4,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.557",
+       "493.645",
+       "493.649"
+      ],
+      "start": 346043
+     },
+     {
+      "end": 346511,
+      "number": 5,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.575",
+       "493.645",
+       "493.649"
+      ],
+      "start": 346294
+     },
+     {
+      "end": 346592,
+      "number": 6,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.638"
+      ],
+      "start": 346516
+     },
+     {
+      "end": 353951,
+      "number": 7,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.639"
+      ],
+      "start": 353875
+     },
+     {
+      "end": 355009,
+      "number": 8,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.643"
+      ],
+      "start": 354933
+     },
+     {
+      "end": 359218,
+      "number": 9,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.645"
+      ],
+      "start": 358861
+     },
+     {
+      "end": 360558,
+      "number": 10,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.646"
+      ],
+      "start": 360501
+     },
+     {
+      "end": 360638,
+      "number": 11,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.649"
+      ],
+      "start": 360561
+     },
+     {
+      "end": 361411,
+      "number": 12,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.655"
+      ],
+      "start": 361323
+     },
+     {
+      "end": 362502,
+      "number": 13,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.680"
+      ],
+      "start": 362414
+     },
+     {
+      "end": 364038,
+      "number": 14,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.945"
+      ],
+      "start": 363853
+     },
+     {
+      "end": 365725,
+      "number": 15,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1273"
+      ],
+      "start": 365625
+     },
+     {
+      "end": 366311,
+      "number": 16,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1274"
+      ],
+      "start": 366202
+     },
+     {
+      "end": 366569,
+      "number": 17,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1278"
+      ],
+      "start": 366490
+     },
+     {
+      "end": 370771,
+      "number": 18,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1359"
+      ],
+      "start": 370634
+     },
+     {
+      "end": 372079,
+      "number": 19,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1405"
+      ],
+      "start": 371979
+     },
+     {
+      "end": 376855,
+      "number": 20,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1406"
+      ],
+      "start": 376795
+     },
+     {
+      "end": 376958,
+      "number": 21,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1407"
+      ],
+      "start": 376858
+     },
+     {
+      "end": 377647,
+      "number": 22,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1411"
+      ],
+      "start": 377547
+     },
+     {
+      "end": 381460,
+      "number": 23,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1417"
+      ],
+      "start": 381360
+     },
+     {
+      "end": 381740,
+      "number": 24,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1423"
+      ],
+      "start": 381640
+     },
+     {
+      "end": 385067,
+      "number": 25,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1443"
+      ],
+      "start": 384967
+     },
+     {
+      "end": 387654,
+      "number": 26,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1445"
+      ],
+      "start": 387541
+     },
+     {
+      "end": 388499,
+      "number": 27,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1449"
+      ],
+      "start": 388420
+     },
+     {
+      "end": 404062,
+      "number": 28,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1451"
+      ],
+      "start": 403944
+     },
+     {
+      "end": 404358,
+      "number": 29,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1455"
+      ],
+      "start": 404258
+     },
+     {
+      "end": 404722,
+      "number": 30,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1461"
+      ],
+      "start": 404601
+     },
+     {
+      "end": 406777,
+      "number": 31,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1462"
+      ],
+      "start": 406718
+     },
+     {
+      "end": 406885,
+      "number": 32,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1463"
+      ],
+      "start": 406782
+     },
+     {
+      "end": 407166,
+      "number": 33,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1469"
+      ],
+      "start": 407066
+     },
+     {
+      "end": 407443,
+      "number": 34,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1483"
+      ],
+      "start": 407346
+     },
+     {
+      "end": 408351,
+      "number": 35,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1489"
+      ],
+      "start": 408251
+     },
+     {
+      "end": 411291,
+      "number": 36,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1491"
+      ],
+      "start": 411231
+     },
+     {
+      "end": 411397,
+      "number": 37,
+      "part": "493",
+      "parts_named": [],
+      "sections_named": [
+       "493.1804"
+      ],
+      "start": 411294
+     }
+    ],
+    "locator_version": "1.2.0",
+    "parts": [
+     {
+      "block_end": 411712,
+      "heading_end": 343119,
+      "heading_start": 343086,
+      "instructions": 37,
+      "part": "493",
+      "sections_printed": [
+       "493.1273",
+       "493.1274",
+       "493.1278",
+       "493.1359",
+       "493.1405",
+       "493.1406",
+       "493.1407",
+       "493.1411",
+       "493.1417",
+       "493.1423",
+       "493.1443",
+       "493.1445",
+       "493.1449",
+       "493.1451",
+       "493.1455",
+       "493.1461",
+       "493.1462",
+       "493.1463",
+       "493.1469",
+       "493.1483",
+       "493.1489",
+       "493.1491",
+       "493.1804",
+       "493.2",
+       "493.557",
+       "493.575",
+       "493.638",
+       "493.639",
+       "493.643",
+       "493.645",
+       "493.646",
+       "493.649",
+       "493.655",
+       "493.680",
+       "493.945"
+      ]
+     }
+    ]
    },
    "publication_date": "2023-12-28",
    "retrieved_at": "2026-12-04T10:05:47Z",
@@ -967,15 +2291,56 @@
    },
    "http_status": 200,
    "located": {
-    "amendment_kind": null,
-    "amendment_starts_at": null,
+    "amendment_kind": "instruction_marks",
+    "amendment_starts_at": 5487,
     "dates_statement": {
      "end": 1389,
      "ends_at_next_label": true,
      "start": 1336
     },
-    "instructions": [],
-    "locator_version": "1.1.0",
+    "instructions": [
+     {
+      "end": 5783,
+      "number": 1,
+      "part": null,
+      "parts_named": [],
+      "sections_named": [
+       "493.1423"
+      ],
+      "start": 5518
+     },
+     {
+      "end": 6169,
+      "number": 2,
+      "part": null,
+      "parts_named": [],
+      "sections_named": [
+       "493.1461"
+      ],
+      "start": 5817
+     },
+     {
+      "end": 6930,
+      "number": 3,
+      "part": null,
+      "parts_named": [],
+      "sections_named": [
+       "493.1483"
+      ],
+      "start": 6203
+     },
+     {
+      "end": 7195,
+      "number": 4,
+      "part": null,
+      "parts_named": [],
+      "sections_named": [
+       "493.1804"
+      ],
+      "start": 6964
+     }
+    ],
+    "locator_version": "1.2.0",
     "parts": []
    },
    "publication_date": "2024-02-01",
@@ -1012,7 +2377,7 @@
      "start": 1336
     },
     "instructions": [],
-    "locator_version": "1.1.0",
+    "locator_version": "1.2.0",
     "parts": []
    },
    "publication_date": "2024-03-05",
@@ -1032,18 +2397,10 @@
  "source_id": "govinfo_fr_html",
  "without_a_dates_statement": [],
  "without_amendatory_instructions": [
-  "2017-22813",
   "2019-28363",
-  "2020-19150",
   "2020-19657",
   "2021-19382",
-  "2021-24672",
-  "2022-09102",
-  "2022-13052",
-  "2022-14513",
   "2022-24990",
-  "2023-28170",
-  "2024-01942",
   "2024-04590"
  ]
 }
