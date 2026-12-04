@@ -1,0 +1,108 @@
+{
+  "industry_id": "mining",
+  "taxonomy_version": "2.0.0",
+  "name": "Mining",
+  "rank": 16,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "energy-environment"
+  ],
+  "legacy_aliases": [
+    "Mining"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "21",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "msha",
+    "epa",
+    "blm",
+    "osmre"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 30,
+      "part": "46",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 30,
+      "part": "48",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 30,
+      "part": "56",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 30,
+      "part": "57",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 30,
+      "part": "75",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 30,
+      "part": "77",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "40 CFR relevant permits",
+      "kind": "unspecified"
+    }
+  ],
+  "regulatory_themes": [
+    "Worker safety",
+    "training",
+    "reclamation",
+    "environmental permits"
+  ],
+  "data_source_leads": [
+    "MSHA mines and inspections",
+    "BLM",
+    "EPA ECHO"
+  ],
+  "required_facts": [
+    "mine_type",
+    "commodity",
+    "operator",
+    "federal_land",
+    "permit"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

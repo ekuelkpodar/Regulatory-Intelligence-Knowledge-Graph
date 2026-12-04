@@ -1,0 +1,71 @@
+{
+  "industry_id": "gaming",
+  "taxonomy_version": "2.0.0",
+  "name": "Gambling and casinos",
+  "rank": 37,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "consumer-products"
+  ],
+  "legacy_aliases": [
+    "Gambling and casinos"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "7132",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "state-gaming-commissions",
+    "nigc",
+    "fincen"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 31,
+      "part": "1021",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "25 CFR 501–599 relevant parts",
+      "kind": "range"
+    }
+  ],
+  "regulatory_themes": [
+    "Licensing",
+    "tribal gaming",
+    "AML",
+    "responsible gaming"
+  ],
+  "data_source_leads": [
+    "NIGC",
+    "state gaming authorities",
+    "FinCEN"
+  ],
+  "required_facts": [
+    "tribal_state",
+    "gaming_type",
+    "revenue_threshold",
+    "operator_role"
+  ],
+  "state_primary": true,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

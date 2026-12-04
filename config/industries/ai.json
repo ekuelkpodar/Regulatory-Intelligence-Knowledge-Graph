@@ -1,0 +1,81 @@
+{
+  "industry_id": "ai",
+  "taxonomy_version": "2.0.0",
+  "name": "Artificial intelligence",
+  "rank": 26,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "digital-infrastructure"
+  ],
+  "legacy_aliases": [
+    "Artificial intelligence"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "5415",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "ftc",
+    "eeoc",
+    "fda",
+    "cfpb",
+    "state-agencies"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 16,
+      "part": "314",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 29,
+      "part": "1607",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "21 CFR for regulated devices",
+      "kind": "unspecified"
+    }
+  ],
+  "regulatory_themes": [
+    "Unfair/deceptive practices",
+    "discrimination",
+    "sector AI rules",
+    "state laws"
+  ],
+  "data_source_leads": [
+    "NIST AI RMF",
+    "state statutes",
+    "agency guidance"
+  ],
+  "required_facts": [
+    "use_case",
+    "decision_impact",
+    "data",
+    "sector",
+    "deployment_jurisdiction"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

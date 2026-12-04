@@ -1,0 +1,98 @@
+{
+  "industry_id": "property-finance",
+  "taxonomy_version": "2.0.0",
+  "name": "Real estate and mortgage lending",
+  "rank": 39,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "financial-services"
+  ],
+  "legacy_aliases": [
+    "Real estate and mortgage lending"
+  ],
+  "subindustries": [
+    {
+      "subindustry_id": "mortgage-lending",
+      "name": "Mortgage lending and servicing"
+    },
+    {
+      "subindustry_id": "real-estate-brokerage",
+      "name": "Real estate brokerage"
+    }
+  ],
+  "naics_candidates": [
+    {
+      "code": "5222",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "hud",
+    "cfpb",
+    "fhfa",
+    "state-agencies"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 12,
+      "part": "1002",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 12,
+      "part": "1024",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 12,
+      "part": "1026",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 24,
+      "part": "100",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "Fair housing",
+    "mortgage disclosures",
+    "lending",
+    "state licenses"
+  ],
+  "data_source_leads": [
+    "HMDA",
+    "HUD",
+    "state licensing",
+    "FHFA"
+  ],
+  "required_facts": [
+    "lender_broker_property_role",
+    "loan_type",
+    "housing_transaction",
+    "state"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

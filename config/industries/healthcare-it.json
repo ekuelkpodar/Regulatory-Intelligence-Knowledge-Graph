@@ -1,0 +1,103 @@
+{
+  "industry_id": "healthcare-it",
+  "taxonomy_version": "2.0.0",
+  "name": "Electronic health records and healthcare IT",
+  "rank": 46,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "life-sciences-health",
+    "digital-infrastructure"
+  ],
+  "legacy_aliases": [],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "513210",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "expansion_brief"
+    },
+    {
+      "code": "5415",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "expansion_brief"
+    }
+  ],
+  "authorities": [
+    "astp-onc",
+    "hhs",
+    "cms",
+    "ocr",
+    "ftc"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 45,
+      "part": "160",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 45,
+      "part": "164",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 45,
+      "part": "170",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 45,
+      "part": "171",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 16,
+      "part": "318",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "HIPAA",
+    "certification",
+    "information blocking",
+    "health breach notices"
+  ],
+  "data_source_leads": [
+    "Certified Health IT Product List",
+    "HHS OCR",
+    "CMS"
+  ],
+  "required_facts": [
+    "business_associate",
+    "certification",
+    "actor_role",
+    "ephi",
+    "consumer_health_app"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

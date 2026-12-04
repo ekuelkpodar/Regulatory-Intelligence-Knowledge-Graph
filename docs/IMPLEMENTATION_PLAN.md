@@ -191,7 +191,17 @@ Tests: 426 pytest tests and 3 baseline tests pass.
 
 Tests: 478 pytest tests and 3 baseline tests pass.
 
+## Eighteenth session (2026-12-04): 50-industry expansion, first sprint
+
+| Brief item | Delivered | Not delivered |
+|---|---|---|
+| Taxonomy, configuration schema, source registry, coverage model, compatibility tests, dry-run onboarding | 50 profiles under `config/` with stable IDs and aliases for all 45 seed labels; a loader that fails closed and two JSON Schemas; a 32-source registry (4 adapters); `list-industries`, `industry-plan --dry-run` (168 jobs for 195 references), `industry-coverage` (8 of 168 selected parts held); an Industries view in the canonical explorer; ADRs 0018–0020 | Any ingestion outside 21 CFR; plan execution and a job runner; the relevance crosswalk; review of anything in the catalog; RegData, statutes, state law, semantic retrieval |
+
+Tests: 530 pytest tests and 3 baseline tests pass. Report: `docs/sessions/2026-12-04-session-18.md`, which also holds the proposed cross-title pilot.
+
 ## Next tasks, in order
+
+0. **Decide on the bounded cross-title pilot** (six parts in six titles, one at a time, proposed in the eighteenth session report) and **have a person review the industry catalog**: aliases, new NAICS codes, ecosystem grouping, 36 unresolved targets. Neither replaces task 1.
 
 1. **Review the candidates**, starting with part 803 (87 rows). Run `review-worksheet`, fill in the decisions, then `apply-decisions`; or `review-packet` and `decide` for single ones. Needs a qualified reviewer. Phases 3 and 5 cannot close without one. Run `export-ledger` after each sitting and keep a copy outside the working directory.
 2. **Write a reviewed question set** for part 803. It replaces the heading-to-text baseline and is the precondition for any generated answer.
@@ -206,6 +216,7 @@ Tests: 478 pytest tests and 3 baseline tests pass.
 ## Things that need a decision from the owner
 
 - Whether the original v0.1 archive can be supplied.
+- Whether to run the bounded cross-title pilot, with what request cap per part.
 - Where the review ledger is kept once decisions exist (it quotes text, so not this repository).
 - Who the qualified reviewer is, and how reviewer identity will be established.
 - The contact identity for the HTTP User-Agent, and whether to register an api.data.gov key (needed for GovInfo and Regulations.gov).

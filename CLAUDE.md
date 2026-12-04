@@ -8,7 +8,7 @@ The seed is `data/seed.psv` (45 industry categories, 34 bodies, 57 instruments, 
 
 **The original v0.1 archive was never supplied.** The seed, scripts, ontology and queries here were reconstructed from the supplied `explorer.html` and README. The reconstruction has 358 nodes and 403 edges; the handoff documents 361 and 409. The gap is 3 Source nodes and 6 `HAS_SOURCE` edges that could not be recovered. Do not "fix" the counts by inventing sources. Details: `docs/BASELINE_AUDIT.md`.
 
-## Current state (after the seventeenth session)
+## Current state (after the eighteenth session)
 - Canonical pipeline in `src/regkg/`: raw store, eCFR XML parser, versioned store, review workflow, applicability engine, Federal Register stager, RDF export with SHACL. Run it with `PYTHONPATH=src python -m regkg --workdir var/pilot pilot-fixture`.
 - Tests: `python scripts/test.py` (standard library only) and `python -m pytest` (needs `pip install '.[dev]'`).
 - Fixtures are synthetic ("Title 99") and must stay obviously synthetic. Never commit real legal text as a fixture without recording its source, retrieval date and hash.
@@ -24,7 +24,8 @@ The seed is `data/seed.psv` (45 industry categories, 34 bodies, 57 instruments, 
 - Phase 5 mechanics: cross-reference extraction (`citations.py`, `CITES` edges in the graph), cited retrieval with abstention (`retrieval.py`; no generated answers), a heading-to-text retrieval baseline (`benchmark`, results in `data/corpus/*.retrieval-baseline.json`), draft impact reports and a change digest (`impact.py`).
 - The Neo4j loader was run once against Neo4j 5 community with `scripts/neo4j_check.sh` (needs Docker); counts matched.
 - NAICS 2022 reference (`naics.py`; `data/reference/naics-2022.csv` with manifest; `fetch-naics --live`, `verify-naics`, `check-naics`). All 43 seed hints exist in that vintage; the label-to-code pairing is unreviewed.
-- Not built: predicates for removals, corrections and delays, generated answers, LLM extraction, semantic retrieval, a reviewed industry-to-provision crosswalk, review of candidates or amendment links, user accounts, TLS, an independent security review.
+- Industry catalog (`config/`, `src/regkg/industries/`, ADRs 0018–0020): 50 profiles (`regkg:industry-profile/us/<id>`), aliases for the 45 seed labels, 83 authorities, 32 sources (4 with adapters). `list-industries`, `industry-plan --dry-run` (195 target references, 168 jobs) and `industry-coverage` read files only. The explorer has an Industries view. Only the eight device parts are held; nothing in the catalog is reviewed; no plan can be executed. A six-part cross-title pilot is proposed in `docs/sessions/2026-12-04-session-18.md` and has not been run.
+- Not built: a job runner, the provision-to-industry crosswalk, ingestion outside 21 CFR, predicates for removals, corrections and delays, generated answers, LLM extraction, semantic retrieval, a reviewed industry-to-provision crosswalk, review of candidates or amendment links, user accounts, TLS, an independent security review.
 - Plan and next task: `docs/IMPLEMENTATION_PLAN.md`. Decisions: `docs/adr/`. Unresolved: `docs/OPEN_QUESTIONS.md`. Session reports: `docs/sessions/`.
 
 ## Non-negotiable engineering rules
@@ -74,6 +75,12 @@ The seed is `data/seed.psv` (45 industry categories, 34 bodies, 57 instruments, 
 - Keep `\"` and `\\` out of the graph CSV (`property_graph._props`): Neo4j's LOAD CSV fails on them.
 - Report benchmark numbers with what they measure. The heading-to-text baseline is not a legal-question benchmark.
 - The candidate generator is a pattern match. Do not describe its output as obligations, and do not approve its candidates in code or in a script.
+- An industry profile is a discovery scope. Never read a profile, an alias, an ecosystem or a NAICS candidate as applicability, never feed the catalog to the applicability engine, and never create an assertion from it in code.
+- `config/` is edited by hand and validated on load; the loader refuses the whole catalog on any problem. Do not loosen a check to make a file load. A target is one CFR part: do not expand a range, chapter or statute in code; it stays under `unresolved_targets` until a person resolves it.
+- Do not mark a target `verified`, a NAICS fit, an alias `reviewed`, or a source's rights or rate policy as known, on a person's behalf. Do not put an address in a profile or a credential anywhere in `config/`.
+- The 50 profile IDs and the seed's `regkg:industry/us/…` IDs are separate namespaces and both are fixed; a rename is a deliberate breaking change with an alias.
+- `industry-plan` is a dry run that opens no socket and no store. Do not add execution, or ingest more than one part at a time, before the cross-title pilot has been run and its limits recorded. A job is keyed by source, target, scope and adapter version, never by industry.
+- Coverage counts explicitly selected part-level targets only; unknown numbers are null, never zero; maturity stops at L3 in code. Do not add a "covered" or "compliant" label for an industry.
 - Keep `BINDING_PREDICATES` / `ADVISORY_PREDICATES` in `src/regkg/review/workflow.py` in step with `ontology/regkg-core.ttl`; a test compares them.
 
 ## First sprint (done; see docs/sessions/2026-12-03.md for what was and was not achieved)

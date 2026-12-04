@@ -74,6 +74,21 @@ def main(argv=None) -> int:
     p.add_argument("--live", action="store_true", help="required: confirms network requests are intended")
     p = sub.add_parser("corpus-status", help="summarise the committed records of every part (files only)")
     p.add_argument("--dir", type=Path, default=Path("data/corpus"))
+    def catalog_options(p, corpus=True):
+        p.add_argument("--config", type=Path, default=Path("config"), help="the industry catalog")
+        p.add_argument("--reference", type=Path, default=Path("data/reference"), help="NAICS reference files")
+        if corpus:
+            p.add_argument("--corpus", type=Path, default=Path("data/corpus"), help="committed corpus records")
+            p.add_argument("--industry", action="append", help="an industry ID, name or seed label; repeat for several")
+            p.add_argument("--all", action="store_true", help="every industry in the catalog")
+            p.add_argument("--out", type=Path, help="also write the report to this file")
+    p = sub.add_parser("list-industries", help="validate the industry catalog and list its categories (files only)")
+    catalog_options(p, corpus=False)
+    p = sub.add_parser("industry-plan", help="deduplicated ingestion plan for industries; a dry run that fetches and writes nothing")
+    catalog_options(p)
+    p.add_argument("--dry-run", action="store_true", help="required: executing a plan is not built")
+    p = sub.add_parser("industry-coverage", help="selected, held and missing targets per industry (files only)")
+    catalog_options(p)
     p = sub.add_parser("write-manifest", help="write a part's corpus manifest from the local stores (no network)")
     p.add_argument("--title", required=True, type=int)
     p.add_argument("--part", required=True)
@@ -200,6 +215,9 @@ def main(argv=None) -> int:
                         "Otherwise REGKG_API_READER_TOKEN / REGKG_API_REVIEWER_TOKEN are used if set")
     p = sub.add_parser("build-explorer", help="write the offline explorer page for the canonical store (contains provision text)")
     p.add_argument("--out", type=Path)
+    p.add_argument("--config", type=Path, default=Path("config"), help="industry catalog; left out of the page if absent")
+    p.add_argument("--reference", type=Path, default=Path("data/reference"))
+    p.add_argument("--corpus", type=Path, default=Path("data/corpus"))
     sub.add_parser("check-references", help="count internal paragraph references and list those that do not resolve")
 
     p = sub.add_parser("fetch-naics", help="fetch the Census NAICS code list and write the reference CSV and manifest")
@@ -243,6 +261,45 @@ def main(argv=None) -> int:
 
     if args.command == "corpus-status":
         _emit(onboard.status(args.dir))
+        return 0
+
+    if args.command in ("list-industries", "industry-plan", "industry-coverage"):
+        from . import industries
+        from .industries import coverage as industry_coverage, plan as industry_plan
+        try:
+            catalog = industries.load(args.config, args.reference)
+        except industries.CatalogError as exc:
+            _emit({"status": "refused", "problems": exc.problems})
+            return 1
+        if args.command == "list-industries":
+            _emit({"taxonomy_version": catalog.version, "source_registry_version": catalog.registry_version,
+                   "counts": {"industries": len(catalog.profiles), "legacy_aliases": len(catalog.aliases),
+                              "authorities": len(catalog.authorities), "sources": len(catalog.sources),
+                              "sources_with_an_adapter": sum(s["adapter"]["status"] == "implemented"
+                                                             for s in catalog.sources.values())},
+                   "industries": [{"rank": p["rank"], "industry_id": p["industry_id"], "name": p["name"],
+                                   "canonical_id": catalog.canonical_id(p["industry_id"]),
+                                   "legacy_aliases": p["legacy_aliases"], "part_level_targets": len(p["targets"]),
+                                   "unresolved_targets": len(p["unresolved_targets"]), "state_primary": p["state_primary"]}
+                                  for p in catalog.profiles.values()],
+                   "note": catalog.taxonomy["note"]})
+            return 0
+        if bool(args.industry) == bool(args.all):
+            _emit({"status": "refused", "error": "name one or more industries with --industry, or pass --all"})
+            return 1
+        if args.command == "industry-plan" and not args.dry_run:
+            _emit({"status": "refused", "error": "only a dry run exists: pass --dry-run. Executing a plan is not built, "
+                                                 "and this command never fetches."})
+            return 1
+        try:
+            report = (industry_plan.build(catalog, args.industry, args.corpus) if args.command == "industry-plan"
+                      else industry_coverage.report(catalog, args.industry, args.corpus))
+        except KeyError as exc:
+            _emit({"status": "refused", "error": f"unknown industry {exc.args[0]!r}; see list-industries"})
+            return 1
+        if args.out:
+            _write_json(args.out, report)
+        _emit(report)
         return 0
 
     raw, store = _open(args)
@@ -585,7 +642,17 @@ def main(argv=None) -> int:
             return 0 if not report["not_found"] else 1
         if args.command == "build-explorer":
             from . import explorer
-            _emit(explorer.build(store, ReviewWorkflow(store, raw), args.out or Path(args.workdir) / "explorer.html"))
+            coverage = None
+            if (args.config / "taxonomy.json").exists():
+                from . import industries
+                from .industries import coverage as industry_coverage
+                try:
+                    coverage = industry_coverage.report(industries.load(args.config, args.reference), None, args.corpus, store)
+                except industries.CatalogError as exc:
+                    _emit({"status": "refused", "problems": exc.problems})
+                    return 1
+            _emit(explorer.build(store, ReviewWorkflow(store, raw), args.out or Path(args.workdir) / "explorer.html",
+                                 industries=coverage))
             return 0
         if args.command == "check-references":
             report = citations.internal_summary(store)

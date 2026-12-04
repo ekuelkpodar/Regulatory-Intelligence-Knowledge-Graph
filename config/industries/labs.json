@@ -1,0 +1,77 @@
+{
+  "industry_id": "labs",
+  "taxonomy_version": "2.0.0",
+  "name": "Clinical laboratories and diagnostics",
+  "rank": 31,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "life-sciences-health"
+  ],
+  "legacy_aliases": [
+    "Clinical laboratories"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "6215",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "cms",
+    "fda",
+    "osha",
+    "state-agencies"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 42,
+      "part": "493",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "29 CFR 1910.1030",
+      "kind": "section"
+    },
+    {
+      "text": "21 CFR relevant devices",
+      "kind": "unspecified"
+    }
+  ],
+  "regulatory_themes": [
+    "CLIA certification",
+    "proficiency",
+    "lab safety",
+    "device rules as relevant"
+  ],
+  "data_source_leads": [
+    "CMS CLIA",
+    "FDA device records",
+    "state lab registries"
+  ],
+  "required_facts": [
+    "human_testing",
+    "complexity",
+    "lab_type",
+    "device_role",
+    "state"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

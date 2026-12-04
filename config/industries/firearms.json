@@ -1,0 +1,78 @@
+{
+  "industry_id": "firearms",
+  "taxonomy_version": "2.0.0",
+  "name": "Firearms manufacturing",
+  "rank": 38,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "defense-public-safety",
+    "industrial-manufacturing"
+  ],
+  "legacy_aliases": [
+    "Firearms manufacturing"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "3329",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "atf",
+    "bis",
+    "ddtc",
+    "state-agencies"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 27,
+      "part": "478",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 27,
+      "part": "479",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "applicable 15 and 22 CFR",
+      "kind": "unspecified"
+    }
+  ],
+  "regulatory_themes": [
+    "Federal licenses",
+    "recordkeeping",
+    "export controls"
+  ],
+  "data_source_leads": [
+    "ATF licensing and enforcement",
+    "BIS"
+  ],
+  "required_facts": [
+    "license_type",
+    "regulated_product_category",
+    "transaction_role",
+    "state"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

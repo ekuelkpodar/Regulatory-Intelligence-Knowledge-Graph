@@ -1,0 +1,109 @@
+{
+  "industry_id": "pharmaceuticals",
+  "taxonomy_version": "2.0.0",
+  "name": "Pharmaceuticals",
+  "rank": 3,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "life-sciences-health"
+  ],
+  "legacy_aliases": [
+    "Pharmaceuticals"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "3254",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "fda",
+    "dea",
+    "hhs"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "11",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "210",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "211",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "312",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "314",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "600",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "1301",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "Drug approval",
+    "CGMP",
+    "clinical trials",
+    "controlled substances"
+  ],
+  "data_source_leads": [
+    "Drugs@FDA",
+    "Orange Book",
+    "openFDA",
+    "DEA"
+  ],
+  "required_facts": [
+    "product_type",
+    "sponsor",
+    "manufacturing_role",
+    "controlled_substance_status"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

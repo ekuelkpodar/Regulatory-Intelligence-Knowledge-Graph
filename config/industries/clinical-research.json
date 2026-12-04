@@ -1,0 +1,108 @@
+{
+  "industry_id": "clinical-research",
+  "taxonomy_version": "2.0.0",
+  "name": "Clinical research organizations",
+  "rank": 32,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "life-sciences-health"
+  ],
+  "legacy_aliases": [
+    "Clinical research organizations"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "5417",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "fda",
+    "hhs-ohrp",
+    "nih"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "11",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "50",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "54",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "56",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "312",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 21,
+      "part": "812",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 45,
+      "part": "46",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "Consent",
+    "IRB",
+    "sponsor/investigator duties",
+    "records"
+  ],
+  "data_source_leads": [
+    "ClinicalTrials.gov",
+    "OHRP",
+    "FDA inspections"
+  ],
+  "required_facts": [
+    "study_type",
+    "sponsor_cro_role",
+    "funding",
+    "investigational_product"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

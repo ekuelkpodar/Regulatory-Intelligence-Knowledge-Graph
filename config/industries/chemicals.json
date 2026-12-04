@@ -1,0 +1,84 @@
+{
+  "industry_id": "chemicals",
+  "taxonomy_version": "2.0.0",
+  "name": "Chemical manufacturing",
+  "rank": 13,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "industrial-manufacturing"
+  ],
+  "legacy_aliases": [
+    "Chemical manufacturing"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "325",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "epa",
+    "osha",
+    "dot"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 40,
+      "part": "68",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 29,
+      "part": "1910",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "40 CFR 700–799",
+      "kind": "range"
+    },
+    {
+      "text": "49 CFR 171–180",
+      "kind": "range"
+    }
+  ],
+  "regulatory_themes": [
+    "TSCA",
+    "process safety",
+    "chemical reporting",
+    "transport"
+  ],
+  "data_source_leads": [
+    "EPA TSCA",
+    "TRI",
+    "ECHO",
+    "OSHA"
+  ],
+  "required_facts": [
+    "chemical_identity",
+    "volume",
+    "process",
+    "hazard",
+    "transport_mode"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

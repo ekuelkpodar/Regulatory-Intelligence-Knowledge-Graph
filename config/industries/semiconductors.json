@@ -1,0 +1,82 @@
+{
+  "industry_id": "semiconductors",
+  "taxonomy_version": "2.0.0",
+  "name": "Semiconductors and microelectronics",
+  "rank": 43,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "industrial-manufacturing",
+    "digital-infrastructure"
+  ],
+  "legacy_aliases": [
+    "Semiconductors"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "3344",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "bis",
+    "ddtc",
+    "treasury",
+    "epa",
+    "osha"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 15,
+      "part": "231",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "15 CFR 730–774",
+      "kind": "range"
+    },
+    {
+      "text": "22 CFR 120–130",
+      "kind": "range"
+    },
+    {
+      "text": "40 CFR relevant permits",
+      "kind": "unspecified"
+    }
+  ],
+  "regulatory_themes": [
+    "Export restrictions",
+    "funding conditions",
+    "chemical and environmental controls"
+  ],
+  "data_source_leads": [
+    "BIS",
+    "CHIPS program",
+    "EPA ECHO"
+  ],
+  "required_facts": [
+    "technology_classification",
+    "end_user_use",
+    "destination",
+    "funding",
+    "fab_process"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

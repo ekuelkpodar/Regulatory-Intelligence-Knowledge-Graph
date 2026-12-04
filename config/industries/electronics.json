@@ -1,0 +1,87 @@
+{
+  "industry_id": "electronics",
+  "taxonomy_version": "2.0.0",
+  "name": "Consumer electronics",
+  "rank": 42,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "consumer-products",
+    "industrial-manufacturing"
+  ],
+  "legacy_aliases": [
+    "Consumer electronics"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "334",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "fcc",
+    "cpsc",
+    "ftc",
+    "doe"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 47,
+      "part": "2",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 47,
+      "part": "15",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 10,
+      "part": "430",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "16 CFR product rules",
+      "kind": "unspecified"
+    }
+  ],
+  "regulatory_themes": [
+    "Equipment authorization",
+    "safety",
+    "energy efficiency",
+    "labeling"
+  ],
+  "data_source_leads": [
+    "FCC equipment data",
+    "CPSC recalls",
+    "DOE"
+  ],
+  "required_facts": [
+    "product_class",
+    "radio_features",
+    "intended_use",
+    "importer_role"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

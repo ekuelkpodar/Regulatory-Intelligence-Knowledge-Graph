@@ -1,0 +1,107 @@
+{
+  "industry_id": "alcohol",
+  "taxonomy_version": "2.0.0",
+  "name": "Alcohol manufacturing and distribution",
+  "rank": 35,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "consumer-products"
+  ],
+  "legacy_aliases": [
+    "Alcohol manufacturing"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "3121",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "ttb",
+    "fda",
+    "state-agencies"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 27,
+      "part": "1",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 27,
+      "part": "4",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 27,
+      "part": "5",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 27,
+      "part": "7",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 27,
+      "part": "19",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 27,
+      "part": "24",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 27,
+      "part": "25",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "Permits",
+    "excise tax",
+    "labeling",
+    "production/distribution"
+  ],
+  "data_source_leads": [
+    "TTB permits and COLA",
+    "state ABC"
+  ],
+  "required_facts": [
+    "beverage_type",
+    "alcohol_content",
+    "manufacturing_distribution",
+    "state"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

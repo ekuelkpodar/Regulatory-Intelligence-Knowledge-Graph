@@ -1,0 +1,76 @@
+{
+  "industry_id": "waste",
+  "taxonomy_version": "2.0.0",
+  "name": "Waste management",
+  "rank": 21,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "energy-environment"
+  ],
+  "legacy_aliases": [
+    "Waste management"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "562",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "epa",
+    "osha",
+    "dot",
+    "state-agencies"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 40,
+      "part": "300",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "40 CFR 260–279",
+      "kind": "range"
+    },
+    {
+      "text": "49 CFR 171–180",
+      "kind": "range"
+    }
+  ],
+  "regulatory_themes": [
+    "Hazardous waste",
+    "generator rules",
+    "cleanup",
+    "transport"
+  ],
+  "data_source_leads": [
+    "EPA RCRAInfo",
+    "ECHO",
+    "Superfund"
+  ],
+  "required_facts": [
+    "waste_classification",
+    "generator_category",
+    "facility_role",
+    "state"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

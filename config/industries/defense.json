@@ -1,0 +1,84 @@
+{
+  "industry_id": "defense",
+  "taxonomy_version": "2.0.0",
+  "name": "Defense and military contracting",
+  "rank": 6,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "defense-public-safety"
+  ],
+  "legacy_aliases": [
+    "Defense contracting"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "3364",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "dod",
+    "ddtc",
+    "bis",
+    "dcsa"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 32,
+      "part": "117",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 32,
+      "part": "170",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "22 CFR 120–130",
+      "kind": "range"
+    },
+    {
+      "text": "48 CFR ch. 1, 2",
+      "kind": "chapter"
+    }
+  ],
+  "regulatory_themes": [
+    "Export controls",
+    "FAR/DFARS",
+    "CMMC",
+    "industrial security"
+  ],
+  "data_source_leads": [
+    "Acquisition.gov",
+    "SAM.gov",
+    "USAspending",
+    "DCSA"
+  ],
+  "required_facts": [
+    "contract_clauses",
+    "cui_fci",
+    "export_classification",
+    "clearance"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

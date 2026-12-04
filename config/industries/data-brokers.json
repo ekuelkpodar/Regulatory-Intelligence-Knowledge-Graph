@@ -1,0 +1,90 @@
+{
+  "industry_id": "data-brokers",
+  "taxonomy_version": "2.0.0",
+  "name": "Data brokers and advertising technology",
+  "rank": 45,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "digital-infrastructure"
+  ],
+  "legacy_aliases": [
+    "Data brokers and advertising technology"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "5418",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "ftc",
+    "cfpb",
+    "fcc",
+    "state-agencies"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 16,
+      "part": "312",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 16,
+      "part": "316",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 12,
+      "part": "1022",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 47,
+      "part": "64",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "Privacy",
+    "FCRA",
+    "children's data",
+    "marketing",
+    "state broker registration"
+  ],
+  "data_source_leads": [
+    "FTC",
+    "state privacy agencies",
+    "state registers"
+  ],
+  "required_facts": [
+    "data_type",
+    "purpose",
+    "consumer_age",
+    "sale_share",
+    "jurisdiction"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

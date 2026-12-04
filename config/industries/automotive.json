@@ -1,0 +1,94 @@
+{
+  "industry_id": "automotive",
+  "taxonomy_version": "2.0.0",
+  "name": "Automotive manufacturing",
+  "rank": 17,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "transportation",
+    "industrial-manufacturing"
+  ],
+  "legacy_aliases": [
+    "Automotive manufacturing"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "3361",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "nhtsa",
+    "epa",
+    "carb"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 49,
+      "part": "567",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 49,
+      "part": "571",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 49,
+      "part": "573",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 40,
+      "part": "86",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 40,
+      "part": "1037",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "Safety certification",
+    "emissions",
+    "defect reporting",
+    "recalls"
+  ],
+  "data_source_leads": [
+    "NHTSA vPIC and recalls",
+    "EPA certification"
+  ],
+  "required_facts": [
+    "vehicle_class",
+    "manufacturer_importer",
+    "model_year",
+    "market"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

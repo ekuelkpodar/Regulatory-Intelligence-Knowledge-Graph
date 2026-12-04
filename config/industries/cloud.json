@@ -1,0 +1,84 @@
+{
+  "industry_id": "cloud",
+  "taxonomy_version": "2.0.0",
+  "name": "Cloud computing and data centers",
+  "rank": 27,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "digital-infrastructure"
+  ],
+  "legacy_aliases": [
+    "Cloud computing"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "5182",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "ftc",
+    "gsa-fedramp",
+    "federal-agencies",
+    "state-agencies"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 32,
+      "part": "170",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 45,
+      "part": "164",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "48 CFR applicable contract clauses",
+      "kind": "unspecified"
+    },
+    {
+      "text": "environmental rules",
+      "kind": "unspecified"
+    }
+  ],
+  "regulatory_themes": [
+    "Federal authorization",
+    "data security",
+    "contractual requirements",
+    "permits"
+  ],
+  "data_source_leads": [
+    "FedRAMP Marketplace",
+    "NIST",
+    "EPA ECHO"
+  ],
+  "required_facts": [
+    "customer_sector",
+    "data_classification",
+    "contract",
+    "site",
+    "service_model"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

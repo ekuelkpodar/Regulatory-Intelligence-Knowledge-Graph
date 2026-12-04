@@ -1,0 +1,92 @@
+{
+  "industry_id": "nuclear-energy",
+  "taxonomy_version": "2.0.0",
+  "name": "Nuclear energy",
+  "rank": 1,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "energy-environment"
+  ],
+  "legacy_aliases": [
+    "Nuclear energy"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "221113",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "nrc",
+    "doe",
+    "epa"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 10,
+      "part": "20",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 10,
+      "part": "50",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 10,
+      "part": "52",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 10,
+      "part": "72",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 10,
+      "part": "73",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "Radiation protection",
+    "operating licenses",
+    "physical protection",
+    "spent fuel"
+  ],
+  "data_source_leads": [
+    "NRC licenses, inspections, reactor/facility records"
+  ],
+  "required_facts": [
+    "license_type",
+    "facility_class",
+    "material",
+    "operator_role"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

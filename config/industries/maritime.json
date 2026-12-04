@@ -1,0 +1,101 @@
+{
+  "industry_id": "maritime",
+  "taxonomy_version": "2.0.0",
+  "name": "Maritime and shipping",
+  "rank": 18,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "transportation"
+  ],
+  "legacy_aliases": [
+    "Maritime shipping"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "483",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "uscg",
+    "fmc",
+    "marad",
+    "epa"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 33,
+      "part": "104",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 33,
+      "part": "151",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 46,
+      "part": "4",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 46,
+      "part": "15",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 46,
+      "part": "160",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "46 CFR ch. IV",
+      "kind": "chapter"
+    }
+  ],
+  "regulatory_themes": [
+    "Vessel safety",
+    "security",
+    "shipping rules",
+    "pollution prevention"
+  ],
+  "data_source_leads": [
+    "USCG vessel records",
+    "FMC",
+    "IMO instruments"
+  ],
+  "required_facts": [
+    "flag",
+    "vessel_class",
+    "trade_route",
+    "cargo",
+    "port_role"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

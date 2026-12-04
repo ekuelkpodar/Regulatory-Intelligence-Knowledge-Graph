@@ -1,0 +1,79 @@
+{
+  "industry_id": "construction",
+  "taxonomy_version": "2.0.0",
+  "name": "Construction and engineering",
+  "rank": 22,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "industrial-manufacturing"
+  ],
+  "legacy_aliases": [
+    "Construction and engineering"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "23",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "osha",
+    "epa",
+    "state-local-authorities"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 29,
+      "part": "1926",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 40,
+      "part": "122",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "relevant state/local codes",
+      "kind": "non_federal"
+    }
+  ],
+  "regulatory_themes": [
+    "Worker safety",
+    "stormwater",
+    "building permits",
+    "professional licensing"
+  ],
+  "data_source_leads": [
+    "OSHA inspections",
+    "local permits",
+    "licensing boards"
+  ],
+  "required_facts": [
+    "project_type",
+    "work_activity",
+    "location",
+    "license",
+    "employer_role"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

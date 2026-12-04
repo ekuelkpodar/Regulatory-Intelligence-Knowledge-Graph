@@ -1,0 +1,89 @@
+{
+  "industry_id": "robotics",
+  "taxonomy_version": "2.0.0",
+  "name": "Robotics and autonomous systems",
+  "rank": 44,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "industrial-manufacturing",
+    "digital-infrastructure"
+  ],
+  "legacy_aliases": [
+    "Robotics and autonomous systems"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "3339",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "osha",
+    "nhtsa",
+    "faa",
+    "fda",
+    "cpsc"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 29,
+      "part": "1910",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 14,
+      "part": "107",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 49,
+      "part": "571",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "21 CFR device rules",
+      "kind": "unspecified"
+    }
+  ],
+  "regulatory_themes": [
+    "Machine safety",
+    "application-specific product and operation rules"
+  ],
+  "data_source_leads": [
+    "OSHA",
+    "FAA",
+    "NHTSA",
+    "FDA",
+    "standards bodies"
+  ],
+  "required_facts": [
+    "application",
+    "autonomy",
+    "environment",
+    "human_interaction",
+    "product_role"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

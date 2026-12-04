@@ -1,0 +1,66 @@
+{
+  "industry_id": "cosmetics",
+  "taxonomy_version": "2.0.0",
+  "name": "Cosmetics and personal care products",
+  "rank": 50,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "consumer-products"
+  ],
+  "legacy_aliases": [],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "32562",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "proposed_unreviewed"
+    }
+  ],
+  "authorities": [
+    "fda",
+    "ftc",
+    "state-agencies"
+  ],
+  "targets": [],
+  "unresolved_targets": [
+    {
+      "text": "FD&C Act as amended by MoCRA",
+      "kind": "statute"
+    },
+    {
+      "text": "21 CFR 700–740 relevant parts",
+      "kind": "range"
+    }
+  ],
+  "regulatory_themes": [
+    "Safety substantiation",
+    "listing",
+    "facility registration",
+    "labeling",
+    "adverse events"
+  ],
+  "data_source_leads": [
+    "FDA cosmetics/MoCRA materials",
+    "recalls"
+  ],
+  "required_facts": [
+    "product_intended_use",
+    "responsible_person",
+    "facility",
+    "exemption",
+    "claims"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

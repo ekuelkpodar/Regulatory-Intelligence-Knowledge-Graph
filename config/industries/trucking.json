@@ -1,0 +1,107 @@
+{
+  "industry_id": "trucking",
+  "taxonomy_version": "2.0.0",
+  "name": "Trucking and logistics",
+  "rank": 24,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "transportation"
+  ],
+  "legacy_aliases": [
+    "Trucking and logistics"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "484",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "fmcsa",
+    "dot",
+    "phmsa",
+    "cbp"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 49,
+      "part": "382",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 49,
+      "part": "383",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 49,
+      "part": "390",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 49,
+      "part": "391",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 49,
+      "part": "395",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 49,
+      "part": "396",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "49 CFR 171–180",
+      "kind": "range"
+    }
+  ],
+  "regulatory_themes": [
+    "Driver licensing",
+    "hours of service",
+    "maintenance",
+    "hazardous materials"
+  ],
+  "data_source_leads": [
+    "FMCSA SAFER and carrier datasets",
+    "PHMSA"
+  ],
+  "required_facts": [
+    "carrier_role",
+    "interstate_status",
+    "vehicle_weight",
+    "cargo",
+    "driver"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

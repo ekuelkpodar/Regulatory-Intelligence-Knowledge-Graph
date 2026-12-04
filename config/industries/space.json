@@ -1,0 +1,93 @@
+{
+  "industry_id": "space",
+  "taxonomy_version": "2.0.0",
+  "name": "Space and satellites",
+  "rank": 33,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "transportation",
+    "digital-infrastructure"
+  ],
+  "legacy_aliases": [
+    "Space and satellites"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "5174",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "faa",
+    "fcc",
+    "noaa",
+    "bis",
+    "ddtc"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 14,
+      "part": "450",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 15,
+      "part": "960",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 47,
+      "part": "25",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [
+    {
+      "text": "15 CFR 730–774",
+      "kind": "range"
+    },
+    {
+      "text": "22 CFR 120–130",
+      "kind": "range"
+    }
+  ],
+  "regulatory_themes": [
+    "Launch/reentry licenses",
+    "satellite spectrum",
+    "remote sensing",
+    "exports"
+  ],
+  "data_source_leads": [
+    "FAA space licenses",
+    "FCC satellite records",
+    "NOAA"
+  ],
+  "required_facts": [
+    "launch_role",
+    "payload",
+    "spectrum",
+    "sensor",
+    "export_classification"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

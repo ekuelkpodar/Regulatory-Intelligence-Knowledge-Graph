@@ -1,0 +1,94 @@
+{
+  "industry_id": "securities",
+  "taxonomy_version": "2.0.0",
+  "name": "Securities and capital markets",
+  "rank": 9,
+  "jurisdiction": "US",
+  "ecosystems": [
+    "financial-services"
+  ],
+  "legacy_aliases": [
+    "Securities"
+  ],
+  "subindustries": [],
+  "naics_candidates": [
+    {
+      "code": "523",
+      "vintage": 2022,
+      "status": "candidate",
+      "fit": "unreviewed",
+      "origin": "seed_hint"
+    }
+  ],
+  "authorities": [
+    "sec",
+    "finra",
+    "cftc"
+  ],
+  "targets": [
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 17,
+      "part": "229",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 17,
+      "part": "240",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 17,
+      "part": "275",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 17,
+      "part": "1",
+      "status": "candidate",
+      "verified_at": null
+    },
+    {
+      "source": "ecfr_versioner_v1",
+      "title": 17,
+      "part": "23",
+      "status": "candidate",
+      "verified_at": null
+    }
+  ],
+  "unresolved_targets": [],
+  "regulatory_themes": [
+    "Disclosures",
+    "broker-dealer/adviser rules",
+    "derivatives",
+    "market conduct"
+  ],
+  "data_source_leads": [
+    "EDGAR",
+    "FINRA rules and BrokerCheck",
+    "CFTC records"
+  ],
+  "required_facts": [
+    "issuer_status",
+    "adviser_broker_role",
+    "instrument",
+    "exchange"
+  ],
+  "state_primary": false,
+  "jurisdiction_layers_not_covered": [
+    "state",
+    "tribal",
+    "territorial",
+    "local"
+  ],
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true
+  }
+}

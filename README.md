@@ -150,6 +150,19 @@ The tokens are shared secrets, not user accounts, and the server speaks plain HT
 
 `build-explorer` writes one self-contained HTML page over the canonical store: text as observed, version history with differences, change-log rows, cross-references and approved assertions. Unapproved assertions appear as a count only. The page contains provision text, so it stays in the git-ignored working directory. The original `explorer.html` (seed data) is unchanged.
 
+### Industry catalog: 50 profiles, a dry-run plan and coverage
+
+```sh
+python -m regkg list-industries                                   # validate config/ and list the 50 profiles
+python -m regkg industry-plan --dry-run --industry healthcare-it --industry cloud
+python -m regkg industry-plan --dry-run --all --out var/plan.json # 195 target references -> 168 jobs
+python -m regkg industry-coverage --all                           # what is selected, held and missing
+```
+
+`config/` holds a taxonomy of 50 industry profiles (`regkg:industry-profile/us/<id>`), aliases for the 45 seed labels, 83 authorities and a registry of 32 sources, of which 4 have an adapter. A profile is a **discovery scope**: candidate CFR parts, authorities, themes and the facts an assessment would need. It does not say that a provision applies to anyone. Every target, alias and NAICS pairing is an unreviewed candidate typed from the expansion brief.
+
+All three commands read files only. `industry-plan` exists only as a dry run: a part named by several industries is one job (45 CFR 164 is named by five), and requests and storage are reported as unknown. Coverage counts the part-level targets a profile names and nothing else: today 8 of 168 selected parts are held, all in 21 CFR, and none is reviewed. Ranges, statutes and state law in the brief are listed as unresolved and are outside the count. `build-explorer` adds an Industries view from the same report. Decisions: ADRs 0018–0020.
+
 ### NAICS reference data
 
 ```sh
@@ -185,6 +198,7 @@ ontology/           schema.ttl (seed), regkg-core.ttl (provisions, versions, ass
 scripts/            seed build, explorer, query, Federal Register staging CLI, baseline tests, legacy map
 src/regkg/          ids, registry, storage/raw, normalize (eCFR XML parser), store, review, applicability,
                     ingest (http, ecfr, federal_register), graph/rdf_export, pilot, schemas/
+config/             industry taxonomy, 50 profiles, aliases, authorities, source registry (hand-edited, validated on load)
 migrations/         canonical store schema (additive SQL)
 queries/            sample SQL, SPARQL and Cypher for the seed
 tests/              unit tests and synthetic fixtures

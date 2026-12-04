@@ -18,5 +18,9 @@
 | [0014](0014-federal-register-text-from-govinfo.md) | Federal Register document text from GovInfo, checked against its document number; passages located by offset and not interpreted; a link packet for reviewers |
 | [0015](0015-document-evidence-and-amendment-links.md) | Claims about an amending document (AMENDS, effective and compliance dates) quote that document from the raw store; evidence is part of the claim and re-checked at approval; a person's reading, reviewed like any other |
 | [0016](0016-link-answers-event-keys-and-action-lines.md) | Approved links and dates are read into as-of answers, never copied; change events are named by a key that survives a rebuild; a document's own ACTION line is kept with the claim and pointed out when it is not a final rule |
+| [0017](0017-review-ledger.md) | A review ledger backs up assertions, evidence and review history; a restore recomputes everything it can and trusts nothing else; the digest is not a signature |
+| [0018](0018-industry-taxonomy-and-profiles.md) | Fifty industry profiles as discovery scopes in a new identifier namespace; seed labels resolve through explicit aliases; every target and NAICS pairing is a candidate; the loader fails closed |
+| [0019](0019-source-registry.md) | A source registry that separates leads from implemented adapters; rights and rate limits stay unverified until read; no credential is stored |
+| [0020](0020-plan-job-keys-and-coverage.md) | Dry-run plans with one job per law source, keyed by source, target, scope and adapter version; coverage with a stated denominator, nulls for unknowns and maturity that stops where people are needed |
 
 Each record states its status and the session that accepted it. All are meant to be revisited at each roadmap gate.
