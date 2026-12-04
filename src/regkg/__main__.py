@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import citations, corpus, ids, impact, linkpacket, links, naics, onboard, pilot, reconcile, retrieval, search
+from . import citations, corpus, ids, impact, ledger, linkpacket, links, naics, onboard, pilot, reconcile, retrieval, search
 from .extract import modal
 from .graph import property_graph
 from .graph import rdf_export
@@ -150,6 +150,13 @@ def main(argv=None) -> int:
     p.add_argument("--actor", required=True, help="the person who filled in the worksheet")
     p.add_argument("--role", required=True, choices=["reviewer", "approver"])
     p.add_argument("--commit", action="store_true", help="record the decisions; without it nothing is written")
+    p = sub.add_parser("export-ledger", help="back up assertions, their evidence and review history (contains text)")
+    p.add_argument("--out", required=True, type=Path, help="must be inside the working directory")
+    p = sub.add_parser("verify-ledger", help="check a ledger file's digest and assertion IDs; needs no store")
+    p.add_argument("ledger", type=Path)
+    p = sub.add_parser("restore-ledger", help="check a ledger against this store; add its records only with --commit")
+    p.add_argument("ledger", type=Path)
+    p.add_argument("--commit", action="store_true", help="add the records; without it nothing is written")
     p = sub.add_parser("decide", help="record a review decision on an assertion")
     p.add_argument("assertion")
     p.add_argument("--to", required=True, choices=["reviewed", "approved", "rejected", "disputed", "candidate"])
@@ -418,6 +425,41 @@ def main(argv=None) -> int:
                               "nothing recorded: fix the problems listed" if report["problems"] else
                               "nothing recorded: no row has a decision" if not report["counts"]["to_record"] else
                               "nothing recorded: this was a check; run again with --commit")
+            _emit(report)
+            return 0 if not report["problems"] else 1
+        if args.command == "export-ledger":
+            out, root = args.out.resolve(), Path(args.workdir).resolve()
+            if root not in out.parents:
+                _emit({"status": "refused", "error": "the ledger contains provision and Federal Register text; write "
+                                                     f"it inside the working directory ({root})"})
+                return 1
+            text = ledger.export(store)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(text, encoding="utf-8")
+            summary = ledger.read(text)
+            _emit({"ledger": str(args.out), **summary["counts"], "sha256_of_the_records": summary["sha256"],
+                   "note": "Contains text. Keep it out of Git, and keep a copy somewhere other than this working "
+                           "directory: it is the only backup of what people recorded. The digest shows the file is "
+                           "complete; it is not a signature."})
+            return 0
+        if args.command in ("verify-ledger", "restore-ledger"):
+            try:
+                text = args.ledger.read_text(encoding="utf-8")
+                if args.command == "verify-ledger":
+                    summary = ledger.read(text)
+                    _emit({"status": "ok", **summary["counts"], "sha256_of_the_records": summary["sha256"],
+                           "note": "The file is complete and every assertion ID matches its claim. Quotes are checked "
+                                   "against text only by restore-ledger."})
+                    return 0
+                report = ledger.restore(store, raw, text, commit=args.commit)
+            except (OSError, ValueError) as exc:                  # LedgerError is a ValueError
+                _emit({"status": "refused", "error": str(exc)})
+                return 1
+            report["note"] = ("recorded" if report["committed"] else
+                              "nothing recorded: fix the problems listed" if report["problems"] else
+                              "nothing to record: the store already holds everything in the ledger"
+                              if not (report["counts"]["assertions_to_add"] or report["counts"]["review_events_to_add"])
+                              else "nothing recorded: this was a check; run again with --commit")
             _emit(report)
             return 0 if not report["problems"] else 1
         if args.command == "decide":

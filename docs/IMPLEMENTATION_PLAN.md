@@ -177,11 +177,17 @@ Tests: 426 pytest tests and 3 baseline tests pass.
 |---|---|---|
 | 3. Recording a confirmed link, continued | `as-of` and `/v1/provision` list approved links and dates beside the observation, with caveats where they disagree; change events have a key that survives a rebuild and links store it; each claim keeps the document's own ACTION line, and a document that does not call itself a final rule is pointed out; text records regenerated (locator 1.1.0) | Any link or date for the real corpus. Predicates for removals, corrections, delays and stays. A finer staged class |
 
-Tests: 446 pytest tests and 3 baseline tests pass.
+## Sixteenth session (2026-12-04)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 1. Review needs a backup before it starts | A review ledger (`ledger.py`, ADR 0017): `export-ledger`, `verify-ledger`, `restore-ledger`. A restore re-checks every quote and every decision and writes all or nothing. The real store's 688 records were restored into a store rebuilt from raw in a scratch directory and came back byte-identical | An off-machine copy; signing; carrying decisions across a parser change that alters text |
+
+Tests: 477 pytest tests and 3 baseline tests pass.
 
 ## Next tasks, in order
 
-1. **Review the candidates**, starting with part 803 (87 rows). Run `review-worksheet`, fill in the decisions, then `apply-decisions`; or `review-packet` and `decide` for single ones. Needs a qualified reviewer. Phases 3 and 5 cannot close without one.
+1. **Review the candidates**, starting with part 803 (87 rows). Run `review-worksheet`, fill in the decisions, then `apply-decisions`; or `review-packet` and `decide` for single ones. Needs a qualified reviewer. Phases 3 and 5 cannot close without one. Run `export-ledger` after each sitting and keep a copy outside the working directory.
 2. **Write a reviewed question set** for part 803. It replaces the heading-to-text baseline and is the precondition for any generated answer.
 3. **Review the link proposals** (45 changes across eight parts) with `link-packet`, recording each confirmed link with `propose-link` and each date read from a rule with `propose-date` (a second person reviews, an approver approves), starting with the ones that carry a follow-up warning (part 820, and the five-times-delayed rule in part 801) and with § 807.87, where the eCFR showed an amendment a year before its published effective date and then withdrew it.
 4. **Have an analyst read `data/reference/seed-naics-check.json`** and confirm or correct each pairing.
@@ -194,6 +200,7 @@ Tests: 446 pytest tests and 3 baseline tests pass.
 ## Things that need a decision from the owner
 
 - Whether the original v0.1 archive can be supplied.
+- Where the review ledger is kept once decisions exist (it quotes text, so not this repository).
 - Who the qualified reviewer is, and how reviewer identity will be established.
 - The contact identity for the HTTP User-Agent, and whether to register an api.data.gov key (needed for GovInfo and Regulations.gov).
 - Whether to license ISO 13485 or keep its clauses as opaque references.
