@@ -9,6 +9,18 @@ This is a research and decision-support tool. It is not legal advice, not a comp
 
 The v0.1 archive itself was not available when this repository was created. The seed layer was reconstructed from the supplied `explorer.html`; `docs/BASELINE_AUDIT.md` says exactly what matches the original and what does not.
 
+## What the explorer looks like
+
+`build-explorer` writes one offline page over the canonical store. The screenshots below were taken from the synthetic "Title 99" fixture corpus (`pilot-fixture`), not from real regulation text, so the three approved assertions they show are test data.
+
+| Overview | Changes between observed versions |
+|---|---|
+| ![Overview: counts of parts, sections, observed versions and assertions, and the sections whose text changed](docs/images/explorer-overview.png) | ![Changes tab: a section's second observed version compared line by line with the first](docs/images/explorer-changes.png) |
+
+| Industry profile | Dark theme |
+|---|---|
+| ![Industry profile for medical devices: the selected federal parts, which are held, and assertion counts](docs/images/explorer-industry.png) | ![A section's text with paragraph designators, in the dark theme](docs/images/explorer-dark.png) |
+
 ## Start
 
 Open `explorer.html` in a browser (offline filtering; source links need internet). Or, with Python 3.9+ and no other dependencies:
