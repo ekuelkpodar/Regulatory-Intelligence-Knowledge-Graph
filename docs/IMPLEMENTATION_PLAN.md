@@ -183,7 +183,13 @@ Tests: 426 pytest tests and 3 baseline tests pass.
 |---|---|---|
 | 1. Review needs a backup before it starts | A review ledger (`ledger.py`, ADR 0017): `export-ledger`, `verify-ledger`, `restore-ledger`. A restore re-checks every quote and every decision and writes all or nothing. The real store's 688 records were restored into a store rebuilt from raw in a scratch directory and came back byte-identical | An off-machine copy; signing; carrying decisions across a parser change that alters text |
 
-Tests: 477 pytest tests and 3 baseline tests pass.
+## Seventeenth session (2026-12-04)
+
+| Plan item | Delivered | Not delivered |
+|---|---|---|
+| 8. An explorer a first user can find their way in | The offline explorer page redesigned (`explorer.py`, template only; the data it shows is unchanged): overview with counts, parts and observed changes; search across all parts with highlighted matches; a section view with tabs for text, changes, timeline, references, approved assertions and the change log; light and dark themes; keyboard use; addresses that survive back and forward; one column on a phone | A first user. An automated browser test in CI (checked by hand with a headless browser). A served version behind the API |
+
+Tests: 478 pytest tests and 3 baseline tests pass.
 
 ## Next tasks, in order
 

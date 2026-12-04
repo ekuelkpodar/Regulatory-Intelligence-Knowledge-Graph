@@ -125,6 +125,8 @@ python -m regkg --workdir var/corpus digest --part /us/cfr/t21/pt803 --out var/c
 scripts/neo4j_check.sh var/corpus/graph                                           # needs Docker; throwaway local container
 ```
 
+`build-explorer` writes one self-contained page for reading the corpus: an overview, search across all parts, and for each section its observed text, the differences between observed versions, a timeline, cross-references, approved assertions and the source's change-log rows. It has light and dark themes, works from the keyboard (`/` to search, arrow keys in the list) and on a phone, and loads nothing from the network. It contains text, so it stays under `var/`.
+
 `retrieve` returns paragraphs verbatim with citation, version and offsets, plus the provisions they cross-reference. It writes no answer, and abstains when the best passage covers under half of the question's content words. `impact` is a draft for a reviewer: it lists what the snapshots show changed and every assertion that quotes replaced or removed text, and draws no legal conclusion.
 
 Assertions and review decisions cannot be rebuilt from raw artifacts. `export-ledger` writes them to one file; keep a copy away from the working directory, and out of Git, since it quotes text. `restore-ledger` puts them into a store that holds the same text: it compares every quote again, reads document quotes again from the raw store, and refuses any history the review workflow could not have produced. It never overwrites, and restoring a ledger is not review.

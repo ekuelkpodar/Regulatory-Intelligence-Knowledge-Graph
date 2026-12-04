@@ -8,7 +8,7 @@ The seed is `data/seed.psv` (45 industry categories, 34 bodies, 57 instruments, 
 
 **The original v0.1 archive was never supplied.** The seed, scripts, ontology and queries here were reconstructed from the supplied `explorer.html` and README. The reconstruction has 358 nodes and 403 edges; the handoff documents 361 and 409. The gap is 3 Source nodes and 6 `HAS_SOURCE` edges that could not be recovered. Do not "fix" the counts by inventing sources. Details: `docs/BASELINE_AUDIT.md`.
 
-## Current state (after the sixteenth session)
+## Current state (after the seventeenth session)
 - Canonical pipeline in `src/regkg/`: raw store, eCFR XML parser, versioned store, review workflow, applicability engine, Federal Register stager, RDF export with SHACL. Run it with `PYTHONPATH=src python -m regkg --workdir var/pilot pilot-fixture`.
 - Tests: `python scripts/test.py` (standard library only) and `python -m pytest` (needs `pip install '.[dev]'`).
 - Fixtures are synthetic ("Title 99") and must stay obviously synthetic. Never commit real legal text as a fixture without recording its source, retrieval date and hash.
@@ -66,7 +66,7 @@ The seed is `data/seed.psv` (45 industry categories, 34 bodies, 57 instruments, 
 - The eCFR answers some requests with an intermittent HTTP 403. `build-corpus` reports the build incomplete; re-run it to resume. Do not add 403 to the retry list without evidence of what it means.
 - A projection (search index, graph CSV, RDF, API response) never holds anything the canonical store does not, and never mixes approved with unapproved assertions. Unapproved assertions leave the store only through `/v1/review/queue` for a reviewer token, labelled unapproved, and as a bare count in the explorer. Do not widen either.
 - The API never writes and never takes a token from the command line or a URL. Without tokens it must refuse non-loopback addresses.
-- Explorer text reaches the page through `textContent` only; keep `innerHTML` and network loads out of the template.
+- Explorer text reaches the page through `textContent` only; keep `innerHTML` and network loads out of the template. The page is one self-contained file: no fonts, images, icons or scripts from elsewhere, and no URL in the template (a test checks). A section's versions are addressed by position, because the same text can be observed again and an ID can occur twice. Keep the standing statements (observation dates are not effective dates; effective date unknown; unreviewed candidates not shown) when restyling.
 - A NAICS code is a fact about an establishment at most. Do not link codes to provisions, and do not add an applicability operator on codes, without reviewed assertions behind it.
 - `data/reference/` files are generated and hash-checked on load; regenerate them with the commands, never by hand.
 - Retrieval returns evidence or abstains; it never writes an answer. Do not add generation before a reviewed gold set exists to measure it.
