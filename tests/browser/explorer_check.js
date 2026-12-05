@@ -90,6 +90,41 @@ const modes = {
       await context.close();
     }
   },
+  // a part's own view: reached from the overview, from a profile's table and from the part list
+  async part(browser, out) {
+    const { page, seen } = await open(browser);
+    const drawn = mark => page.waitForFunction(m => document.getElementById('detail').textContent.includes(m), mark);
+    const now = async () => ({ hash: await page.evaluate(() => location.hash), detail: await text(page, 'detail'), title: await page.title(),
+      chosen: await page.evaluate(() => document.getElementById('part').value),
+      links: await page.evaluate(() => [...document.querySelectorAll('#detail table button')].map(e => e.textContent)) });
+    await visit(page);
+    await page.locator('#detail .card.part').first().click();
+    await drawn('← All parts');
+    out.from_overview = await now();
+    await page.locator('#detail table button', { hasText: process.argv[6] }).first().click();
+    await page.waitForFunction(() => location.hash.startsWith('#s=') && document.querySelectorAll('#detail [role=tab]').length > 0);
+    out.section = { hash: await page.evaluate(() => location.hash) };
+    await visit(page, '#i=' + encodeURIComponent(process.argv[4]));
+    await drawn('← All industries');
+    out.profile = { detail: await text(page, 'detail'),
+      rows: await page.evaluate(() => [...document.querySelectorAll('#detail table')][0] ? [...document.querySelectorAll('#detail table')[0].querySelectorAll('tbody tr')].map(r => [...r.cells].map(c => c.textContent)) : []),
+      buttons: await page.evaluate(() => [...document.querySelectorAll('#detail table')[0].querySelectorAll('button')].map(e => e.textContent)) };
+    await page.locator('#detail table button', { hasText: process.argv[5] }).first().click();
+    await drawn('← All parts');
+    out.from_profile = await now();
+    await page.locator('#detail .chips button').first().click();
+    await drawn('← All industries');
+    out.back_to_profile = { hash: await page.evaluate(() => location.hash) };
+    await page.selectOption('#part', '0');
+    await drawn('← All parts');
+    out.from_list = await now();
+    await page.selectOption('#part', '-1');
+    await page.waitForFunction(() => !document.getElementById('detail').textContent.includes('← All parts'));
+    out.all_again = await now();
+    await visit(page, '#p=' + encodeURIComponent('/no/such/part'));
+    out.unknown = await now();
+    out.seen = seen;
+  },
   // the Industries view of a page built with the catalog
   async industries(browser, out) {
     const { page, seen } = await open(browser);

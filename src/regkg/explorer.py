@@ -381,7 +381,7 @@ const TABS = ["text", "changes", "timeline", "references", "assertions", "log"];
 const IND = DATA.industries, indById = new Map();
 if (IND) IND.industries.forEach(i => indById.set(i.industry_id, i));
 const partIndex = new Map(DATA.parts.map((p, i) => [p.id, i]));
-const state = { part: -1, q: "", gone: false, id: null, version: null, tab: "text", changedOnly: false, industry: null, eco: null, heldOnly: false };
+const state = { partPage: null, part: -1, q: "", gone: false, id: null, version: null, tab: "text", changedOnly: false, industry: null, eco: null, heldOnly: false };
 
 // -- theme -----------------------------------------------------------------
 function setTheme(name) {
@@ -401,7 +401,9 @@ function readAddress() {
   const params = new URLSearchParams(location.hash.slice(1));
   const id = params.get("s"), industry = params.get("i");
   state.id = id && byId.has(id) ? id : null;
-  state.industry = !state.id && IND && industry ? (indById.has(industry) ? industry : "all") : null;
+  const part = params.get("p");
+  state.partPage = !state.id && part && partIndex.has(part) ? part : null;
+  state.industry = !state.id && !state.partPage && IND && industry ? (indById.has(industry) ? industry : "all") : null;
   state.version = /^[0-9]+$/.test(params.get("v") || "") ? Number(params.get("v")) : null;   // position: an ID can recur when text returns
   state.tab = TABS.includes(params.get("t")) ? params.get("t") : "text";
 }
@@ -414,10 +416,14 @@ function go(id, version, tab) {
   if (next === (location.hash || "#")) render(); else location.hash = next;
 }
 
+function goPart(id) { const next = "#p=" + encodeURIComponent(id); if (next === location.hash) render(); else location.hash = next; }
 function goIndustry(id) { const next = "#i=" + encodeURIComponent(id || "all"); if (next === location.hash) render(); else location.hash = next; }
 
 // -- industries: discovery scopes and what is held for them. Never a statement that a provision applies -------------
-const STATE_LABEL = { complete: "held", partial: "partly held", not_attempted: "not ingested" };
+const STATE_LABEL = { complete: "held", partial: "partly held", not_attempted: "not loaded" };
+const NOT_LOADED = "not loaded";
+// "partly" = text loaded, some committed record missing (the table names the state per part)
+const heldLine = t => t.complete + " of " + plural(t.expected, "selected part") + " held" + (t.partial ? ", " + t.partial + " partly" : "");
 const words = s => String(s).replace(/[-_]/g, " ");
 function meter(t) {
   const share = t.expected ? t.complete / t.expected : 0;
@@ -430,7 +436,7 @@ function industryIndex() {
   wrap.append(el("div", { class: "stats" },
     stat(t.industries, "Industry profiles"), stat(t.unique_targets, "Selected parts", "each counted once"),
     stat(t.unique_targets_complete, "Parts held", "ingested, not reviewed"),
-    stat(t.unique_targets - t.unique_targets_complete - t.unique_targets_partial, "Parts not ingested"),
+    stat(t.unique_targets - t.unique_targets_complete - t.unique_targets_partial, "Parts not loaded"),
     stat(t.unresolved_targets, "Unresolved targets", "named only in words")));
   const ecosystems = [...new Set(IND.industries.flatMap(i => i.ecosystems))].sort();
   const press = (label, on, act) => el("button", { type: "button", class: "ghost", "aria-pressed": on ? "true" : "false", onclick: act }, label);
@@ -445,7 +451,7 @@ function industryIndex() {
     el("div", {}, el("div", { class: "t" }, el("span", {}, i.name), el("span", { class: "rank" }, "#" + i.rank)),
       el("div", { class: "d" }, i.authorities.slice(0, 4).join(", ") + (i.authorities.length > 4 ? ", +" + (i.authorities.length - 4) : ""))),
     i.targets.expected ? meter(i.targets) : null,
-    el("div", { class: "d" }, i.targets.expected ? i.targets.complete + " of " + plural(i.targets.expected, "selected part") + " held" : "No part-level target selected yet"),
+    el("div", { class: "d" }, i.targets.expected ? heldLine(i.targets) : "No part-level target selected yet"),
     el("div", { class: "chips", style: "margin:0" },
       i.state_primary && el("span", { class: "pill warn" }, "mostly state law, not covered"),
       i.unresolved_targets.length > 0 && el("span", { class: "pill" }, i.unresolved_targets.length + " unresolved"),
@@ -460,19 +466,19 @@ function industryPage(i) {
     el("p", { class: "lead" }, IND.notice),
     el("div", { class: "chips" },
       el("span", { class: "pill" }, "unreviewed profile"),
-      el("span", { class: "pill accent" }, t.expected ? t.complete + " of " + plural(t.expected, "selected part") + " held" : "no part-level target selected"),
+      el("span", { class: "pill accent" }, t.expected ? heldLine(t) : "no part-level target selected"),
       el("span", { class: "pill" }, "stage " + i.maturity.lowest_slice + (i.maturity.highest_slice !== i.maturity.lowest_slice ? " to " + i.maturity.highest_slice : "")),
       i.state_primary && el("span", { class: "pill warn" }, "mostly state law, not covered")),
     el("p", { class: "muted small mono" }, i.canonical_id));
   wrap.append(el("h2", {}, "Selected federal parts"));
   if (i.slices.length) wrap.append(table(["Part", "Held", "Stage", "Sections", "Approved assertions", "Not approved", "Also selected by"], i.slices.map(s => {
     const inPage = partIndex.has(s.target_id);
-    return [inPage ? el("button", { type: "button", class: "linkish", title: "Show this part's sections", onclick: () => { state.part = partIndex.get(s.target_id); $("part").value = String(state.part); go(null); } }, s.citation) : s.citation,
+    return [inPage ? el("button", { type: "button", class: "linkish", title: "Open this part", onclick: () => goPart(s.target_id) }, s.citation) : s.citation,
       el("span", { class: "pill" + (s.state === "complete" ? " accent" : s.state === "partial" ? " warn" : "") }, STATE_LABEL[s.state] || s.state),
-      s.level, s.sections === null ? "—" : s.sections, s.approved_assertions === null ? "—" : s.approved_assertions,
-      s.unapproved_assertions === null ? "—" : s.unapproved_assertions + ", not shown",
+      s.level, s.sections === null ? NOT_LOADED : s.sections, s.approved_assertions === null ? NOT_LOADED : s.approved_assertions,
+      s.unapproved_assertions === null ? NOT_LOADED : s.unapproved_assertions + ", not shown",
       s.shared_with.length ? s.shared_with.map(o => indById.has(o) ? indById.get(o).name : o).join(", ") : "—"];
-  })), el("p", { class: "muted small" }, "Every target is a candidate nobody has checked against the industry. \"Held\" means the part was ingested and its records committed; it has not been reviewed. A part selected by several industries is stored once. Stages: " +
+  })), el("p", { class: "muted small" }, "Every target is a candidate nobody has checked against the industry. \"Held\" means the part's text was loaded and its records committed; it has not been reviewed. A held or partly held part opens when you select its name. \"Partly held\" means the text was loaded but one of the part's committed records is missing. \"Not loaded\" means this page has no text for the part: it says nothing about what the part contains. A part selected by several industries is stored once. Stages: " +
       Object.entries(IND.levels).map(([k, v]) => k + " " + v).join("; ") + "."));
   else wrap.append(el("div", { class: "empty" }, "This profile names no single CFR part yet, so nothing can be planned or counted for it."));
   if (i.unresolved_targets.length) wrap.append(el("h2", {}, "Named but not resolved to a part"),
@@ -574,6 +580,31 @@ function renderList() {
   if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest" });
 }
 
+// -- one part ------------------------------------------------------------------
+function partPage(p) {
+  const wrap = el("div", { class: "wrap" });
+  const shown = p.sections.filter(s => s.shown_in_latest_snapshot).length, changed = p.sections.filter(s => s.versions.length > 1).length;
+  const approved = p.sections.reduce((n, s) => n + s.approved_assertions.length, 0), pending = p.sections.reduce((n, s) => n + s.unapproved_assertion_count, 0);
+  wrap.append(el("button", { type: "button", class: "linkish", onclick: () => go(null) }, "← All parts"),
+    el("div", { class: "eyebrow", style: "margin-top:14px" }, "Part"), el("h1", {}, p.citation),
+    el("p", { class: "lead" }, "Every section of this part as it was observed. Dates on this page say when a snapshot was taken, not when a rule took effect. Nothing here has been reviewed unless an approved assertion says so."),
+    el("p", { class: "muted small" }, p.snapshots.length ? plural(p.snapshots.length, "snapshot") + ", " + p.snapshots[0] + " to " + p.snapshots[p.snapshots.length - 1] : "no snapshot"),
+    el("div", { class: "stats" }, stat(shown, "Sections shown"), stat(changed, "With several versions"), stat(p.sections.length - shown, "No longer shown"),
+      stat(approved, "Approved assertions", "approved by people"), stat(pending, "Unreviewed candidates", "counted, never shown")));
+  if (IND) {
+    const by = IND.industries.filter(i => i.slices.some(s => s.target_id === p.id));
+    if (by.length) wrap.append(el("h2", {}, "Selected by"),
+      el("div", { class: "chips" }, by.map(i => el("button", { type: "button", class: "ref", onclick: () => goIndustry(i.industry_id) }, i.name))),
+      el("p", { class: "muted small" }, "An industry profile lists places to look. Being selected by a profile does not mean this part applies to a company in that industry."));
+  }
+  wrap.append(el("h2", {}, "Sections"));
+  if (!p.sections.length) wrap.append(el("div", { class: "empty" }, "No section is recorded for this part."));
+  else wrap.append(table(["Section", "Heading", "Observed versions", "First observed", "In the latest snapshot"], p.sections.map(s => [
+    el("button", { type: "button", class: "linkish", onclick: () => go(s.id) }, s.citation), s.heading || "(no heading)", s.versions.length,
+    s.history.length ? s.history[0].first_observed : "not stated", s.shown_in_latest_snapshot ? "yes" : "no"])));
+  return wrap;
+}
+
 // -- overview -------------------------------------------------------------------
 function stat(n, label, sub) { return el("div", { class: "card stat" }, el("div", { class: "n" }, n.toLocaleString("en-US")), el("div", { class: "l" }, label), sub && el("div", { class: "s" }, sub)); }
 function overview() {
@@ -589,7 +620,7 @@ function overview() {
   if (!DATA.parts.length) wrap.append(el("div", { class: "empty" }, "The store holds no part yet."));
   wrap.append(el("div", { class: "parts" }, DATA.parts.map((p, index) => {
     const shown = p.sections.filter(s => s.shown_in_latest_snapshot).length, changed = p.sections.filter(s => s.versions.length > 1).length;
-    return el("button", { type: "button", class: "card part", onclick: () => { state.part = index; $("part").value = String(index); renderList(); const first = $("list").querySelector(".sec"); if (first) first.focus(); } },
+    return el("button", { type: "button", class: "card part", onclick: () => goPart(p.id) },
       el("div", {}, el("div", { class: "t" }, p.citation),
         el("div", { class: "d" }, p.snapshots.length ? plural(p.snapshots.length, "snapshot") + ", " + p.snapshots[0] + " to " + p.snapshots[p.snapshots.length - 1] : "no snapshot")),
       el("div", { class: "kv" },
@@ -754,8 +785,10 @@ function render() {
   const found = state.id ? byId.get(state.id) : null, d = $("detail");
   if (found && state.part !== -1 && DATA.parts[state.part] !== found[0]) { state.part = DATA.parts.indexOf(found[0]); $("part").value = String(state.part); }
   const industry = state.industry && state.industry !== "all" ? indById.get(state.industry) : null;
-  d.replaceChildren(found ? section(found[0], found[1]) : industry ? industryPage(industry) : state.industry ? industryIndex() : overview());
-  document.title = (found ? found[1].citation + " · " : industry ? industry.name + " · " : state.industry ? "Industries · " : "") + "RegKG canonical explorer";
+  const part = state.partPage ? DATA.parts[partIndex.get(state.partPage)] : null;
+  if (part && DATA.parts[state.part] !== part) { state.part = partIndex.get(state.partPage); $("part").value = String(state.part); }
+  d.replaceChildren(found ? section(found[0], found[1]) : part ? partPage(part) : industry ? industryPage(industry) : state.industry ? industryIndex() : overview());
+  document.title = (found ? found[1].citation + " · " : part ? part.citation + " · " : industry ? industry.name + " · " : state.industry ? "Industries · " : "") + "RegKG canonical explorer";
   if (state.industry) $("nav-industries").setAttribute("aria-current", "page"); else $("nav-industries").removeAttribute("aria-current");
   if (state.industry) $("nav-sections").removeAttribute("aria-current"); else $("nav-sections").setAttribute("aria-current", "page");
   renderList();
@@ -763,7 +796,10 @@ function render() {
 $("notice").textContent = DATA.notice;
 $("part").append(el("option", { value: "-1" }, "All parts (" + DATA.counts.sections + " sections)"),
   ...DATA.parts.map((p, i) => el("option", { value: String(i) }, p.citation + " (" + p.sections.length + ")")));
-$("part").addEventListener("change", e => { state.part = Number(e.target.value); renderList(); });
+$("part").addEventListener("change", e => {
+  state.part = Number(e.target.value);
+  if (state.part !== -1) goPart(DATA.parts[state.part].id); else if (state.partPage) go(null); else renderList();
+});
 $("gone").addEventListener("change", e => { state.gone = e.target.checked; renderList(); });
 $("home").addEventListener("click", () => { go(null); $("detail").scrollTop = 0; });
 $("nav-sections").addEventListener("click", () => { go(null); $("detail").scrollTop = 0; });

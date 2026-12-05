@@ -7,6 +7,7 @@ that is not installed is skipped, unless ``REGKG_REQUIRE_BROWSER=1`` is set, as
 it is in CI: then a missing browser is a failure, so the job cannot pass by
 running nothing.
 """
+import copy
 import json
 import os
 import shutil
@@ -89,6 +90,27 @@ def industries_page(tmp_path_factory):
         report = coverage.report(catalog, None, ROOT / "data" / "corpus", store=store)
         built = explorer.build(store, ReviewWorkflow(store), workdir / "explorer.html", industries=report)
     assert built["industries"] == 50
+    return workdir / "explorer.html"
+
+
+@pytest.fixture(scope="module")
+def selected_part_page(tmp_path_factory):
+    """The synthetic pilot corpus beside a one-profile report made up here: one part the page holds, one it does not."""
+    workdir = tmp_path_factory.mktemp("selected")
+    pilot.run(workdir, validate=False)
+    catalog = industries.load(ROOT / "config", ROOT / "data" / "reference")
+    with CanonicalStore(workdir / "canonical.sqlite") as store:
+        report = copy.deepcopy(coverage.report(catalog, None, ROOT / "data" / "corpus", store=store))
+        part_id = explorer.collect(store, ReviewWorkflow(store))["parts"][0]["id"]
+        profile = next(i for i in report["industries"] if i["slices"])
+        held = dict(profile["slices"][0], target_id=part_id, citation="99 CFR part 900", state="complete", sections=5, snapshots=3,
+                    assertions={"approved": 3, "candidate": 2}, shared_with=[], missing_files=[])
+        absent = dict(profile["slices"][0], target_id="/us/cfr/t99/pt901", citation="99 CFR part 901", state="not_attempted",
+                      sections=None, snapshots=None, assertions=None, shared_with=[])
+        profile.update(industry_id="synthetic-widgets", canonical_id="regkg:industry-profile/us/synthetic-widgets",
+                       name="Synthetic widgets", slices=[held, absent])
+        report["industries"] = [profile]
+        explorer.build(store, ReviewWorkflow(store), workdir / "explorer.html", industries=report)
     return workdir / "explorer.html"
 
 
@@ -179,6 +201,29 @@ def test_the_industries_view_lists_filters_and_opens_a_profile_without_claiming_
     assert "compliant" not in profile["detail"].lower() and "covered" not in profile["detail"].lower().replace("not covered", "")
     assert seen["back"]["cards"] == 50 and seen["unknown"]["cards"] == 50      # an unknown profile falls back to the list
     assert seen["sections_again"]["cards"] == 0 and seen["sections_again"]["cites"] > 0
+
+
+def test_a_part_opens_from_the_overview_a_profile_and_the_part_list(browser, selected_part_page):
+    seen = run(browser, selected_part_page, "part", "synthetic-widgets", "99 CFR part 900", "99 CFR 900.3")
+    assert quiet(seen["seen"])
+    for way in ("from_overview", "from_profile", "from_list"):
+        view = seen[way]
+        assert view["hash"].startswith("#p=") and view["chosen"] == "0", way
+        assert view["title"].startswith("99 CFR part 900") and "99 CFR 900.3" in view["links"] and len(view["links"]) == 6, way
+        for statement in ("say when a snapshot was taken, not when a rule took effect", "counted, never shown",
+                          "does not mean this part applies"):
+            assert statement in view["detail"], (way, statement)
+    assert seen["from_overview"]["hash"] == seen["from_profile"]["hash"] == seen["from_list"]["hash"]
+    assert seen["section"]["hash"] == "#s=" + SECTION.replace("/", "%2F")       # a section opens from the part's table
+    held, absent = seen["profile"]["rows"]
+    assert held[0] == "99 CFR part 900" and held[1] == "held" and "\u2014" not in "".join(held[:6])
+    assert absent[0] == "99 CFR part 901" and absent[1] == "not loaded" and absent[3:6] == ["not loaded"] * 3
+    assert seen["profile"]["buttons"] == ["99 CFR part 900"]                  # only a part the page holds can be opened
+    assert "says nothing about what the part contains" in seen["profile"]["detail"]
+    assert seen["back_to_profile"]["hash"] == "#i=synthetic-widgets"
+    for way in ("all_again", "unknown"):                                     # "All parts" and an unknown part show the overview
+        assert seen[way]["chosen"] == ("-1" if way == "all_again" else seen[way]["chosen"])
+        assert "What the ingested snapshots contain" in seen[way]["detail"] and "← All parts" not in seen[way]["detail"]
 
 
 def test_the_keyboard_reaches_the_filter_the_list_a_section_and_a_tab(browser, pilot_page):
