@@ -125,6 +125,46 @@ const modes = {
     out.unknown = await now();
     out.seen = seen;
   },
+  // a site of several pages: the home page, a part's page, and the links between them
+  async site(browser, out) {
+    const { page, seen } = await open(browser);
+    const settle = () => page.waitForFunction(() => document.getElementById('listmeta').textContent.length > 0 && document.getElementById('detail').children.length > 0);
+    const file = () => page.evaluate(() => location.pathname.split('/').slice(-2).join('/') + location.hash);
+    const now = async () => ({ file: await file(), detail: await text(page, 'detail'), title: await page.title(),
+      options: await page.evaluate(() => [...document.getElementById('part').options].map(o => o.textContent)),
+      list: await page.evaluate(() => [...document.querySelectorAll('#list .sec')].map(e => e.tagName + ' ' + (e.getAttribute('href') || '') + ' ' + e.querySelector('.cite').textContent)),
+      gone_offered: await page.evaluate(() => document.getElementById('gone').offsetParent !== null) });
+    await visit(page);
+    out.home = await now();
+    out.home.cards = await page.evaluate(() => [...document.querySelectorAll('#detail .card.part')].map(e => e.tagName + ' ' + e.getAttribute('href')));
+    out.home_filter = await filter(page, process.argv[4]);
+    out.home_text_filter = await filter(page, process.argv[5]);          // words found only in a section's text
+    await page.fill('#q', '');
+    await page.waitForTimeout(250);
+    await page.locator('#detail a.card.part').nth(1).click();
+    await page.waitForURL(/pt901\.html/); await settle();
+    out.part = await now();
+    out.part_text_filter = await filter(page, process.argv[5]);
+    await page.fill('#q', '');
+    await page.waitForTimeout(250);
+    await page.evaluate(h => { location.hash = h; }, '#s=' + encodeURIComponent(process.argv[6]) + '&t=references');
+    await page.waitForFunction(() => document.querySelectorAll('#detail .refs > *').length > 0);
+    out.refs = await page.evaluate(() => [...document.querySelectorAll('#detail .refs > *')].map(e => e.tagName + ' ' + e.textContent + ' ' + (e.getAttribute('href') || '')));
+    await page.locator('#detail .refs a').first().click();
+    await page.waitForURL(/pt900\.html/); await settle();
+    out.cited = await now();
+    await page.selectOption('#part', { index: 2 });
+    await page.waitForURL(/pt901\.html/); await settle();
+    out.by_list = { file: await file() };
+    await page.click('#nav-industries');
+    await page.waitForURL(/index\.html#i=all/); await settle();
+    out.industries = { file: await file(), cards: await page.evaluate(() => document.querySelectorAll('#detail .card.ind').length) };
+    await page.goBack(); await settle();
+    await page.getByRole('link', { name: '← All parts' }).click();
+    await page.waitForURL(/index\.html$/); await settle();
+    out.back_home = { file: await file() };
+    out.seen = seen;
+  },
   // the Industries view of a page built with the catalog
   async industries(browser, out) {
     const { page, seen } = await open(browser);

@@ -233,6 +233,11 @@ def main(argv=None) -> int:
     p.add_argument("--config", type=Path, default=Path("config"), help="industry catalog; left out of the page if absent")
     p.add_argument("--reference", type=Path, default=Path("data/reference"))
     p.add_argument("--corpus", type=Path, default=Path("data/corpus"))
+    p = sub.add_parser("build-site", help="write the explorer as a home page and one page per part (contains provision text)")
+    p.add_argument("--out", type=Path, required=True, help="an empty or absent directory, under var/")
+    p.add_argument("--config", type=Path, default=Path("config"), help="industry catalog; left out of the site if absent")
+    p.add_argument("--reference", type=Path, default=Path("data/reference"))
+    p.add_argument("--corpus", type=Path, default=Path("data/corpus"))
     sub.add_parser("check-references", help="count internal paragraph references and list those that do not resolve")
 
     p = sub.add_parser("fetch-naics", help="fetch the Census NAICS code list and write the reference CSV and manifest")
@@ -696,7 +701,7 @@ def main(argv=None) -> int:
                 _write_json(args.out, report)
             _emit({k: report[k] for k in ("vintage", "distinct_hints", "found", "not_found", "note")})
             return 0 if not report["not_found"] else 1
-        if args.command == "build-explorer":
+        if args.command in ("build-explorer", "build-site"):
             from . import explorer
             coverage = None
             if (args.config / "taxonomy.json").exists():
@@ -707,6 +712,14 @@ def main(argv=None) -> int:
                 except industries.CatalogError as exc:
                     _emit({"status": "refused", "problems": exc.problems})
                     return 1
+            if args.command == "build-site":
+                from . import site
+                if args.out.exists() and any(args.out.iterdir()):
+                    _emit({"status": "refused", "reason": f"{args.out} is not empty"})
+                    return 1
+                report = site.build(store, ReviewWorkflow(store, raw), args.out, industries=coverage)
+                _emit({k: v for k, v in report.items() if k != "part_pages"})
+                return 0
             _emit(explorer.build(store, ReviewWorkflow(store, raw), args.out or Path(args.workdir) / "explorer.html",
                                  industries=coverage))
             return 0

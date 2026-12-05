@@ -1,11 +1,12 @@
 {
-  // The canonical explorer as one page served by a small Worker that carries it as a gzip file.
-  // deploy/cloudflare/build.sh writes the Worker and the page into var/site (git-ignored: the page contains
-  // provision text). Static-asset upload is not used: it needs a second token that a credential proxy overwrites.
+  // The canonical explorer as a home page and one page per part, served by a small Worker out of a KV namespace.
+  // deploy/cloudflare/build.sh writes the pages into var/site (git-ignored: they contain provision text) and
+  // publish.sh uploads them. Static-asset upload is not used: it needs a second token that a credential proxy
+  // overwrites. The namespace ID is an identifier, not a credential.
   "name": "regulatory-ontology",
-  "main": "../../var/site/worker.js",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
-  "rules": [{ "type": "Data", "globs": ["**/*.gz"], "fallthrough": false }],
+  "kv_namespaces": [{ "binding": "PAGES", "id": "7de92395f973481899f6bf875a068167" }],
   "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "regulatoryontology.com", "custom_domain": true }]

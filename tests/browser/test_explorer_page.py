@@ -17,7 +17,7 @@ from pathlib import Path
 import pytest
 
 from conftest import T0
-from regkg import explorer, industries, pilot
+from regkg import explorer, industries, pilot, site
 from regkg.industries import coverage
 from regkg.ingest import ecfr
 from regkg.review import ReviewWorkflow
@@ -112,6 +112,28 @@ def selected_part_page(tmp_path_factory):
         report["industries"] = [profile]
         explorer.build(store, ReviewWorkflow(store), workdir / "explorer.html", industries=report)
     return workdir / "explorer.html"
+
+
+SECOND_PART = b"""<DIV1 N="99" TYPE="TITLE"><DIV5 N="901" TYPE="PART"><HEAD>PART 901-SYNTHETIC SECOND PART</HEAD>
+<DIV8 N="901.1" TYPE="SECTION"><HEAD>&#xA7; 901.1 Synthetic cross-reference.</HEAD>
+<P>(a) A synthetic zebrafinch record kept under &#xA7; 900.3 of this chapter is also kept under &#xA7; 901.2.</P></DIV8>
+<DIV8 N="901.2" TYPE="SECTION"><HEAD>&#xA7; 901.2 Synthetic second section.</HEAD><P>(a) Nothing further.</P></DIV8></DIV5></DIV1>"""
+
+
+@pytest.fixture(scope="module")
+def site_home(tmp_path_factory):
+    """A site over two synthetic parts, the second citing the first, with the committed catalog beside them."""
+    workdir = tmp_path_factory.mktemp("site")
+    pilot.run(workdir, validate=False)
+    raw = RawStore(workdir / "raw")
+    catalog = industries.load(ROOT / "config", ROOT / "data" / "reference")
+    with CanonicalStore(workdir / "canonical.sqlite") as store:
+        ecfr.normalize(SECOND_PART, raw=raw, store=store, snapshot_date="2026-06-01", snapshot_basis="fixture_declared",
+                       source_url="fixture://ecfr/synthetic-second-part.xml", retrieved_at=T0, recorded_at=T0)
+        report = coverage.report(catalog, None, ROOT / "data" / "corpus", store=store)
+        built = site.build(store, ReviewWorkflow(store, raw), workdir / "site", industries=report)
+    assert built["pages"] == 3
+    return workdir / "site" / "index.html"
 
 
 @pytest.fixture(scope="module")
@@ -224,6 +246,33 @@ def test_a_part_opens_from_the_overview_a_profile_and_the_part_list(browser, sel
     for way in ("all_again", "unknown"):                                     # "All parts" and an unknown part show the overview
         assert seen[way]["chosen"] == ("-1" if way == "all_again" else seen[way]["chosen"])
         assert "What the ingested snapshots contain" in seen[way]["detail"] and "← All parts" not in seen[way]["detail"]
+
+
+def test_a_site_of_several_pages_links_its_home_page_and_its_parts(browser, site_home):
+    seen = run(browser, site_home, "site", "quality rec", "zebrafinch", "/us/cfr/t99/s901.1")
+    pages = ("/index.html", "/part/us-cfr-t99-pt900.html", "/part/us-cfr-t99-pt901.html")
+    requests = seen["seen"].pop("requests")                    # moving between the site's own files, and nothing else
+    assert requests and all(r.startswith("file://") and r.split("#")[0].endswith(pages) for r in requests), requests
+    assert seen["seen"] == {"errors": [], "console_errors": [], "dialogs": 0}
+    home = seen["home"]
+    assert home["cards"] == ["A part/us-cfr-t99-pt900.html", "A part/us-cfr-t99-pt901.html"]
+    assert len(home["list"]) == 8 and all(row.startswith("A part/us-cfr-t99-pt90") for row in home["list"])
+    assert "A part/us-cfr-t99-pt900.html#s=%2Fus%2Fcfr%2Ft99%2Fs900.3 99 CFR 900.3" in home["list"]
+    assert "say when a snapshot was taken, not when a rule took effect" in home["detail"] and not home["gone_offered"]
+    assert "zebrafinch" not in site_home.read_text(encoding="utf-8")           # the home page carries no provision text
+    assert seen["home_filter"]["cites"] == ["99 CFR 900.3"] and "citation or heading" in seen["home_filter"]["meta"]
+    assert seen["home_text_filter"]["cites"] == [] and "each part's page" in seen["home_text_filter"]["meta"]
+    part = seen["part"]
+    assert part["file"] == "part/us-cfr-t99-pt901.html" and part["title"].startswith("99 CFR part 901")
+    assert part["options"][0] == "All parts (home page)" and len(part["options"]) == 3 and part["gone_offered"]
+    assert [row.split(" ", 2)[0] for row in part["list"]] == ["BUTTON", "BUTTON"]     # its own sections open in place
+    assert seen["part_text_filter"]["cites"] == ["99 CFR 901.1"]               # a part's text is searched on its page
+    assert seen["refs"] == ["A 99 CFR 900.3 us-cfr-t99-pt900.html#s=%2Fus%2Fcfr%2Ft99%2Fs900.3", "BUTTON 99 CFR 901.2 "]
+    assert seen["cited"]["file"] == "part/us-cfr-t99-pt900.html#s=%2Fus%2Fcfr%2Ft99%2Fs900.3"
+    assert "Quality records" in seen["cited"]["detail"] and "2 approved assertions" in seen["cited"]["detail"]
+    assert seen["by_list"]["file"] == "part/us-cfr-t99-pt901.html"
+    assert seen["industries"] == {"file": "site/index.html#i=all", "cards": 50}
+    assert seen["back_home"]["file"] == "site/index.html"
 
 
 def test_the_keyboard_reaches_the_filter_the_list_a_section_and_a_tab(browser, pilot_page):

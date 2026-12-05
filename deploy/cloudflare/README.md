@@ -1,36 +1,42 @@
 # Deployment: regulatoryontology.com
 
-The canonical explorer page is published at `regulatoryontology.com` as one Cloudflare Worker (`regulatory-ontology`). The owner asked for this on 2026-12-05 and chose: the canonical explorer, public, not indexed.
+The canonical explorer is published at `regulatoryontology.com` by one Cloudflare Worker (`regulatory-ontology`). The owner asked for this on 2026-12-05 and chose: the canonical explorer, public, not indexed. Later the same day the owner asked for every part in the industry catalog to be loaded, which made one page too large; the site is now a home page and one page per part.
+
+**State on 2026-12-05:** the live site is still the one-page copy of 14 parts deployed earlier that day. The several-page site described here is built and tested but not yet published; this line is updated when it is.
 
 ## What is served
 
-- `/` — the page `build-explorer` writes for the store in `var/all`: 14 CFR parts as observed, version history, the Industries view. It carries the standing notice (research prototype, not legal advice, observation dates are not effective dates). Unreviewed candidates are not on the page, only their count.
+- `/` — the home page `build-site` writes: counts, the list of parts, every section's citation and heading, and the Industries view. It holds no provision text.
+- `/part/<name>.html` — one page per CFR part (for example `/part/us-cfr-t21-pt820.html`): that part as observed, with every observed version of each section. It is the one-page explorer holding a single part.
 - `/robots.txt` — allows fetching, so that crawlers see the `noindex`.
 - Anything else is 404; any method but GET and HEAD is 405.
-- Every response has `X-Robots-Tag: noindex, nofollow`; the page also has the tag itself.
+- Every response has `X-Robots-Tag: noindex, nofollow`; every page also has the tag itself.
 
-Nothing is stored, logged by our code, or fetched. There is no API behind it.
+Each page carries the standing notice (research prototype, not legal advice, observation dates are not effective dates). Unreviewed candidates are not on any page, only their count. Pages link to each other with plain relative links and load nothing. Nothing is written or logged by our code, and nothing is fetched. There is no API behind it.
 
 ## How to deploy
 
 ```sh
 deploy/cloudflare/build.sh            # writes var/site (git-ignored) from var/all; no network
-cd deploy/cloudflare
-CLOUDFLARE_ACCOUNT_ID=<account id> npx wrangler@4 deploy
+deploy/cloudflare/publish.sh          # uploads the pages, deletes pages no longer built, deploys the Worker
 ```
 
-It needs a Cloudflare API token with the "Edit Cloudflare Workers" permissions for the zone. In a Claude Code cloud session the token is a network secret for `api.cloudflare.com` on the repository's environment; give Wrangler a placeholder `CLOUDFLARE_API_TOKEN` there. Never put a token in this repository.
+`publish.sh` needs `CLOUDFLARE_ACCOUNT_ID` and a Cloudflare API token with the "Edit Cloudflare Workers" permissions (which include Workers KV). In a Claude Code cloud session the token is a network secret for `api.cloudflare.com` on the repository's environment; give Wrangler a placeholder `CLOUDFLARE_API_TOKEN` there. Never put a token in this repository.
 
-The page travels inside the Worker as a gzip file (about 1.7 MB; the free plan allows 3 MB). Workers static assets were tried first and are not used: their upload needs a second, short-lived token that a credential proxy overwrites.
+The pages are stored gzipped in the KV namespace `regulatory-ontology-pages` and the Worker (`worker.js`) reads them from there. `pack.py` prepares the upload and refuses a page without its `noindex` tag, any file that is not a page, and a page over 25 MB compressed (one stored value). Workers static assets were tried first and are not used: their upload needs a second, short-lived token that a credential proxy overwrites.
+
+Pages are replaced one at a time, so for the minute an upload takes a reader can see a new page beside an old one.
 
 ## Taking it down
 
-`npx wrangler@4 delete --name regulatory-ontology` removes the Worker and its domain attachment. Or, in the dashboard: Workers & Pages → regulatory-ontology → Settings → Delete.
+`npx wrangler@4 delete --name regulatory-ontology` removes the Worker and its domain attachment; `npx wrangler@4 kv namespace delete --namespace-id 7de92395f973481899f6bf875a068167` removes the stored pages. Or, in the dashboard: Workers & Pages → regulatory-ontology → Settings → Delete, and Storage & Databases → KV.
 
 ## Limits
 
-- The site is a copy made at deploy time. It does not update when the store changes: build and deploy again.
-- "Not indexed" is a request to crawlers, not access control. Anyone with the address can read the page.
-- Nothing on the page is reviewed. Do not describe the site as a compliance source.
+- The site is a copy made at deploy time. It does not update when the store changes: build and publish again.
+- "Not indexed" is a request to crawlers, not access control. Anyone with the address can read the pages.
+- Nothing on the site is reviewed. Do not describe it as a compliance source.
+- Search on the home page looks at citations and headings only. The text of a part is searched on that part's page; there is no search across the text of all parts.
+- The free plan allows 1,000 KV writes and 100,000 reads a day. A publish writes one value per page.
 - `www.regulatoryontology.com` is not set up, and plain `http://` is not redirected by this Worker (that is the zone's "Always Use HTTPS" setting).
-- No browser test runs against the live site; the same page is tested from a file by `tests/browser/`.
+- No browser test runs against the live site; the same pages are tested from files by `tests/browser/` and `tests/unit/test_site.py`.
