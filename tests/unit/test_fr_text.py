@@ -229,6 +229,24 @@ def test_the_link_packet_quotes_the_rule_and_selects_nothing(tmp_path, raw, stor
     assert "The text of this document is not held. Fetch it before deciding." in bare and "> DATES" not in bare
 
 
+def test_the_link_packet_names_an_instruction_printed_without_a_number(tmp_path, store):
+    from regkg.storage.raw import RawStore
+    corpus.build(client(FakeEcfr(log_rows())), RawStore(tmp_path / "ecfr-raw"), store, 99, "900")
+    heading = b"\nPART 900--WIDGET QUALITY\n"
+    assert PAGE.count(heading) == 1
+    page = PAGE.replace(heading, b"\nCorrection\n\n0\nIn Sec.  900.3, the synthetic entry is corrected to read as follows:\n" + heading)
+    raw = RawStore(tmp_path / "raw-correction")
+    documents = [dict(DOC, publication_date="2026-01-20", is_proposed=False, effective_on_as_published="2026-03-01",
+                      treat_as_effective_law=False, source=fr_docs()[0])]
+    result = fr_text.fetch_all(http(FakeGovInfo({fr_text.document_url("2026-01-20", "2026-00010"): page})), raw, documents)
+    numbers = [i["number"] for i in result["documents"][0]["located"]["instructions"]]
+    assert numbers[0] is None and numbers[1:3] == [1, 2]
+    packet = linkpacket.render(store, raw, documents, result["documents"], title=99, part="900")
+    assert "Instruction printed without a number, characters " in packet and "Instruction None" not in packet
+    assert "> In Sec.  900.3, the synthetic entry is corrected to read as follows:" in packet
+    assert "Instruction 2, characters " in packet
+
+
 def test_the_commands_need_live_and_keep_the_packet_in_the_workdir(tmp_path, capsys):
     docs = tmp_path / "documents.jsonl"
     docs.write_text(json.dumps(DOC) + "\n", encoding="utf-8")

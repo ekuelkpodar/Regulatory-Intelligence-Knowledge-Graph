@@ -490,22 +490,46 @@ function industryPage(i) {
 }
 
 // -- search ------------------------------------------------------------------
+// The stored text keeps raised and lowered characters apart ("Cl_2", "H_{2}O"). A filter typed without the
+// marks ("cl2") is widened where a letter meets a digit; the text is never changed, and a number typed whole
+// ("103") is not split, because nothing says where a mark would fall.
+const LETTER = /[a-z\u00c0-\u024f]/, DIGIT = /[0-9]/;
+let lastQ = null, lastRe = null;
+function widened(q) {
+  if (q === lastQ) return lastRe;
+  let source = "", joins = 0;
+  for (let i = 0; i < q.length; i++) {
+    const a = q[i - 1], b = q[i];
+    if (i && ((LETTER.test(a) && DIGIT.test(b)) || (DIGIT.test(a) && LETTER.test(b)))) { source += "\\}?[_^]?\\{?"; joins++; }
+    source += b.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+  lastQ = q; lastRe = joins ? new RegExp(source, "g") : null;
+  return lastRe;
+}
+// [start, end) of the first match of q in lower-case text at or after from, or null
+function hitAt(lower, q, from) {
+  const re = widened(q);
+  if (!re) { const at = lower.indexOf(q, from); return at === -1 ? null : [at, at + q.length]; }
+  re.lastIndex = from;
+  const found = re.exec(lower);
+  return found ? [found.index, found.index + found[0].length] : null;
+}
 function marked(text, q) {
   if (!q) return [text];
   const out = [], lower = text.toLowerCase();
   let at = 0, hit;
-  while ((hit = lower.indexOf(q, at)) !== -1) {
-    if (hit > at) out.push(text.slice(at, hit));
-    out.push(el("mark", {}, text.slice(hit, hit + q.length)));
-    at = hit + q.length;
+  while ((hit = hitAt(lower, q, at)) !== null) {
+    if (hit[0] > at) out.push(text.slice(at, hit[0]));
+    out.push(el("mark", {}, text.slice(hit[0], hit[1])));
+    at = hit[1];
   }
   if (at < text.length) out.push(text.slice(at));
   return out;
 }
 function snippet(text, q) {
-  const hit = text.toLowerCase().indexOf(q);
-  if (hit === -1) return null;
-  const from = Math.max(0, hit - 40), to = Math.min(text.length, hit + q.length + 60);
+  const hit = hitAt(text.toLowerCase(), q, 0);
+  if (hit === null) return null;
+  const from = Math.max(0, hit[0] - 40), to = Math.min(text.length, hit[1] + 60);
   return (from ? "… " : "") + text.slice(from, to).replace(/\s+/g, " ") + (to < text.length ? " …" : "");
 }
 function matches() {
@@ -517,7 +541,7 @@ function matches() {
       const last = s.versions[s.versions.length - 1], text = last ? last.text : "";
       let snip = null;
       if (q) {
-        const inTitle = (s.citation + " " + s.heading).toLowerCase().includes(q);
+        const inTitle = hitAt((s.citation + " " + s.heading).toLowerCase(), q, 0) !== null;
         if (!inTitle) { snip = snippet(text, q); if (snip === null) continue; }
       }
       out.push({ part, s, snip });
