@@ -290,6 +290,10 @@ Every file here was written again from one store, `var/all`, rebuilt from the ra
 - Proposed rules (89 staged) were not fetched, as for the device parts.
 - Nothing is linked: no `AMENDS` or date claim exists for any part.
 
+## Locator 1.3.0 (twenty-second session, 2026-12-05)
+
+All 14 `*.fr-text.json` files were located again from the held texts (`fetch-fr-text --held-only`, no network). Two records changed besides the version, both in 42 CFR 493: 2022-24990 now has its one instruction (printed with a mark and no number under a "Correction" heading; `number` is null), and 2022-13052 gained the marked paragraph under "IV. Correction of Errors" in front of its two numbered instructions. Instructions are located in 47 of the 75 non-device documents; the other 28 print no instruction mark. No other file under `data/corpus/` changed.
+
 ## Parser 1.4.0 and locator 1.2.0 (twenty-first session, 2026-12-04)
 
 Every file here was written again from a store rebuilt with parser 1.4.0 from the same raw artifacts (ADR 0022); nothing was fetched. `verify-corpus <manifest> --workdir var/all` passes for all 14 manifests.

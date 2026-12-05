@@ -33,7 +33,7 @@ from .http import FetchError
 
 SOURCE_ID = "govinfo_fr_html"
 BASE = "https://www.govinfo.gov/content/pkg"
-LOCATOR_VERSION = "1.2.0"
+LOCATOR_VERSION = "1.3.0"
 SOURCE_NOTE = ("GovInfo's HTML rendition of a Federal Register document. It is not the official edition (the PDF is) "
                "and its text is as served: e-mail addresses, for one, are replaced by a placeholder. Reuse of U.S. "
                "Government works is assumed to be unrestricted; that assumption is unconfirmed.")
@@ -64,6 +64,12 @@ _CORRECTED = re.compile(r"the\s+following\s+corrections?\s+(?:is|are)\s+made:")
 # printed form is steadier: a part heading, or a heading ending "[Corrected]" or "[Amended]", directly followed by
 # a numbered instruction mark. A numbered mark anywhere else (a list in the preamble) is still not an instruction.
 _HEADED_MARK = re.compile(r"\n(?:PART \d+[A-Za-z]?--[^\n]+(?:\n[^\n]+)*|[^\n]*\[(?:Corrected|Amended|CORRECTED|AMENDED)\])\n+0\n ?\d+\.")
+
+
+# A correction can print its one instruction with a mark and no number, under a heading that reads "Correction"
+# (or "IV. Correction of Errors"). Only the marked paragraph directly under such a heading is taken; an unnumbered
+# mark anywhere else is not an instruction.
+_CORRECTION_MARK = re.compile(r"\n(?:[IVX]+\. )?Corrections?(?: of Errors)?\n+(0\n)(?! ?\d+\.)(?=\S)")
 
 
 class FrTextError(ValueError):
@@ -114,7 +120,9 @@ def locate(text: str) -> dict:
     amended, kind = _AMENDED.search(text), "amendment"
     if not amended:
         amended, kind = _CORRECTED.search(text), "correction"
-    headed = _HEADED_MARK.search(text)
+    headed, unnumbered = _HEADED_MARK.search(text), _CORRECTION_MARK.search(text)
+    if unnumbered and (not headed or unnumbered.start() < headed.start()):
+        headed = unnumbered
     if not amended and not headed:
         return out                                     # a delay or a notification amends nothing; that is not an error
     if headed and (not amended or headed.start() < amended.start()):
@@ -127,10 +135,11 @@ def locate(text: str) -> dict:
         out.update(amendment_starts_at=amended.start(), amendment_kind=kind)
     headings = [m for m in _PART_HEADING.finditer(text, scan_from)]
     bounds = [m.start() + 1 for m in headings] + [len(text)]
-    marks = [m for m in _INSTRUCTION.finditer(text, scan_from)]
-    for index, mark in enumerate(marks):
-        start = mark.start() + 3                        # past "\n0\n"
-        end = marks[index + 1].start() if index + 1 < len(marks) else len(text)
+    marks = [(m.start() + 3, int(m.group(1))) for m in _INSTRUCTION.finditer(text, scan_from)]   # past "\n0\n"
+    if unnumbered and unnumbered.end() >= scan_from:
+        marks = sorted(marks + [(unnumbered.end(), None)])     # printed with a mark and no number
+    for index, (start, number) in enumerate(marks):
+        end = marks[index + 1][0] - 3 if index + 1 < len(marks) else len(text)
         # an instruction is its opening paragraph and any lettered sub-items; the regulatory text it introduces
         # begins after the first blank line that is not followed by a sub-item mark
         cursor = start
@@ -152,7 +161,7 @@ def locate(text: str) -> dict:
         for position, heading in enumerate(headings):
             if bounds[position] <= start < bounds[position + 1]:
                 part = heading.group(1)
-        out["instructions"].append({"number": int(mark.group(1)), "start": start, "end": stop, "part": part,
+        out["instructions"].append({"number": number, "start": start, "end": stop, "part": part,
                                     "sections_named": sorted(set(_SECTION.findall(text[start:stop]))),
                                     "parts_named": sorted(set(_PART_NAMED.findall(text[start:stop])))})
     for position, heading in enumerate(headings):

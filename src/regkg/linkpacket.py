@@ -90,7 +90,9 @@ def render(store, raw, documents, text_records, *, title, part, tolerance_days: 
             if not relevant:
                 lines += [f"No amendatory instruction naming part {part} was found in this document.", ""]
             for instruction in relevant:
-                lines += [f"Instruction {instruction['number']}, characters {instruction['start']}–{instruction['end']}:", ""]
+                label = (f"Instruction {instruction['number']}" if instruction["number"] is not None
+                         else "Instruction printed without a number")
+                lines += [f"{label}, characters {instruction['start']}–{instruction['end']}:", ""]
                 lines += _quote(text[instruction["start"]:instruction["end"]]) + [""]
             if block and block["sections_printed"]:
                 lines += [f"Section headings printed under part {part} in this document: "

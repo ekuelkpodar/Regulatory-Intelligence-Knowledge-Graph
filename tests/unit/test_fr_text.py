@@ -127,6 +127,21 @@ def test_a_correction_is_entered_by_its_bracketed_heading():
     assert located["amendment_kind"] == "instruction_marks" and [i["sections_named"] for i in located["instructions"]] == [["900.3"]]
 
 
+def test_a_correction_printed_with_a_mark_and_no_number_is_located_under_its_heading():
+    text = ("\nSUMMARY: x.\n\nI. Background\n\n0\nA marked paragraph elsewhere is not an instruction.\n\n"
+            "Correction\n\n0\nIn FR Doc. 2026-00001, on page 5, in Sec.  900.3, the entry is corrected \nto read as follows:\n\n"
+            "Sec.  900.3  [Corrected]\n\n* * * * *\n")
+    located = fr_text.locate(text)
+    (only,) = located["instructions"]
+    assert only["number"] is None and only["sections_named"] == ["900.3"]
+    assert text[only["start"]:only["end"]].startswith("In FR Doc. 2026-00001") and text[only["start"]:only["end"]].endswith("as follows:")
+    assert text[located["amendment_starts_at"]:].startswith("Correction\n")
+    # the same marked paragraph with no such heading above it is left alone
+    assert fr_text.locate(text.replace("Correction\n\n0", "Other matters\n\n0"))["instructions"] == []
+    # a numbered mark is not taken by this rule: it still needs a part or bracketed heading
+    assert fr_text.locate("\nCorrection\n\n0\n1. In Sec.  900.3, correct paragraph (c).\n")["instructions"] == []
+
+
 def test_held_only_reads_the_store_and_never_asks_the_source(raw):
     document = {"document_number": "2026-00010", "publication_date": "2026-02-20", "document_class": "final_rule"}
     missing = {"document_number": "2026-00011", "publication_date": "2026-02-21", "document_class": "final_rule"}

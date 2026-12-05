@@ -229,6 +229,15 @@ Tests: 567 pytest tests and 3 baseline tests pass. Report: `docs/sessions/2026-1
 | Rename "Applied Insight" | `CLAUDE.md` title and the package description | The seed `explorer.html`, its template and the handoff documents: they are pinned byte for byte to the supplied v0.1 baseline by tests |
 | The NAICS test that failed once | Cause found and fixed: the test built its workbook twice and `zipfile` stamped the clock, so the bytes differed across a two-second boundary | — |
 
+### Twenty-second session (2026-12-05)
+
+| Item | Done | Not done |
+|---|---|---|
+| The last unlocated correction | Locator 1.3.0 takes the marked, unnumbered paragraph directly under a "Correction" heading; 47 of 75 located, the other 28 print no mark; all records located again offline | Any reading of the located passages |
+| Search across script marks | `search` also tries "Cl2" as the adjacent words "Cl 2"; stored text and index unchanged | Whole numbers ("103" for "10^3"); the explorer page's own filter; retrieval |
+| Part 803 review material | Worksheet (87 rows, decisions empty), review packet and link packet under `var/all/review/pt803/` | Every decision: that is the reviewer's |
+| Rename in the seed explorer | Page title of `explorer.html` and its template; baseline re-pinned on purpose with the supplied hash kept (ADR 0023) | The supplied documents under `docs/handoff/` and the handoff specification: they are records of what was supplied |
+
 ## Next tasks, in order
 
 0. **Have a person review the industry catalog**: aliases, new NAICS codes, ecosystem grouping, 36 unresolved targets, starting from `data/corpus/catalog-target-check.json`. The parser gaps are marked and the 14 parts are in one store (session 20); review capacity is still unanswered, so no further part should be ingested. This does not replace task 1, which the pilot made five times larger.

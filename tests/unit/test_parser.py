@@ -322,3 +322,26 @@ def test_raised_and_lowered_text_is_kept_apart_from_the_text_beside_it():
     assert [p["path"] for p in by["99 CFR 900.50"]["paragraphs"] if p["id"]] == [["a"], ["b"]]
     assert by["99 CFR 900.51"]["text"] == "(a) No raised text here."
     assert ecfr_xml.PARSER_VERSION >= "1.4.0"
+
+
+def test_a_term_typed_without_the_mark_finds_text_stored_with_it(tmp_path):
+    from regkg import search
+    from regkg.ingest import ecfr
+    from regkg.storage.raw import RawStore
+    from regkg.store import CanonicalStore
+    raw = RawStore(tmp_path / "raw")
+    with CanonicalStore(tmp_path / "canonical.sqlite") as store:
+        ecfr.normalize(SYNTHETIC_14, raw=raw, store=store, snapshot_date="2026-06-01", snapshot_basis="fixture_declared",
+                       source_url="fixture://ecfr/synthetic-14.xml", retrieved_at="2026-06-01T00:00:00Z",
+                       recorded_at="2026-06-01T00:00:00Z")
+        search.build(store, tmp_path / "search.sqlite")
+        stored = store.con.execute("SELECT text FROM provision_versions WHERE text LIKE '%Sy_{2}O%'").fetchall()
+    assert len(stored) == 1                                                  # the stored text keeps its marks
+    find = lambda q: search.search(tmp_path / "search.sqlite", q)
+    for typed, split in (("Sy2O", "Sy 2 O"), ("CT99.9", "CT 99.9")):
+        result = find(typed)
+        assert [h["citation"] for h in result["hits"]] == ["99 CFR 900.50"] and result["also_searched_as"] == {typed: split}
+    assert find("synthetic limit")["also_searched_as"] == {}
+    assert find("103")["hits"] == []            # a whole number is not split: nothing says where a mark would fall
+    assert find("Sy2O plain")["hits"] == []     # terms are still all required
+    assert search._match_expression('x" OR y2') == '"x" AND "OR" AND ("y2" OR "y 2")'   # no operator passes through
