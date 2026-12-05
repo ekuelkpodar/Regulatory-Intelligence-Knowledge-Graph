@@ -1,0 +1,146 @@
+{
+ "abstained_at_default_threshold": 2,
+ "benchmark": "heading_to_text",
+ "cases": 10,
+ "index": {
+  "paragraphs": 113681,
+  "parts": [
+   "/us/cfr/t10/pt20",
+   "/us/cfr/t10/pt50",
+   "/us/cfr/t10/pt52",
+   "/us/cfr/t10/pt72",
+   "/us/cfr/t10/pt73",
+   "/us/cfr/t12/pt208",
+   "/us/cfr/t12/pt217",
+   "/us/cfr/t12/pt225",
+   "/us/cfr/t12/pt3",
+   "/us/cfr/t12/pt30",
+   "/us/cfr/t12/pt324",
+   "/us/cfr/t18/pt39",
+   "/us/cfr/t21/pt11",
+   "/us/cfr/t21/pt801",
+   "/us/cfr/t21/pt803",
+   "/us/cfr/t21/pt806",
+   "/us/cfr/t21/pt807",
+   "/us/cfr/t21/pt812",
+   "/us/cfr/t21/pt820",
+   "/us/cfr/t21/pt821",
+   "/us/cfr/t21/pt830",
+   "/us/cfr/t31/pt1020",
+   "/us/cfr/t40/pt141",
+   "/us/cfr/t42/pt493",
+   "/us/cfr/t45/pt164",
+   "/us/cfr/t49/pt395"
+  ],
+  "versions": 2739
+ },
+ "k": 5,
+ "lexical": {
+  "mrr": 0.533,
+  "not_found": 4,
+  "recall_at_1": 0.5,
+  "recall_at_3": 0.6,
+  "recall_at_5": 0.6
+ },
+ "lexical_plus_citations": {
+  "mrr": 0.533,
+  "not_found": 4,
+  "recall_at_1": 0.5,
+  "recall_at_3": 0.6,
+  "recall_at_5": 0.6
+ },
+ "note": "heading_to_text asks whether a section's own text is found from its heading. It is not a relevance judgement by a person and says nothing about legal questions.",
+ "part_id": "/us/cfr/t21/pt11",
+ "per_case": [
+  {
+   "expected": [
+    "/us/cfr/t21/s11.1"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t21/s11.10"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t21/s11.100"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t21/s11.2"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t21/s11.200"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t21/s11.3"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t21/s11.30"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t21/s11.300"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t21/s11.50"
+   ],
+   "rank": {
+    "lexical": 3,
+    "lexical_plus_citations": 3
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t21/s11.70"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  }
+ ]
+}

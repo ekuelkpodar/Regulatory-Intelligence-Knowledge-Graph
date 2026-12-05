@@ -1,0 +1,262 @@
+{
+ "as_of": "2026-06-09",
+ "candidates": [
+  {
+   "assertion_id": "asrt_536d0fe2b88db1053412",
+   "kind": "exception",
+   "paragraph": "/us/cfr/t12/s30.1/b",
+   "predicate": "HAS_EXCEPTION",
+   "provision_id": "/us/cfr/t12/s30.1",
+   "provision_version_id": "/us/cfr/t12/s30.1@sha256:6ae5074398d2a40854d14e49",
+   "span": [
+    322,
+    808
+   ],
+   "status": "candidate",
+   "trigger": "except"
+  },
+  {
+   "assertion_id": "asrt_8a2ea989d594a0f8ead6",
+   "kind": "obligation",
+   "paragraph": "/us/cfr/t12/s30.3/b",
+   "predicate": "HAS_OBLIGATION",
+   "provision_id": "/us/cfr/t12/s30.3",
+   "provision_version_id": "/us/cfr/t12/s30.3@sha256:3798aa48d227f8e404eacb9e",
+   "span": [
+    1038,
+    1521
+   ],
+   "status": "candidate",
+   "trigger": "shall"
+  },
+  {
+   "assertion_id": "asrt_e16d067537087f42cf64",
+   "kind": "obligation",
+   "paragraph": "/us/cfr/t12/s30.4/a/1",
+   "predicate": "HAS_OBLIGATION",
+   "provision_id": "/us/cfr/t12/s30.4",
+   "provision_version_id": "/us/cfr/t12/s30.4@sha256:7e4d953ca370a6b5e41dff0f",
+   "span": [
+    0,
+    378
+   ],
+   "status": "candidate",
+   "trigger": "shall"
+  },
+  {
+   "assertion_id": "asrt_ad11ea3a66334a68dfa7",
+   "kind": "exception",
+   "paragraph": "/us/cfr/t12/s30.4/a/1",
+   "predicate": "HAS_EXCEPTION",
+   "provision_id": "/us/cfr/t12/s30.4",
+   "provision_version_id": "/us/cfr/t12/s30.4@sha256:7e4d953ca370a6b5e41dff0f",
+   "span": [
+    0,
+    378
+   ],
+   "status": "candidate",
+   "trigger": "unless"
+  },
+  {
+   "assertion_id": "asrt_8f38b2d108624d758ff3",
+   "kind": "obligation",
+   "paragraph": "/us/cfr/t12/s30.4/b",
+   "predicate": "HAS_OBLIGATION",
+   "provision_id": "/us/cfr/t12/s30.4",
+   "provision_version_id": "/us/cfr/t12/s30.4@sha256:7e4d953ca370a6b5e41dff0f",
+   "span": [
+    993,
+    1213
+   ],
+   "status": "candidate",
+   "trigger": "shall"
+  },
+  {
+   "assertion_id": "asrt_55db61badc95b0eb66fc",
+   "kind": "obligation",
+   "paragraph": "/us/cfr/t12/s30.4/c",
+   "predicate": "HAS_OBLIGATION",
+   "provision_id": "/us/cfr/t12/s30.4",
+   "provision_version_id": "/us/cfr/t12/s30.4@sha256:7e4d953ca370a6b5e41dff0f",
+   "span": [
+    1214,
+    1663
+   ],
+   "status": "candidate",
+   "trigger": "shall"
+  },
+  {
+   "assertion_id": "asrt_e480c748b1f6b0a33c4c",
+   "kind": "obligation",
+   "paragraph": "/us/cfr/t12/s30.4/d/1",
+   "predicate": "HAS_OBLIGATION",
+   "provision_id": "/us/cfr/t12/s30.4",
+   "provision_version_id": "/us/cfr/t12/s30.4@sha256:7e4d953ca370a6b5e41dff0f",
+   "span": [
+    1664,
+    2414
+   ],
+   "status": "candidate",
+   "trigger": "shall"
+  },
+  {
+   "assertion_id": "asrt_c58c9b4965b8a11cbec8",
+   "kind": "obligation",
+   "paragraph": "/us/cfr/t12/s30.4/e",
+   "predicate": "HAS_OBLIGATION",
+   "provision_id": "/us/cfr/t12/s30.4",
+   "provision_version_id": "/us/cfr/t12/s30.4@sha256:7e4d953ca370a6b5e41dff0f",
+   "span": [
+    2982,
+    3368
+   ],
+   "status": "candidate",
+   "trigger": "shall"
+  },
+  {
+   "assertion_id": "asrt_11ef5ce894b21221c0bd",
+   "kind": "obligation",
+   "paragraph": "/us/cfr/t12/s30.5/a/1",
+   "predicate": "HAS_OBLIGATION",
+   "provision_id": "/us/cfr/t12/s30.5",
+   "provision_version_id": "/us/cfr/t12/s30.5@sha256:ab66e0385771d15d3a35fbc1",
+   "span": [
+    0,
+    517
+   ],
+   "status": "candidate",
+   "trigger": "shall"
+  },
+  {
+   "assertion_id": "asrt_e59c27064eb11ca0f903",
+   "kind": "obligation",
+   "paragraph": "/us/cfr/t12/s30.5/a/2",
+   "predicate": "HAS_OBLIGATION",
+   "provision_id": "/us/cfr/t12/s30.5",
+   "provision_version_id": "/us/cfr/t12/s30.5@sha256:ab66e0385771d15d3a35fbc1",
+   "span": [
+    518,
+    1497
+   ],
+   "status": "candidate",
+   "trigger": "must"
+  },
+  {
+   "assertion_id": "asrt_f8fc5d421bc0ef471382",
+   "kind": "exception",
+   "paragraph": "/us/cfr/t12/s30.5/a/2",
+   "predicate": "HAS_EXCEPTION",
+   "provision_id": "/us/cfr/t12/s30.5",
+   "provision_version_id": "/us/cfr/t12/s30.5@sha256:ab66e0385771d15d3a35fbc1",
+   "span": [
+    518,
+    1497
+   ],
+   "status": "candidate",
+   "trigger": "unless"
+  },
+  {
+   "assertion_id": "asrt_4e6c577acbc35a48639d",
+   "kind": "obligation",
+   "paragraph": "/us/cfr/t12/s30.5/b",
+   "predicate": "HAS_OBLIGATION",
+   "provision_id": "/us/cfr/t12/s30.5",
+   "provision_version_id": "/us/cfr/t12/s30.5@sha256:ab66e0385771d15d3a35fbc1",
+   "span": [
+    1498,
+    1572
+   ],
+   "status": "candidate",
+   "trigger": "shall"
+  },
+  {
+   "assertion_id": "asrt_ff38cf9ebfa6280a7291",
+   "kind": "obligation",
+   "paragraph": "/us/cfr/t12/s30.5/c/1",
+   "predicate": "HAS_OBLIGATION",
+   "provision_id": "/us/cfr/t12/s30.5",
+   "provision_version_id": "/us/cfr/t12/s30.5@sha256:ab66e0385771d15d3a35fbc1",
+   "span": [
+    2135,
+    2617
+   ],
+   "status": "candidate",
+   "trigger": "must"
+  },
+  {
+   "assertion_id": "asrt_2e64987a112c7d919be1",
+   "kind": "exception",
+   "paragraph": "/us/cfr/t12/s30.5/c/1",
+   "predicate": "HAS_EXCEPTION",
+   "provision_id": "/us/cfr/t12/s30.5",
+   "provision_version_id": "/us/cfr/t12/s30.5@sha256:ab66e0385771d15d3a35fbc1",
+   "span": [
+    2135,
+    2617
+   ],
+   "status": "candidate",
+   "trigger": "unless"
+  },
+  {
+   "assertion_id": "asrt_6723a23f6b5ced5a1004",
+   "kind": "obligation",
+   "paragraph": "/us/cfr/t12/s30.5/e",
+   "predicate": "HAS_OBLIGATION",
+   "provision_id": "/us/cfr/t12/s30.5",
+   "provision_version_id": "/us/cfr/t12/s30.5@sha256:ab66e0385771d15d3a35fbc1",
+   "span": [
+    3446,
+    3743
+   ],
+   "status": "candidate",
+   "trigger": "shall"
+  },
+  {
+   "assertion_id": "asrt_5fa7f184f2f466ffe36e",
+   "kind": "obligation",
+   "paragraph": "/us/cfr/t12/s30.5/f",
+   "predicate": "HAS_OBLIGATION",
+   "provision_id": "/us/cfr/t12/s30.5",
+   "provision_version_id": "/us/cfr/t12/s30.5@sha256:ab66e0385771d15d3a35fbc1",
+   "span": [
+    3744,
+    4167
+   ],
+   "status": "candidate",
+   "trigger": "shall"
+  },
+  {
+   "assertion_id": "asrt_5525b7e57393a31d4a3a",
+   "kind": "exception",
+   "paragraph": "/us/cfr/t12/s30.5/f",
+   "predicate": "HAS_EXCEPTION",
+   "provision_id": "/us/cfr/t12/s30.5",
+   "provision_version_id": "/us/cfr/t12/s30.5@sha256:ab66e0385771d15d3a35fbc1",
+   "span": [
+    3744,
+    4167
+   ],
+   "status": "candidate",
+   "trigger": "unless"
+  }
+ ],
+ "counts": {
+  "by_kind": {
+   "exception": 5,
+   "obligation": 12
+  },
+  "candidates": 17,
+  "paragraphs_with_a_candidate": 13
+ },
+ "method": "deterministic_modal_v1",
+ "note": "Pattern matches awaiting review. Not verified duties: no actor, deadline or applicability has been decided, and duties stated without the matched phrases are not listed.",
+ "paragraphs": 33,
+ "part_id": "/us/cfr/t12/pt30",
+ "sections": 6,
+ "skipped": {
+  "hierarchy_unreliable": [],
+  "paragraph_ambiguous": 0,
+  "paragraph_without_id": 1,
+  "section_not_present": []
+ }
+}

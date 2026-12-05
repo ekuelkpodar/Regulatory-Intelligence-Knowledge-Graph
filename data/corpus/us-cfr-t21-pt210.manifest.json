@@ -1,0 +1,233 @@
+{
+ "change_log": {
+  "amendment_dates": [
+   "2016-11-29",
+   "2024-06-18",
+   "2025-12-18"
+  ],
+  "artifact_sha256": "15bfeb3b818eea047283f816703984ca50f8dde17ecc28eb1db2c32a65729a4c",
+  "events": [
+   {
+    "amendment_date": "2016-11-29",
+    "identifier": "210.1",
+    "issue_date": "2016-12-31",
+    "removed": 0,
+    "substantive": 1,
+    "unit_type": "section"
+   },
+   {
+    "amendment_date": "2016-11-29",
+    "identifier": "210.2",
+    "issue_date": "2016-12-31",
+    "removed": 0,
+    "substantive": 1,
+    "unit_type": "section"
+   },
+   {
+    "amendment_date": "2016-11-29",
+    "identifier": "210.3",
+    "issue_date": "2016-12-31",
+    "removed": 0,
+    "substantive": 1,
+    "unit_type": "section"
+   },
+   {
+    "amendment_date": "2024-06-18",
+    "identifier": "210.1",
+    "issue_date": "2024-06-18",
+    "removed": 0,
+    "substantive": 1,
+    "unit_type": "section"
+   },
+   {
+    "amendment_date": "2024-06-18",
+    "identifier": "210.2",
+    "issue_date": "2024-06-18",
+    "removed": 0,
+    "substantive": 1,
+    "unit_type": "section"
+   },
+   {
+    "amendment_date": "2025-12-18",
+    "identifier": "210.1",
+    "issue_date": "2025-12-18",
+    "removed": 0,
+    "substantive": 1,
+    "unit_type": "section"
+   },
+   {
+    "amendment_date": "2025-12-18",
+    "identifier": "210.2",
+    "issue_date": "2025-12-18",
+    "removed": 0,
+    "substantive": 1,
+    "unit_type": "section"
+   }
+  ],
+  "retrieved_at": "2026-12-05T22:22:07Z",
+  "rows": 7,
+  "source_url": "https://www.ecfr.gov/api/versioner/v1/versions/title-21.json?part=210"
+ },
+ "citation": "21 CFR part 210",
+ "corpus_id": "/us/cfr/t21/pt210",
+ "counts": {
+  "appendices": 0,
+  "section_versions": 5,
+  "sections": 3,
+  "snapshots": 4,
+  "unavailable": 2
+ },
+ "manifest_version": 1,
+ "note": "Hashes, URLs and dates only; the text is not committed. The eCFR is an editorial compilation, not an official edition. Snapshot dates are observation dates and amendment dates are the source's own; neither is a legal effective date. Nothing here has been reviewed.",
+ "section_versions": [
+  {
+   "artifacts": [
+    "338db6ccb3cef7c04543a76cbf63c7f993eced52b3e0e467cbff0dfa262796e1",
+    "f710236900b46ced449a21c0c6f846dde7ab84a7eea74a2330c73d7893083d14"
+   ],
+   "first_observed": "2024-06-17",
+   "last_observed": "2025-12-17",
+   "provision_id": "/us/cfr/t21/s210.1",
+   "text_sha256": "36f7c0bb33dfa8ea6a3a5639558c225805d4a082af272ced3915379c725bce75",
+   "version_id": "/us/cfr/t21/s210.1@sha256:36f7c0bb33dfa8ea6a3a5639"
+  },
+  {
+   "artifacts": [
+    "78f8930907890d9da3763f8d2ff44276b03d2618b81686bb85170483ff53eca7"
+   ],
+   "first_observed": "2025-12-18",
+   "last_observed": "2025-12-18",
+   "provision_id": "/us/cfr/t21/s210.1",
+   "text_sha256": "29b18c91376fa4aba6d1933f0e5d358502cbbc4a0e6cb618bbdd430530c98b4f",
+   "version_id": "/us/cfr/t21/s210.1@sha256:29b18c91376fa4aba6d1933f"
+  },
+  {
+   "artifacts": [
+    "338db6ccb3cef7c04543a76cbf63c7f993eced52b3e0e467cbff0dfa262796e1",
+    "f710236900b46ced449a21c0c6f846dde7ab84a7eea74a2330c73d7893083d14"
+   ],
+   "first_observed": "2024-06-17",
+   "last_observed": "2025-12-17",
+   "provision_id": "/us/cfr/t21/s210.2",
+   "text_sha256": "a4762297945c93eedcdcaa7cb887e6b1a2ce7c7109c4f6a1277613c05c69befd",
+   "version_id": "/us/cfr/t21/s210.2@sha256:a4762297945c93eedcdcaa7c"
+  },
+  {
+   "artifacts": [
+    "78f8930907890d9da3763f8d2ff44276b03d2618b81686bb85170483ff53eca7"
+   ],
+   "first_observed": "2025-12-18",
+   "last_observed": "2025-12-18",
+   "provision_id": "/us/cfr/t21/s210.2",
+   "text_sha256": "69ada7c2dd3f5233496d3fc7989fda5a382f0450f7aa726ed9925db8b7e3cd5b",
+   "version_id": "/us/cfr/t21/s210.2@sha256:69ada7c2dd3f5233496d3fc7"
+  },
+  {
+   "artifacts": [
+    "338db6ccb3cef7c04543a76cbf63c7f993eced52b3e0e467cbff0dfa262796e1",
+    "78f8930907890d9da3763f8d2ff44276b03d2618b81686bb85170483ff53eca7",
+    "f710236900b46ced449a21c0c6f846dde7ab84a7eea74a2330c73d7893083d14"
+   ],
+   "first_observed": "2024-06-17",
+   "last_observed": "2025-12-18",
+   "provision_id": "/us/cfr/t21/s210.3",
+   "text_sha256": "c9a18ac4e242038b307488764657d4c4e872349d61f9a80b1b1f080f04c41ed9",
+   "version_id": "/us/cfr/t21/s210.3@sha256:c9a18ac4e242038b30748876"
+  }
+ ],
+ "snapshots": [
+  {
+   "artifact_sha256": "f710236900b46ced449a21c0c6f846dde7ab84a7eea74a2330c73d7893083d14",
+   "byte_length": 11664,
+   "http_status": 200,
+   "parser": "regkg.ecfr_xml",
+   "parser_version": "1.4.0",
+   "parser_warnings": 0,
+   "retrieved_at": "2026-12-05T22:22:12Z",
+   "roles": [
+    "day_before"
+   ],
+   "sections": 3,
+   "snapshot_basis": "ecfr_point_in_time_request",
+   "snapshot_date": "2024-06-17",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2024-06-17/title-21.xml?part=210"
+  },
+  {
+   "artifact_sha256": "338db6ccb3cef7c04543a76cbf63c7f993eced52b3e0e467cbff0dfa262796e1",
+   "byte_length": 12003,
+   "http_status": 200,
+   "parser": "regkg.ecfr_xml",
+   "parser_version": "1.4.0",
+   "parser_warnings": 0,
+   "retrieved_at": "2026-12-05T22:22:14Z",
+   "roles": [
+    "amendment_date"
+   ],
+   "sections": 3,
+   "snapshot_basis": "ecfr_point_in_time_request",
+   "snapshot_date": "2024-06-18",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2024-06-18/title-21.xml?part=210"
+  },
+  {
+   "artifact_sha256": "338db6ccb3cef7c04543a76cbf63c7f993eced52b3e0e467cbff0dfa262796e1",
+   "byte_length": 12003,
+   "http_status": 200,
+   "parser": "regkg.ecfr_xml",
+   "parser_version": "1.4.0",
+   "parser_warnings": 0,
+   "retrieved_at": "2026-12-05T22:22:15Z",
+   "roles": [
+    "day_before"
+   ],
+   "sections": 3,
+   "snapshot_basis": "ecfr_point_in_time_request",
+   "snapshot_date": "2025-12-17",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2025-12-17/title-21.xml?part=210"
+  },
+  {
+   "artifact_sha256": "78f8930907890d9da3763f8d2ff44276b03d2618b81686bb85170483ff53eca7",
+   "byte_length": 11723,
+   "http_status": 200,
+   "parser": "regkg.ecfr_xml",
+   "parser_version": "1.4.0",
+   "parser_warnings": 0,
+   "retrieved_at": "2026-12-05T22:22:16Z",
+   "roles": [
+    "amendment_date"
+   ],
+   "sections": 3,
+   "snapshot_basis": "ecfr_point_in_time_request",
+   "snapshot_date": "2025-12-18",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2025-12-18/title-21.xml?part=210"
+  }
+ ],
+ "source_id": "ecfr_versioner_v1",
+ "unavailable": [
+  {
+   "attempts": 1,
+   "http_statuses": [
+    404
+   ],
+   "last_attempt_at": "2026-12-05T22:22:09Z",
+   "last_error": "HTTP 404",
+   "roles": [
+    "day_before"
+   ],
+   "snapshot_date": "2016-11-28",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2016-11-28/title-21.xml?part=210"
+  },
+  {
+   "attempts": 1,
+   "http_statuses": [
+    404
+   ],
+   "last_attempt_at": "2026-12-05T22:22:10Z",
+   "last_error": "HTTP 404",
+   "roles": [
+    "amendment_date"
+   ],
+   "snapshot_date": "2016-11-29",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2016-11-29/title-21.xml?part=210"
+  }
+ ]
+}
