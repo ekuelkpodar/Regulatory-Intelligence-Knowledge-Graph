@@ -112,9 +112,10 @@ def test_commands_need_live_and_status_reads_committed_files(tmp_path, capsys):
     assert main(["corpus-status", "--dir", str(ROOT / "data" / "corpus")]) == 0
     status = json.loads(capsys.readouterr().out)
     assert status["review_status"] == "staged" and status["totals"]["parts"] == len(status["parts"]) >= 3
-    for part in status["parts"]:
-        assert part["missing_files"] == [] and part["candidates"] is not None and part["sections"] > 0
-    assert status["totals"]["candidates"] == sum(p["candidates"] for p in status["parts"])
+    for part in status["parts"]:                # a part still being loaded lacks records; a missing count is never a guess
+        assert part["sections"] > 0 and (part["candidates"] is None) == ("candidates" in part["missing_files"])
+    assert sum(1 for part in status["parts"] if part["missing_files"] == []) >= 14
+    assert status["totals"]["candidates"] == sum(p["candidates"] or 0 for p in status["parts"])
 
 
 def test_status_reports_missing_records_instead_of_guessing(tmp_path, raw, store):

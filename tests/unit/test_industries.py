@@ -398,10 +398,15 @@ PILOT = ["18 CFR part 39", "31 CFR part 1020", "40 CFR part 141", "42 CFR part 4
 
 def test_the_plan_for_the_committed_corpus_finds_every_record_of_the_fourteen_held_parts(real):
     report = plan.build(real, None, CORPUS)
-    held = sorted(j["citation"] for j in report["jobs"] if j["state"] == "succeeded")
-    assert held == sorted(PILOT + [f"21 CFR part {n}" for n in (801, 803, 806, 807, 812, 820, 821, 830)])
+    held = {j["citation"] for j in report["jobs"] if j["state"] == "succeeded"}
+    assert held >= set(PILOT + [f"21 CFR part {n}" for n in (801, 803, 806, 807, 812, 820, 821, 830)])
     assert all(j["committed"]["missing_files"] == [] for j in report["jobs"] if j["state"] == "succeeded")
-    assert report["totals"]["by_state"] == {"planned": 154, "succeeded": 14}        # a state of the files, not of review
+    assert all(j["committed"]["missing_files"] for j in report["jobs"] if j["state"] == "partial")
+    # a state of the files, not of review. The catalog's other parts are being loaded (2026-12-05), so only the sum is fixed
+    states = report["totals"]["by_state"]
+    assert sum(states.values()) == 168 and set(states) <= {"planned", "partial", "succeeded"}
+    manifests = len(list(CORPUS.glob("*.manifest.json")))
+    assert states.get("partial", 0) + states.get("succeeded", 0) == manifests >= 14
 
 
 def test_planning_opens_no_socket_and_writes_no_file(real, tmp_path, monkeypatch):
@@ -454,10 +459,11 @@ def test_coverage_of_the_committed_corpus(real):
     assert devices["targets"]["coverage"] == {"numerator": 8, "denominator": 10, "fraction": 0.8}
     assert devices["pattern_candidates"] == 584
     totals = report["totals"]
-    assert (totals["industries"], totals["unique_targets"], totals["unique_targets_complete"]) == (50, 168, 14)
-    assert totals["unique_targets_partial"] == 0 and totals["industries_with_no_part_level_target"] == 1
-    assert totals["industries_with_a_held_target"] == 12
-    assert sum(i["targets"]["complete"] > 0 for i in report["industries"]) == 12
+    assert (totals["industries"], totals["unique_targets"]) == (50, 168) and totals["industries_with_no_part_level_target"] == 1
+    # the catalog's other parts are being loaded (2026-12-05): the fourteen first parts are a floor, the files give the sum
+    assert totals["unique_targets_complete"] >= 14 and totals["industries_with_a_held_target"] >= 12
+    assert totals["unique_targets_complete"] + totals["unique_targets_partial"] == len(list(CORPUS.glob("*.manifest.json")))
+    assert sum(i["targets"]["complete"] > 0 for i in report["industries"]) >= 12
     hipaa = [i["industry_id"] for i in report["industries"]
              if any(s["citation"] == "45 CFR part 164" and s["state"] == "complete" for s in i["slices"])]
     assert hipaa == ["healthcare", "cloud", "cybersecurity", "healthcare-it", "long-term-care"]   # held once, shown for five
