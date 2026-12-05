@@ -1,0 +1,6 @@
+{
+  "name": "regkg-browser-tests",
+  "private": true,
+  "description": "The one tool the browser tests need. Installed in CI only; nothing here ships.",
+  "devDependencies": { "playwright": "1.63.0" }
+}

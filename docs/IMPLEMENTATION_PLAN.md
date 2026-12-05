@@ -237,8 +237,10 @@ Tests: 567 pytest tests and 3 baseline tests pass. Report: `docs/sessions/2026-1
 | Search across script marks | `search` also tries "Cl2" as the adjacent words "Cl 2"; stored text and index unchanged | Whole numbers ("103" for "10^3"); retrieval |
 | Review material for the eight device parts | Worksheets (584 rows, decisions empty), review packets and link packets under `var/all/review/pt<N>/` | Every decision: that is the reviewer's |
 | Rename in the seed explorer | Page title of `explorer.html` and its template; baseline re-pinned on purpose with the supplied hash kept (ADR 0023) | The supplied documents under `docs/handoff/` and the handoff specification: they are records of what was supplied |
-| Explorer filter across script marks | The page's filter allows the parser's marks where a letter meets a digit ("cl2" finds "Cl_2"); checked in a browser on a synthetic page | A test that runs the page's script: the test reads the template only |
+| Explorer filter across script marks | The page's filter allows the parser's marks where a letter meets a digit ("cl2" finds "Cl_2"); checked in a browser on a synthetic page | — (a browser test followed the same day, see below) |
 | Screenshots | All eleven retaken from the synthetic page: byte-identical to the committed ones, so none changed | — |
+
+| The page's script in a browser, in CI | `tests/browser/`: three tests open synthetic pages in Chromium (routing, tabs, filter, theme, text shown as text, header widths, no request, no script error); a `browser` job requires them | Firefox and WebKit; the Industries view; keyboard navigation |
 
 ## Next tasks, in order
 
