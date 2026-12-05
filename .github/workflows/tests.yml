@@ -30,7 +30,7 @@ jobs:
           git diff --exit-code -- data explorer.html ':!data/regulatory_kg.sqlite'
 
   browser:
-    # the explorer page's own script, in a real browser, on synthetic pages
+    # the explorer page's own script, in Chromium, Firefox and WebKit, on synthetic pages
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,11 +40,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Install the browser
+      - name: Install the browsers
         working-directory: tests/browser
         run: |
           npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium firefox webkit
       - name: Explorer page in a browser
         env:
           REGKG_REQUIRE_BROWSER: "1"   # a missing browser fails the job instead of skipping the tests

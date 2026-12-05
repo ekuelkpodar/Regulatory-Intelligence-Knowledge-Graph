@@ -1,10 +1,11 @@
 """The explorer page's own script, run in a real browser on synthetic pages.
 
-The unit tests read the template; these open the built page. They need Node and
-Playwright with Chromium (see ``package.json`` here and the ``browser`` job in
-the workflow). Without them the tests are skipped, unless
-``REGKG_REQUIRE_BROWSER=1`` is set, as it is in CI: then a missing browser is a
-failure, so the job cannot pass by running nothing.
+The unit tests read the template; these open the built page, once in each of
+Chromium, Firefox and WebKit. They need Node and Playwright with those browsers
+(see ``package.json`` here and the ``browser`` job in the workflow). A browser
+that is not installed is skipped, unless ``REGKG_REQUIRE_BROWSER=1`` is set, as
+it is in CI: then a missing browser is a failure, so the job cannot pass by
+running nothing.
 """
 import json
 import os
@@ -15,7 +16,8 @@ from pathlib import Path
 import pytest
 
 from conftest import T0
-from regkg import explorer, pilot
+from regkg import explorer, industries, pilot
+from regkg.industries import coverage
 from regkg.ingest import ecfr
 from regkg.review import ReviewWorkflow
 from regkg.storage.raw import RawStore
@@ -33,25 +35,31 @@ SYNTHETIC_PAGE_TEXT = b"""<DIV1 N="99" TYPE="TITLE"><DIV5 N="900" TYPE="PART"><H
 <DIV8 N="900.61" TYPE="SECTION"><HEAD>&#xA7; 900.61 Plain.</HEAD><P>(a) No raised text here.</P></DIV8></DIV5></DIV1>"""
 
 
-def _browser_problem():
+ENGINES = ("chromium", "firefox", "webkit")
+ROOT = HERE.parents[1]
+
+
+def _browser_problem(engine):
     if not shutil.which("node"):
         return "node is not installed"
-    probe = subprocess.run(["node", "-e", "require('playwright').chromium.launch().then(b => b.close())"],
+    probe = subprocess.run(["node", "-e", f"require('playwright').{engine}.launch().then(b => b.close())"],
                            cwd=HERE, capture_output=True, text=True, timeout=120)
-    return None if probe.returncode == 0 else "Playwright with Chromium is not available: " + probe.stderr.strip()[-300:]
+    return None if probe.returncode == 0 else f"Playwright with {engine} is not available"
 
 
-@pytest.fixture(scope="module")
-def browser():
-    problem = _browser_problem()
+@pytest.fixture(scope="module", params=ENGINES)
+def browser(request):
+    problem = _browser_problem(request.param)
     if problem and os.environ.get("REGKG_REQUIRE_BROWSER") == "1":
         pytest.fail("REGKG_REQUIRE_BROWSER=1 but " + problem)
     if problem:
         pytest.skip(problem)
+    return request.param
 
 
-def run(page, mode, *args):
-    done = subprocess.run(["node", str(DRIVER), str(page), mode, *args], cwd=HERE, capture_output=True, text=True, timeout=180)
+def run(engine, page, mode, *args):
+    done = subprocess.run(["node", str(DRIVER), str(page), mode, *args], cwd=HERE, capture_output=True, text=True,
+                          timeout=180, env=dict(os.environ, REGKG_BROWSER=engine))
     assert done.returncode == 0, done.stderr
     return json.loads(done.stdout)
 
@@ -72,6 +80,19 @@ def pilot_page(tmp_path_factory):
 
 
 @pytest.fixture(scope="module")
+def industries_page(tmp_path_factory):
+    """The synthetic pilot corpus with the committed catalog beside it. The catalog is names and part numbers, no text."""
+    workdir = tmp_path_factory.mktemp("industries")
+    pilot.run(workdir, validate=False)
+    catalog = industries.load(ROOT / "config", ROOT / "data" / "reference")
+    with CanonicalStore(workdir / "canonical.sqlite") as store:
+        report = coverage.report(catalog, None, ROOT / "data" / "corpus", store=store)
+        built = explorer.build(store, ReviewWorkflow(store), workdir / "explorer.html", industries=report)
+    assert built["industries"] == 50
+    return workdir / "explorer.html"
+
+
+@pytest.fixture(scope="module")
 def marks_page(tmp_path_factory):
     workdir = tmp_path_factory.mktemp("marks")
     raw = RawStore(workdir / "raw")
@@ -87,8 +108,9 @@ LABEL = {"text": "text", "changes": "changes", "timeline": "timeline", "referenc
 
 
 def test_the_page_runs_routes_and_keeps_its_standing_statements(browser, pilot_page):
-    seen = run(pilot_page, "pilot", SECTION)
+    seen = run(browser, pilot_page, "pilot", SECTION)
     assert quiet(seen["seen"])
+    assert seen["industries_nav_hidden"] is True                             # built without the catalog: the view is not offered
     assert "Observation dates are not effective dates" in seen["notice"] and "not legal advice" in seen["notice"]
     assert seen["overview"]["meta"].startswith("5 sections") and "99 CFR 900.3" in seen["overview"]["cites"]
     for tab, shown in seen["tabs"].items():                                 # every tab renders and is the one selected
@@ -108,7 +130,7 @@ def test_the_page_runs_routes_and_keeps_its_standing_statements(browser, pilot_p
 
 def test_text_is_shown_as_text_and_the_filter_reaches_across_script_marks(browser, marks_page):
     queries = ["sy2o", "ct99.9", "Sy_{2}O", "103", "synthetic limit", "plain", "a.b(c", "<img", "sy2o(", "ct99x9"]
-    seen = run(marks_page, "scripts", "/us/cfr/t99/s900.60", json.dumps(queries))
+    seen = run(browser, marks_page, "scripts", "/us/cfr/t99/s900.60", json.dumps(queries))
     assert quiet(seen["seen"])
     # markup-looking text is on the page as characters and made nothing
     assert '<img src=x onerror="window.__regkg_hit=1">' in seen["detail"] and "<script>window.__regkg_hit=2</script>" in seen["detail"]
@@ -126,7 +148,7 @@ def test_text_is_shown_as_text_and_the_filter_reaches_across_script_marks(browse
 
 
 def test_the_header_fits_at_every_width(browser, pilot_page):
-    widths = run(pilot_page, "layout", SECTION)["widths"]
+    widths = run(browser, pilot_page, "layout", SECTION)["widths"]
     assert set(widths) == {"phone", "320", "800", "1280"}
     for name, measured in widths.items():
         assert measured["errors"] == [] and measured["outside"] == 0, name
@@ -134,3 +156,47 @@ def test_the_header_fits_at_every_width(browser, pilot_page):
     for name in ("phone", "320", "800"):                                      # under 860 px the search box has its own row
         assert widths[name]["search_below_brand"] and widths[name]["search_width"] >= widths[name]["width"] - 40, name
     assert not widths["1280"]["search_below_brand"]
+
+
+def test_the_industries_view_lists_filters_and_opens_a_profile_without_claiming_anything(browser, industries_page):
+    seen = run(browser, industries_page, "industries", SECTION, "medical dev", "Medical devices")
+    assert quiet(seen["seen"]) and seen["nav_hidden"] is False
+    index = seen["index"]
+    assert len(index["cards"]) == 50 and len(set(index["cards"])) == 50 and index["pressed"] == ["All"]
+    assert "Where to look, by industry" in index["detail"] and "does not say that any provision applies" in index["detail"]
+    assert "no legal reviewer has checked" in index["detail"] and "unreviewed profile" in index["detail"]
+    held = seen["held_only"]
+    assert held["pressed"] == ["With a held part"] and 0 < len(held["cards"]) < 50 and set(held["cards"]) < set(index["cards"])
+    assert seen["filtered"]["cards"] and all("medical dev" in name.lower() for name in seen["filtered"]["cards"][:1])
+    assert len(seen["filtered"]["cards"]) < 50
+    assert seen["no_match"]["cards"] == [] and "No industry profile matches." in seen["no_match"]["detail"]
+    profile = seen["profile"]
+    assert profile["hash"] == "#i=medical-devices" and profile["tables"] >= 1
+    for statement in ("unreviewed profile", "Selected federal parts", "it has not been reviewed",
+                      "No code, label or profile on this page establishes that a provision applies"):
+        assert statement in profile["detail"], statement
+    assert "regkg:industry-profile/us/medical-devices" in profile["detail"]
+    assert "compliant" not in profile["detail"].lower() and "covered" not in profile["detail"].lower().replace("not covered", "")
+    assert seen["back"]["cards"] == 50 and seen["unknown"]["cards"] == 50      # an unknown profile falls back to the list
+    assert seen["sections_again"]["cards"] == 0 and seen["sections_again"]["cites"] > 0
+
+
+def test_the_keyboard_reaches_the_filter_the_list_a_section_and_a_tab(browser, pilot_page):
+    seen = run(browser, pilot_page, "keyboard", "900.3")
+    assert quiet(seen["seen"]) and len(seen["cites"]) >= 2
+    first, second = seen["cites"][:2]
+    assert [(key, at["id"], at["cite"]) for key, at in seen["steps"]] == [
+        ("/", "q", None), ("ArrowDown", None, first), ("ArrowDown", None, second), ("ArrowUp", None, first), ("ArrowUp", "q", None)]
+    assert seen["typed"] == "a/b"
+    assert seen["filtered_cites"] and seen["filtered_cites"][0] in seen["opened"]["detail"]     # Enter opens the first match
+    assert seen["opened"]["hash"].startswith("#s=/us/cfr/t99/s900.")
+    assert len(seen["tab_by_key"]) == 1 and "timeline" in seen["tab_by_key"][0].lower()
+
+
+def test_print_drops_the_controls_and_keeps_the_text_and_the_notice(browser, pilot_page):
+    seen = run(browser, pilot_page, "print", SECTION)
+    assert quiet(seen["seen"])
+    assert seen["screen"] == {"search": True, "theme": True, "list": True, "tabs": True, "notice": True, "detail": True}
+    assert seen["print"] == {"search": False, "theme": False, "list": False, "tabs": False, "notice": True, "detail": True}
+    notice, detail = seen["print_text"]
+    assert "Observation dates are not effective dates" in notice and "99 CFR 900.3" in detail

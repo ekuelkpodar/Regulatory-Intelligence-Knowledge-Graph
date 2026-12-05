@@ -1,6 +1,8 @@
 // Opens a built explorer page in a real browser and reports what its script did, as JSON on stdout.
 // It asserts nothing: tests/browser/test_explorer_page.py reads the report. Usage: node explorer_check.js <page> <mode>
-const { chromium, devices } = require('playwright');
+// The browser is named by REGKG_BROWSER: chromium (default), firefox or webkit.
+const playwright = require('playwright');
+const engine = playwright[process.env.REGKG_BROWSER || 'chromium'];
 
 const page_path = process.argv[2], mode = process.argv[3];
 const base = 'file://' + page_path;
@@ -36,6 +38,7 @@ const modes = {
     const { page, seen } = await open(browser);
     await visit(page);
     out.title = await page.title();
+    out.industries_nav_hidden = await page.evaluate(() => document.getElementById('nav-industries').hidden);
     out.notice = await text(page, 'notice');
     out.overview = await filter(page, '');
     const section = encodeURIComponent(process.argv[4]);
@@ -72,7 +75,7 @@ const modes = {
   async layout(browser, out) {
     out.widths = {};
     const section = '#s=' + encodeURIComponent(process.argv[4]);
-    for (const [name, options] of [['phone', devices['iPhone 13']], ['320', { viewport: { width: 320, height: 640 } }],
+    for (const [name, options] of [['phone', { viewport: { width: 390, height: 844 } }], ['320', { viewport: { width: 320, height: 640 } }],
                                    ['800', { viewport: { width: 800, height: 900 } }], ['1280', { viewport: { width: 1280, height: 800 } }]]) {
       const { context, page, seen } = await open(browser, options);
       await visit(page, section);
@@ -87,10 +90,79 @@ const modes = {
       await context.close();
     }
   },
+  // the Industries view of a page built with the catalog
+  async industries(browser, out) {
+    const { page, seen } = await open(browser);
+    const cards = () => page.evaluate(() => [...document.querySelectorAll('#detail .card.ind .t span:first-child')].map(e => e.textContent));
+    const pressed = () => page.evaluate(() => [...document.querySelectorAll('#detail .filters [aria-pressed=true]')].map(e => e.textContent));
+    await visit(page, '#i=all');
+    out.nav_hidden = await page.evaluate(() => document.getElementById('nav-industries').hidden);
+    out.index = { detail: await text(page, 'detail'), cards: await cards(), pressed: await pressed() };
+    await page.getByRole('button', { name: 'With a held part', exact: true }).click();
+    out.held_only = { cards: await cards(), pressed: await pressed() };
+    await page.getByRole('button', { name: 'All', exact: true }).click();
+    await page.fill('#q', process.argv[5]);
+    await page.waitForTimeout(250);
+    out.filtered = { cards: await cards() };
+    await page.fill('#q', 'zzzz no such words');
+    await page.waitForTimeout(250);
+    out.no_match = { cards: await cards(), detail: await text(page, 'detail') };
+    await page.fill('#q', '');
+    await page.waitForTimeout(250);
+    await page.locator('#detail .card.ind', { hasText: process.argv[6] }).first().click();
+    await page.waitForFunction(() => document.getElementById('detail').textContent.includes('← All industries'));   // the page has drawn it
+    out.profile = { hash: await page.evaluate(() => location.hash), detail: await text(page, 'detail'),
+      tables: await page.evaluate(() => document.querySelectorAll('#detail table').length) };
+    await page.getByRole('button', { name: '← All industries' }).click();
+    await page.waitForFunction(() => document.querySelectorAll('#detail .card.ind').length > 0);
+    out.back = { cards: (await cards()).length };
+    await visit(page, '#i=' + encodeURIComponent('no-such-industry'));
+    out.unknown = { cards: (await cards()).length };
+    await page.click('#nav-sections');
+    await page.waitForTimeout(150);
+    out.sections_again = { hash: await page.evaluate(() => location.hash), cards: (await cards()).length,
+      cites: await page.evaluate(() => document.querySelectorAll('#list .cite').length) };
+    out.seen = seen;
+  },
+  // the keyboard: "/" to the filter, arrows through the list, Enter to open, a tab by key
+  async keyboard(browser, out) {
+    const { page, seen } = await open(browser);
+    const where = () => page.evaluate(() => { const a = document.activeElement;
+      return { id: a.id || null, sec: a.classList.contains('sec'), cite: a.querySelector && a.querySelector('.cite') ? a.querySelector('.cite').textContent : null }; });
+    await visit(page);
+    out.cites = await page.evaluate(() => [...document.querySelectorAll('#list .sec .cite')].map(e => e.textContent));
+    out.steps = [];
+    for (const key of ['/', 'ArrowDown', 'ArrowDown', 'ArrowUp', 'ArrowUp']) { await page.keyboard.press(key); out.steps.push([key, await where()]); }
+    await page.keyboard.type('a/b');                             // a slash typed into the box is a character
+    out.typed = await page.evaluate(() => document.getElementById('q').value);
+    await page.fill('#q', process.argv[4]);
+    await page.waitForTimeout(250);
+    out.filtered_cites = await page.evaluate(() => [...document.querySelectorAll('#list .sec .cite')].map(e => e.textContent));
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => location.hash.includes('s=') && document.querySelectorAll('#detail [role=tab]').length > 0);
+    out.opened = { hash: await page.evaluate(() => decodeURIComponent(location.hash)), detail: (await text(page, 'detail')).slice(0, 120) };
+    await page.locator('[role=tab]', { hasText: 'Timeline' }).focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => { const on = document.querySelector('[role=tab][aria-selected=true]'); return on && /timeline/i.test(on.textContent); });
+    out.tab_by_key = await page.evaluate(() => [...document.querySelectorAll('[role=tab][aria-selected=true]')].map(e => e.textContent));
+    out.seen = seen;
+  },
+  // print: the controls go, the text and the standing notice stay
+  async print(browser, out) {
+    const { page, seen } = await open(browser);
+    await visit(page, '#s=' + encodeURIComponent(process.argv[4]));
+    const shown = () => page.evaluate(() => { const on = s => { const e = document.querySelector(s); return !!e && getComputedStyle(e).display !== 'none'; };
+      return { search: on('.top .search'), theme: on('#theme'), list: on('aside'), tabs: on('.tabs'), notice: on('.notice'), detail: on('#detail') }; });
+    out.screen = await shown();
+    await page.emulateMedia({ media: 'print' });
+    out.print = await shown();
+    out.print_text = await page.evaluate(() => [document.getElementById('notice').textContent, document.getElementById('detail').textContent.slice(0, 400)]);
+    out.seen = seen;
+  },
 };
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await engine.launch();
   const out = {};
   try { await modes[mode](browser, out); } finally { await browser.close(); }
   process.stdout.write(JSON.stringify(out));
