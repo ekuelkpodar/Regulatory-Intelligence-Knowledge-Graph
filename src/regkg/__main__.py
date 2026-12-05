@@ -134,6 +134,8 @@ def main(argv=None) -> int:
     p.add_argument("--include-proposed", action="store_true", help="also fetch proposed rules; default: final rules only")
     p.add_argument("--out", type=Path, help="write the records (hashes, offsets, counts; no text) to this file")
     p.add_argument("--live", action="store_true", help="required: confirms network requests are intended")
+    p.add_argument("--held-only", action="store_true",
+                   help="locate again in the texts already held; no network, so --live is not needed")
     p = sub.add_parser("link-packet", help="write the link proposals of a part with each rule's own words (contains text)")
     p.add_argument("--title", required=True, type=int)
     p.add_argument("--part", required=True)
@@ -268,7 +270,8 @@ def main(argv=None) -> int:
     if args.command == "pilot-fixture":
         _emit(pilot.run(Path(args.workdir), validate=not args.no_validate))
         return 0
-    if args.command in ("fetch-ecfr", "health", "build-corpus", "fetch-naics", "add-part", "fetch-fr-text", "check-targets") and not args.live:
+    if args.command in ("fetch-ecfr", "health", "build-corpus", "fetch-naics", "add-part", "fetch-fr-text", "check-targets") and not args.live \
+            and not (args.command == "fetch-fr-text" and args.held_only):
         print("refusing to use the network without --live", file=sys.stderr)
         return 2
 
@@ -435,7 +438,8 @@ def main(argv=None) -> int:
             from .ingest.federal_register import FederalRegisterStager
             documents = list(FederalRegisterStager.load_documents(args.documents).values())
             classes = ("final_rule", "proposed_rule") if args.include_proposed else ("final_rule",)
-            result = fr_text.fetch_all(HttpClient(min_interval=1.5), raw, documents, classes=classes)
+            result = fr_text.fetch_all(None if args.held_only else HttpClient(min_interval=1.5), raw, documents,
+                                       classes=classes, held_only=args.held_only)
             if args.out:
                 # whether a file was fetched in this run or an earlier one is not a fact about the document
                 stable = {**{k: v for k, v in result.items() if k != "counts"},

@@ -23,5 +23,7 @@
 | [0019](0019-source-registry.md) | A source registry that separates leads from implemented adapters; rights and rate limits stay unverified until read; no credential is stored |
 | [0020](0020-plan-job-keys-and-coverage.md) | Dry-run plans with one job per law source, keyed by source, target, scope and adapter version; coverage with a stated denominator, nulls for unknowns and maturity that stops where people are needed |
 | [0021](0021-images-appendices-and-one-store.md) | Images marked in the text instead of dropped; appendices as unstructured provisions of their own kind; a guarded table-rebuild migration; one store for all parts, rebuilt from raw with no network |
+| [0022](0022-scripts-and-instruction-marks.md) | Superscripts and subscripts written apart from the text beside them (parser 1.4.0, store rebuilt); amendatory instructions found by their printed form, not by one opening sentence (locator 1.2.0) |
+| [0023](0023-seed-explorer-title.md) | The seed explorer's page title renamed; the supplied files stay untouched and the test proves the title is the only difference |
 
 Each record states its status and the session that accepted it. All are meant to be revisited at each roadmap gate.

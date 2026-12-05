@@ -219,6 +219,31 @@ Tests: 567 pytest tests and 3 baseline tests pass. Report: `docs/sessions/2026-1
 
 `fetch-fr-text --live` for 18 CFR 39, 31 CFR 1020, 40 CFR 141, 42 CFR 493, 45 CFR 164 and 49 CFR 395: 75 documents held, none rejected or unavailable; records in `data/corpus/*.fr-text.json`. All 14 parts now have every record on file. The locator found a DATES statement in 72 and an amendatory instruction for the part in only 7; about 40 of the 75 are not plain final rules by their ACTION line. No link is proposed as a claim and nothing is reviewed. Details: `data/corpus/README.md`.
 
+## Twenty-first session, continued (2026-12-04): five smaller items
+
+| Asked | Delivered | Not delivered |
+|---|---|---|
+| Phone layout of the explorer | The header wraps under 860 px and the search box takes its own row; no element overflows at 320, 390, 800 or 1280 px | — |
+| Why the locator found 7 of 75 | The cause (one required opening sentence) and a fix: locator 1.2.0 enters by the printed form; 46 of 75 located, device documents unchanged | Any reading of what the located instructions do |
+| Scripts kept apart | Parser 1.4.0; store rebuilt from raw; all 14 manifests verify; records and baselines regenerated (ADR 0022) | Search across the mark ("Cl2" against "Cl_2") |
+| Rename "Applied Insight" | `CLAUDE.md` title and the package description | The seed `explorer.html`, its template and the handoff documents: they are pinned byte for byte to the supplied v0.1 baseline by tests |
+| The NAICS test that failed once | Cause found and fixed: the test built its workbook twice and `zipfile` stamped the clock, so the bytes differed across a two-second boundary | — |
+
+### Twenty-second session (2026-12-05)
+
+| Item | Done | Not done |
+|---|---|---|
+| The last unlocated correction | Locator 1.3.0 takes the marked, unnumbered paragraph directly under a "Correction" heading; 47 of 75 located, the other 28 print no mark; all records located again offline | Any reading of the located passages |
+| Search across script marks | `search` also tries "Cl2" as the adjacent words "Cl 2"; stored text and index unchanged | Whole numbers ("103" for "10^3"); retrieval |
+| Review material for the eight device parts | Worksheets (584 rows, decisions empty), review packets and link packets under `var/all/review/pt<N>/` | Every decision: that is the reviewer's |
+| Rename in the seed explorer | Page title of `explorer.html` and its template; baseline re-pinned on purpose with the supplied hash kept (ADR 0023) | The supplied documents under `docs/handoff/` and the handoff specification: they are records of what was supplied |
+| Explorer filter across script marks | The page's filter allows the parser's marks where a letter meets a digit ("cl2" finds "Cl_2"); checked in a browser on a synthetic page | — (a browser test followed the same day, see below) |
+| Screenshots | All eleven retaken from the synthetic page: byte-identical to the committed ones, so none changed | — |
+
+| The page's script in a browser, in CI | `tests/browser/`: three tests open synthetic pages in Chromium (routing, tabs, filter, theme, text shown as text, header widths, no request, no script error); a `browser` job requires them | — (extended the same day: Industries view, keyboard, print; Chromium, Firefox and WebKit) |
+
+| Review material for the six other parts | Worksheets (2,538 rows, decisions empty), review packets and link packets under `var/all/review/t<T>-pt<N>/` | Every decision |
+
 ## Next tasks, in order
 
 0. **Have a person review the industry catalog**: aliases, new NAICS codes, ecosystem grouping, 36 unresolved targets, starting from `data/corpus/catalog-target-check.json`. The parser gaps are marked and the 14 parts are in one store (session 20); review capacity is still unanswered, so no further part should be ingested. This does not replace task 1, which the pilot made five times larger.

@@ -10,3 +10,7 @@ dist/
 var/
 data/staged/
 .env
+
+# browser tests install their tool here
+node_modules/
+tests/browser/package-lock.json

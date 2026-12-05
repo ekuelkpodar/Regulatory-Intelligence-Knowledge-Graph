@@ -27,7 +27,7 @@ Consequences:
 
 | Check | Result |
 |---|---|
-| `scripts/make_explorer.py` regenerates `explorer.html` | **byte-identical** to the supplied file (same SHA-256) |
+| `scripts/make_explorer.py` regenerates `explorer.html` | **byte-identical** to the supplied file (same SHA-256) until the twenty-second session; since then identical except for the page title, renamed on purpose (ADR 0023). `docs/handoff/explorer_v0.1.html` is the supplied file, unchanged |
 | Industry categories | 45 — matches the handoff |
 | Oversight / standards bodies | 34 — matches |
 | Instruments | 57 — matches |
@@ -103,7 +103,7 @@ Review status across the 59 mappings: 49 `part_level_pointer_unverified`, 10 `so
 ```bash
 python scripts/build.py
 python scripts/make_explorer.py
-cmp explorer.html docs/handoff/explorer_v0.1.html
+sed 's#<title>Regulatory Intelligence Knowledge Graph</title>#<title>Applied Insight | Regulatory Intelligence</title>#' explorer.html | cmp - docs/handoff/explorer_v0.1.html
 python scripts/test.py
 python scripts/query.py --industry Healthcare
 python scripts/query.py --authority FDA

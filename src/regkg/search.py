@@ -70,12 +70,30 @@ def build(store, index_path) -> dict:
             "parts": len(latest)}
 
 
+# where a letter meets a digit inside one typed term: "Cl2", "H2O", "CT99.9"
+_LETTER_DIGIT = re.compile(r"(?<=[^\W\d_])(?=\d)|(?<=\d)(?=[^\W\d_])")
+
+
+def _terms(query: str) -> list:
+    """(term, split form or None) for each searchable term of a query."""
+    out = []
+    for term in re.findall(r"[^\W_]+(?:[.\-'][^\W_]+)*", query or "", re.UNICODE):
+        pieces = _LETTER_DIGIT.split(term)
+        out.append((term, " ".join(pieces) if len(pieces) > 1 else None))
+    return out
+
+
 def _match_expression(query: str) -> str:
-    """Turn free text into an FTS5 query of quoted terms (AND). No operators are passed through."""
-    terms = re.findall(r"[^\W_]+(?:[.\-'][^\W_]+)*", query or "", re.UNICODE)
+    """Turn free text into an FTS5 query of quoted terms (AND). No operators are passed through.
+
+    The stored text keeps raised and lowered characters apart from the text beside them ("Cl_2", "10^3"), so a
+    term typed as "Cl2" is also tried as the adjacent words "Cl 2". Nothing is removed from the text or the index
+    for this, and a number typed whole ("103") is not split, because nothing says where a mark would fall.
+    """
+    terms = _terms(query)
     if not terms:
         raise SearchError("the query has no searchable terms")
-    return " ".join('"' + t.replace('"', "") + '"' for t in terms)
+    return " AND ".join(f'("{term}" OR "{split}")' if split else f'"{term}"' for term, split in terms)
 
 
 def search(index_path, query: str, *, part_id: str = None, all_versions: bool = False, limit: int = 10) -> dict:
@@ -99,6 +117,8 @@ def search(index_path, query: str, *, part_id: str = None, all_versions: bool = 
     finally:
         con.close()
     return {"query": query, "part_id": part_id, "all_versions": all_versions,
+            # a term with a letter beside a digit was also searched as adjacent words; said so the hits can be read
+            "also_searched_as": {term: split for term, split in _terms(query) if split},
             "note": ("Text matches in ingested snapshots. Observation dates are not effective dates, and a match "
                      "says nothing about whether a provision applies to anyone."),
             "hits": [{"version_id": r[0], "provision_id": r[1], "citation": r[2], "heading": r[3],
