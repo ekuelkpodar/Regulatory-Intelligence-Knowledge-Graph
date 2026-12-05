@@ -240,7 +240,9 @@ Tests: 567 pytest tests and 3 baseline tests pass. Report: `docs/sessions/2026-1
 | Explorer filter across script marks | The page's filter allows the parser's marks where a letter meets a digit ("cl2" finds "Cl_2"); checked in a browser on a synthetic page | — (a browser test followed the same day, see below) |
 | Screenshots | All eleven retaken from the synthetic page: byte-identical to the committed ones, so none changed | — |
 
-| The page's script in a browser, in CI | `tests/browser/`: three tests open synthetic pages in Chromium (routing, tabs, filter, theme, text shown as text, header widths, no request, no script error); a `browser` job requires them | Firefox and WebKit; the Industries view; keyboard navigation |
+| The page's script in a browser, in CI | `tests/browser/`: three tests open synthetic pages in Chromium (routing, tabs, filter, theme, text shown as text, header widths, no request, no script error); a `browser` job requires them | — (extended the same day: Industries view, keyboard, print; Chromium, Firefox and WebKit) |
+
+| Review material for the six other parts | Worksheets (2,538 rows, decisions empty), review packets and link packets under `var/all/review/t<T>-pt<N>/` | Every decision |
 
 ## Next tasks, in order
 

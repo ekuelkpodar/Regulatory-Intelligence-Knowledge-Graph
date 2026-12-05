@@ -67,7 +67,7 @@ pip install '.[dev]'
 python -m pytest
 ```
 
-Three of those tests open the built explorer page in Chromium (`tests/browser/`, synthetic pages only). They need Node and Playwright (`cd tests/browser && npm install && npx playwright install chromium`) and are skipped without them; CI runs them in a job of their own, where a missing browser is a failure.
+Six of those tests open the built explorer page in Chromium, Firefox and WebKit (`tests/browser/`, synthetic pages only). They need Node and Playwright (`cd tests/browser && npm install && npx playwright install chromium firefox webkit`); a browser that is not installed is skipped; CI runs them in a job of their own, where a missing browser is a failure.
 
 ## The canonical pipeline
 
