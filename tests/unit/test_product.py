@@ -301,3 +301,8 @@ def test_the_page_filter_is_widened_across_script_marks_and_leaves_the_text_alon
     assert "joins ? new RegExp(source" in script                  # a plain query stays a plain substring match
     assert "text.slice(hit[0], hit[1])" in script                 # what is shown is the stored text, marks included
     assert ".replace(/[_^{}]" not in explorer.TEMPLATE            # nothing strips the marks from the text
+
+
+def test_the_page_asks_not_to_be_indexed():
+    # unreviewed material: wherever the page is put, it says so to crawlers itself
+    assert explorer.TEMPLATE.count('<meta name="robots" content="noindex, nofollow">') == 1

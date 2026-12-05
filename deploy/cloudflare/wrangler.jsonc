@@ -1,0 +1,10 @@
+{
+  // The canonical explorer as one static page on Cloudflare Workers static assets. No Worker code runs.
+  // The page is built into var/site (git-ignored: it contains provision text) by deploy/cloudflare/build.sh.
+  "name": "regulatory-ontology",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "../../var/site", "not_found_handling": "404-page" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "regulatoryontology.com", "custom_domain": true }]
+}
