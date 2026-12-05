@@ -9,6 +9,10 @@ This is a research and decision-support tool. It is not legal advice, not a comp
 
 The v0.1 archive itself was not available when this repository was created. The seed layer was reconstructed from the supplied `explorer.html`; `docs/BASELINE_AUDIT.md` says exactly what matches the original and what does not.
 
+## Live page
+
+The canonical explorer is published at **regulatoryontology.com**: a copy of the page made on 2026-12-05, public, and marked not to be indexed. It is a research prototype and nothing on it is reviewed. How it is deployed and taken down: `deploy/cloudflare/README.md`.
+
 ## Screenshots
 
 ### Canonical explorer
