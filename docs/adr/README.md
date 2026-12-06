@@ -25,5 +25,6 @@
 | [0021](0021-images-appendices-and-one-store.md) | Images marked in the text instead of dropped; appendices as unstructured provisions of their own kind; a guarded table-rebuild migration; one store for all parts, rebuilt from raw with no network |
 | [0022](0022-scripts-and-instruction-marks.md) | Superscripts and subscripts written apart from the text beside them (parser 1.4.0, store rebuilt); amendatory instructions found by their printed form, not by one opening sentence (locator 1.2.0) |
 | [0023](0023-seed-explorer-title.md) | The seed explorer's page title renamed; the supplied files stay untouched and the test proves the title is the only difference |
+| [0024](0024-site-of-pages-and-current-text.md) | The public explorer is a home page and one page per part, served from a key-value store; a part whose whole change log predates the source's history is taken at the title's current date |
 
 Each record states its status and the session that accepted it. All are meant to be revisited at each roadmap gate.

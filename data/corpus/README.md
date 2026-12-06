@@ -269,7 +269,8 @@ Every file here was written again from one store, `var/all`, rebuilt from the ra
 - **Appendices are held**: five in 40 CFR 141, one in 45 CFR 164, one in 49 CFR 395 (1,013 to 147,504 characters). Their text is unstructured and they yield no candidates. A manifest's `counts.appendices` counts them; `counts.sections` does not.
 - **Version IDs**: 879 of the 948 earlier IDs are unchanged. The others changed because a marker or a space (for a line break) was added: 2 sections in part 801, 32 in part 141, 8 in part 493, 1 in part 395.
 - **Candidates**: 584 for the eight device parts and 2,538 for the six others, as before; those on changed text have new IDs. None is reviewed.
-- **Retrieval baselines** were measured on the one index of 14 parts and 979 versions. Do not compare them with earlier values, which came from smaller indexes.
+- **Retrieval baselines** of the first 14 parts were measured on the one index of 14 parts and 979 versions. Those of the 154 parts added on 2026-12-05 and 06 were each measured on the index as it stood when the part was loaded, so they are not comparable with each other or with the first 14; each file records its index. They have not been re-measured.
+- **Three parts have a single snapshot outside the plan** (21 CFR 54 and 56, 31 CFR 1021): their change log ends before the eCFR's retrievable history, so the builder took the part at the title's "up to date as of" date. The manifest lists it with the role `current_text_when_the_plan_gave_none`.
 - Change events of appendices now name the appendix, so their keys differ from any computed before.
 
 ## Federal Register text for the six non-device parts (2026-12-04)

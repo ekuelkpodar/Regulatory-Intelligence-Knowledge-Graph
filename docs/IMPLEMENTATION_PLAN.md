@@ -243,6 +243,7 @@ Tests: 567 pytest tests and 3 baseline tests pass. Report: `docs/sessions/2026-1
 | The page's script in a browser, in CI | `tests/browser/`: three tests open synthetic pages in Chromium (routing, tabs, filter, theme, text shown as text, header widths, no request, no script error); a `browser` job requires them | — (extended the same day: Industries view, keyboard, print; Chromium, Firefox and WebKit) |
 
 | Review material for the six other parts | Worksheets (2,538 rows, decisions empty), review packets and link packets under `var/all/review/t<T>-pt<N>/` | Every decision |
+| Load every catalog part and make the site hold them (owner's request, twenty-third session) | 154 parts loaded one at a time, 168 held in all, each with its Federal Register text records; a part view in the explorer; `build-site` and a KV-backed Worker; the current-text snapshot for parts whose log predates the source's history (ADR 0024) | Worksheets for the new parts, re-measured baselines, a person looking at any of it |
 
 ## Next tasks, in order
 

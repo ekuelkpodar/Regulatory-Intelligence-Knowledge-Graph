@@ -5,13 +5,13 @@ US-focused research prototype. Two layers live side by side:
 - **Seed layer (v0.1)** — a curated table of 45 industry categories, 34 oversight and standards bodies, 57 instruments and 59 industry–instrument mappings, with CSV, JSON, RDF and SQLite exports and an offline explorer.
 - **Canonical layer** — a pipeline that stores raw legal text immutably, parses it into provisions, keeps every version, and holds claims about that text in a candidate → reviewed → approved workflow.
 
-This is a research and decision-support tool. It is not legal advice, not a compliance determination, and nothing in it has been reviewed by counsel. The canonical layer holds 14 CFR parts from six titles locally (718 sections, 7 appendices, 980 observed versions) with 3,122 pattern-matched candidates. None of it is reviewed: no candidate, amendment link or effective date has been confirmed by a person.
+This is a research and decision-support tool. It is not legal advice, not a compliance determination, and nothing in it has been reviewed by counsel. The canonical layer holds 168 CFR parts from 24 titles locally, which is every part the industry catalog names (18,141 sections, 435 appendices, 27,649 observed versions), with 69,667 pattern-matched candidates. None of it is reviewed: no candidate, amendment link or effective date has been confirmed by a person.
 
 The v0.1 archive itself was not available when this repository was created. The seed layer was reconstructed from the supplied `explorer.html`; `docs/BASELINE_AUDIT.md` says exactly what matches the original and what does not.
 
 ## Live page
 
-The canonical explorer is published at **regulatoryontology.com**: a copy of the page made on 2026-12-05, public, and marked not to be indexed. It is a research prototype and nothing on it is reviewed. How it is deployed and taken down: `deploy/cloudflare/README.md`.
+The canonical explorer is published at **regulatoryontology.com**: a home page and one page per part (168 parts), copied from the local store on 2026-12-06, public, and marked not to be indexed. It is a research prototype and nothing on it is reviewed. `build-site --out var/site/pages` writes the pages; how they are deployed and taken down: `deploy/cloudflare/README.md`. The home page searches citations and headings; the text of a part is searched on that part's page.
 
 ## Screenshots
 
