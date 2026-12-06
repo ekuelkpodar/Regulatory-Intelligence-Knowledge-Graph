@@ -456,8 +456,9 @@ def test_coverage_counts_selected_parts_only_and_never_reports_an_unknown_as_zer
 def test_coverage_of_the_committed_corpus(real):
     report = coverage.report(real, None, CORPUS)
     devices = next(i for i in report["industries"] if i["industry_id"] == "medical-devices")
-    assert devices["targets"]["coverage"] == {"numerator": 8, "denominator": 10, "fraction": 0.8}
-    assert devices["pattern_candidates"] == 584
+    share = devices["targets"]["coverage"]                       # eight device parts first; the other two since 2026-12-05
+    assert share["denominator"] == 10 and 8 <= share["numerator"] <= 10 and share["fraction"] == share["numerator"] / 10
+    assert devices["pattern_candidates"] >= 584
     totals = report["totals"]
     assert (totals["industries"], totals["unique_targets"]) == (50, 168) and totals["industries_with_no_part_level_target"] == 1
     # the catalog's other parts are being loaded (2026-12-05): the fourteen first parts are a floor, the files give the sum
@@ -527,7 +528,7 @@ def test_industry_plan_is_reproducible_writes_only_where_told_and_touches_no_sto
 def test_industry_coverage_command(capsys, tmp_path):
     base = ["--config", str(CONFIG), "--reference", str(REFERENCE), "--corpus", str(CORPUS)]
     code, out = run(capsys, "industry-coverage", "--industry", "Medical devices", *base)
-    assert code == 0 and out["industries"][0]["targets"]["coverage"]["fraction"] == 0.8
+    assert code == 0 and out["industries"][0]["targets"]["coverage"]["fraction"] in (0.8, 0.9, 1.0)
     code, out = run(capsys, "industry-coverage", "--all", *base, "--corpus", str(tmp_path))
     assert code == 0 and out["totals"]["unique_targets_complete"] == 0 and out["totals"]["industries_with_a_held_target"] == 0
     code, out = run(capsys, "industry-coverage", *base)
