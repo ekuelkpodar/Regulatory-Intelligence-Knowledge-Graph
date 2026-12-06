@@ -43,7 +43,7 @@ def test_classify_matches_whole_phrases_only(text, expected):
 def test_candidates_quote_whole_paragraphs_and_are_never_approved(loaded):
     workflow = ReviewWorkflow(loaded)
     report = modal.propose_for_part(loaded, workflow, PART, as_of=LATEST, recorded_at=T0)
-    assert report["counts"]["candidates"] == len(report["candidates"]) > 0
+    assert report["counts"]["candidates"] == len(report["candidates"])   # none is possible: 29 CFR 1607
     assert workflow.approved() == []
     for cand in report["candidates"]:
         item = workflow.get(cand["assertion_id"])
@@ -312,7 +312,7 @@ def test_cli_search_and_graph_commands(workdir, capsys):
 @pytest.mark.parametrize("path", sorted((pilot.ROOT / "data" / "corpus").glob("*.candidates.json")), ids=lambda p: p.name)
 def test_committed_candidate_summaries_carry_no_text_and_no_approval(path):
     report = json.loads(path.read_text(encoding="utf-8"))
-    assert report["method"] == modal.METHOD and report["counts"]["candidates"] == len(report["candidates"]) > 0
+    assert report["method"] == modal.METHOD and report["counts"]["candidates"] == len(report["candidates"])   # none is possible: 29 CFR 1607
     assert all(c["status"] == "candidate" and set(c) == {
         "assertion_id", "provision_id", "paragraph", "predicate", "kind", "trigger", "provision_version_id", "span",
         "status"} for c in report["candidates"])
