@@ -633,7 +633,10 @@ def test_committed_manifest_is_self_consistent_and_carries_no_text(path):
                for s in listed["snapshots"])
     assert listed["counts"]["section_versions"] == len(listed["section_versions"])
     planned = {p["snapshot_date"] for p in corpus.plan(listed["change_log"]["amendment_dates"])}
-    assert planned == {s["snapshot_date"] for s in listed["snapshots"]} | {u["snapshot_date"] for u in listed["unavailable"]}
+    now = [s for s in listed["snapshots"] if s["roles"] == [corpus.CURRENT_TEXT]]     # only where the plan gave no text
+    inside = [s for s in listed["snapshots"] if s not in now]
+    assert planned == {s["snapshot_date"] for s in inside} | {u["snapshot_date"] for u in listed["unavailable"]}
+    assert len(now) <= 1 and not (now and inside)
     assert set(listed) == {"manifest_version", "corpus_id", "citation", "source_id", "note", "change_log", "snapshots",
                            "unavailable", "section_versions", "counts"}
     assert not any(key in json.dumps(listed) for key in ('"text":', '"heading":', '"paragraphs":'))
