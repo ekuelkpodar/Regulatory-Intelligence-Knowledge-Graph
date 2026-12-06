@@ -1,0 +1,67 @@
+{
+ "as_of": "2025-04-28",
+ "candidates": [
+  {
+   "assertion_id": "asrt_243cdbad81d6ddffdd95",
+   "kind": "obligation",
+   "paragraph": "/us/cfr/t18/s38.1/a",
+   "predicate": "HAS_OBLIGATION",
+   "provision_id": "/us/cfr/t18/s38.1",
+   "provision_version_id": "/us/cfr/t18/s38.1@sha256:2398967be216b95caba628d4",
+   "span": [
+    0,
+    787
+   ],
+   "status": "candidate",
+   "trigger": "must"
+  },
+  {
+   "assertion_id": "asrt_5519137953b17ef53129",
+   "kind": "prohibition",
+   "paragraph": "/us/cfr/t18/s38.2/b",
+   "predicate": "HAS_OBLIGATION",
+   "provision_id": "/us/cfr/t18/s38.2",
+   "provision_version_id": "/us/cfr/t18/s38.2@sha256:f458ededd9fbaab0433b81c1",
+   "span": [
+    378,
+    836
+   ],
+   "status": "candidate",
+   "trigger": "are prohibited"
+  },
+  {
+   "assertion_id": "asrt_c1ef2a3e1cdee4a904b6",
+   "kind": "exception",
+   "paragraph": "/us/cfr/t18/s38.2/b",
+   "predicate": "HAS_EXCEPTION",
+   "provision_id": "/us/cfr/t18/s38.2",
+   "provision_version_id": "/us/cfr/t18/s38.2@sha256:f458ededd9fbaab0433b81c1",
+   "span": [
+    378,
+    836
+   ],
+   "status": "candidate",
+   "trigger": "except"
+  }
+ ],
+ "counts": {
+  "by_kind": {
+   "exception": 1,
+   "obligation": 1,
+   "prohibition": 1
+  },
+  "candidates": 3,
+  "paragraphs_with_a_candidate": 2
+ },
+ "method": "deterministic_modal_v1",
+ "note": "Pattern matches awaiting review. Not verified duties: no actor, deadline or applicability has been decided, and duties stated without the matched phrases are not listed.",
+ "paragraphs": 21,
+ "part_id": "/us/cfr/t18/pt38",
+ "sections": 2,
+ "skipped": {
+  "hierarchy_unreliable": [],
+  "paragraph_ambiguous": 0,
+  "paragraph_without_id": 0,
+  "section_not_present": []
+ }
+}
