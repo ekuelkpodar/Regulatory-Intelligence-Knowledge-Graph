@@ -1,0 +1,189 @@
+{
+ "corpus_id": "/us/cfr/t15/pt960",
+ "follow_ups": [
+  {
+   "action": "Final rule; request for comments.",
+   "citation": "85 FR 30790",
+   "document_number": "2020-10703",
+   "later_documents": [],
+   "publication_date": "2020-05-20",
+   "review_status": "staged",
+   "warning": null
+  }
+ ],
+ "log_against_text": [
+  {
+   "amendment_date": "2017-01-01",
+   "log_rows": 17,
+   "log_rows_without_a_single_section": [],
+   "reason": "a snapshot for the date or the day before is missing",
+   "status": "not_comparable"
+  },
+  {
+   "added": 8,
+   "amendment_date": "2020-07-20",
+   "changed": 15,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 29,
+   "log_rows_without_a_single_section": [],
+   "removed": 2,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  }
+ ],
+ "method": "date_window_v2",
+ "note": "Unreviewed. Candidates are listed, never selected. Dates are copied from the sources; none is a reviewed legal effective date.",
+ "proposals": [
+  {
+   "amendment_date": "2017-01-01",
+   "candidates": [],
+   "change_event_ids": [
+    31751,
+    31758,
+    31759,
+    31760,
+    31772,
+    31779,
+    31780,
+    31753,
+    31755,
+    31761,
+    31762,
+    31764,
+    31766,
+    31767,
+    31768,
+    31739,
+    31741
+   ],
+   "documents_considered": 1,
+   "method": "date_window_v2",
+   "outcome_any": "log_start",
+   "outcome_effective": "log_start",
+   "part_id": "/us/cfr/t15/pt960",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2020-07-20",
+   "candidates": [
+    {
+     "action": "Final rule; request for comments.",
+     "basis": [
+      "effective_on",
+      "source_amendment_link"
+     ],
+     "citation": "85 FR 30790",
+     "document_number": "2020-10703",
+     "effective_delta_days": 0,
+     "effective_on_as_published": "2020-07-20",
+     "later_documents": [],
+     "pages": [
+      30790,
+      30815
+     ],
+     "publication_date": "2020-05-20",
+     "publication_delta_days": -61,
+     "raw_artifact_sha256": "100b3f931c89f0c57fe929b5bc2a183197cfa744d7616a8b60e7a4105d23f8a2",
+     "source_amendment_links": [
+      "Link to an amendment published at 85 FR 30806, May 20, 2020."
+     ],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    31752,
+    31769,
+    31770,
+    31771,
+    31773,
+    31774,
+    31775,
+    31781,
+    31782,
+    31783,
+    31784,
+    31754,
+    31756,
+    31757,
+    31763,
+    31765,
+    31776,
+    31777,
+    31778,
+    31740,
+    31742,
+    31743,
+    31745,
+    31747,
+    31749,
+    31744,
+    31746,
+    31748,
+    31750
+   ],
+   "documents_considered": 1,
+   "method": "date_window_v2",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "one_candidate",
+   "part_id": "/us/cfr/t15/pt960",
+   "review_status": "staged",
+   "tolerance_days": 7
+  }
+ ],
+ "proposed_rules_naming_the_part": [
+  {
+   "action": "Advance notice of proposed rulemaking.",
+   "citation": "83 FR 30592",
+   "comments_close_on": "2018-08-28",
+   "docket_ids": [
+    "Docket No. 100903432-8557-01"
+   ],
+   "document_number": "2018-14038",
+   "publication_date": "2018-06-29",
+   "regulation_id_numbers": [
+    "0648-BA15"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Proposed rule.",
+   "citation": "84 FR 21282",
+   "comments_close_on": "2019-07-15",
+   "docket_ids": [
+    "Docket No.: 100903432-9396-01"
+   ],
+   "document_number": "2019-09320",
+   "publication_date": "2019-05-14",
+   "regulation_id_numbers": [
+    "0648-BA15"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  }
+ ],
+ "review_status": "staged",
+ "staged_documents": 3,
+ "summary": {
+  "amendment_dates": 2,
+  "by_effective_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 0,
+   "one_candidate": 1
+  },
+  "by_effective_or_publication_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 0,
+   "one_candidate": 1
+  },
+  "change_events": 29,
+  "changes": 1,
+  "note": "Proposals only. Nothing is selected, and no date here is a reviewed legal effective date."
+ },
+ "tolerance_days": 7
+}
