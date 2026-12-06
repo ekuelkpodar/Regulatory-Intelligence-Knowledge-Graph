@@ -1,0 +1,419 @@
+{
+ "corpus_id": "/us/cfr/t21/pt1140",
+ "follow_ups": [
+  {
+   "action": "Final rule.",
+   "citation": "81 FR 28974",
+   "document_number": "2016-10685",
+   "later_documents": [],
+   "publication_date": "2016-05-10",
+   "review_status": "staged",
+   "warning": null
+  },
+  {
+   "action": "Final rule; technical amendment.",
+   "citation": "83 FR 13183",
+   "document_number": "2018-06164",
+   "later_documents": [],
+   "publication_date": "2018-03-28",
+   "review_status": "staged",
+   "warning": null
+  },
+  {
+   "action": "Notification of availability.",
+   "citation": "84 FR 27200",
+   "document_number": "2019-12389",
+   "later_documents": [],
+   "publication_date": "2019-06-12",
+   "review_status": "staged",
+   "warning": null
+  },
+  {
+   "action": "Technical amendment.",
+   "citation": "88 FR 16551",
+   "document_number": "2023-03950",
+   "later_documents": [],
+   "publication_date": "2023-03-20",
+   "review_status": "staged",
+   "warning": null
+  },
+  {
+   "action": "Final rule.",
+   "citation": "89 FR 70483",
+   "document_number": "2024-19481",
+   "later_documents": [],
+   "publication_date": "2024-08-30",
+   "review_status": "staged",
+   "warning": null
+  }
+ ],
+ "log_against_text": [
+  {
+   "amendment_date": "2016-12-30",
+   "log_rows": 10,
+   "log_rows_without_a_single_section": [],
+   "reason": "a snapshot for the date or the day before is missing",
+   "status": "not_comparable"
+  },
+  {
+   "added": 0,
+   "amendment_date": "2018-03-28",
+   "changed": 1,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 1,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  },
+  {
+   "added": 0,
+   "amendment_date": "2023-03-20",
+   "changed": 1,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 1,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  },
+  {
+   "added": 0,
+   "amendment_date": "2024-08-30",
+   "changed": 0,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [
+    "/us/cfr/t21/s1140.14",
+    "/us/cfr/t21/s1140.16"
+   ],
+   "log_rows": 2,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  },
+  {
+   "added": 0,
+   "amendment_date": "2024-09-30",
+   "changed": 2,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 2,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  }
+ ],
+ "method": "date_window_v2",
+ "note": "Unreviewed. Candidates are listed, never selected. Dates are copied from the sources; none is a reviewed legal effective date.",
+ "proposals": [
+  {
+   "amendment_date": "2016-12-30",
+   "candidates": [],
+   "change_event_ids": [
+    31832,
+    31836,
+    31837,
+    31838,
+    31841,
+    31833,
+    31834,
+    31844,
+    31846,
+    31847
+   ],
+   "documents_considered": 5,
+   "method": "date_window_v2",
+   "outcome_any": "log_start",
+   "outcome_effective": "log_start",
+   "part_id": "/us/cfr/t21/pt1140",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2018-03-28",
+   "candidates": [
+    {
+     "action": "Final rule; technical amendment.",
+     "basis": [
+      "effective_on",
+      "publication_date"
+     ],
+     "citation": "83 FR 13183",
+     "document_number": "2018-06164",
+     "effective_delta_days": 0,
+     "effective_on_as_published": "2018-03-28",
+     "later_documents": [],
+     "pages": [
+      13183,
+      13183
+     ],
+     "publication_date": "2018-03-28",
+     "publication_delta_days": 0,
+     "raw_artifact_sha256": "ad435b7d62c3b32079167d0d35d75727d374db7b424bd40692be708321688371",
+     "source_amendment_links": [],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    31845
+   ],
+   "documents_considered": 5,
+   "method": "date_window_v2",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "one_candidate",
+   "part_id": "/us/cfr/t21/pt1140",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2023-03-20",
+   "candidates": [
+    {
+     "action": "Technical amendment.",
+     "basis": [
+      "effective_on",
+      "publication_date"
+     ],
+     "citation": "88 FR 16551",
+     "document_number": "2023-03950",
+     "effective_delta_days": 0,
+     "effective_on_as_published": "2023-03-20",
+     "later_documents": [],
+     "pages": [
+      16551,
+      16553
+     ],
+     "publication_date": "2023-03-20",
+     "publication_delta_days": 0,
+     "raw_artifact_sha256": "ad435b7d62c3b32079167d0d35d75727d374db7b424bd40692be708321688371",
+     "source_amendment_links": [],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    31835
+   ],
+   "documents_considered": 5,
+   "method": "date_window_v2",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "one_candidate",
+   "part_id": "/us/cfr/t21/pt1140",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2024-08-30",
+   "candidates": [
+    {
+     "action": "Final rule.",
+     "basis": [
+      "publication_date",
+      "source_amendment_link"
+     ],
+     "citation": "89 FR 70483",
+     "document_number": "2024-19481",
+     "effective_delta_days": 31,
+     "effective_on_as_published": "2024-09-30",
+     "later_documents": [],
+     "pages": [
+      70483,
+      70486
+     ],
+     "publication_date": "2024-08-30",
+     "publication_delta_days": 0,
+     "raw_artifact_sha256": "ad435b7d62c3b32079167d0d35d75727d374db7b424bd40692be708321688371",
+     "source_amendment_links": [
+      "Link to an amendment published at 89 FR 70486, Aug. 30, 2024."
+     ],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    31839,
+    31842
+   ],
+   "documents_considered": 5,
+   "method": "date_window_v2",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "no_candidate",
+   "part_id": "/us/cfr/t21/pt1140",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2024-09-30",
+   "candidates": [
+    {
+     "action": "Final rule.",
+     "basis": [
+      "effective_on",
+      "source_amendment_link"
+     ],
+     "citation": "89 FR 70483",
+     "document_number": "2024-19481",
+     "effective_delta_days": 0,
+     "effective_on_as_published": "2024-09-30",
+     "later_documents": [],
+     "pages": [
+      70483,
+      70486
+     ],
+     "publication_date": "2024-08-30",
+     "publication_delta_days": -31,
+     "raw_artifact_sha256": "ad435b7d62c3b32079167d0d35d75727d374db7b424bd40692be708321688371",
+     "source_amendment_links": [
+      "Link to an amendment published at 89 FR 70486, Aug. 30, 2024."
+     ],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    31840,
+    31843
+   ],
+   "documents_considered": 5,
+   "method": "date_window_v2",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "one_candidate",
+   "part_id": "/us/cfr/t21/pt1140",
+   "review_status": "staged",
+   "tolerance_days": 7
+  }
+ ],
+ "proposed_rules_naming_the_part": [
+  {
+   "action": "Notification of availability.",
+   "citation": "81 FR 28780",
+   "comments_close_on": null,
+   "docket_ids": [
+    "Docket No. FDA-2014-N-0189"
+   ],
+   "document_number": "2016-10684",
+   "publication_date": "2016-05-10",
+   "regulation_id_numbers": [],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Notification of availability.",
+   "citation": "81 FR 28781",
+   "comments_close_on": null,
+   "docket_ids": [
+    "Docket No. FDA-2015-D-2496"
+   ],
+   "document_number": "2016-10687",
+   "publication_date": "2016-05-10",
+   "regulation_id_numbers": [],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Notification of availability.",
+   "citation": "81 FR 28778",
+   "comments_close_on": null,
+   "docket_ids": [
+    "Docket No. FDA-2015-D-2325"
+   ],
+   "document_number": "2016-10690",
+   "publication_date": "2016-05-10",
+   "regulation_id_numbers": [],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Advance notice of proposed rulemaking.",
+   "citation": "83 FR 12294",
+   "comments_close_on": "2018-06-19",
+   "docket_ids": [
+    "Docket No. FDA-2017-N-6565"
+   ],
+   "document_number": "2018-05655",
+   "publication_date": "2018-03-21",
+   "regulation_id_numbers": [
+    "0910-AH60"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Advance notice of proposed rulemaking.",
+   "citation": "83 FR 12901",
+   "comments_close_on": "2018-06-25",
+   "docket_ids": [
+    "Docket No. FDA-2017-N-6107"
+   ],
+   "document_number": "2018-06047",
+   "publication_date": "2018-03-26",
+   "regulation_id_numbers": [
+    "0910-AH88"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Advance notice of proposed rulemaking; extension of comment period.",
+   "citation": "83 FR 26617",
+   "comments_close_on": "2018-07-25",
+   "docket_ids": [
+    "Docket No. FDA-2017-N-6107"
+   ],
+   "document_number": "2018-12367",
+   "publication_date": "2018-06-08",
+   "regulation_id_numbers": [
+    "0910-AH88"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Advance notice of proposed rulemaking; extension of comment period.",
+   "citation": "83 FR 26618",
+   "comments_close_on": "2018-07-19",
+   "docket_ids": [
+    "Docket No. FDA-2017-N-6565"
+   ],
+   "document_number": "2018-12369",
+   "publication_date": "2018-06-08",
+   "regulation_id_numbers": [
+    "0910-AH60"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  }
+ ],
+ "review_status": "staged",
+ "staged_documents": 12,
+ "summary": {
+  "amendment_dates": 5,
+  "by_effective_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 1,
+   "one_candidate": 3
+  },
+  "by_effective_or_publication_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 0,
+   "one_candidate": 4
+  },
+  "change_events": 6,
+  "changes": 4,
+  "note": "Proposals only. Nothing is selected, and no date here is a reviewed legal effective date."
+ },
+ "tolerance_days": 7
+}

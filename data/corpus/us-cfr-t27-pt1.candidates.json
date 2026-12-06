@@ -1,0 +1,96 @@
+{
+ "as_of": "2024-12-06",
+ "candidates": [
+  {
+   "assertion_id": "asrt_ff29199459c4bf15d22f",
+   "kind": "exception",
+   "paragraph": "/us/cfr/t27/s1.1/a",
+   "predicate": "HAS_EXCEPTION",
+   "provision_id": "/us/cfr/t27/s1.1",
+   "provision_version_id": "/us/cfr/t27/s1.1@sha256:b0d7476c987b1406ba0d01f5",
+   "span": [
+    0,
+    507
+   ],
+   "status": "candidate",
+   "trigger": "except"
+  },
+  {
+   "assertion_id": "asrt_09616f909569db0a02d5",
+   "kind": "obligation",
+   "paragraph": "/us/cfr/t27/s1.3/a",
+   "predicate": "HAS_OBLIGATION",
+   "provision_id": "/us/cfr/t27/s1.3",
+   "provision_version_id": "/us/cfr/t27/s1.3@sha256:107c6704de70a602526dd3f2",
+   "span": [
+    0,
+    416
+   ],
+   "status": "candidate",
+   "trigger": "shall"
+  },
+  {
+   "assertion_id": "asrt_15656cbc3465c304dae0",
+   "kind": "obligation",
+   "paragraph": "/us/cfr/t27/s1.59/c",
+   "predicate": "HAS_OBLIGATION",
+   "provision_id": "/us/cfr/t27/s1.59",
+   "provision_version_id": "/us/cfr/t27/s1.59@sha256:3a8aa7c309f3f7f967ecf9a2",
+   "span": [
+    779,
+    1286
+   ],
+   "status": "candidate",
+   "trigger": "shall"
+  },
+  {
+   "assertion_id": "asrt_7e7f6f9a16c67cf553f3",
+   "kind": "exception",
+   "paragraph": "/us/cfr/t27/s1.60/b/1",
+   "predicate": "HAS_EXCEPTION",
+   "provision_id": "/us/cfr/t27/s1.60",
+   "provision_version_id": "/us/cfr/t27/s1.60@sha256:8ef7917829c52a5ce6fd0d49",
+   "span": [
+    486,
+    697
+   ],
+   "status": "candidate",
+   "trigger": "exempt"
+  },
+  {
+   "assertion_id": "asrt_d23a1b502f9a9ef11868",
+   "kind": "exception",
+   "paragraph": "/us/cfr/t27/s1.60/c/2",
+   "predicate": "HAS_EXCEPTION",
+   "provision_id": "/us/cfr/t27/s1.60",
+   "provision_version_id": "/us/cfr/t27/s1.60@sha256:8ef7917829c52a5ce6fd0d49",
+   "span": [
+    1508,
+    1642
+   ],
+   "status": "candidate",
+   "trigger": "except"
+  }
+ ],
+ "counts": {
+  "by_kind": {
+   "exception": 3,
+   "obligation": 2
+  },
+  "candidates": 5,
+  "paragraphs_with_a_candidate": 5
+ },
+ "method": "deterministic_modal_v1",
+ "note": "Pattern matches awaiting review. Not verified duties: no actor, deadline or applicability has been decided, and duties stated without the matched phrases are not listed.",
+ "paragraphs": 76,
+ "part_id": "/us/cfr/t27/pt1",
+ "sections": 42,
+ "skipped": {
+  "hierarchy_unreliable": [
+   "/us/cfr/t27/s1.10"
+  ],
+  "paragraph_ambiguous": 0,
+  "paragraph_without_id": 43,
+  "section_not_present": []
+ }
+}
