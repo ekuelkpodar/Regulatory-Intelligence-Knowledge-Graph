@@ -1,0 +1,73 @@
+{
+ "corpus_id": "/us/cfr/t29/pt1607",
+ "follow_ups": [],
+ "log_against_text": [
+  {
+   "amendment_date": "2017-01-03",
+   "log_rows": 23,
+   "log_rows_without_a_single_section": [],
+   "reason": "a snapshot for the date or the day before is missing",
+   "status": "not_comparable"
+  }
+ ],
+ "method": "date_window_v2",
+ "note": "Unreviewed. Candidates are listed, never selected. Dates are copied from the sources; none is a reviewed legal effective date.",
+ "proposals": [
+  {
+   "amendment_date": "2017-01-03",
+   "candidates": [],
+   "change_event_ids": [
+    30867,
+    30869,
+    30870,
+    30872,
+    30873,
+    30874,
+    30876,
+    30878,
+    30879,
+    30881,
+    30882,
+    30883,
+    30884,
+    30885,
+    30886,
+    30887,
+    30888,
+    30889,
+    30868,
+    30871,
+    30875,
+    30877,
+    30880
+   ],
+   "documents_considered": 0,
+   "method": "date_window_v2",
+   "outcome_any": "log_start",
+   "outcome_effective": "log_start",
+   "part_id": "/us/cfr/t29/pt1607",
+   "review_status": "staged",
+   "tolerance_days": 7
+  }
+ ],
+ "proposed_rules_naming_the_part": [],
+ "review_status": "staged",
+ "staged_documents": 0,
+ "summary": {
+  "amendment_dates": 1,
+  "by_effective_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 0,
+   "one_candidate": 0
+  },
+  "by_effective_or_publication_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 0,
+   "one_candidate": 0
+  },
+  "change_events": 0,
+  "changes": 0,
+  "note": "Proposals only. Nothing is selected, and no date here is a reviewed legal effective date."
+ },
+ "tolerance_days": 7
+}
