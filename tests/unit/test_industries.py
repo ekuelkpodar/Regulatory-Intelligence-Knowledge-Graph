@@ -539,6 +539,7 @@ def test_the_explorer_carries_the_industry_view_with_counts_only(real, loaded, t
     workflow = ReviewWorkflow(loaded)
     report = coverage.report(real, None, CORPUS, store=loaded)
     report["industries"][6]["slices"][0]["assertions"] = {"approved": 2, "candidate": 5, "reviewed": 1}
+    report["industries"][6]["slices"][5]["assertions"] = None                         # as for a part that is not held
     view = explorer.industry_view(report)
     first = view["industries"][6]["slices"][0]
     assert first["approved_assertions"] == 2 and first["unapproved_assertions"] == 6
