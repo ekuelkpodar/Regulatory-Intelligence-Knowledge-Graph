@@ -1,0 +1,171 @@
+{
+ "corpus_id": "/us/cfr/t49/pt567",
+ "follow_ups": [
+  {
+   "action": "Final rule.",
+   "citation": "87 FR 13209",
+   "document_number": "2022-04030",
+   "later_documents": [],
+   "publication_date": "2022-03-09",
+   "review_status": "staged",
+   "warning": null
+  }
+ ],
+ "log_against_text": [
+  {
+   "amendment_date": "2016-12-27",
+   "log_rows": 8,
+   "log_rows_without_a_single_section": [],
+   "reason": "a snapshot for the date or the day before is missing",
+   "status": "not_comparable"
+  },
+  {
+   "added": 1,
+   "amendment_date": "2022-03-09",
+   "changed": 3,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 7,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  },
+  {
+   "added": 0,
+   "amendment_date": "2023-12-05",
+   "changed": 0,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [
+    "/us/cfr/t49/s567.3"
+   ],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 1,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  }
+ ],
+ "method": "date_window_v2",
+ "note": "Unreviewed. Candidates are listed, never selected. Dates are copied from the sources; none is a reviewed legal effective date.",
+ "proposals": [
+  {
+   "amendment_date": "2016-12-27",
+   "candidates": [],
+   "change_event_ids": [
+    24300,
+    24302,
+    24303,
+    24306,
+    24310,
+    24312,
+    24313,
+    24311
+   ],
+   "documents_considered": 1,
+   "method": "date_window_v2",
+   "outcome_any": "log_start",
+   "outcome_effective": "log_start",
+   "part_id": "/us/cfr/t49/pt567",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2022-03-09",
+   "candidates": [
+    {
+     "action": "Final rule.",
+     "basis": [
+      "effective_on",
+      "publication_date"
+     ],
+     "citation": "87 FR 13209",
+     "document_number": "2022-04030",
+     "effective_delta_days": 0,
+     "effective_on_as_published": "2022-03-09",
+     "later_documents": [],
+     "pages": [
+      13209,
+      13236
+     ],
+     "publication_date": "2022-03-09",
+     "publication_delta_days": 0,
+     "raw_artifact_sha256": "8e29f696a9d063e0e3c5c056439cc308527404082a85797254bef4b33389675e",
+     "source_amendment_links": [],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    24301,
+    24304,
+    24307,
+    24314,
+    24308,
+    24309,
+    24315
+   ],
+   "documents_considered": 1,
+   "method": "date_window_v2",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "one_candidate",
+   "part_id": "/us/cfr/t49/pt567",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2023-12-05",
+   "candidates": [],
+   "change_event_ids": [
+    24305
+   ],
+   "documents_considered": 1,
+   "method": "date_window_v2",
+   "outcome_any": "no_candidate",
+   "outcome_effective": "no_candidate",
+   "part_id": "/us/cfr/t49/pt567",
+   "review_status": "staged",
+   "tolerance_days": 7
+  }
+ ],
+ "proposed_rules_naming_the_part": [
+  {
+   "action": "Notice of proposed rulemaking.",
+   "citation": "85 FR 792",
+   "comments_close_on": "2020-02-06",
+   "docket_ids": [
+    "Docket No. NHTSA-2019-0121"
+   ],
+   "document_number": "2019-27211",
+   "publication_date": "2020-01-07",
+   "regulation_id_numbers": [
+    "2127-AL77"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  }
+ ],
+ "review_status": "staged",
+ "staged_documents": 2,
+ "summary": {
+  "amendment_dates": 3,
+  "by_effective_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 1,
+   "one_candidate": 1
+  },
+  "by_effective_or_publication_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 1,
+   "one_candidate": 1
+  },
+  "change_events": 8,
+  "changes": 2,
+  "note": "Proposals only. Nothing is selected, and no date here is a reviewed legal effective date."
+ },
+ "tolerance_days": 7
+}

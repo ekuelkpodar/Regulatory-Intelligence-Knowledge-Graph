@@ -1,0 +1,133 @@
+{
+ "corpus_id": "/us/cfr/t30/pt46",
+ "follow_ups": [
+  {
+   "action": "Final rule; technical amendment.",
+   "citation": "91 FR 9446",
+   "document_number": "2026-03902",
+   "later_documents": [],
+   "publication_date": "2026-02-26",
+   "review_status": "staged",
+   "warning": null
+  }
+ ],
+ "log_against_text": [
+  {
+   "amendment_date": "2016-10-04",
+   "log_rows": 21,
+   "log_rows_without_a_single_section": [],
+   "reason": "a snapshot for the date or the day before is missing",
+   "status": "not_comparable"
+  },
+  {
+   "added": 0,
+   "amendment_date": "2026-02-26",
+   "changed": 2,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 2,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  }
+ ],
+ "method": "date_window_v2",
+ "note": "Unreviewed. Candidates are listed, never selected. Dates are copied from the sources; none is a reviewed legal effective date.",
+ "proposals": [
+  {
+   "amendment_date": "2016-10-04",
+   "candidates": [],
+   "change_event_ids": [
+    20299,
+    20300,
+    20301,
+    20302,
+    20303,
+    20305,
+    20308,
+    20309,
+    20313,
+    20317,
+    20318,
+    20320,
+    20306,
+    20310,
+    20314,
+    20319,
+    20321,
+    20311,
+    20315,
+    20312,
+    20316
+   ],
+   "documents_considered": 1,
+   "method": "date_window_v2",
+   "outcome_any": "log_start",
+   "outcome_effective": "log_start",
+   "part_id": "/us/cfr/t30/pt46",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2026-02-26",
+   "candidates": [
+    {
+     "action": "Final rule; technical amendment.",
+     "basis": [
+      "effective_on",
+      "publication_date"
+     ],
+     "citation": "91 FR 9446",
+     "document_number": "2026-03902",
+     "effective_delta_days": 0,
+     "effective_on_as_published": "2026-02-26",
+     "later_documents": [],
+     "pages": [
+      9446,
+      9449
+     ],
+     "publication_date": "2026-02-26",
+     "publication_delta_days": 0,
+     "raw_artifact_sha256": "4ee5aeae5e7cee6982c4593945742585c52fb41a4321d6fd61d479739a0fa021",
+     "source_amendment_links": [],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    20304,
+    20307
+   ],
+   "documents_considered": 1,
+   "method": "date_window_v2",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "one_candidate",
+   "part_id": "/us/cfr/t30/pt46",
+   "review_status": "staged",
+   "tolerance_days": 7
+  }
+ ],
+ "proposed_rules_naming_the_part": [],
+ "review_status": "staged",
+ "staged_documents": 1,
+ "summary": {
+  "amendment_dates": 2,
+  "by_effective_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 0,
+   "one_candidate": 1
+  },
+  "by_effective_or_publication_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 0,
+   "one_candidate": 1
+  },
+  "change_events": 2,
+  "changes": 1,
+  "note": "Proposals only. Nothing is selected, and no date here is a reviewed legal effective date."
+ },
+ "tolerance_days": 7
+}

@@ -1,0 +1,176 @@
+{
+ "corpus_id": "/us/cfr/t30/pt48",
+ "follow_ups": [
+  {
+   "action": "Final rule; technical amendment.",
+   "citation": "91 FR 9446",
+   "document_number": "2026-03902",
+   "later_documents": [],
+   "publication_date": "2026-02-26",
+   "review_status": "staged",
+   "warning": null
+  }
+ ],
+ "log_against_text": [
+  {
+   "amendment_date": "2016-10-04",
+   "log_rows": 31,
+   "log_rows_without_a_single_section": [],
+   "reason": "a snapshot for the date or the day before is missing",
+   "status": "not_comparable"
+  },
+  {
+   "added": 0,
+   "amendment_date": "2026-02-26",
+   "changed": 4,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 4,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  }
+ ],
+ "method": "date_window_v2",
+ "note": "Unreviewed. Candidates are listed, never selected. Dates are copied from the sources; none is a reviewed legal effective date.",
+ "proposals": [
+  {
+   "amendment_date": "2016-10-04",
+   "candidates": [],
+   "change_event_ids": [
+    20322,
+    20323,
+    20324,
+    20325,
+    20327,
+    20339,
+    20340,
+    20342,
+    20344,
+    20346,
+    20347,
+    20349,
+    20350,
+    20352,
+    20329,
+    20353,
+    20354,
+    20355,
+    20331,
+    20332,
+    20334,
+    20336,
+    20337,
+    20338,
+    20351,
+    20345,
+    20328,
+    20341,
+    20348,
+    20333,
+    20335
+   ],
+   "documents_considered": 1,
+   "method": "date_window_v2",
+   "outcome_any": "log_start",
+   "outcome_effective": "log_start",
+   "part_id": "/us/cfr/t30/pt48",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2026-02-26",
+   "candidates": [
+    {
+     "action": "Final rule; technical amendment.",
+     "basis": [
+      "effective_on",
+      "publication_date"
+     ],
+     "citation": "91 FR 9446",
+     "document_number": "2026-03902",
+     "effective_delta_days": 0,
+     "effective_on_as_published": "2026-02-26",
+     "later_documents": [],
+     "pages": [
+      9446,
+      9449
+     ],
+     "publication_date": "2026-02-26",
+     "publication_delta_days": 0,
+     "raw_artifact_sha256": "f45c84341ad40784da1ffda65e610ea02e1cd2c67c2b665a051078dd3344b6d8",
+     "source_amendment_links": [],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    20326,
+    20343,
+    20330,
+    20356
+   ],
+   "documents_considered": 1,
+   "method": "date_window_v2",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "one_candidate",
+   "part_id": "/us/cfr/t30/pt48",
+   "review_status": "staged",
+   "tolerance_days": 7
+  }
+ ],
+ "proposed_rules_naming_the_part": [
+  {
+   "action": "Proposed rule; request for comments.",
+   "citation": "90 FR 28383",
+   "comments_close_on": "2025-07-31",
+   "docket_ids": [
+    "Docket No. MSHA-2025-0085"
+   ],
+   "document_number": "2025-12231",
+   "publication_date": "2025-07-01",
+   "regulation_id_numbers": [
+    "1219-AC19"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Proposed rule; extension of comment period.",
+   "citation": "90 FR 34405",
+   "comments_close_on": "2025-09-02",
+   "docket_ids": [
+    "Docket No. MSHA-2025-0085"
+   ],
+   "document_number": "2025-13749",
+   "publication_date": "2025-07-22",
+   "regulation_id_numbers": [
+    "1219-AC19"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  }
+ ],
+ "review_status": "staged",
+ "staged_documents": 3,
+ "summary": {
+  "amendment_dates": 2,
+  "by_effective_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 0,
+   "one_candidate": 1
+  },
+  "by_effective_or_publication_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 0,
+   "one_candidate": 1
+  },
+  "change_events": 4,
+  "changes": 1,
+  "note": "Proposals only. Nothing is selected, and no date here is a reviewed legal effective date."
+ },
+ "tolerance_days": 7
+}
