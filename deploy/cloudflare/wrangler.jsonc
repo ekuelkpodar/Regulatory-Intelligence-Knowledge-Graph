@@ -6,6 +6,9 @@
   "name": "regulatory-ontology",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
+  // "true": pages may be indexed by search engines (the owner asked on 2026-12-07). Anything else: noindex everywhere.
+  // build.sh must be run the same way, or pack.py refuses the pages.
+  "vars": { "INDEXABLE": "true" },
   "kv_namespaces": [{ "binding": "PAGES", "id": "7de92395f973481899f6bf875a068167" }],
   "workers_dev": false,
   "preview_urls": false,
