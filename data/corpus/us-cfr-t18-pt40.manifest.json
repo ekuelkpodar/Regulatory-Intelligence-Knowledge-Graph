@@ -1,0 +1,114 @@
+{
+ "change_log": {
+  "amendment_dates": [
+   "2017-01-03"
+  ],
+  "artifact_sha256": "080f859ed0a7b1a291c6a00ed31a7373373a99e677262db008a569f9612b0540",
+  "events": [
+   {
+    "amendment_date": "2017-01-03",
+    "identifier": "40.1",
+    "issue_date": "2017-01-03",
+    "removed": 0,
+    "substantive": 1,
+    "unit_type": "section"
+   },
+   {
+    "amendment_date": "2017-01-03",
+    "identifier": "40.2",
+    "issue_date": "2017-01-03",
+    "removed": 0,
+    "substantive": 1,
+    "unit_type": "section"
+   },
+   {
+    "amendment_date": "2017-01-03",
+    "identifier": "40.3",
+    "issue_date": "2017-01-03",
+    "removed": 0,
+    "substantive": 1,
+    "unit_type": "section"
+   }
+  ],
+  "retrieved_at": "2026-12-07T01:42:33Z",
+  "rows": 3,
+  "source_url": "https://www.ecfr.gov/api/versioner/v1/versions/title-18.json?part=40"
+ },
+ "citation": "18 CFR part 40",
+ "corpus_id": "/us/cfr/t18/pt40",
+ "counts": {
+  "appendices": 0,
+  "section_versions": 3,
+  "sections": 3,
+  "snapshots": 1,
+  "unavailable": 1
+ },
+ "manifest_version": 1,
+ "note": "Hashes, URLs and dates only; the text is not committed. The eCFR is an editorial compilation, not an official edition. Snapshot dates are observation dates and amendment dates are the source's own; neither is a legal effective date. Nothing here has been reviewed.",
+ "section_versions": [
+  {
+   "artifacts": [
+    "84f63d8a930f5f0528629046fec6d0a3973ba836f81006429e47a887df1706d0"
+   ],
+   "first_observed": "2017-01-03",
+   "last_observed": "2017-01-03",
+   "provision_id": "/us/cfr/t18/s40.1",
+   "text_sha256": "3fe70ea8c05d18a4f8fb1b07fbec42b54b50792327b190b44dee8198b46dc9ae",
+   "version_id": "/us/cfr/t18/s40.1@sha256:3fe70ea8c05d18a4f8fb1b07"
+  },
+  {
+   "artifacts": [
+    "84f63d8a930f5f0528629046fec6d0a3973ba836f81006429e47a887df1706d0"
+   ],
+   "first_observed": "2017-01-03",
+   "last_observed": "2017-01-03",
+   "provision_id": "/us/cfr/t18/s40.2",
+   "text_sha256": "830c17d886104d603866c397b911328d393d0d4e367c7c8a4f4c048c7446ec5d",
+   "version_id": "/us/cfr/t18/s40.2@sha256:830c17d886104d603866c397"
+  },
+  {
+   "artifacts": [
+    "84f63d8a930f5f0528629046fec6d0a3973ba836f81006429e47a887df1706d0"
+   ],
+   "first_observed": "2017-01-03",
+   "last_observed": "2017-01-03",
+   "provision_id": "/us/cfr/t18/s40.3",
+   "text_sha256": "c377edc616a4baf289916ba4f7cb55f9767004ae046f0841f0bd65fa3cfb6ca3",
+   "version_id": "/us/cfr/t18/s40.3@sha256:c377edc616a4baf289916ba4"
+  }
+ ],
+ "snapshots": [
+  {
+   "artifact_sha256": "84f63d8a930f5f0528629046fec6d0a3973ba836f81006429e47a887df1706d0",
+   "byte_length": 2267,
+   "http_status": 200,
+   "parser": "regkg.ecfr_xml",
+   "parser_version": "1.4.0",
+   "parser_warnings": 0,
+   "retrieved_at": "2026-12-07T01:42:37Z",
+   "roles": [
+    "amendment_date"
+   ],
+   "sections": 3,
+   "snapshot_basis": "ecfr_point_in_time_request",
+   "snapshot_date": "2017-01-03",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2017-01-03/title-18.xml?part=40"
+  }
+ ],
+ "source_id": "ecfr_versioner_v1",
+ "unavailable": [
+  {
+   "attempts": 1,
+   "http_statuses": [
+    404
+   ],
+   "last_attempt_at": "2026-12-07T01:42:35Z",
+   "last_error": "HTTP 404",
+   "roles": [
+    "day_before"
+   ],
+   "snapshot_date": "2017-01-02",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2017-01-02/title-18.xml?part=40"
+  }
+ ]
+}

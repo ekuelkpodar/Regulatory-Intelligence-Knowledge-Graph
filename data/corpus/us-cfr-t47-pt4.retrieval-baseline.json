@@ -1,0 +1,143 @@
+{
+ "abstained_at_default_threshold": 2,
+ "benchmark": "heading_to_text",
+ "cases": 11,
+ "index": {
+  "paragraphs": 29481,
+  "parts": [
+   "/us/cfr/t14/pt139",
+   "/us/cfr/t15/pt791",
+   "/us/cfr/t18/pt12",
+   "/us/cfr/t18/pt40",
+   "/us/cfr/t22/pt120",
+   "/us/cfr/t28/pt36",
+   "/us/cfr/t33/pt105",
+   "/us/cfr/t33/pt222",
+   "/us/cfr/t40/pt142",
+   "/us/cfr/t40/pt355",
+   "/us/cfr/t40/pt372",
+   "/us/cfr/t42/pt414",
+   "/us/cfr/t47/pt4",
+   "/us/cfr/t6/pt27"
+  ],
+  "versions": 1204
+ },
+ "k": 5,
+ "lexical": {
+  "mrr": 0.545,
+  "not_found": 2,
+  "recall_at_1": 0.364,
+  "recall_at_3": 0.727,
+  "recall_at_5": 0.727
+ },
+ "lexical_plus_citations": {
+  "mrr": 0.545,
+  "not_found": 2,
+  "recall_at_1": 0.364,
+  "recall_at_3": 0.727,
+  "recall_at_5": 0.727
+ },
+ "note": "heading_to_text asks whether a section's own text is found from its heading. It is not a relevance judgement by a person and says nothing about legal questions.",
+ "part_id": "/us/cfr/t47/pt4",
+ "per_case": [
+  {
+   "expected": [
+    "/us/cfr/t47/s4.1"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t47/s4.11"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t47/s4.13"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t47/s4.15"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t47/s4.17"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t47/s4.18"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t47/s4.2"
+   ],
+   "rank": {
+    "lexical": 3,
+    "lexical_plus_citations": 3
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t47/s4.3"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t47/s4.5"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t47/s4.7"
+   ],
+   "rank": {
+    "lexical": 6,
+    "lexical_plus_citations": 6
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t47/s4.9"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  }
+ ]
+}

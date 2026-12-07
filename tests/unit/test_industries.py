@@ -217,7 +217,7 @@ def test_a_target_that_names_an_unknown_source_is_refused(copy):
 def test_a_source_removed_from_the_registry_breaks_every_profile_that_uses_it(copy):
     copy.edit("sources.json", lambda d: d["sources"].remove(next(s for s in d["sources"] if s["source_id"] == "ecfr_versioner_v1")))
     problems = copy.problems()
-    assert sum("names unknown source 'ecfr_versioner_v1'" in p for p in problems) == 195
+    assert sum("names unknown source 'ecfr_versioner_v1'" in p for p in problems) == 216
 
 
 @pytest.mark.parametrize("change, message", [
@@ -328,10 +328,10 @@ def test_the_plan_is_deterministic_and_counts_each_part_once(real, tmp_path):
     totals = first["totals"]
     references = sum(len(p["targets"]) for p in real.profiles.values())
     unique = {(t["title"], t["part"]) for p in real.profiles.values() for t in p["targets"]}
-    assert totals["target_references"] == references == 195
-    assert totals["jobs"] == len(unique) == len({j["job_key"] for j in first["jobs"]}) == 168
+    assert totals["target_references"] == references == 216
+    assert totals["jobs"] == len(unique) == len({j["job_key"] for j in first["jobs"]}) == 189
     assert totals["references_saved_by_deduplication"] == references - len(unique)
-    assert totals["by_state"] == {"planned": 168}
+    assert totals["by_state"] == {"planned": 189}
     assert totals["estimated_requests"] is None and totals["estimated_storage_bytes"] is None
     assert all(j["state"] == "planned" and j["committed"] is None for j in first["jobs"])
     assert [j["target_id"] for j in first["jobs"]] == [j["target_id"] for j in sorted(first["jobs"], key=plan._order)]
@@ -404,7 +404,7 @@ def test_the_plan_for_the_committed_corpus_finds_every_record_of_the_fourteen_he
     assert all(j["committed"]["missing_files"] for j in report["jobs"] if j["state"] == "partial")
     # a state of the files, not of review. The catalog's other parts are being loaded (2026-12-05), so only the sum is fixed
     states = report["totals"]["by_state"]
-    assert sum(states.values()) == 168 and set(states) <= {"planned", "partial", "succeeded"}
+    assert sum(states.values()) == 189 and set(states) <= {"planned", "partial", "succeeded"}
     manifests = len(list(CORPUS.glob("*.manifest.json")))
     assert states.get("partial", 0) + states.get("succeeded", 0) == manifests >= 14
 
@@ -460,7 +460,7 @@ def test_coverage_of_the_committed_corpus(real):
     assert share["denominator"] == 10 and 8 <= share["numerator"] <= 10 and share["fraction"] == share["numerator"] / 10
     assert devices["pattern_candidates"] >= 584
     totals = report["totals"]
-    assert (totals["industries"], totals["unique_targets"]) == (50, 168) and totals["industries_with_no_part_level_target"] == 1
+    assert (totals["industries"], totals["unique_targets"]) == (50, 189) and totals["industries_with_no_part_level_target"] == 1
     # the catalog's other parts are being loaded (2026-12-05): the fourteen first parts are a floor, the files give the sum
     assert totals["unique_targets_complete"] >= 14 and totals["industries_with_a_held_target"] >= 12
     assert totals["unique_targets_complete"] + totals["unique_targets_partial"] == len(list(CORPUS.glob("*.manifest.json")))
@@ -522,7 +522,7 @@ def test_industry_plan_is_reproducible_writes_only_where_told_and_touches_no_sto
     assert second == first and json.loads((tmp_path / "out" / "plan.json").read_text()) == first
     assert sorted(p.name for p in tmp_path.iterdir()) == ["out"]
     code, everything = run(capsys, "industry-plan", "--dry-run", "--all", *base)
-    assert code == 0 and everything["totals"]["jobs"] == 168
+    assert code == 0 and everything["totals"]["jobs"] == 189
 
 
 def test_industry_coverage_command(capsys, tmp_path):
@@ -613,14 +613,14 @@ def test_the_target_check_finds_missing_and_reserved_parts_and_changes_no_status
     from regkg.ingest.http import HttpClient
     api = FakeStructure(real, missing={(45, "164")}, reserved={(21, "814")})
     report = targets.check(real, HttpClient(api, min_interval=0, sleep=lambda s: None), raw)
-    assert report["complete"] and report["counts"] == {"found": 166, "reserved": 1, "not_found": 1, "not_checked": 0, "targets": 168}
+    assert report["complete"] and report["counts"] == {"found": 187, "reserved": 1, "not_found": 1, "not_checked": 0, "targets": 189}
     by = {t["citation"]: t for t in report["targets"]}
     assert by["45 CFR part 164"]["result"] == "not_found" and by["45 CFR part 164"]["heading_as_published"] is None
     assert by["45 CFR part 164"]["requested_by"] == ["cloud", "cybersecurity", "healthcare", "healthcare-it", "long-term-care"]
     assert by["21 CFR part 814"]["result"] == "reserved"
     assert by["21 CFR part 820"] == {**by["21 CFR part 820"], "result": "found", "sections_listed": 2,
                                      "heading_as_published": "Synthetic heading 21-820"}
-    assert len(api.calls) == 1 + len(report["titles"]) == 25                     # the list of titles, then one request per title
+    assert len(api.calls) == 1 + len(report["titles"]) == 29                     # the list of titles, then one request per title
     assert all(t["artifact_sha256"] and t["as_of"] == "2026-01-15" for t in report["titles"].values())
     assert all(t["status"] == "candidate" for p in real.profiles.values() for t in p["targets"])
     assert "no target's status was changed" in report["note"]

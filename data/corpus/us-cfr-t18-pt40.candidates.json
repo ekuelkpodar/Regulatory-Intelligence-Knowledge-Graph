@@ -1,0 +1,51 @@
+{
+ "as_of": "2017-01-03",
+ "candidates": [
+  {
+   "assertion_id": "asrt_27dcfb8a7bd7575d5bb7",
+   "kind": "obligation",
+   "paragraph": "/us/cfr/t18/s40.1/b",
+   "predicate": "HAS_OBLIGATION",
+   "provision_id": "/us/cfr/t18/s40.1",
+   "provision_version_id": "/us/cfr/t18/s40.1@sha256:3fe70ea8c05d18a4f8fb1b07",
+   "span": [
+    232,
+    419
+   ],
+   "status": "candidate",
+   "trigger": "must"
+  },
+  {
+   "assertion_id": "asrt_0f044d9f84cea4dd5655",
+   "kind": "obligation",
+   "paragraph": "/us/cfr/t18/s40.2/a",
+   "predicate": "HAS_OBLIGATION",
+   "provision_id": "/us/cfr/t18/s40.2",
+   "provision_version_id": "/us/cfr/t18/s40.2@sha256:830c17d886104d603866c397",
+   "span": [
+    0,
+    179
+   ],
+   "status": "candidate",
+   "trigger": "must"
+  }
+ ],
+ "counts": {
+  "by_kind": {
+   "obligation": 2
+  },
+  "candidates": 2,
+  "paragraphs_with_a_candidate": 2
+ },
+ "method": "deterministic_modal_v1",
+ "note": "Pattern matches awaiting review. Not verified duties: no actor, deadline or applicability has been decided, and duties stated without the matched phrases are not listed.",
+ "paragraphs": 5,
+ "part_id": "/us/cfr/t18/pt40",
+ "sections": 3,
+ "skipped": {
+  "hierarchy_unreliable": [],
+  "paragraph_ambiguous": 0,
+  "paragraph_without_id": 1,
+  "section_not_present": []
+ }
+}

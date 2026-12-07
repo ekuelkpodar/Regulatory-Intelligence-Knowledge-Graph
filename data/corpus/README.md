@@ -303,3 +303,14 @@ Every file here was written again from a store rebuilt with parser 1.4.0 from th
 - **Candidates**: 584 and 2,538 as before; those on changed text have new IDs. None is reviewed.
 - **Federal Register text records** were located again from the held texts (`fetch-fr-text --held-only`). Instructions are found in 46 of the 75 documents for the six non-device parts, up from 7: the locator had required the words "is/are amended as follows", which EPA, CMS, HHS, FMCSA and FERC do not use. Of the other 29, 28 print no instruction mark (notifications, waivers, determinations, a delay, correction notes) and one correction (2022-24990) prints an unnumbered mark. The device records changed only in the locator version.
 - Retrieval baselines were re-measured on the 980-version index.
+
+## Twenty-one parts added for the infrastructure sectors (2026-12-07)
+
+At the owner's request, 21 parts were added to the catalog and loaded with `add-part --live --max-requests 600`, one at a time, each followed by `fetch-fr-text --live`: 6 CFR 27; 14 CFR 139; 15 CFR 774 and 791; 18 CFR 12 and 40; 22 CFR 120; 28 CFR 36; 33 CFR 105 and 222; 40 CFR 142, 180, 355 and 372; 42 CFR 414; 47 CFR 4 and 9; 48 CFR 52 and 252; 49 CFR 172 and 1580. No part failed.
+
+- 2,683 sections, 17 appendices, 5,227 versions, 1,477 snapshots (33 unavailable), 3,355 pattern-matched candidates, 1,536 Federal Register document records. None is reviewed.
+- **They were loaded in a separate working directory**, a fresh `var/all` in a cloud container, not in the store that holds the other 168 parts. `verify-corpus` passed there for all 21 manifests. That directory is gone; to hold the text, run `add-part` for each part in the main store and check it against the manifest here.
+- **Retrieval baselines** for these parts were measured on an index of these 21 parts only and are not comparable with the others.
+- 15 CFR part 7 is reserved in the eCFR; part 791 was added in its place. 41 CFR part 102-74 was not added: a hyphenated part number is refused.
+- Not looked at: unstructured sections and image markers in these parts.
+
