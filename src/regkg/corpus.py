@@ -21,6 +21,7 @@ from .ingest.http import FetchError, RequestBudgetExceeded
 from .normalize import ecfr_xml
 
 MANIFEST_VERSION = 1
+CURRENT_TEXT = "current_text_when_the_plan_gave_none"
 
 
 def plan(amendment_dates) -> list:
@@ -72,6 +73,22 @@ def build(client, raw, store, title, part, *, retry_unavailable: bool = False) -
             fetched.append(day)
         else:
             failed.append({"snapshot_date": day, "error": f"quarantined: {result['reason']}"})
+    if not failed and not have and not fetched:
+        # The whole log lies before the source's retrievable history (every planned date is unavailable), so the
+        # plan gives no text at all. Take the part as the source shows it now: one snapshot at the title's own
+        # "up to date as of" date. It is an observation like any other and says nothing about when the text took effect.
+        try:
+            day = ecfr.fetch_up_to_date(client, raw, title)
+            got = ecfr.fetch(client, title, part, day)
+            result = ecfr.normalize(got.pop("data"), raw=raw, store=store, **got)
+            if result["status"] == "ingested":
+                fetched.append(day)
+            else:
+                failed.append({"snapshot_date": day, "error": f"quarantined: {result['reason']}"})
+        except RequestBudgetExceeded as exc:
+            failed.append({"snapshot_date": None, "error": str(exc), "budget": True})
+        except (FetchError, ValueError) as exc:
+            failed.append({"snapshot_date": None, "role": CURRENT_TEXT, "error": str(exc)})
     return {"part_id": part_id, "change_log": events, "fetched": fetched, "already_ingested": skipped,
             "unavailable": unavailable, "failed": failed, "complete": not failed}
 
@@ -85,7 +102,12 @@ def manifest(raw, store, title, part) -> dict:
     events = reconcile.change_events(store, part_id)
     dates = reconcile.amendment_dates(store, part_id)
     snapshots, unavailable = [], []
-    for item in plan(dates):
+    planned = plan(dates)
+    # a snapshot outside the plan: the part as the source showed it when the plan itself gave no text (see build)
+    outside = sorted({r[0] for r in store.con.execute(
+        "SELECT DISTINCT c.snapshot_date FROM snapshot_coverage c JOIN parse_runs r ON r.id = c.parse_run_id "
+        "WHERE c.part_id=? AND r.source_id=?", (part_id, ecfr.SOURCE_ID))} - {item["snapshot_date"] for item in planned})
+    for item in planned + [{"snapshot_date": day, "roles": [CURRENT_TEXT]} for day in outside]:
         day, url = item["snapshot_date"], ecfr.full_url(title, item["snapshot_date"], part)
         covered = store.con.execute(
             "SELECT c.artifact_sha256, r.parser, r.parser_version, r.snapshot_basis, r.warnings, r.id "

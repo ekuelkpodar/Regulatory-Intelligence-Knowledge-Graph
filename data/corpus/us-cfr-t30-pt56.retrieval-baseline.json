@@ -1,0 +1,3930 @@
+{
+ "abstained_at_default_threshold": 34,
+ "benchmark": "heading_to_text",
+ "cases": 424,
+ "index": {
+  "paragraphs": 485820,
+  "parts": [
+   "/us/cfr/t10/pt20",
+   "/us/cfr/t10/pt205",
+   "/us/cfr/t10/pt50",
+   "/us/cfr/t10/pt52",
+   "/us/cfr/t10/pt72",
+   "/us/cfr/t10/pt73",
+   "/us/cfr/t12/pt208",
+   "/us/cfr/t12/pt217",
+   "/us/cfr/t12/pt225",
+   "/us/cfr/t12/pt3",
+   "/us/cfr/t12/pt30",
+   "/us/cfr/t12/pt324",
+   "/us/cfr/t14/pt121",
+   "/us/cfr/t14/pt135",
+   "/us/cfr/t14/pt21",
+   "/us/cfr/t14/pt25",
+   "/us/cfr/t14/pt43",
+   "/us/cfr/t14/pt91",
+   "/us/cfr/t17/pt1",
+   "/us/cfr/t17/pt229",
+   "/us/cfr/t17/pt23",
+   "/us/cfr/t17/pt240",
+   "/us/cfr/t17/pt275",
+   "/us/cfr/t18/pt35",
+   "/us/cfr/t18/pt38",
+   "/us/cfr/t18/pt39",
+   "/us/cfr/t21/pt1",
+   "/us/cfr/t21/pt101",
+   "/us/cfr/t21/pt11",
+   "/us/cfr/t21/pt117",
+   "/us/cfr/t21/pt1271",
+   "/us/cfr/t21/pt1301",
+   "/us/cfr/t21/pt210",
+   "/us/cfr/t21/pt211",
+   "/us/cfr/t21/pt312",
+   "/us/cfr/t21/pt314",
+   "/us/cfr/t21/pt600",
+   "/us/cfr/t21/pt801",
+   "/us/cfr/t21/pt803",
+   "/us/cfr/t21/pt806",
+   "/us/cfr/t21/pt807",
+   "/us/cfr/t21/pt812",
+   "/us/cfr/t21/pt814",
+   "/us/cfr/t21/pt820",
+   "/us/cfr/t21/pt821",
+   "/us/cfr/t21/pt830",
+   "/us/cfr/t21/pt860",
+   "/us/cfr/t29/pt1910",
+   "/us/cfr/t29/pt2560",
+   "/us/cfr/t30/pt250",
+   "/us/cfr/t30/pt46",
+   "/us/cfr/t30/pt48",
+   "/us/cfr/t30/pt550",
+   "/us/cfr/t30/pt56",
+   "/us/cfr/t31/pt1020",
+   "/us/cfr/t32/pt117",
+   "/us/cfr/t32/pt170",
+   "/us/cfr/t40/pt141",
+   "/us/cfr/t40/pt60",
+   "/us/cfr/t40/pt68",
+   "/us/cfr/t40/pt725",
+   "/us/cfr/t42/pt1001",
+   "/us/cfr/t42/pt482",
+   "/us/cfr/t42/pt489",
+   "/us/cfr/t42/pt493",
+   "/us/cfr/t45/pt147",
+   "/us/cfr/t45/pt155",
+   "/us/cfr/t45/pt156",
+   "/us/cfr/t45/pt160",
+   "/us/cfr/t45/pt164",
+   "/us/cfr/t45/pt46",
+   "/us/cfr/t47/pt1",
+   "/us/cfr/t47/pt20",
+   "/us/cfr/t47/pt25",
+   "/us/cfr/t47/pt52",
+   "/us/cfr/t47/pt64",
+   "/us/cfr/t49/pt1542",
+   "/us/cfr/t49/pt1544",
+   "/us/cfr/t49/pt192",
+   "/us/cfr/t49/pt195",
+   "/us/cfr/t49/pt395",
+   "/us/cfr/t7/pt340",
+   "/us/cfr/t9/pt416",
+   "/us/cfr/t9/pt417"
+  ],
+  "versions": 15477
+ },
+ "k": 5,
+ "lexical": {
+  "mrr": 0.697,
+  "not_found": 60,
+  "recall_at_1": 0.599,
+  "recall_at_3": 0.774,
+  "recall_at_5": 0.816
+ },
+ "lexical_plus_citations": {
+  "mrr": 0.697,
+  "not_found": 60,
+  "recall_at_1": 0.599,
+  "recall_at_3": 0.774,
+  "recall_at_5": 0.816
+ },
+ "note": "heading_to_text asks whether a section's own text is found from its heading. It is not a relevance judgement by a person and says nothing about legal questions.",
+ "part_id": "/us/cfr/t30/pt56",
+ "per_case": [
+  {
+   "expected": [
+    "/us/cfr/t30/pt56/app/appendix-i-to-subpart-c-of-part-56"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/pt56/app/appendix-i-to-subpart-m-of-part-56"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.1"
+   ],
+   "rank": {
+    "lexical": 6,
+    "lexical_plus_citations": 6
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.1000"
+   ],
+   "rank": {
+    "lexical": 4,
+    "lexical_plus_citations": 4
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.10001"
+   ],
+   "rank": {
+    "lexical": 7,
+    "lexical_plus_citations": 7
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.10002"
+   ],
+   "rank": {
+    "lexical": 3,
+    "lexical_plus_citations": 3
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.10003"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.10004"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.10005"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.10006"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.10007"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.10008"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.10009"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.10010"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.11001"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.11002"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.11003"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.11004"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.11005"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.11006"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.11007"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.11008"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.11009"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.11010"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.11011"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.11012"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.11013"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.11014"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.11016"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.11017"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.11025"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.11026"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.11027"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12001"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12002"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12003"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12004"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12005"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12006"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12007"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12008"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12010"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12011"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12012"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12013"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12014"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12016"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12017"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12018"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12019"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12020"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12021"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12022"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12023"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12025"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12026"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12027"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12028"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12030"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12032"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12033"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12034"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12035"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12036"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12037"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12038"
+   ],
+   "rank": {
+    "lexical": 4,
+    "lexical_plus_citations": 4
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12039"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12040"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12041"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12042"
+   ],
+   "rank": {
+    "lexical": 8,
+    "lexical_plus_citations": 8
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12045"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12047"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12048"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12050"
+   ],
+   "rank": {
+    "lexical": 4,
+    "lexical_plus_citations": 4
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12053"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12065"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12066"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12067"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12068"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12069"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.12071"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.13001"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.13010"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.13011"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.13012"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.13015"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.13017"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.13019"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.13020"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.13021"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.13030"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14000"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14100"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14101"
+   ],
+   "rank": {
+    "lexical": 6,
+    "lexical_plus_citations": 6
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14102"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14103"
+   ],
+   "rank": {
+    "lexical": 3,
+    "lexical_plus_citations": 3
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14104"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14105"
+   ],
+   "rank": {
+    "lexical": 7,
+    "lexical_plus_citations": 7
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14106"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14107"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14108"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14109"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14110"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14111"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14112"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14113"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14114"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14115"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14116"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14130"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14131"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14132"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14200"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14201"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14202"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14203"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14204"
+   ],
+   "rank": {
+    "lexical": 3,
+    "lexical_plus_citations": 3
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14205"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14206"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14207"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14208"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14209"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14210"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14211"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14212"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14213"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14214"
+   ],
+   "rank": {
+    "lexical": 3,
+    "lexical_plus_citations": 3
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14215"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14216"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14217"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14218"
+   ],
+   "rank": {
+    "lexical": 3,
+    "lexical_plus_citations": 3
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.14219"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.15001"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.15002"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.15003"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.15004"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.15005"
+   ],
+   "rank": {
+    "lexical": 4,
+    "lexical_plus_citations": 4
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.15006"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.15007"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.15014"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.15020"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.16001"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.16002"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.16003"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.16004"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.16005"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.16006"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.16007"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.16009"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.16010"
+   ],
+   "rank": {
+    "lexical": 8,
+    "lexical_plus_citations": 8
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.16011"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.16012"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.16013"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.16014"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.16015"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.16016"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.17001"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.18002"
+   ],
+   "rank": {
+    "lexical": 7,
+    "lexical_plus_citations": 7
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.18006"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.18009"
+   ],
+   "rank": {
+    "lexical": 3,
+    "lexical_plus_citations": 3
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.18010"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.18012"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.18013"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.18014"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.18020"
+   ],
+   "rank": {
+    "lexical": 7,
+    "lexical_plus_citations": 7
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19000"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19001"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19002"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19003"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19004"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19005"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19006"
+   ],
+   "rank": {
+    "lexical": 5,
+    "lexical_plus_citations": 5
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19007"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19008"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19009"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19010"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19011"
+   ],
+   "rank": {
+    "lexical": 5,
+    "lexical_plus_citations": 5
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19012"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19013"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19014"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19017"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19018"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19021"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19022"
+   ],
+   "rank": {
+    "lexical": 4,
+    "lexical_plus_citations": 4
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19023"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19024"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19025"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19026"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19027"
+   ],
+   "rank": {
+    "lexical": 3,
+    "lexical_plus_citations": 3
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19028"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19030"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19035"
+   ],
+   "rank": {
+    "lexical": 4,
+    "lexical_plus_citations": 4
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19036"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19037"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19038"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19045"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19049"
+   ],
+   "rank": {
+    "lexical": 5,
+    "lexical_plus_citations": 5
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19050"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19054"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19055"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19056"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19057"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19058"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19061"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19062"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19063"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19065"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19066"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19067"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19068"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19069"
+   ],
+   "rank": {
+    "lexical": 7,
+    "lexical_plus_citations": 7
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19070"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19071"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19072"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19073"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19074"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19075"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19076"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19077"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19078"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19079"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19080"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19081"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19083"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19090"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19091"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19092"
+   ],
+   "rank": {
+    "lexical": 7,
+    "lexical_plus_citations": 7
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19093"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19094"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19095"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19096"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19100"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19101"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19102"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19103"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19104"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19105"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19106"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19107"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19108"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19109"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19110"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19111"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19120"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19121"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19122"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19129"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19130"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19131"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19132"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19133"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19134"
+   ],
+   "rank": {
+    "lexical": 3,
+    "lexical_plus_citations": 3
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.19135"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.2"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.20001"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.20002"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.20003"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.20005"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.20008"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.20009"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.20010"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.20011"
+   ],
+   "rank": {
+    "lexical": 3,
+    "lexical_plus_citations": 3
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.20013"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.20014"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.23000"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.23001"
+   ],
+   "rank": {
+    "lexical": 3,
+    "lexical_plus_citations": 3
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.23002"
+   ],
+   "rank": {
+    "lexical": 3,
+    "lexical_plus_citations": 3
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.23003"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.23004"
+   ],
+   "rank": {
+    "lexical": 7,
+    "lexical_plus_citations": 7
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.3000"
+   ],
+   "rank": {
+    "lexical": 4,
+    "lexical_plus_citations": 4
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.3130"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.3131"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.3200"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.3201"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.3202"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.3203"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.3400"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.3401"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.3430"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4000"
+   ],
+   "rank": {
+    "lexical": 5,
+    "lexical_plus_citations": 5
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4011"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4100"
+   ],
+   "rank": {
+    "lexical": 5,
+    "lexical_plus_citations": 5
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4101"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4102"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4103"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4104"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4130"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4200"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4201"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4202"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4203"
+   ],
+   "rank": {
+    "lexical": 3,
+    "lexical_plus_citations": 3
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4230"
+   ],
+   "rank": {
+    "lexical": 5,
+    "lexical_plus_citations": 5
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4330"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4331"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4400"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4401"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4402"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4430"
+   ],
+   "rank": {
+    "lexical": 6,
+    "lexical_plus_citations": 6
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4500"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4501"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4502"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4503"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4530"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4531"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4600"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4601"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4602"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4603"
+   ],
+   "rank": {
+    "lexical": 6,
+    "lexical_plus_citations": 6
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.4604"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.5001"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.5001T"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.5002"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.5005"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.5005T"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.5006"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6000"
+   ],
+   "rank": {
+    "lexical": 6,
+    "lexical_plus_citations": 6
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6100"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6101"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6102"
+   ],
+   "rank": {
+    "lexical": 7,
+    "lexical_plus_citations": 7
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6130"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6131"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6132"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6133"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6200"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6201"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6202"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6203"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6204"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6205"
+   ],
+   "rank": {
+    "lexical": 3,
+    "lexical_plus_citations": 3
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6300"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6301"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6302"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6303"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6304"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6305"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6306"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6307"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6308"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6309"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6310"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6311"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6312"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6400"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6401"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6402"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6403"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6404"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6405"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6406"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6407"
+   ],
+   "rank": {
+    "lexical": 3,
+    "lexical_plus_citations": 3
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6500"
+   ],
+   "rank": {
+    "lexical": 4,
+    "lexical_plus_citations": 4
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6501"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6502"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6600"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6601"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6602"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6603"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6604"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6605"
+   ],
+   "rank": {
+    "lexical": 6,
+    "lexical_plus_citations": 6
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6700"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6701"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6800"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6801"
+   ],
+   "rank": {
+    "lexical": 8,
+    "lexical_plus_citations": 8
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6802"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6803"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6900"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6901"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6902"
+   ],
+   "rank": {
+    "lexical": 5,
+    "lexical_plus_citations": 5
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6903"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6904"
+   ],
+   "rank": {
+    "lexical": 4,
+    "lexical_plus_citations": 4
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.6905"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7002"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7003"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7004"
+   ],
+   "rank": {
+    "lexical": 4,
+    "lexical_plus_citations": 4
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7005"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7008"
+   ],
+   "rank": {
+    "lexical": 6,
+    "lexical_plus_citations": 6
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7009"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7010"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7011"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7012"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7013"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7018"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7050"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7051"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7052"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7053"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7055"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7056"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7801"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7802"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7803"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7804"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7805"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7806"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.7807"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9100"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9101"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9102"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9103"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9104"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9200"
+   ],
+   "rank": {
+    "lexical": 3,
+    "lexical_plus_citations": 3
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9201"
+   ],
+   "rank": {
+    "lexical": 4,
+    "lexical_plus_citations": 4
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9202"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9300"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9301"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9302"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9303"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9304"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9305"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9306"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9307"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9308"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9309"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9310"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9311"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9312"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9313"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9314"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9315"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9316"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9317"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9318"
+   ],
+   "rank": {
+    "lexical": 2,
+    "lexical_plus_citations": 2
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9319"
+   ],
+   "rank": {
+    "lexical": 1,
+    "lexical_plus_citations": 1
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t30/s56.9330"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  }
+ ]
+}

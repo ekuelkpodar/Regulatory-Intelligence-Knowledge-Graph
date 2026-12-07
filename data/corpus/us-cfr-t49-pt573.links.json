@@ -1,0 +1,99 @@
+{
+ "corpus_id": "/us/cfr/t49/pt573",
+ "follow_ups": [],
+ "log_against_text": [
+  {
+   "amendment_date": "2016-12-28",
+   "log_rows": 19,
+   "log_rows_without_a_single_section": [],
+   "reason": "a snapshot for the date or the day before is missing",
+   "status": "not_comparable"
+  },
+  {
+   "added": 0,
+   "amendment_date": "2018-05-30",
+   "changed": 0,
+   "in_log_but_text_unchanged": [
+    "/us/cfr/t49/s573.14"
+   ],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 1,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "differs",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  }
+ ],
+ "method": "date_window_v2",
+ "note": "Unreviewed. Candidates are listed, never selected. Dates are copied from the sources; none is a reviewed legal effective date.",
+ "proposals": [
+  {
+   "amendment_date": "2016-12-28",
+   "candidates": [],
+   "change_event_ids": [
+    24803,
+    24805,
+    24806,
+    24807,
+    24808,
+    24809,
+    24811,
+    24813,
+    24814,
+    24815,
+    24816,
+    24817,
+    24818,
+    24819,
+    24820,
+    24821,
+    24804,
+    24812,
+    24822
+   ],
+   "documents_considered": 0,
+   "method": "date_window_v2",
+   "outcome_any": "log_start",
+   "outcome_effective": "log_start",
+   "part_id": "/us/cfr/t49/pt573",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2018-05-30",
+   "candidates": [],
+   "change_event_ids": [
+    24810
+   ],
+   "documents_considered": 0,
+   "method": "date_window_v2",
+   "outcome_any": "no_candidate",
+   "outcome_effective": "no_candidate",
+   "part_id": "/us/cfr/t49/pt573",
+   "review_status": "staged",
+   "tolerance_days": 7
+  }
+ ],
+ "proposed_rules_naming_the_part": [],
+ "review_status": "staged",
+ "staged_documents": 0,
+ "summary": {
+  "amendment_dates": 2,
+  "by_effective_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 1,
+   "one_candidate": 0
+  },
+  "by_effective_or_publication_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 1,
+   "one_candidate": 0
+  },
+  "change_events": 1,
+  "changes": 1,
+  "note": "Proposals only. Nothing is selected, and no date here is a reviewed legal effective date."
+ },
+ "tolerance_days": 7
+}

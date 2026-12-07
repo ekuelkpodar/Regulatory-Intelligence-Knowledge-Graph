@@ -1,0 +1,241 @@
+{
+ "corpus_id": "/us/cfr/t31/pt10",
+ "follow_ups": [],
+ "log_against_text": [
+  {
+   "amendment_date": "2016-12-30",
+   "log_rows": 79,
+   "log_rows_without_a_single_section": [],
+   "reason": "a snapshot for the date or the day before is missing",
+   "status": "not_comparable"
+  },
+  {
+   "added": 0,
+   "amendment_date": "2017-10-11",
+   "changed": 2,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 4,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  },
+  {
+   "added": 0,
+   "amendment_date": "2019-11-15",
+   "changed": 2,
+   "in_log_but_text_unchanged": [
+    "/us/cfr/t31/s10.25"
+   ],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 5,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "differs",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  },
+  {
+   "added": 0,
+   "amendment_date": "2020-11-06",
+   "changed": 2,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 4,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  }
+ ],
+ "method": "date_window_v2",
+ "note": "Unreviewed. Candidates are listed, never selected. Dates are copied from the sources; none is a reviewed legal effective date.",
+ "proposals": [
+  {
+   "amendment_date": "2016-12-30",
+   "candidates": [],
+   "change_event_ids": [
+    34932,
+    34933,
+    34934,
+    34947,
+    34948,
+    34949,
+    34951,
+    34952,
+    34953,
+    34957,
+    34958,
+    34961,
+    34962,
+    34936,
+    34964,
+    34966,
+    34967,
+    34968,
+    34969,
+    34972,
+    34973,
+    34975,
+    34977,
+    34938,
+    34939,
+    34978,
+    34981,
+    34983,
+    34986,
+    34940,
+    34987,
+    34988,
+    34990,
+    34991,
+    34993,
+    34994,
+    34996,
+    34997,
+    34998,
+    35001,
+    34942,
+    35002,
+    35003,
+    35005,
+    35007,
+    35008,
+    35009,
+    35010,
+    35012,
+    35013,
+    35014,
+    34944,
+    35015,
+    35016,
+    35017,
+    34945,
+    35019,
+    35021,
+    35022,
+    35023,
+    34935,
+    34950,
+    34963,
+    34937,
+    34965,
+    34974,
+    34976,
+    34982,
+    34941,
+    34989,
+    34992,
+    34995,
+    34943,
+    35004,
+    35006,
+    35011,
+    35018,
+    34946,
+    35020
+   ],
+   "documents_considered": 0,
+   "method": "date_window_v2",
+   "outcome_any": "log_start",
+   "outcome_effective": "log_start",
+   "part_id": "/us/cfr/t31/pt10",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2017-10-11",
+   "candidates": [],
+   "change_event_ids": [
+    34979,
+    34984,
+    34980,
+    34985
+   ],
+   "documents_considered": 0,
+   "method": "date_window_v2",
+   "outcome_any": "no_candidate",
+   "outcome_effective": "no_candidate",
+   "part_id": "/us/cfr/t31/pt10",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2019-11-15",
+   "candidates": [],
+   "change_event_ids": [
+    34954,
+    34959,
+    34970,
+    34960,
+    34971
+   ],
+   "documents_considered": 0,
+   "method": "date_window_v2",
+   "outcome_any": "no_candidate",
+   "outcome_effective": "no_candidate",
+   "part_id": "/us/cfr/t31/pt10",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2020-11-06",
+   "candidates": [],
+   "change_event_ids": [
+    34955,
+    34999,
+    34956,
+    35000
+   ],
+   "documents_considered": 0,
+   "method": "date_window_v2",
+   "outcome_any": "no_candidate",
+   "outcome_effective": "no_candidate",
+   "part_id": "/us/cfr/t31/pt10",
+   "review_status": "staged",
+   "tolerance_days": 7
+  }
+ ],
+ "proposed_rules_naming_the_part": [
+  {
+   "action": "Notice of proposed rulemaking, notice of public hearing, and withdrawal of notice of proposed rulemaking.",
+   "citation": "89 FR 104915",
+   "comments_close_on": "2025-02-24",
+   "docket_ids": [
+    "REG-116610-20"
+   ],
+   "document_number": "2024-29371",
+   "publication_date": "2024-12-26",
+   "regulation_id_numbers": [
+    "1545-BQ12"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  }
+ ],
+ "review_status": "staged",
+ "staged_documents": 1,
+ "summary": {
+  "amendment_dates": 4,
+  "by_effective_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 3,
+   "one_candidate": 0
+  },
+  "by_effective_or_publication_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 3,
+   "one_candidate": 0
+  },
+  "change_events": 13,
+  "changes": 3,
+  "note": "Proposals only. Nothing is selected, and no date here is a reviewed legal effective date."
+ },
+ "tolerance_days": 7
+}

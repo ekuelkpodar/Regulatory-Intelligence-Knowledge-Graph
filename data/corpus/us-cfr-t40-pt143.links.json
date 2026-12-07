@@ -1,0 +1,269 @@
+{
+ "corpus_id": "/us/cfr/t40/pt143",
+ "follow_ups": [
+  {
+   "action": "Final rule.",
+   "citation": "85 FR 54235",
+   "document_number": "2020-16869",
+   "later_documents": [],
+   "publication_date": "2020-09-01",
+   "review_status": "staged",
+   "warning": null
+  }
+ ],
+ "log_against_text": [
+  {
+   "amendment_date": "2016-12-28",
+   "log_rows": 12,
+   "log_rows_without_a_single_section": [],
+   "reason": "a snapshot for the date or the day before is missing",
+   "status": "not_comparable"
+  },
+  {
+   "added": 0,
+   "amendment_date": "2020-09-01",
+   "changed": 0,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [
+    "/us/cfr/t40/s143.1"
+   ],
+   "log_rows": 3,
+   "log_rows_without_a_single_section": [
+    "143.10-143.20",
+    "143.5-143.9"
+   ],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  },
+  {
+   "added": 11,
+   "amendment_date": "2020-10-01",
+   "changed": 1,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 15,
+   "log_rows_without_a_single_section": [
+    "143.10-143.20",
+    "143.5-143.9"
+   ],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  },
+  {
+   "added": 0,
+   "amendment_date": "2021-07-19",
+   "changed": 0,
+   "in_log_but_text_unchanged": [
+    "/us/cfr/t40/s143.12",
+    "/us/cfr/t40/s143.16",
+    "/us/cfr/t40/s143.19"
+   ],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 3,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "differs",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  }
+ ],
+ "method": "date_window_v2",
+ "note": "Unreviewed. Candidates are listed, never selected. Dates are copied from the sources; none is a reviewed legal effective date.",
+ "proposals": [
+  {
+   "amendment_date": "2016-12-28",
+   "candidates": [],
+   "change_event_ids": [
+    27457,
+    27458,
+    27460,
+    27461,
+    27459,
+    27462,
+    27468,
+    27466,
+    27469,
+    27465,
+    27467,
+    27470
+   ],
+   "documents_considered": 1,
+   "method": "date_window_v2",
+   "outcome_any": "log_start",
+   "outcome_effective": "log_start",
+   "part_id": "/us/cfr/t40/pt143",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2020-09-01",
+   "candidates": [
+    {
+     "action": "Final rule.",
+     "basis": [
+      "publication_date",
+      "source_amendment_link"
+     ],
+     "citation": "85 FR 54235",
+     "document_number": "2020-16869",
+     "effective_delta_days": 30,
+     "effective_on_as_published": "2020-10-01",
+     "later_documents": [],
+     "pages": [
+      54235,
+      54259
+     ],
+     "publication_date": "2020-09-01",
+     "publication_delta_days": 0,
+     "raw_artifact_sha256": "fbab61b07b39f10f9902c40db30caebd9c1f8dcd1924958c9924f7ecec1453a0",
+     "source_amendment_links": [
+      "Link to an amendment published at 85 FR 54256, Sept. 1, 2020."
+     ],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    27463,
+    27475,
+    27471
+   ],
+   "documents_considered": 1,
+   "method": "date_window_v2",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "no_candidate",
+   "part_id": "/us/cfr/t40/pt143",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2020-10-01",
+   "candidates": [
+    {
+     "action": "Final rule.",
+     "basis": [
+      "effective_on",
+      "source_amendment_link"
+     ],
+     "citation": "85 FR 54235",
+     "document_number": "2020-16869",
+     "effective_delta_days": 0,
+     "effective_on_as_published": "2020-10-01",
+     "later_documents": [],
+     "pages": [
+      54235,
+      54259
+     ],
+     "publication_date": "2020-09-01",
+     "publication_delta_days": -30,
+     "raw_artifact_sha256": "fbab61b07b39f10f9902c40db30caebd9c1f8dcd1924958c9924f7ecec1453a0",
+     "source_amendment_links": [
+      "Link to an amendment published at 85 FR 54256, Sept. 1, 2020."
+     ],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    27464,
+    27473,
+    27476,
+    27477,
+    27478,
+    27480,
+    27481,
+    27482,
+    27483,
+    27485,
+    27486,
+    27487,
+    27489,
+    27472,
+    27474
+   ],
+   "documents_considered": 1,
+   "method": "date_window_v2",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "one_candidate",
+   "part_id": "/us/cfr/t40/pt143",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2021-07-19",
+   "candidates": [],
+   "change_event_ids": [
+    27479,
+    27484,
+    27488
+   ],
+   "documents_considered": 1,
+   "method": "date_window_v2",
+   "outcome_any": "no_candidate",
+   "outcome_effective": "no_candidate",
+   "part_id": "/us/cfr/t40/pt143",
+   "review_status": "staged",
+   "tolerance_days": 7
+  }
+ ],
+ "proposed_rules_naming_the_part": [
+  {
+   "action": "Proposed rule.",
+   "citation": "82 FR 4805",
+   "comments_close_on": "2017-04-17",
+   "docket_ids": [
+    "EPA-HQ-OW-2015-0680",
+    "FRL-9958-23-OW"
+   ],
+   "document_number": "2017-00743",
+   "publication_date": "2017-01-17",
+   "regulation_id_numbers": [
+    "2040-AF55"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Proposed rule; extension of comment period.",
+   "citation": "82 FR 17406",
+   "comments_close_on": "2017-05-17",
+   "docket_ids": [
+    "EPA-HQ-OW-2015-0680",
+    "FRL-9960-52-OW"
+   ],
+   "document_number": "2017-07148",
+   "publication_date": "2017-04-11",
+   "regulation_id_numbers": [
+    "2040-AF55"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  }
+ ],
+ "review_status": "staged",
+ "staged_documents": 3,
+ "summary": {
+  "amendment_dates": 4,
+  "by_effective_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 2,
+   "one_candidate": 1
+  },
+  "by_effective_or_publication_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 1,
+   "one_candidate": 2
+  },
+  "change_events": 21,
+  "changes": 3,
+  "note": "Proposals only. Nothing is selected, and no date here is a reviewed legal effective date."
+ },
+ "tolerance_days": 7
+}

@@ -26,7 +26,7 @@ from .. import ids
 from . import paragraphs as para
 
 PARSER_NAME = "regkg.ecfr_xml"
-PARSER_VERSION = "1.3.0"
+PARSER_VERSION = "1.4.0"
 
 DIV_TYPES = {"TITLE": "title", "SUBTITLE": "subtitle", "CHAPTER": "chapter", "SUBCHAP": "subchapter",
              "PART": "part", "SUBPART": "subpart", "SUBJGRP": "subject_group", "SECTION": "section",
@@ -42,6 +42,12 @@ PARA_TAGS = {"P", "FP", "PSPACE"}
 IMAGE_TAGS = {"img", "IMG", "GPH", "GID"}
 IMAGE_MARK = "[image not reproduced: {}]"
 _IMAGE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,80}")
+# Raised and lowered text is written the way plain text usually writes it, so that "10<sup>3</sup>" does not read
+# as 103 and a footnote mark does not join the word before it: 10^3, Cl_2, word^1. It is braced when it is more
+# than one plain token, or when a letter or digit follows it directly, so that where it ends is never a guess:
+# x^{n - 1}, H_{2}O.
+SCRIPT_TAGS = {"sup": "^", "SUP": "^", "SU": "^", "sub": "_", "SUB": "_"}
+_SCRIPT_TOKEN = re.compile(r"[A-Za-z0-9.+\-\u2212*]+")
 _WS = re.compile(r"\s+")
 _META_TITLE = re.compile(r'"citation"\s*:\s*"(\d+) CFR ')
 _SECTION_N = re.compile(r"^(?:§+\s*)?([0-9]+[a-zA-Z]?\.[0-9A-Za-z]+(?:-[0-9A-Za-z]+)*)$")
@@ -120,6 +126,14 @@ def _image_mark(node: Node) -> str:
     return IMAGE_MARK.format(name if _IMAGE_NAME.fullmatch(name) else "unnamed")
 
 
+def _script(mark: str, inner: str, followed_by: str) -> str:
+    inner = _WS.sub(" ", para.strip_marks(inner).replace("\u00a0", " ")).strip()
+    if not inner:
+        return ""
+    plain = _SCRIPT_TOKEN.fullmatch(inner) and not followed_by[:1].isalnum()
+    return mark + (inner if plain else "{" + inner + "}")
+
+
 def _count_images(node: Node) -> int:
     return sum((1 if c.tag in IMAGE_TAGS else _count_images(c)) for c in node.children if isinstance(c, Node))
 
@@ -129,13 +143,17 @@ def _marked_text(node: Node) -> str:
     if node.tag in IMAGE_TAGS:
         return _image_mark(node)
     out = []
-    for child in node.children:
+    for index, child in enumerate(node.children):
         if isinstance(child, str):
             out.append(child)
         elif child.tag in IMAGE_TAGS:
             out.append(" " + _image_mark(child) + " ")
         elif child.tag in ("br", "BR"):
             out.append(" ")                    # a line break inside a cell or heading separates words
+        elif child.tag in SCRIPT_TAGS:
+            after = node.children[index + 1] if index + 1 < len(node.children) else ""
+            out.append(_script(SCRIPT_TAGS[child.tag], _marked_text(child),
+                               after if isinstance(after, str) else "x"))      # an element next: assume it adjoins
         elif child.tag in ITALIC_TAGS or (child.tag == "E" and child.attrs.get("T") == "03"):
             out.append(para.ITALIC_OPEN + _marked_text(child) + para.ITALIC_CLOSE)
         else:

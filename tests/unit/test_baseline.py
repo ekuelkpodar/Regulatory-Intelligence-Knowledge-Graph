@@ -28,10 +28,16 @@ def test_build_is_deterministic(data_copy):
     assert first == {p.name: sha(p) for p in data_copy.iterdir() if p.suffix in (".csv", ".json", ".ttl")}
 
 
-def test_explorer_matches_the_supplied_v01_file(expected_baseline):
+def test_explorer_is_the_supplied_v01_file_with_only_its_title_changed(expected_baseline):
     html = make_explorer.render(build.read_seed(ROOT / "data" / "seed.psv"))
     assert hashlib.sha256(html.encode()).hexdigest() == expected_baseline["explorer_sha256"]
-    assert (ROOT / "explorer.html").read_bytes() == (ROOT / "docs" / "handoff" / "explorer_v0.1.html").read_bytes()
+    assert (ROOT / "explorer.html").read_bytes() == html.encode()
+    # the page title was renamed on purpose (session 22); putting the supplied title back gives the supplied bytes
+    supplied, now = expected_baseline["explorer_title_supplied"], expected_baseline["explorer_title_now"]
+    assert html.count(now) == 1 and supplied not in html
+    restored = html.replace(now, supplied).encode()
+    assert restored == (ROOT / "docs" / "handoff" / "explorer_v0.1.html").read_bytes()
+    assert hashlib.sha256(restored).hexdigest() == expected_baseline["explorer_supplied_v0.1_sha256"]
 
 
 def test_handoff_checksums_still_match():

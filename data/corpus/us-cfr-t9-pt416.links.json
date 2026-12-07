@@ -1,0 +1,131 @@
+{
+ "corpus_id": "/us/cfr/t9/pt416",
+ "follow_ups": [
+  {
+   "action": "Final rule.",
+   "citation": "85 FR 68640",
+   "document_number": "2020-20151",
+   "later_documents": [
+    {
+     "action": "Final rule; correction.",
+     "action_keywords": [
+      "correction"
+     ],
+     "citation": "85 FR 81340",
+     "document_class": "final_rule",
+     "document_number": "2020-26798",
+     "effective_on_as_published": "2020-12-28",
+     "named_in_correction_fields": false,
+     "publication_date": "2020-12-16",
+     "raw_artifact_sha256": "a259ea08a33d169559077f5490ef7240d27608deefda487a26cedecfbc108481",
+     "shared_docket_ids": [
+      "Docket No. FSIS-2005-0015"
+     ],
+     "shared_regulation_id_numbers": [
+      "0583-AC58"
+     ]
+    }
+   ],
+   "publication_date": "2020-10-29",
+   "review_status": "staged",
+   "warning": "A later staged document shares this rule's docket, RIN or a correction reference. It may correct, delay, stay or withdraw the rule. Unreviewed: read it before relying on any date above."
+  },
+  {
+   "action": "Final rule; correction.",
+   "citation": "85 FR 81340",
+   "document_number": "2020-26798",
+   "later_documents": [],
+   "publication_date": "2020-12-16",
+   "review_status": "staged",
+   "warning": null
+  }
+ ],
+ "log_against_text": [
+  {
+   "amendment_date": "2016-12-20",
+   "log_rows": 13,
+   "log_rows_without_a_single_section": [],
+   "reason": "a snapshot for the date or the day before is missing",
+   "status": "not_comparable"
+  }
+ ],
+ "method": "date_window_v2",
+ "note": "Unreviewed. Candidates are listed, never selected. Dates are copied from the sources; none is a reviewed legal effective date.",
+ "proposals": [
+  {
+   "amendment_date": "2016-12-20",
+   "candidates": [],
+   "change_event_ids": [
+    19694,
+    19695,
+    19696,
+    19697,
+    19698,
+    19699,
+    19700,
+    19701,
+    19702,
+    19703,
+    19704,
+    19705,
+    19706
+   ],
+   "documents_considered": 2,
+   "method": "date_window_v2",
+   "outcome_any": "log_start",
+   "outcome_effective": "log_start",
+   "part_id": "/us/cfr/t9/pt416",
+   "review_status": "staged",
+   "tolerance_days": 7
+  }
+ ],
+ "proposed_rules_naming_the_part": [
+  {
+   "action": "Proposed rule: Extension of comment period.",
+   "citation": "82 FR 11324",
+   "comments_close_on": "2017-04-19",
+   "docket_ids": [
+    "Docket No. FSIS-2014-0024"
+   ],
+   "document_number": "2017-03390",
+   "publication_date": "2017-02-22",
+   "regulation_id_numbers": [],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Proposed rule.",
+   "citation": "83 FR 6314",
+   "comments_close_on": "2018-06-13",
+   "docket_ids": [
+    "Docket No. FSIS-2005-0015"
+   ],
+   "document_number": "2018-00425",
+   "publication_date": "2018-02-13",
+   "regulation_id_numbers": [
+    "0583-AC58"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  }
+ ],
+ "review_status": "staged",
+ "staged_documents": 4,
+ "summary": {
+  "amendment_dates": 1,
+  "by_effective_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 0,
+   "one_candidate": 0
+  },
+  "by_effective_or_publication_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 0,
+   "one_candidate": 0
+  },
+  "change_events": 0,
+  "changes": 0,
+  "note": "Proposals only. Nothing is selected, and no date here is a reviewed legal effective date."
+ },
+ "tolerance_days": 7
+}

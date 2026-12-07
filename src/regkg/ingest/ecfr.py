@@ -12,6 +12,7 @@ else works on local bytes.
 from __future__ import annotations
 
 import json
+from datetime import date
 import urllib.parse
 
 from ..normalize import ecfr_xml
@@ -56,6 +57,26 @@ def fetch_change_log(client: HttpClient, raw: RawStore, title, part) -> tuple:
     record = raw.put(body, source_id=SOURCE_ID, source_url=url, http_status=status, retrieval_method="http_get",
                      content_type=_content_type(headers))
     return rows, record
+
+
+def titles_url() -> str:
+    return f"{BASE}/titles.json"
+
+
+def fetch_up_to_date(client: HttpClient, raw: RawStore, title) -> str:
+    """The latest date the source says a title is current to: the newest date it can be asked for."""
+    url = titles_url()
+    status, headers, body = client.get(url)
+    try:
+        rows = json.loads(body.decode("utf-8"))["titles"]
+        day = next(r for r in rows if int(r["number"]) == int(title))["up_to_date_as_of"]
+        date.fromisoformat(day)
+    except (ValueError, UnicodeDecodeError, KeyError, TypeError, StopIteration) as exc:
+        raw.quarantine(body, reason=f"unexpected titles response: {exc!r}", source_id=SOURCE_ID, source_url=url)
+        raise ValueError(f"the titles list gives no usable date for title {title}") from exc
+    raw.put(body, source_id=SOURCE_ID, source_url=url, http_status=status, retrieval_method="http_get",
+            content_type=_content_type(headers))
+    return day
 
 
 def discover(client: HttpClient, raw: RawStore, title, part) -> list:

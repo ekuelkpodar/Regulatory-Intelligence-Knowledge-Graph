@@ -89,7 +89,69 @@ def test_the_start_of_the_regulatory_text_is_found_in_the_forms_documents_use(se
     text = f"\nDATES: Effective someday.\n\nSUMMARY: x.\n\n    Therefore, {sentence}\n\nPART 900--WIDGETS\n\n0\n1. In Sec.  900.3, revise paragraph (c).\n"
     located = fr_text.locate(text)
     assert located["amendment_kind"] == kind and [i["sections_named"] for i in located["instructions"]] == [["900.3"]]
-    assert fr_text.locate(text.replace(sentence, "nothing is changed."))["instructions"] == []
+    # without the sentence the printed form still shows where the regulatory text starts: a part heading and a mark
+    other = text.replace(sentence, "nothing is changed.")
+    bare = fr_text.locate(other)
+    assert bare["amendment_kind"] == "instruction_marks" and [i["sections_named"] for i in bare["instructions"]] == [["900.3"]]
+    assert other[bare["amendment_starts_at"]:].startswith("PART 900--WIDGETS")
+    unheaded = other.replace("PART 900--WIDGETS\n\n", "")
+    assert fr_text.locate(unheaded)["instructions"] == [] and fr_text.locate(unheaded)["amendment_kind"] is None
+
+
+@pytest.mark.parametrize("opening", [
+    "the Synthetic Agency amends 99 CFR part 900 as follows:",
+    "the Synthetic Agency amends 99 CFR chapter IX as set forth below:",
+    "the Agency adopts the interim final rule as final with the following changes to 99 CFR part 900:",
+    "Accordingly, the Agency amends 99 CFR parts 900 and 901.",
+])
+def test_an_opening_sentence_in_other_words_does_not_hide_the_instructions(opening):
+    text = (f"\nSUMMARY: x.\n\n    For the reasons stated, {opening}\n\nPART 900--SYNTHETIC \nWIDGETS\n\n0\n1. The authority "
+            "citation for part 900 continues to read as follows:\n\n    Authority: synthetic.\n\n0\n2. In Sec.  900.3, revise "
+            "paragraph (c).\n\nPART 901--SYNTHETIC GADGETS\n\n0\n 3. Revise Sec.  901.1.\n\n0\n4.Amend Sec.  901.2.\n")
+    located = fr_text.locate(text)
+    assert located["amendment_kind"] == "instruction_marks"
+    assert [(i["number"], i["part"]) for i in located["instructions"]] == [(1, "900"), (2, "900"), (3, "901"), (4, "901")]
+    assert [(p["part"], p["instructions"]) for p in located["parts"]] == [("900", 2), ("901", 2)]
+    assert located["instructions"][1]["sections_named"] == ["900.3"]
+
+
+def test_the_usual_words_inside_an_instruction_do_not_move_the_start():
+    text = ("\nSUMMARY: x.\n\n    The Agency amends 99 CFR part 900 as follows:\n\nPART 900--WIDGETS\n\n0\n1. Revise Sec.  900.1.\n\n"
+            "0\n2. Section 900.3 is amended as follows:\n\n0\na. Revise paragraph (a).\n\n0\n3. Remove Sec.  900.4.\n")
+    assert [i["number"] for i in fr_text.locate(text)["instructions"]] == [1, 2, 3]
+
+
+def test_a_correction_is_entered_by_its_bracketed_heading():
+    text = "\nSUMMARY: x.\n\nSec.  900.3  [Corrected]\n\n0\n1. On page 5, in Sec.  900.3, correct paragraph (c).\n"
+    located = fr_text.locate(text)
+    assert located["amendment_kind"] == "instruction_marks" and [i["sections_named"] for i in located["instructions"]] == [["900.3"]]
+
+
+def test_a_correction_printed_with_a_mark_and_no_number_is_located_under_its_heading():
+    text = ("\nSUMMARY: x.\n\nI. Background\n\n0\nA marked paragraph elsewhere is not an instruction.\n\n"
+            "Correction\n\n0\nIn FR Doc. 2026-00001, on page 5, in Sec.  900.3, the entry is corrected \nto read as follows:\n\n"
+            "Sec.  900.3  [Corrected]\n\n* * * * *\n")
+    located = fr_text.locate(text)
+    (only,) = located["instructions"]
+    assert only["number"] is None and only["sections_named"] == ["900.3"]
+    assert text[only["start"]:only["end"]].startswith("In FR Doc. 2026-00001") and text[only["start"]:only["end"]].endswith("as follows:")
+    assert text[located["amendment_starts_at"]:].startswith("Correction\n")
+    # the same marked paragraph with no such heading above it is left alone
+    assert fr_text.locate(text.replace("Correction\n\n0", "Other matters\n\n0"))["instructions"] == []
+    # a numbered mark is not taken by this rule: it still needs a part or bracketed heading
+    assert fr_text.locate("\nCorrection\n\n0\n1. In Sec.  900.3, correct paragraph (c).\n")["instructions"] == []
+
+
+def test_held_only_reads_the_store_and_never_asks_the_source(raw):
+    document = {"document_number": "2026-00010", "publication_date": "2026-02-20", "document_class": "final_rule"}
+    missing = {"document_number": "2026-00011", "publication_date": "2026-02-21", "document_class": "final_rule"}
+    first = fr_text.fetch_all(http(FakeGovInfo()), raw, [document])
+    lines = len(raw.manifest())
+    again = fr_text.fetch_all(None, raw, [document, missing], held_only=True)          # no client at all
+    assert [r["status"] for r in again["documents"]] == ["already_held", "not_held"] and not again["complete"]
+    assert again["counts"]["not_held"] == 1 and len(raw.manifest()) == lines              # nothing recorded against the source
+    assert again["documents"][0]["located"] == first["documents"][0]["located"]
+    assert "located" not in again["documents"][1]
 
 
 def test_a_document_that_amends_nothing_or_has_no_dates_is_reported_as_such():
@@ -130,7 +192,7 @@ def test_one_unavailable_document_is_reported_and_does_not_stop_the_others(raw):
     documents = [DOC, {**DOC, "document_number": "2026-00012"}, {**DOC, "document_number": "2026-00013", "document_class": "proposed_rule"}]
     result = fr_text.fetch_all(http(FakeGovInfo()), raw, documents)
     assert result["documents_considered"] == 2 and result["complete"] is False       # the proposed rule was not asked for
-    assert result["counts"] == {"fetched": 1, "already_held": 0, "unavailable": 1, "rejected": 0}
+    assert result["counts"] == {"fetched": 1, "already_held": 0, "unavailable": 1, "rejected": 0, "not_held": 0}
     assert [r["status"] for r in result["documents"]] == ["fetched", "unavailable"]
     assert any(r.get("error") and r["source_url"].endswith("2026-00012.htm") for r in raw.manifest())
     assert result["without_a_dates_statement"] == [] and result["without_amendatory_instructions"] == []
@@ -165,6 +227,24 @@ def test_the_link_packet_quotes_the_rule_and_selects_nothing(tmp_path, raw, stor
     bare = linkpacket.render(store, raw, documents, [r for r in result["documents"] if r["status"] == "unavailable"],
                              title=99, part="900")
     assert "The text of this document is not held. Fetch it before deciding." in bare and "> DATES" not in bare
+
+
+def test_the_link_packet_names_an_instruction_printed_without_a_number(tmp_path, store):
+    from regkg.storage.raw import RawStore
+    corpus.build(client(FakeEcfr(log_rows())), RawStore(tmp_path / "ecfr-raw"), store, 99, "900")
+    heading = b"\nPART 900--WIDGET QUALITY\n"
+    assert PAGE.count(heading) == 1
+    page = PAGE.replace(heading, b"\nCorrection\n\n0\nIn Sec.  900.3, the synthetic entry is corrected to read as follows:\n" + heading)
+    raw = RawStore(tmp_path / "raw-correction")
+    documents = [dict(DOC, publication_date="2026-01-20", is_proposed=False, effective_on_as_published="2026-03-01",
+                      treat_as_effective_law=False, source=fr_docs()[0])]
+    result = fr_text.fetch_all(http(FakeGovInfo({fr_text.document_url("2026-01-20", "2026-00010"): page})), raw, documents)
+    numbers = [i["number"] for i in result["documents"][0]["located"]["instructions"]]
+    assert numbers[0] is None and numbers[1:3] == [1, 2]
+    packet = linkpacket.render(store, raw, documents, result["documents"], title=99, part="900")
+    assert "Instruction printed without a number, characters " in packet and "Instruction None" not in packet
+    assert "> In Sec.  900.3, the synthetic entry is corrected to read as follows:" in packet
+    assert "Instruction 2, characters " in packet
 
 
 def test_the_commands_need_live_and_keep_the_packet_in_the_workdir(tmp_path, capsys):

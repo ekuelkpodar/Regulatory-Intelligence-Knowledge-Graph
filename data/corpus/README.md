@@ -269,7 +269,8 @@ Every file here was written again from one store, `var/all`, rebuilt from the ra
 - **Appendices are held**: five in 40 CFR 141, one in 45 CFR 164, one in 49 CFR 395 (1,013 to 147,504 characters). Their text is unstructured and they yield no candidates. A manifest's `counts.appendices` counts them; `counts.sections` does not.
 - **Version IDs**: 879 of the 948 earlier IDs are unchanged. The others changed because a marker or a space (for a line break) was added: 2 sections in part 801, 32 in part 141, 8 in part 493, 1 in part 395.
 - **Candidates**: 584 for the eight device parts and 2,538 for the six others, as before; those on changed text have new IDs. None is reviewed.
-- **Retrieval baselines** were measured on the one index of 14 parts and 979 versions. Do not compare them with earlier values, which came from smaller indexes.
+- **Retrieval baselines** of the first 14 parts were measured on the one index of 14 parts and 979 versions. Those of the 154 parts added on 2026-12-05 and 06 were each measured on the index as it stood when the part was loaded, so they are not comparable with each other or with the first 14; each file records its index. They have not been re-measured.
+- **Three parts have a single snapshot outside the plan** (21 CFR 54 and 56, 31 CFR 1021): their change log ends before the eCFR's retrievable history, so the builder took the part at the title's "up to date as of" date. The manifest lists it with the role `current_text_when_the_plan_gave_none`.
 - Change events of appendices now name the appendix, so their keys differ from any computed before.
 
 ## Federal Register text for the six non-device parts (2026-12-04)
@@ -289,3 +290,16 @@ Every file here was written again from one store, `var/all`, rebuilt from the ra
 - **Many are not final rules by their own ACTION line.** 34 say "Final rule."; the rest include corrections, interim final rules, notifications of enforcement discretion, waivers, regulatory determinations and guidance, and 3 have no ACTION line the header reader found. The line is copied as printed and classifies nothing.
 - Proposed rules (89 staged) were not fetched, as for the device parts.
 - Nothing is linked: no `AMENDS` or date claim exists for any part.
+
+## Locator 1.3.0 (twenty-second session, 2026-12-05)
+
+All 14 `*.fr-text.json` files were located again from the held texts (`fetch-fr-text --held-only`, no network). Two records changed besides the version, both in 42 CFR 493: 2022-24990 now has its one instruction (printed with a mark and no number under a "Correction" heading; `number` is null), and 2022-13052 gained the marked paragraph under "IV. Correction of Errors" in front of its two numbered instructions. Instructions are located in 47 of the 75 non-device documents; the other 28 print no instruction mark. No other file under `data/corpus/` changed.
+
+## Parser 1.4.0 and locator 1.2.0 (twenty-first session, 2026-12-04)
+
+Every file here was written again from a store rebuilt with parser 1.4.0 from the same raw artifacts (ADR 0022); nothing was fetched. `verify-corpus <manifest> --workdir var/all` passes for all 14 manifests.
+
+- **Raised and lowered text** is written apart from the text beside it: `10^3`, `CT_99.9`, `H_{2}O`. 5,043 raised and 400 lowered runs in 53 provisions. 46 provisions have new version IDs (41 of them in 40 CFR 141); 894 of the 979 earlier IDs are unchanged. There are 980 versions: one appendix of part 141 gained a version because two snapshots differed only in a script.
+- **Candidates**: 584 and 2,538 as before; those on changed text have new IDs. None is reviewed.
+- **Federal Register text records** were located again from the held texts (`fetch-fr-text --held-only`). Instructions are found in 46 of the 75 documents for the six non-device parts, up from 7: the locator had required the words "is/are amended as follows", which EPA, CMS, HHS, FMCSA and FERC do not use. Of the other 29, 28 print no instruction mark (notifications, waivers, determinations, a delay, correction notes) and one correction (2022-24990) prints an unnumbered mark. The device records changed only in the locator version.
+- Retrieval baselines were re-measured on the 980-version index.

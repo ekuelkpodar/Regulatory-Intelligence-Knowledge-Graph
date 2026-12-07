@@ -1,0 +1,327 @@
+{
+ "corpus_id": "/us/cfr/t34/pt99",
+ "follow_ups": [
+  {
+   "action": "Final rule.",
+   "citation": "82 FR 6252",
+   "document_number": "2017-00958",
+   "later_documents": [],
+   "publication_date": "2017-01-19",
+   "review_status": "staged",
+   "warning": null
+  },
+  {
+   "action": "Final regulations; delay of effective dates.",
+   "citation": "82 FR 8669",
+   "document_number": "2017-02056",
+   "later_documents": [],
+   "publication_date": "2017-01-30",
+   "review_status": "staged",
+   "warning": null
+  }
+ ],
+ "log_against_text": [
+  {
+   "amendment_date": "2016-12-08",
+   "log_rows": 49,
+   "log_rows_without_a_single_section": [],
+   "reason": "a snapshot for the date or the day before is missing",
+   "status": "not_comparable"
+  },
+  {
+   "added": 0,
+   "amendment_date": "2017-01-19",
+   "changed": 0,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [
+    "/us/cfr/t34/s99.60"
+   ],
+   "log_rows": 1,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  },
+  {
+   "added": 0,
+   "amendment_date": "2017-01-31",
+   "changed": 0,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [
+    "/us/cfr/t34/s99.60"
+   ],
+   "log_rows": 1,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  },
+  {
+   "added": 0,
+   "amendment_date": "2017-03-21",
+   "changed": 1,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 1,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  }
+ ],
+ "method": "date_window_v2",
+ "note": "Unreviewed. Candidates are listed, never selected. Dates are copied from the sources; none is a reviewed legal effective date.",
+ "proposals": [
+  {
+   "amendment_date": "2016-12-08",
+   "candidates": [],
+   "change_event_ids": [
+    30792,
+    30804,
+    30806,
+    30807,
+    30794,
+    30808,
+    30809,
+    30810,
+    30795,
+    30811,
+    30813,
+    30815,
+    30816,
+    30818,
+    30819,
+    30821,
+    30823,
+    30825,
+    30826,
+    30797,
+    30798,
+    30799,
+    30828,
+    30832,
+    30833,
+    30834,
+    30835,
+    30836,
+    30838,
+    30840,
+    30800,
+    30802,
+    30790,
+    30793,
+    30805,
+    30796,
+    30812,
+    30814,
+    30817,
+    30820,
+    30822,
+    30824,
+    30827,
+    30837,
+    30839,
+    30841,
+    30801,
+    30803,
+    30791
+   ],
+   "documents_considered": 2,
+   "method": "date_window_v2",
+   "outcome_any": "log_start",
+   "outcome_effective": "log_start",
+   "part_id": "/us/cfr/t34/pt99",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2017-01-19",
+   "candidates": [
+    {
+     "action": "Final rule.",
+     "basis": [
+      "publication_date",
+      "source_amendment_link"
+     ],
+     "citation": "82 FR 6252",
+     "document_number": "2017-00958",
+     "effective_delta_days": 33,
+     "effective_on_as_published": "2017-02-21",
+     "later_documents": [],
+     "pages": [
+      6252,
+      6253
+     ],
+     "publication_date": "2017-01-19",
+     "publication_delta_days": 0,
+     "raw_artifact_sha256": "e7aa093fe9c87dd140f814de429e75eb5afaa18951c33ce6f83516aeb0e84df4",
+     "source_amendment_links": [
+      "Link to an amendment published at 82 FR 6253, January 19, 2017."
+     ],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    30829
+   ],
+   "documents_considered": 2,
+   "method": "date_window_v2",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "no_candidate",
+   "part_id": "/us/cfr/t34/pt99",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2017-01-31",
+   "candidates": [
+    {
+     "action": "Final rule.",
+     "basis": [
+      "source_amendment_link"
+     ],
+     "citation": "82 FR 6252",
+     "document_number": "2017-00958",
+     "effective_delta_days": 21,
+     "effective_on_as_published": "2017-02-21",
+     "later_documents": [],
+     "pages": [
+      6252,
+      6253
+     ],
+     "publication_date": "2017-01-19",
+     "publication_delta_days": -12,
+     "raw_artifact_sha256": "e7aa093fe9c87dd140f814de429e75eb5afaa18951c33ce6f83516aeb0e84df4",
+     "source_amendment_links": [
+      "Link to an amendment published at 82 FR 6253, January 19, 2017."
+     ],
+     "treat_as_effective_law": false,
+     "warning": null
+    },
+    {
+     "action": "Final regulations; delay of effective dates.",
+     "basis": [
+      "effective_on",
+      "publication_date",
+      "source_amendment_link"
+     ],
+     "citation": "82 FR 8669",
+     "document_number": "2017-02056",
+     "effective_delta_days": -1,
+     "effective_on_as_published": "2017-01-30",
+     "later_documents": [],
+     "pages": [
+      8669,
+      8670
+     ],
+     "publication_date": "2017-01-30",
+     "publication_delta_days": -1,
+     "raw_artifact_sha256": "e7aa093fe9c87dd140f814de429e75eb5afaa18951c33ce6f83516aeb0e84df4",
+     "source_amendment_links": [
+      "Link to a delay published at 82 FR 8669, Jan. 30, 2017."
+     ],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    30830
+   ],
+   "documents_considered": 2,
+   "method": "date_window_v2",
+   "outcome_any": "multiple_candidates",
+   "outcome_effective": "one_candidate",
+   "part_id": "/us/cfr/t34/pt99",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2017-03-21",
+   "candidates": [
+    {
+     "action": "Final rule.",
+     "basis": [
+      "source_amendment_link"
+     ],
+     "citation": "82 FR 6252",
+     "document_number": "2017-00958",
+     "effective_delta_days": -28,
+     "effective_on_as_published": "2017-02-21",
+     "later_documents": [],
+     "pages": [
+      6252,
+      6253
+     ],
+     "publication_date": "2017-01-19",
+     "publication_delta_days": -61,
+     "raw_artifact_sha256": "e7aa093fe9c87dd140f814de429e75eb5afaa18951c33ce6f83516aeb0e84df4",
+     "source_amendment_links": [
+      "Link to an amendment published at 82 FR 6253, January 19, 2017."
+     ],
+     "treat_as_effective_law": false,
+     "warning": null
+    },
+    {
+     "action": "Final regulations; delay of effective dates.",
+     "basis": [
+      "source_amendment_link"
+     ],
+     "citation": "82 FR 8669",
+     "document_number": "2017-02056",
+     "effective_delta_days": -50,
+     "effective_on_as_published": "2017-01-30",
+     "later_documents": [],
+     "pages": [
+      8669,
+      8670
+     ],
+     "publication_date": "2017-01-30",
+     "publication_delta_days": -50,
+     "raw_artifact_sha256": "e7aa093fe9c87dd140f814de429e75eb5afaa18951c33ce6f83516aeb0e84df4",
+     "source_amendment_links": [
+      "Link to a delay published at 82 FR 8669, Jan. 30, 2017."
+     ],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    30831
+   ],
+   "documents_considered": 2,
+   "method": "date_window_v2",
+   "outcome_any": "multiple_candidates",
+   "outcome_effective": "no_candidate",
+   "part_id": "/us/cfr/t34/pt99",
+   "review_status": "staged",
+   "tolerance_days": 7
+  }
+ ],
+ "proposed_rules_naming_the_part": [],
+ "review_status": "staged",
+ "staged_documents": 2,
+ "summary": {
+  "amendment_dates": 4,
+  "by_effective_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 2,
+   "one_candidate": 1
+  },
+  "by_effective_or_publication_date": {
+   "multiple_candidates": 2,
+   "no_candidate": 0,
+   "one_candidate": 1
+  },
+  "change_events": 3,
+  "changes": 3,
+  "note": "Proposals only. Nothing is selected, and no date here is a reviewed legal effective date."
+ },
+ "tolerance_days": 7
+}

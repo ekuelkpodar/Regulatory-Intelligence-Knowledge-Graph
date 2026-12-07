@@ -1,0 +1,256 @@
+{
+ "corpus_id": "/us/cfr/t27/pt1",
+ "follow_ups": [
+  {
+   "action": "Final rule; Treasury decision.",
+   "citation": "81 FR 94186",
+   "document_number": "2016-29201",
+   "later_documents": [],
+   "publication_date": "2016-12-22",
+   "review_status": "staged",
+   "warning": null
+  },
+  {
+   "action": "Final rule; Treasury decision.",
+   "citation": "89 FR 87931",
+   "document_number": "2024-23662",
+   "later_documents": [],
+   "publication_date": "2024-11-06",
+   "review_status": "staged",
+   "warning": null
+  }
+ ],
+ "log_against_text": [
+  {
+   "amendment_date": "2016-12-31",
+   "log_rows": 43,
+   "log_rows_without_a_single_section": [],
+   "reason": "a snapshot for the date or the day before is missing",
+   "status": "not_comparable"
+  },
+  {
+   "added": 0,
+   "amendment_date": "2024-11-06",
+   "changed": 0,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [
+    "/us/cfr/t27/s1.3",
+    "/us/cfr/t27/s1.4"
+   ],
+   "log_rows": 2,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  },
+  {
+   "added": 0,
+   "amendment_date": "2024-12-06",
+   "changed": 2,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 2,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  }
+ ],
+ "method": "date_window_v2",
+ "note": "Unreviewed. Candidates are listed, never selected. Dates are copied from the sources; none is a reviewed legal effective date.",
+ "proposals": [
+  {
+   "amendment_date": "2016-12-31",
+   "candidates": [],
+   "change_event_ids": [
+    32142,
+    32150,
+    32143,
+    32151,
+    32152,
+    32153,
+    32154,
+    32155,
+    32156,
+    32157,
+    32158,
+    32159,
+    32144,
+    32160,
+    32161,
+    32162,
+    32147,
+    32163,
+    32164,
+    32165,
+    32166,
+    32167,
+    32168,
+    32169,
+    32170,
+    32171,
+    32172,
+    32173,
+    32174,
+    32175,
+    32176,
+    32177,
+    32178,
+    32179,
+    32180,
+    32181,
+    32182,
+    32183,
+    32184,
+    32185,
+    32186,
+    32187,
+    32188
+   ],
+   "documents_considered": 2,
+   "method": "date_window_v2",
+   "outcome_any": "log_start",
+   "outcome_effective": "log_start",
+   "part_id": "/us/cfr/t27/pt1",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2024-11-06",
+   "candidates": [
+    {
+     "action": "Final rule; Treasury decision.",
+     "basis": [
+      "publication_date",
+      "source_amendment_link"
+     ],
+     "citation": "89 FR 87931",
+     "document_number": "2024-23662",
+     "effective_delta_days": 30,
+     "effective_on_as_published": "2024-12-06",
+     "later_documents": [],
+     "pages": [
+      87931,
+      87953
+     ],
+     "publication_date": "2024-11-06",
+     "publication_delta_days": 0,
+     "raw_artifact_sha256": "09193fc36f39556cdbef7ea9e21508f198558b33daa494d2165373c41e77d231",
+     "source_amendment_links": [
+      "Link to an amendment published at 89 FR 87935, Nov. 6, 2024."
+     ],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    32145,
+    32148
+   ],
+   "documents_considered": 2,
+   "method": "date_window_v2",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "no_candidate",
+   "part_id": "/us/cfr/t27/pt1",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2024-12-06",
+   "candidates": [
+    {
+     "action": "Final rule; Treasury decision.",
+     "basis": [
+      "effective_on",
+      "source_amendment_link"
+     ],
+     "citation": "89 FR 87931",
+     "document_number": "2024-23662",
+     "effective_delta_days": 0,
+     "effective_on_as_published": "2024-12-06",
+     "later_documents": [],
+     "pages": [
+      87931,
+      87953
+     ],
+     "publication_date": "2024-11-06",
+     "publication_delta_days": -30,
+     "raw_artifact_sha256": "09193fc36f39556cdbef7ea9e21508f198558b33daa494d2165373c41e77d231",
+     "source_amendment_links": [
+      "Link to an amendment published at 89 FR 87935, Nov. 6, 2024."
+     ],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    32146,
+    32149
+   ],
+   "documents_considered": 2,
+   "method": "date_window_v2",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "one_candidate",
+   "part_id": "/us/cfr/t27/pt1",
+   "review_status": "staged",
+   "tolerance_days": 7
+  }
+ ],
+ "proposed_rules_naming_the_part": [
+  {
+   "action": "Notice of proposed rulemaking.",
+   "citation": "81 FR 40404",
+   "comments_close_on": "2016-08-22",
+   "docket_ids": [
+    "Docket No. TTB-2016-0004",
+    "Notice No. 159"
+   ],
+   "document_number": "2016-14359",
+   "publication_date": "2016-06-21",
+   "regulation_id_numbers": [
+    "1513-AC15"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Notice of proposed rulemaking.",
+   "citation": "86 FR 68573",
+   "comments_close_on": "2022-02-01",
+   "docket_ids": [
+    "Docket No. TTB-2021-0010",
+    "Notice No. 207"
+   ],
+   "document_number": "2021-25721",
+   "publication_date": "2021-12-03",
+   "regulation_id_numbers": [
+    "1513-AC46"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  }
+ ],
+ "review_status": "staged",
+ "staged_documents": 4,
+ "summary": {
+  "amendment_dates": 3,
+  "by_effective_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 1,
+   "one_candidate": 1
+  },
+  "by_effective_or_publication_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 0,
+   "one_candidate": 2
+  },
+  "change_events": 4,
+  "changes": 2,
+  "note": "Proposals only. Nothing is selected, and no date here is a reviewed legal effective date."
+ },
+ "tolerance_days": 7
+}

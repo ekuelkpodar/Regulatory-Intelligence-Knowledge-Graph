@@ -134,6 +134,8 @@ def main(argv=None) -> int:
     p.add_argument("--include-proposed", action="store_true", help="also fetch proposed rules; default: final rules only")
     p.add_argument("--out", type=Path, help="write the records (hashes, offsets, counts; no text) to this file")
     p.add_argument("--live", action="store_true", help="required: confirms network requests are intended")
+    p.add_argument("--held-only", action="store_true",
+                   help="locate again in the texts already held; no network, so --live is not needed")
     p = sub.add_parser("link-packet", help="write the link proposals of a part with each rule's own words (contains text)")
     p.add_argument("--title", required=True, type=int)
     p.add_argument("--part", required=True)
@@ -231,6 +233,11 @@ def main(argv=None) -> int:
     p.add_argument("--config", type=Path, default=Path("config"), help="industry catalog; left out of the page if absent")
     p.add_argument("--reference", type=Path, default=Path("data/reference"))
     p.add_argument("--corpus", type=Path, default=Path("data/corpus"))
+    p = sub.add_parser("build-site", help="write the explorer as a home page and one page per part (contains provision text)")
+    p.add_argument("--out", type=Path, required=True, help="an empty or absent directory, under var/")
+    p.add_argument("--config", type=Path, default=Path("config"), help="industry catalog; left out of the site if absent")
+    p.add_argument("--reference", type=Path, default=Path("data/reference"))
+    p.add_argument("--corpus", type=Path, default=Path("data/corpus"))
     sub.add_parser("check-references", help="count internal paragraph references and list those that do not resolve")
 
     p = sub.add_parser("fetch-naics", help="fetch the Census NAICS code list and write the reference CSV and manifest")
@@ -268,7 +275,8 @@ def main(argv=None) -> int:
     if args.command == "pilot-fixture":
         _emit(pilot.run(Path(args.workdir), validate=not args.no_validate))
         return 0
-    if args.command in ("fetch-ecfr", "health", "build-corpus", "fetch-naics", "add-part", "fetch-fr-text", "check-targets") and not args.live:
+    if args.command in ("fetch-ecfr", "health", "build-corpus", "fetch-naics", "add-part", "fetch-fr-text", "check-targets") and not args.live \
+            and not (args.command == "fetch-fr-text" and args.held_only):
         print("refusing to use the network without --live", file=sys.stderr)
         return 2
 
@@ -435,7 +443,8 @@ def main(argv=None) -> int:
             from .ingest.federal_register import FederalRegisterStager
             documents = list(FederalRegisterStager.load_documents(args.documents).values())
             classes = ("final_rule", "proposed_rule") if args.include_proposed else ("final_rule",)
-            result = fr_text.fetch_all(HttpClient(min_interval=1.5), raw, documents, classes=classes)
+            result = fr_text.fetch_all(None if args.held_only else HttpClient(min_interval=1.5), raw, documents,
+                                       classes=classes, held_only=args.held_only)
             if args.out:
                 # whether a file was fetched in this run or an earlier one is not a fact about the document
                 stable = {**{k: v for k, v in result.items() if k != "counts"},
@@ -692,7 +701,7 @@ def main(argv=None) -> int:
                 _write_json(args.out, report)
             _emit({k: report[k] for k in ("vintage", "distinct_hints", "found", "not_found", "note")})
             return 0 if not report["not_found"] else 1
-        if args.command == "build-explorer":
+        if args.command in ("build-explorer", "build-site"):
             from . import explorer
             coverage = None
             if (args.config / "taxonomy.json").exists():
@@ -703,6 +712,14 @@ def main(argv=None) -> int:
                 except industries.CatalogError as exc:
                     _emit({"status": "refused", "problems": exc.problems})
                     return 1
+            if args.command == "build-site":
+                from . import site
+                if args.out.exists() and any(args.out.iterdir()):
+                    _emit({"status": "refused", "reason": f"{args.out} is not empty"})
+                    return 1
+                report = site.build(store, ReviewWorkflow(store, raw), args.out, industries=coverage)
+                _emit({k: v for k, v in report.items() if k != "part_pages"})
+                return 0
             _emit(explorer.build(store, ReviewWorkflow(store, raw), args.out or Path(args.workdir) / "explorer.html",
                                  industries=coverage))
             return 0

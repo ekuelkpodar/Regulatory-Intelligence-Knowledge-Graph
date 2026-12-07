@@ -158,7 +158,7 @@ def test_the_action_line_is_copied_as_printed_and_never_classified():
     wrapped = text.replace("ACTION: Final rule.", "ACTION: Final rule; further delay of effective date; request for \ncomments.")
     assert fr_text.header(wrapped)["action_as_printed"] == "Final rule; further delay of effective date; request for comments."
     assert fr_text.header(text.replace("ACTION: Final rule.", "Final rule."))["action_as_printed"] is None
-    assert fr_text.LOCATOR_VERSION == "1.1.0"
+    assert fr_text.LOCATOR_VERSION == "1.3.0"
 
 
 @pytest.mark.parametrize("action, warned", [

@@ -286,3 +286,23 @@ def test_commands_build_the_explorer_and_check_references(served, capsys):
     assert out["contains_provision_text"] and (served / "explorer.html").exists() and out["sections"] == 6
     assert main(["--workdir", str(served), "check-references"]) == 0
     assert json.loads(capsys.readouterr().out)["unresolved"] == []
+
+
+def test_on_a_narrow_screen_the_search_box_takes_its_own_row():
+    narrow = explorer.TEMPLATE.split("@media (max-width: 860px)", 1)[1].split("@media print", 1)[0]
+    assert ".top { flex-wrap:wrap;" in narrow and ".search { order:5; flex:1 0 100%; max-width:none;" in narrow
+
+
+def test_the_page_filter_is_widened_across_script_marks_and_leaves_the_text_alone():
+    script = explorer.TEMPLATE.split("function widened(q)", 1)[1].split("function matches()", 1)[0]
+    # only where a letter meets a digit, and only by allowing the marks the parser writes
+    assert "(LETTER.test(a) && DIGIT.test(b)) || (DIGIT.test(a) && LETTER.test(b))" in script
+    assert r'source += "\\}?[_^]?\\{?"' in script
+    assert "joins ? new RegExp(source" in script                  # a plain query stays a plain substring match
+    assert "text.slice(hit[0], hit[1])" in script                 # what is shown is the stored text, marks included
+    assert ".replace(/[_^{}]" not in explorer.TEMPLATE            # nothing strips the marks from the text
+
+
+def test_the_page_asks_not_to_be_indexed():
+    # unreviewed material: wherever the page is put, it says so to crawlers itself
+    assert explorer.TEMPLATE.count('<meta name="robots" content="noindex, nofollow">') == 1

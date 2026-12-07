@@ -31,11 +31,14 @@ class FakeEcfr:
 
     def __init__(self, rows=None):
         self.rows, self.calls, self.status = rows if rows is not None else log_rows(), [], {}
+        self.titles = {"titles": [{"number": 98, "up_to_date_as_of": "2026-01-01"}, {"number": 99, "up_to_date_as_of": "2026-06-20"}]}
 
     def __call__(self, url, headers, timeout):
         self.calls.append(url)
         if url in self.status:
             return self.status[url], {}, b""
+        if url.endswith("/titles.json"):
+            return 200, {"Content-Type": "application/json"}, json.dumps(self.titles).encode()
         if "/versions/" in url:
             return 200, {"Content-Type": "application/json"}, json.dumps({"content_versions": self.rows}).encode()
         day = urllib.parse.urlparse(url).path.split("/full/")[1].split("/")[0]
@@ -179,6 +182,51 @@ def test_every_section_version_traces_to_a_manifest_line(built, raw, store):
     assert all(v["artifacts"] and set(v["artifacts"]) <= artifacts for v in listed["section_versions"])
     assert corpus.verify(listed, raw, store) == {"corpus_id": PART, "ok": True, "problems": [],
                                                  "artifacts_checked": 3, "section_versions_checked": 8}
+
+
+def old_log():
+    """A change log that ends before the source's retrievable history: every planned date is a 404."""
+    return [dict(row, amendment_date="2025-12-01", date="2025-12-01", issue_date="2025-12-01") for row in log_rows()[:5]]
+
+
+def test_a_part_whose_whole_log_predates_the_history_is_taken_as_the_source_shows_it_now(raw, store):
+    api = FakeEcfr(old_log())
+    result = corpus.build(client(api), raw, store, 99, "900")
+    assert result["complete"] and result["fetched"] == ["2026-06-20"]             # the title's own "up to date as of" date
+    assert [u["snapshot_date"] for u in result["unavailable"]] == ["2025-11-30", "2025-12-01"]
+    listed = corpus.manifest(raw, store, 99, "900")
+    assert [(s["snapshot_date"], s["roles"]) for s in listed["snapshots"]] == [("2026-06-20", [corpus.CURRENT_TEXT])]
+    assert listed["counts"]["sections"] > 0 and len(listed["unavailable"]) == 2
+    assert listed["snapshots"][0]["snapshot_basis"] == "ecfr_point_in_time_request"   # an observation date, nothing more
+    assert corpus.verify(listed, raw, store)["ok"]
+    before = len(api.calls)
+    again = corpus.build(client(api), raw, store, 99, "900")                       # resumes: the log only
+    assert again["fetched"] == [] and again["complete"] and len(api.calls) - before == 1
+    assert corpus.manifest(raw, store, 99, "900") == listed
+
+
+def test_the_current_text_is_asked_for_only_when_the_plan_gave_nothing(built, raw, store):
+    api, _ = built
+    assert not any(url.endswith("/titles.json") for url in api.calls)
+    assert all(s["roles"] != [corpus.CURRENT_TEXT] for s in corpus.manifest(raw, store, 99, "900")["snapshots"])
+
+
+@pytest.mark.parametrize("titles", [{"titles": []}, {"titles": [{"number": 99}]}, {"nothing": 1},
+                                    {"titles": [{"number": 99, "up_to_date_as_of": "soon"}]}])
+def test_no_usable_current_date_leaves_the_build_incomplete_and_guesses_none(raw, store, titles):
+    api = FakeEcfr(old_log())
+    api.titles = titles
+    result = corpus.build(client(api), raw, store, 99, "900")
+    assert not result["complete"] and result["fetched"] == [] and "no usable date" in result["failed"][0]["error"]
+    assert not any("/full/2026" in url for url in api.calls)
+    assert corpus.manifest(raw, store, 99, "900")["counts"]["snapshots"] == 0
+
+
+def test_a_failed_planned_snapshot_is_not_papered_over_with_the_current_text(raw, store):
+    api = FakeEcfr(old_log())
+    api.status[ecfr.full_url(99, "2025-12-01", "900")] = 500
+    result = corpus.build(client(api), raw, store, 99, "900")
+    assert not result["complete"] and not any(url.endswith("/titles.json") for url in api.calls)
 
 
 def test_verify_reports_missing_artifacts_and_version_drift(built, raw, store, tmp_path):
@@ -585,7 +633,10 @@ def test_committed_manifest_is_self_consistent_and_carries_no_text(path):
                for s in listed["snapshots"])
     assert listed["counts"]["section_versions"] == len(listed["section_versions"])
     planned = {p["snapshot_date"] for p in corpus.plan(listed["change_log"]["amendment_dates"])}
-    assert planned == {s["snapshot_date"] for s in listed["snapshots"]} | {u["snapshot_date"] for u in listed["unavailable"]}
+    now = [s for s in listed["snapshots"] if s["roles"] == [corpus.CURRENT_TEXT]]     # only where the plan gave no text
+    inside = [s for s in listed["snapshots"] if s not in now]
+    assert planned == {s["snapshot_date"] for s in inside} | {u["snapshot_date"] for u in listed["unavailable"]}
+    assert len(now) <= 1 and not (now and inside)
     assert set(listed) == {"manifest_version", "corpus_id", "citation", "source_id", "note", "change_log", "snapshots",
                            "unavailable", "section_versions", "counts"}
     assert not any(key in json.dumps(listed) for key in ('"text":', '"heading":', '"paragraphs":'))

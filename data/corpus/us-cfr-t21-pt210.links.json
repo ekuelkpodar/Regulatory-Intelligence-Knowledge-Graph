@@ -1,0 +1,190 @@
+{
+ "corpus_id": "/us/cfr/t21/pt210",
+ "follow_ups": [
+  {
+   "action": "Final rule.",
+   "citation": "89 FR 51738",
+   "document_number": "2024-13190",
+   "later_documents": [],
+   "publication_date": "2024-06-18",
+   "review_status": "staged",
+   "warning": null
+  }
+ ],
+ "log_against_text": [
+  {
+   "amendment_date": "2016-11-29",
+   "log_rows": 3,
+   "log_rows_without_a_single_section": [],
+   "reason": "a snapshot for the date or the day before is missing",
+   "status": "not_comparable"
+  },
+  {
+   "added": 0,
+   "amendment_date": "2024-06-18",
+   "changed": 0,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [
+    "/us/cfr/t21/s210.1",
+    "/us/cfr/t21/s210.2"
+   ],
+   "log_rows": 2,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  },
+  {
+   "added": 0,
+   "amendment_date": "2025-12-18",
+   "changed": 2,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 2,
+   "log_rows_without_a_single_section": [],
+   "removed": 0,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  }
+ ],
+ "method": "date_window_v2",
+ "note": "Unreviewed. Candidates are listed, never selected. Dates are copied from the sources; none is a reviewed legal effective date.",
+ "proposals": [
+  {
+   "amendment_date": "2016-11-29",
+   "candidates": [],
+   "change_event_ids": [
+    4847,
+    4850,
+    4853
+   ],
+   "documents_considered": 1,
+   "method": "date_window_v2",
+   "outcome_any": "log_start",
+   "outcome_effective": "log_start",
+   "part_id": "/us/cfr/t21/pt210",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2024-06-18",
+   "candidates": [
+    {
+     "action": "Final rule.",
+     "basis": [
+      "publication_date",
+      "source_amendment_link"
+     ],
+     "citation": "89 FR 51738",
+     "document_number": "2024-13190",
+     "effective_delta_days": 548,
+     "effective_on_as_published": "2025-12-18",
+     "later_documents": [],
+     "pages": [
+      51738,
+      51783
+     ],
+     "publication_date": "2024-06-18",
+     "publication_delta_days": 0,
+     "raw_artifact_sha256": "c000bbb8a5ca5dec832367379a3152adf092c9d70cb8dfbae6bd08ec79cc8b4e",
+     "source_amendment_links": [
+      "Link to an amendment published at 89 FR 51769, June 18, 2024."
+     ],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    4848,
+    4851
+   ],
+   "documents_considered": 1,
+   "method": "date_window_v2",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "no_candidate",
+   "part_id": "/us/cfr/t21/pt210",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2025-12-18",
+   "candidates": [
+    {
+     "action": "Final rule.",
+     "basis": [
+      "effective_on",
+      "source_amendment_link"
+     ],
+     "citation": "89 FR 51738",
+     "document_number": "2024-13190",
+     "effective_delta_days": 0,
+     "effective_on_as_published": "2025-12-18",
+     "later_documents": [],
+     "pages": [
+      51738,
+      51783
+     ],
+     "publication_date": "2024-06-18",
+     "publication_delta_days": -548,
+     "raw_artifact_sha256": "c000bbb8a5ca5dec832367379a3152adf092c9d70cb8dfbae6bd08ec79cc8b4e",
+     "source_amendment_links": [
+      "Link to an amendment published at 89 FR 51769, June 18, 2024."
+     ],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    4849,
+    4852
+   ],
+   "documents_considered": 1,
+   "method": "date_window_v2",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "one_candidate",
+   "part_id": "/us/cfr/t21/pt210",
+   "review_status": "staged",
+   "tolerance_days": 7
+  }
+ ],
+ "proposed_rules_naming_the_part": [
+  {
+   "action": "Proposed rule.",
+   "citation": "87 FR 31302",
+   "comments_close_on": "2022-08-22",
+   "docket_ids": [
+    "Docket No. FDA-2021-N-1333"
+   ],
+   "document_number": "2022-10458",
+   "publication_date": "2022-05-23",
+   "regulation_id_numbers": [
+    "0910-AH96"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  }
+ ],
+ "review_status": "staged",
+ "staged_documents": 2,
+ "summary": {
+  "amendment_dates": 3,
+  "by_effective_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 1,
+   "one_candidate": 1
+  },
+  "by_effective_or_publication_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 0,
+   "one_candidate": 2
+  },
+  "change_events": 4,
+  "changes": 2,
+  "note": "Proposals only. Nothing is selected, and no date here is a reviewed legal effective date."
+ },
+ "tolerance_days": 7
+}

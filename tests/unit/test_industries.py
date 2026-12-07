@@ -398,10 +398,15 @@ PILOT = ["18 CFR part 39", "31 CFR part 1020", "40 CFR part 141", "42 CFR part 4
 
 def test_the_plan_for_the_committed_corpus_finds_every_record_of_the_fourteen_held_parts(real):
     report = plan.build(real, None, CORPUS)
-    held = sorted(j["citation"] for j in report["jobs"] if j["state"] == "succeeded")
-    assert held == sorted(PILOT + [f"21 CFR part {n}" for n in (801, 803, 806, 807, 812, 820, 821, 830)])
+    held = {j["citation"] for j in report["jobs"] if j["state"] == "succeeded"}
+    assert held >= set(PILOT + [f"21 CFR part {n}" for n in (801, 803, 806, 807, 812, 820, 821, 830)])
     assert all(j["committed"]["missing_files"] == [] for j in report["jobs"] if j["state"] == "succeeded")
-    assert report["totals"]["by_state"] == {"planned": 154, "succeeded": 14}        # a state of the files, not of review
+    assert all(j["committed"]["missing_files"] for j in report["jobs"] if j["state"] == "partial")
+    # a state of the files, not of review. The catalog's other parts are being loaded (2026-12-05), so only the sum is fixed
+    states = report["totals"]["by_state"]
+    assert sum(states.values()) == 168 and set(states) <= {"planned", "partial", "succeeded"}
+    manifests = len(list(CORPUS.glob("*.manifest.json")))
+    assert states.get("partial", 0) + states.get("succeeded", 0) == manifests >= 14
 
 
 def test_planning_opens_no_socket_and_writes_no_file(real, tmp_path, monkeypatch):
@@ -451,13 +456,15 @@ def test_coverage_counts_selected_parts_only_and_never_reports_an_unknown_as_zer
 def test_coverage_of_the_committed_corpus(real):
     report = coverage.report(real, None, CORPUS)
     devices = next(i for i in report["industries"] if i["industry_id"] == "medical-devices")
-    assert devices["targets"]["coverage"] == {"numerator": 8, "denominator": 10, "fraction": 0.8}
-    assert devices["pattern_candidates"] == 584
+    share = devices["targets"]["coverage"]                       # eight device parts first; the other two since 2026-12-05
+    assert share["denominator"] == 10 and 8 <= share["numerator"] <= 10 and share["fraction"] == share["numerator"] / 10
+    assert devices["pattern_candidates"] >= 584
     totals = report["totals"]
-    assert (totals["industries"], totals["unique_targets"], totals["unique_targets_complete"]) == (50, 168, 14)
-    assert totals["unique_targets_partial"] == 0 and totals["industries_with_no_part_level_target"] == 1
-    assert totals["industries_with_a_held_target"] == 12
-    assert sum(i["targets"]["complete"] > 0 for i in report["industries"]) == 12
+    assert (totals["industries"], totals["unique_targets"]) == (50, 168) and totals["industries_with_no_part_level_target"] == 1
+    # the catalog's other parts are being loaded (2026-12-05): the fourteen first parts are a floor, the files give the sum
+    assert totals["unique_targets_complete"] >= 14 and totals["industries_with_a_held_target"] >= 12
+    assert totals["unique_targets_complete"] + totals["unique_targets_partial"] == len(list(CORPUS.glob("*.manifest.json")))
+    assert sum(i["targets"]["complete"] > 0 for i in report["industries"]) >= 12
     hipaa = [i["industry_id"] for i in report["industries"]
              if any(s["citation"] == "45 CFR part 164" and s["state"] == "complete" for s in i["slices"])]
     assert hipaa == ["healthcare", "cloud", "cybersecurity", "healthcare-it", "long-term-care"]   # held once, shown for five
@@ -521,7 +528,7 @@ def test_industry_plan_is_reproducible_writes_only_where_told_and_touches_no_sto
 def test_industry_coverage_command(capsys, tmp_path):
     base = ["--config", str(CONFIG), "--reference", str(REFERENCE), "--corpus", str(CORPUS)]
     code, out = run(capsys, "industry-coverage", "--industry", "Medical devices", *base)
-    assert code == 0 and out["industries"][0]["targets"]["coverage"]["fraction"] == 0.8
+    assert code == 0 and out["industries"][0]["targets"]["coverage"]["fraction"] in (0.8, 0.9, 1.0)
     code, out = run(capsys, "industry-coverage", "--all", *base, "--corpus", str(tmp_path))
     assert code == 0 and out["totals"]["unique_targets_complete"] == 0 and out["totals"]["industries_with_a_held_target"] == 0
     code, out = run(capsys, "industry-coverage", *base)
@@ -533,6 +540,7 @@ def test_the_explorer_carries_the_industry_view_with_counts_only(real, loaded, t
     workflow = ReviewWorkflow(loaded)
     report = coverage.report(real, None, CORPUS, store=loaded)
     report["industries"][6]["slices"][0]["assertions"] = {"approved": 2, "candidate": 5, "reviewed": 1}
+    report["industries"][6]["slices"][5]["assertions"] = None                         # as for a part that is not held
     view = explorer.industry_view(report)
     first = view["industries"][6]["slices"][0]
     assert first["approved_assertions"] == 2 and first["unapproved_assertions"] == 6

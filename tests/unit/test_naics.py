@@ -39,11 +39,17 @@ def workbook(rows=ROWS, sheet=None, extra=None) -> bytes:
     body = sheet or f'<worksheet {NS}><sheetData>{"".join(cells)}</sheetData></worksheet>'
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w") as archive:
-        archive.writestr("xl/sharedStrings.xml", shared)
-        archive.writestr("xl/worksheets/sheet1.xml", body)
-        for name, data in (extra or {}).items():
-            archive.writestr(name, data)
+        # A fixed entry time: zipfile stamps the clock otherwise, so two calls a second apart gave different bytes.
+        for name, data in [("xl/sharedStrings.xml", shared), ("xl/worksheets/sheet1.xml", body), *(extra or {}).items()]:
+            archive.writestr(zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0)), data)
     return buffer.getvalue()
+
+
+def test_the_synthetic_workbook_is_the_same_bytes_whenever_it_is_built(monkeypatch):
+    import time
+    first = workbook()
+    monkeypatch.setattr(time, "time", lambda: 2_000_000_000.0)
+    assert workbook() == first
 
 
 def test_workbook_rows_become_codes_with_level_and_parent():
