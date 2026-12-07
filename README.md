@@ -11,7 +11,7 @@ The v0.1 archive itself was not available when this repository was created. The 
 
 ## Live page
 
-The canonical explorer is published at **regulatoryontology.com**: a home page and one page per part (168 parts), copied from the local store on 2026-12-06, public, and marked not to be indexed. It is a research prototype and nothing on it is reviewed. `build-site --out var/site/pages` writes the pages; how they are deployed and taken down: `deploy/cloudflare/README.md`. The home page searches citations and headings; the text of a part is searched on that part's page.
+The canonical explorer is published at **regulatoryontology.com**: a home page and one page per part (168 parts), copied from the local store, public, and since 2026-12-07 open to search engines at the owner's request (a sitemap lists the pages). It is a research prototype and nothing on it is reviewed. `build-site --out var/site/pages` writes the pages; how they are deployed and taken down: `deploy/cloudflare/README.md`. The home page searches citations and headings; the text of a part is searched on that part's page.
 
 ## Screenshots
 

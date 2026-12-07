@@ -161,9 +161,71 @@ def test_the_worker_looks_up_page_names_only_and_never_drops_noindex():
     for bad in ("/part/x.html.gz", "/part/../index.html", "/part/a/b.html", "/site.json", "/part/X.html", "/part/.html",
                 "/upload/keys.json", "/part/x.html/"):
         assert not re.match(pattern, bad), bad
-    assert '"X-Robots-Tag": "noindex, nofollow"' in worker and worker.count("...COMMON") == 2    # on pages and on every refusal
+    # noindex goes on pages and on every refusal unless the one variable says "true"; there is no other way to drop it
+    assert 'const COMMON = indexable ? SAFE : { ...SAFE, "X-Robots-Tag": "noindex, nofollow" };' in worker
+    assert 'const indexable = env.INDEXABLE === "true";' in worker and worker.count("...COMMON") == 2
+    assert worker.count("X-Robots-Tag") == 1 and worker.count("INDEXABLE") == 2          # the comment and the one read
     assert "put(" not in worker and "delete(" not in worker and "fetch(" in worker and worker.count("fetch(") == 1
     config = (DEPLOY / "wrangler.jsonc").read_text(encoding="utf-8")
     assert '"workers_dev": false' in config and '"preview_urls": false' in config
     for name in ("worker.js", "wrangler.jsonc", "build.sh", "publish.sh", "pack.py"):               # no token in the repository
         assert not re.search(r"(?i)api[_-]?token\s*[:=]\s*[\"']?[A-Za-z0-9_-]{20,}", (DEPLOY / name).read_text(encoding="utf-8")), name
+
+
+# -- letting search engines in: the owner's decision, off unless asked for -------------------
+def test_pages_ask_not_to_be_indexed_unless_the_build_is_told_otherwise(two_parts, tmp_path):
+    with CanonicalStore(two_parts / "canonical.sqlite") as store:
+        workflow = ReviewWorkflow(store)
+        closed = site.build(store, workflow, tmp_path / "closed")
+        opened = site.build(store, workflow, tmp_path / "open", indexable=True, base_url="https://synthetic.example")
+    assert closed["indexable"] is False and closed["sitemap"] is False and not (tmp_path / "closed" / "sitemap.xml").exists()
+    assert opened["indexable"] is True and opened["sitemap"] is True
+    for name in ("index.html", P900, P901):
+        shut, wide = ((tmp_path / d / name).read_text(encoding="utf-8") for d in ("closed", "open"))
+        assert site.NOINDEX in shut and site.INDEX not in shut
+        assert site.INDEX in wide and "noindex" not in wide
+        assert data_of(tmp_path / "closed" / name) == data_of(tmp_path / "open" / name)      # the same page otherwise
+        assert "not legal advice" in re.search(r'<meta name="description" content="([^"]*)">', wide).group(1)
+        assert "http://" not in wide and "https://" not in wide                              # the address is in the sitemap only
+    assert "<title>99 CFR part 901 · RegKG canonical explorer</title>" in (tmp_path / "open" / P901).read_text(encoding="utf-8")
+    assert "<title>RegKG canonical explorer</title>" in (tmp_path / "open" / "index.html").read_text(encoding="utf-8")
+    sitemap = (tmp_path / "open" / "sitemap.xml").read_text(encoding="utf-8")
+    assert re.findall(r"<loc>(.*?)</loc>", sitemap) == [
+        "https://synthetic.example/", "https://synthetic.example/" + P900, "https://synthetic.example/" + P901]
+
+
+@pytest.mark.parametrize("base", ["http://synthetic.example", "https://synthetic.example/", "https://synthetic.example/x",
+                                  "synthetic.example", "https://Synthetic.example", "https://a b", ""])
+def test_a_sitemap_needs_a_plain_https_address_and_an_indexable_site(two_parts, tmp_path, base):
+    with CanonicalStore(two_parts / "canonical.sqlite") as store:
+        with pytest.raises(ValueError):
+            site.build(store, ReviewWorkflow(store), tmp_path / "a", indexable=True, base_url=base)
+        with pytest.raises(ValueError):
+            site.build(store, ReviewWorkflow(store), tmp_path / "b", base_url="https://synthetic.example")
+    assert not (tmp_path / "a" / "sitemap.xml").exists() and not (tmp_path / "b").exists()
+
+
+def test_packing_takes_one_kind_of_page_and_a_sitemap_only_for_an_indexable_site(two_parts, tmp_path, capsys):
+    with CanonicalStore(two_parts / "canonical.sqlite") as store:
+        workflow = ReviewWorkflow(store)
+        site.build(store, workflow, tmp_path / "closed")
+        site.build(store, workflow, tmp_path / "open", indexable=True, base_url="https://synthetic.example")
+    pack = _pack()
+    assert pack.main(tmp_path / "open", tmp_path / "up1") == 1                         # indexable pages, not asked for
+    assert pack.main(tmp_path / "closed", tmp_path / "up2", indexable=True) == 1       # asked for, pages say noindex
+    assert pack.main(tmp_path / "open", tmp_path / "up3", indexable=True) == 0
+    capsys.readouterr()
+    keys = sorted(json.loads((tmp_path / "up3" / "keys.json").read_text()))
+    assert keys == ["index.html.gz", P900 + ".gz", P901 + ".gz", "sitemap.xml.gz"]
+    mixed = tmp_path / "open" / P900
+    mixed.write_text(mixed.read_text(encoding="utf-8").replace("</head>", site.NOINDEX + "</head>", 1), encoding="utf-8")
+    assert pack.main(tmp_path / "open", tmp_path / "up4", indexable=True) == 1         # both tags on one page
+    assert "the other one" in capsys.readouterr().out
+
+
+def test_the_command_takes_the_two_flags_and_refuses_a_sitemap_alone(two_parts, tmp_path, capsys):
+    base = ["--workdir", str(two_parts), "build-site", "--config", str(tmp_path / "none")]
+    assert main(base + ["--out", str(tmp_path / "a"), "--base-url", "https://synthetic.example"]) == 1
+    assert json.loads(capsys.readouterr().out)["status"] == "refused"
+    assert main(base + ["--out", str(tmp_path / "b"), "--indexable", "--base-url", "https://synthetic.example"]) == 0
+    assert json.loads(capsys.readouterr().out)["indexable"] is True and (tmp_path / "b" / "sitemap.xml").exists()

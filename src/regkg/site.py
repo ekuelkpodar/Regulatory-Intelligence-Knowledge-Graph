@@ -10,6 +10,7 @@ ones as bare counts. The folder contains provision text, so it belongs under ``v
 """
 from __future__ import annotations
 
+import html
 import json
 import re
 from pathlib import Path
@@ -17,6 +18,7 @@ from pathlib import Path
 from . import explorer
 
 HOME = "index.html"
+SITEMAP = "sitemap.xml"
 PART_DIR = "part"
 _STEM = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
@@ -29,21 +31,54 @@ def page_stem(part_id: str) -> str:
     return stem
 
 
-def _write(path: Path, data: dict) -> int:
-    html = explorer.TEMPLATE.replace("__DATA__", explorer.embed(data), 1)
+NOINDEX = '<meta name="robots" content="noindex, nofollow">'
+INDEX = '<meta name="robots" content="index, follow">'
+PLAIN_TITLE = "<title>RegKG canonical explorer</title>"
+_BASE = re.compile(r"^https://[a-z0-9]+(?:[.-][a-z0-9]+)*$")
+
+
+def _shell(indexable: bool, title: str = None, description: str = None) -> str:
+    """The template for one page. A page asks not to be indexed unless the owner has asked for the site to be."""
+    for needed in (NOINDEX, PLAIN_TITLE):
+        if explorer.TEMPLATE.count(needed) != 1:
+            raise ValueError("the template no longer has the tag this builder replaces")
+    shell = explorer.TEMPLATE
+    if indexable:
+        shell = shell.replace(NOINDEX, INDEX, 1)
+    head = PLAIN_TITLE if not title else f"<title>{html.escape(title)} · RegKG canonical explorer</title>"
+    if description:
+        head += f'\n<meta name="description" content="{html.escape(description, quote=True)}">'
+    return shell.replace(PLAIN_TITLE, head, 1)
+
+
+DESCRIPTION = ("as observed in eCFR snapshots, with each observed version of every section. A research prototype: "
+               "not legal advice, not reviewed, and observation dates are not effective dates.")
+
+
+def _write(path: Path, data: dict, shell: str) -> int:
+    html = shell.replace("__DATA__", explorer.embed(data), 1)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as handle:
         handle.write(html)
     return len(html.encode("utf-8"))
 
 
-def build(store, workflow, out_dir, industries: dict = None) -> dict:
-    """Write the home page and a page per part into ``out_dir``. Returns what was written, without any text."""
+def build(store, workflow, out_dir, industries: dict = None, indexable: bool = False, base_url: str = None) -> dict:
+    """Write the home page and a page per part into ``out_dir``. Returns what was written, without any text.
+
+    Pages ask search engines not to index them unless ``indexable`` is set, which is the owner's decision. With
+    ``base_url`` (the site's own address) a ``sitemap.xml`` listing every page is written too.
+    """
     out_dir = Path(out_dir)
+    if base_url is not None and not _BASE.match(base_url):
+        raise ValueError("base_url must be a plain https address without a path")
+    if base_url and not indexable:
+        raise ValueError("a sitemap is written only for a site that may be indexed")
     approved, pending, approved_total, queued_total = explorer._assertion_maps(workflow)
     known = explorer.known_citations(store)
     rows = explorer.part_rows(store)
     stems = {row["id"]: page_stem(row["id"]) for row in rows}
+    cited = {row["id"]: row["citation"] for row in rows}
     if len(set(stems.values())) != len(stems):
         raise ValueError("two parts would share a page name")
     part_of = {r[0]: r[1] for r in store.con.execute(
@@ -91,10 +126,11 @@ def build(store, workflow, out_dir, industries: dict = None) -> dict:
                 "selected_by": selected_by.get(part_id, [])}
         body = partial.read_text(encoding="utf-8").replace('"site": "__SITE__"', '"site": ' + explorer.embed(site), 1)
         final = partial.with_suffix("")                              # drops ".partial"
-        html = explorer.TEMPLATE.replace("__DATA__", body, 1)
-        final.write_text(html, encoding="utf-8", newline="")
+        citation = cited[part_id]
+        page = _shell(indexable, citation, f"{citation} {DESCRIPTION}").replace("__DATA__", body, 1)
+        final.write_text(page, encoding="utf-8", newline="")
         partial.unlink()
-        written.append({"part_id": part_id, "path": f"{PART_DIR}/{final.name}", "bytes": len(html.encode("utf-8")),
+        written.append({"part_id": part_id, "path": f"{PART_DIR}/{final.name}", "bytes": len(page.encode("utf-8")),
                         "sections": counts["sections"]})
 
     home_counts = {"parts": len(rows), "sections": len(index), "versions": versions,
@@ -103,8 +139,15 @@ def build(store, workflow, out_dir, industries: dict = None) -> dict:
     home = {"notice": explorer.NOTICE, "parts": [], "counts": home_counts, "industries": view,
             "site": {"here": None, "home": HOME, "has_industries": bool(view), "parts": listing(PART_DIR + "/"),
                      "index": index}}
-    home_bytes = _write(out_dir / HOME, home)
-    report = dict(home_counts, out=str(out_dir), pages=1 + len(written), home_bytes=home_bytes,
+    home_bytes = _write(out_dir / HOME, home, _shell(
+        indexable, None, f"{len(rows)} parts of the U.S. Code of Federal Regulations {DESCRIPTION}"))
+    if base_url:
+        urls = [base_url + "/"] + [f"{base_url}/{w['path']}" for w in written]
+        (out_dir / SITEMAP).write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join(f"<url><loc>{html.escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    report = dict(home_counts, out=str(out_dir), pages=1 + len(written), home_bytes=home_bytes, indexable=indexable,
+                  sitemap=bool(base_url),
                   largest_page=max(written, key=lambda w: w["bytes"]) if written else None,
                   total_bytes=home_bytes + sum(w["bytes"] for w in written), contains_provision_text=True,
                   part_pages=written)

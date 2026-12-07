@@ -1,7 +1,8 @@
 """Turn a built site into what gets uploaded: each page gzipped, listed in bulk files for `wrangler kv bulk put`.
 
-Usage: pack.py <pages dir> <upload dir>. No network. Refuses a page that lacks the noindex tag, a file that is not a
-page, and a page too large for one KV value.
+Usage: pack.py <pages dir> <upload dir> [--indexable]. No network. Refuses a file that is not a page, a page too
+large for one KV value, and a page whose robots tag is not the one expected: "noindex" by default, "index" with
+--indexable (the owner's decision), never a mixture. A sitemap is taken only with --indexable.
 """
 import base64
 import gzip
@@ -13,21 +14,25 @@ from pathlib import Path
 
 NAME = re.compile(r"^(?:index|part/[a-z0-9]+(?:-[a-z0-9]+)*)\.html$")
 NOINDEX = b'<meta name="robots" content="noindex, nofollow">'
+INDEX = b'<meta name="robots" content="index, follow">'
 VALUE_LIMIT = 25 * 1024 * 1024            # one KV value
 BATCH_LIMIT = 60 * 1024 * 1024            # of base64 text per bulk file; the API takes 100 MB a request
 
 
-def main(pages: Path, out: Path) -> int:
+def main(pages: Path, out: Path, indexable: bool = False) -> int:
+    wanted, unwanted = (INDEX, NOINDEX) if indexable else (NOINDEX, INDEX)
     out.mkdir(parents=True, exist_ok=False)
     names = sorted(str(p.relative_to(pages)) for p in pages.rglob("*") if p.is_file() and p.name != "site.json")
     problems, batches, batch, size, listing = [], [], [], 0, {}
     for name in names:
         raw = (pages / name).read_bytes()
-        if not NAME.match(name):
+        if name == "sitemap.xml" and indexable:
+            pass
+        elif not NAME.match(name):
             problems.append(f"{name}: not a page of the site")
             continue
-        if NOINDEX not in raw:
-            problems.append(f"{name}: lacks its noindex tag")
+        elif wanted not in raw or unwanted in raw:
+            problems.append(f"{name}: lacks its {'index' if indexable else 'noindex'} tag, or carries the other one")
         packed = gzip.compress(raw, compresslevel=9, mtime=0)       # mtime=0: the same page gives the same bytes
         if len(packed) > VALUE_LIMIT:
             problems.append(f"{name}: {len(packed)} bytes compressed, over the limit of one stored value")
@@ -55,4 +60,4 @@ def main(pages: Path, out: Path) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(Path(sys.argv[1]), Path(sys.argv[2])))
+    sys.exit(main(Path(sys.argv[1]), Path(sys.argv[2]), indexable="--indexable" in sys.argv[3:]))

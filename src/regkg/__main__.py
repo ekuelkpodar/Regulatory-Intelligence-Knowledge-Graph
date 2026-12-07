@@ -235,6 +235,9 @@ def main(argv=None) -> int:
     p.add_argument("--corpus", type=Path, default=Path("data/corpus"))
     p = sub.add_parser("build-site", help="write the explorer as a home page and one page per part (contains provision text)")
     p.add_argument("--out", type=Path, required=True, help="an empty or absent directory, under var/")
+    p.add_argument("--indexable", action="store_true", help="let search engines index the pages (the owner's decision); "
+                                                            "without it every page asks not to be indexed")
+    p.add_argument("--base-url", help="the site's own address, to write a sitemap; needs --indexable")
     p.add_argument("--config", type=Path, default=Path("config"), help="industry catalog; left out of the site if absent")
     p.add_argument("--reference", type=Path, default=Path("data/reference"))
     p.add_argument("--corpus", type=Path, default=Path("data/corpus"))
@@ -717,7 +720,12 @@ def main(argv=None) -> int:
                 if args.out.exists() and any(args.out.iterdir()):
                     _emit({"status": "refused", "reason": f"{args.out} is not empty"})
                     return 1
-                report = site.build(store, ReviewWorkflow(store, raw), args.out, industries=coverage)
+                try:
+                    report = site.build(store, ReviewWorkflow(store, raw), args.out, industries=coverage,
+                                        indexable=args.indexable, base_url=args.base_url)
+                except ValueError as exc:
+                    _emit({"status": "refused", "reason": str(exc)})
+                    return 1
                 _emit({k: v for k, v in report.items() if k != "part_pages"})
                 return 0
             _emit(explorer.build(store, ReviewWorkflow(store, raw), args.out or Path(args.workdir) / "explorer.html",
