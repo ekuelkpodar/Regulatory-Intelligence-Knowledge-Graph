@@ -288,6 +288,15 @@ def test_commands_build_the_explorer_and_check_references(served, capsys):
     assert json.loads(capsys.readouterr().out)["unresolved"] == []
 
 
+def test_the_parts_are_grouped_by_title_from_the_citation_alone():
+    page = explorer.TEMPLATE
+    assert 'const titleOf = c => { const m = /^([0-9]+) CFR/.exec(c || "");' in page      # no title name is invented
+    assert "aside:not(.open) > :not(.listtoggle) { display:none; }" in page.split("@media (max-width: 860px)", 1)[1]
+    for statement in ("not an official edition of the Code of Federal Regulations", "Nothing reviewed yet",
+                      "Unreviewed candidates are counted and never shown."):
+        assert statement in page, statement
+
+
 def test_on_a_narrow_screen_the_search_box_takes_its_own_row():
     narrow = explorer.TEMPLATE.split("@media (max-width: 860px)", 1)[1].split("@media print", 1)[0]
     assert ".top { flex-wrap:wrap;" in narrow and ".search { order:5; flex:1 0 100%; max-width:none;" in narrow

@@ -170,6 +170,11 @@ def test_the_page_runs_routes_and_keeps_its_standing_statements(browser, pilot_p
     assert seen["after_escape"]["cites"] == seen["overview"]["cites"]         # Escape clears the filter
     assert seen["theme_after_click"] == ["dark", "Light mode"]
     assert "99 CFR" not in seen["unknown_section_detail"][:40]              # an unknown address falls back, no error
+    frame = seen["frame"]                                                   # where the section is, and its neighbours
+    assert frame["crumbs"] == ["BUTTON All parts", "BUTTON 99 CFR part 900", "SPAN 99 CFR 900.3"]
+    assert [p.split(" ", 1)[0] for p in frame["pager"]] == ["prev", "next"] and all("99 CFR 900." in p for p in frame["pager"])
+    assert frame["after_step"].startswith("#s=") and frame["after_step"] != "#s=" + SECTION     # a neighbour opens
+    assert "Observation dates are not effective dates" in frame["about"] and "not an official edition" in frame["about"]
 
 
 def test_text_is_shown_as_text_and_the_filter_reaches_across_script_marks(browser, marks_page):
@@ -200,6 +205,10 @@ def test_the_header_fits_at_every_width(browser, pilot_page):
     for name in ("phone", "320", "800"):                                      # under 860 px the search box has its own row
         assert widths[name]["search_below_brand"] and widths[name]["search_width"] >= widths[name]["width"] - 40, name
     assert not widths["1280"]["search_below_brand"]
+    # one column: the list of sections is folded away until it is asked for or a search is typed
+    for name in ("phone", "320", "800"):
+        assert widths[name]["list_shown"] is False and widths[name]["after_toggle"] == [True, "true"] and widths[name]["after_typing"], name
+    assert widths["1280"]["list_shown"] is True
 
 
 def test_the_industries_view_lists_filters_and_opens_a_profile_without_claiming_anything(browser, industries_page):

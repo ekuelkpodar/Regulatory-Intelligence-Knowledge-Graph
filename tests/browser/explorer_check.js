@@ -49,6 +49,13 @@ const modes = {
         selected: await page.evaluate(() => [...document.querySelectorAll('[role=tab][aria-selected=true]')].map(e => e.textContent)) };
     }
     await visit(page, '#s=' + section);
+    out.frame = await page.evaluate(() => ({ crumbs: [...document.querySelectorAll('#detail .crumbs > :not(.sep)')].map(e => e.tagName + ' ' + e.textContent),
+      pager: [...document.querySelectorAll('#detail .pager .card')].map(e => e.className.replace('card ', '') + ' ' + e.querySelector('b').textContent),
+      about: document.querySelector('#detail .about').textContent }));
+    await page.locator('#detail .pager .card').first().click();
+    await page.waitForFunction(h => location.hash !== h, '#s=' + section);
+    out.frame.after_step = await page.evaluate(() => decodeURIComponent(location.hash));
+    await visit(page, '#s=' + section);
     out.filter_hit = await filter(page, 'quality records');
     out.filter_miss = await filter(page, 'zzzz no such words');
     await page.keyboard.press('Escape');
@@ -86,6 +93,15 @@ const modes = {
         return { width, scroll_width: document.documentElement.scrollWidth, outside: outside.length,
                  search_width: Math.round(search.width), search_below_brand: search.top >= brand.bottom - 1 };
       });
+      const listed = () => page.evaluate(() => document.getElementById('list').offsetParent !== null);
+      out.widths[name].list_shown = await listed();
+      if (!out.widths[name].list_shown) {
+        await page.click('#listtoggle');
+        out.widths[name].after_toggle = [await listed(), await page.evaluate(() => document.getElementById('listtoggle').getAttribute('aria-expanded'))];
+        await page.click('#listtoggle');
+        await page.fill('#q', 'a'); await page.waitForTimeout(250);
+        out.widths[name].after_typing = await listed();
+      }
       out.widths[name].errors = seen.errors;
       await context.close();
     }
