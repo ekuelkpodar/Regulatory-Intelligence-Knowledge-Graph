@@ -1,0 +1,65 @@
+{
+ "abstained_at_default_threshold": 2,
+ "benchmark": "heading_to_text",
+ "cases": 2,
+ "index": {
+  "paragraphs": 33018,
+  "parts": [
+   "/us/cfr/t14/pt139",
+   "/us/cfr/t15/pt774",
+   "/us/cfr/t15/pt791",
+   "/us/cfr/t18/pt12",
+   "/us/cfr/t18/pt40",
+   "/us/cfr/t22/pt120",
+   "/us/cfr/t28/pt36",
+   "/us/cfr/t33/pt105",
+   "/us/cfr/t33/pt222",
+   "/us/cfr/t40/pt142",
+   "/us/cfr/t40/pt355",
+   "/us/cfr/t40/pt372",
+   "/us/cfr/t42/pt414",
+   "/us/cfr/t47/pt4",
+   "/us/cfr/t47/pt9",
+   "/us/cfr/t49/pt1580",
+   "/us/cfr/t6/pt27"
+  ],
+  "versions": 1305
+ },
+ "k": 5,
+ "lexical": {
+  "mrr": 0.0,
+  "not_found": 2,
+  "recall_at_1": 0.0,
+  "recall_at_3": 0.0,
+  "recall_at_5": 0.0
+ },
+ "lexical_plus_citations": {
+  "mrr": 0.0,
+  "not_found": 2,
+  "recall_at_1": 0.0,
+  "recall_at_3": 0.0,
+  "recall_at_5": 0.0
+ },
+ "note": "heading_to_text asks whether a section's own text is found from its heading. It is not a relevance judgement by a person and says nothing about legal questions.",
+ "part_id": "/us/cfr/t15/pt774",
+ "per_case": [
+  {
+   "expected": [
+    "/us/cfr/t15/s774.1"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  },
+  {
+   "expected": [
+    "/us/cfr/t15/s774.2"
+   ],
+   "rank": {
+    "lexical": null,
+    "lexical_plus_citations": null
+   }
+  }
+ ]
+}

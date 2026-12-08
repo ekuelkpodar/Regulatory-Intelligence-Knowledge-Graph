@@ -1,0 +1,214 @@
+{
+ "corpus_id": "/us/cfr/t49/pt1580",
+ "follow_ups": [
+  {
+   "action": "Final rule.",
+   "citation": "85 FR 16456",
+   "document_number": "2020-05126",
+   "later_documents": [],
+   "publication_date": "2020-03-23",
+   "review_status": "staged",
+   "warning": null
+  }
+ ],
+ "log_against_text": [
+  {
+   "amendment_date": "2016-12-05",
+   "log_rows": 15,
+   "log_rows_without_a_single_section": [],
+   "reason": "a snapshot for the date or the day before is missing",
+   "status": "not_comparable"
+  },
+  {
+   "added": 4,
+   "amendment_date": "2020-09-21",
+   "changed": 13,
+   "in_log_but_text_unchanged": [],
+   "in_log_with_only_a_note_change": [],
+   "in_log_with_only_a_pointer_change": [],
+   "log_rows": 27,
+   "log_rows_without_a_single_section": [],
+   "removed": 2,
+   "status": "agrees",
+   "text_changed_but_not_in_log": [],
+   "unknown": 0
+  }
+ ],
+ "method": "date_window_v2",
+ "note": "Unreviewed. Candidates are listed, never selected. Dates are copied from the sources; none is a reviewed legal effective date.",
+ "proposals": [
+  {
+   "amendment_date": "2016-12-05",
+   "candidates": [],
+   "change_event_ids": [
+    2016,
+    2023,
+    2025,
+    2027,
+    2029,
+    2031,
+    2033,
+    2035,
+    2040,
+    2042,
+    2044,
+    2018,
+    2021,
+    2008,
+    2012
+   ],
+   "documents_considered": 1,
+   "method": "date_window_v2",
+   "outcome_any": "log_start",
+   "outcome_effective": "log_start",
+   "part_id": "/us/cfr/t49/pt1580",
+   "review_status": "staged",
+   "tolerance_days": 7
+  },
+  {
+   "amendment_date": "2020-09-21",
+   "candidates": [
+    {
+     "action": "Final rule.",
+     "basis": [
+      "source_amendment_link"
+     ],
+     "citation": "85 FR 16456",
+     "document_number": "2020-05126",
+     "effective_delta_days": -91,
+     "effective_on_as_published": "2020-06-22",
+     "later_documents": [],
+     "pages": [
+      16456,
+      16517
+     ],
+     "publication_date": "2020-03-23",
+     "publication_delta_days": -182,
+     "raw_artifact_sha256": "b0d9e56d0961a9ab1d594daa6880231b9a712250e15fabcceb479344f4af313a",
+     "source_amendment_links": [
+      "Link to an amendment published at 85 FR 16506, Mar. 23, 2020."
+     ],
+     "treat_as_effective_law": false,
+     "warning": null
+    }
+   ],
+   "change_event_ids": [
+    2017,
+    2024,
+    2026,
+    2028,
+    2030,
+    2032,
+    2034,
+    2036,
+    2037,
+    2038,
+    2041,
+    2043,
+    2045,
+    2047,
+    2049,
+    2019,
+    2022,
+    2009,
+    2013,
+    2039,
+    2046,
+    2048,
+    2020,
+    2010,
+    2014,
+    2011,
+    2015
+   ],
+   "documents_considered": 1,
+   "method": "date_window_v2",
+   "outcome_any": "one_candidate",
+   "outcome_effective": "no_candidate",
+   "part_id": "/us/cfr/t49/pt1580",
+   "review_status": "staged",
+   "tolerance_days": 7
+  }
+ ],
+ "proposed_rules_naming_the_part": [
+  {
+   "action": "Notice of proposed rulemaking (NPRM).",
+   "citation": "81 FR 91336",
+   "comments_close_on": "2017-03-16",
+   "docket_ids": [
+    "Docket No. TSA-2015-0001"
+   ],
+   "document_number": "2016-28298",
+   "publication_date": "2016-12-16",
+   "regulation_id_numbers": [
+    "1652-AA55"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Notice of proposed rulemaking (NPRM).",
+   "citation": "88 FR 33472",
+   "comments_close_on": "2023-08-21",
+   "docket_ids": [
+    "Docket No. TSA-2023-0001"
+   ],
+   "document_number": "2023-10131",
+   "publication_date": "2023-05-23",
+   "regulation_id_numbers": [
+    "1652-AA69"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Notice of proposed rulemaking (NPRM); Extension of comment period.",
+   "citation": "88 FR 57044",
+   "comments_close_on": "2023-10-01",
+   "docket_ids": [
+    "Docket No. TSA-2023-0001"
+   ],
+   "document_number": "2023-18080",
+   "publication_date": "2023-08-22",
+   "regulation_id_numbers": [
+    "1652-AA69"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  },
+  {
+   "action": "Notice of proposed rulemaking (NPRM).",
+   "citation": "89 FR 88488",
+   "comments_close_on": "2025-02-05",
+   "docket_ids": [
+    "Docket No. TSA-2022-0001"
+   ],
+   "document_number": "2024-24704",
+   "publication_date": "2024-11-07",
+   "regulation_id_numbers": [
+    "1652-AA74"
+   ],
+   "review_status": "staged",
+   "treat_as_effective_law": false
+  }
+ ],
+ "review_status": "staged",
+ "staged_documents": 5,
+ "summary": {
+  "amendment_dates": 2,
+  "by_effective_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 1,
+   "one_candidate": 0
+  },
+  "by_effective_or_publication_date": {
+   "multiple_candidates": 0,
+   "no_candidate": 0,
+   "one_candidate": 1
+  },
+  "change_events": 27,
+  "changes": 1,
+  "note": "Proposals only. Nothing is selected, and no date here is a reviewed legal effective date."
+ },
+ "tolerance_days": 7
+}
