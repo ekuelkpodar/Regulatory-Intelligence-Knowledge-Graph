@@ -5,7 +5,7 @@ US-focused research prototype. Two layers live side by side:
 - **Seed layer (v0.1)** — a curated table of 45 industry categories, 34 oversight and standards bodies, 57 instruments and 59 industry–instrument mappings, with CSV, JSON, RDF and SQLite exports and an offline explorer.
 - **Canonical layer** — a pipeline that stores raw legal text immutably, parses it into provisions, keeps every version, and holds claims about that text in a candidate → reviewed → approved workflow.
 
-This is a research and decision-support tool. It is not legal advice, not a compliance determination, and nothing in it has been reviewed by counsel. The canonical layer holds 168 CFR parts from 24 titles locally, which is every part the industry catalog names (18,141 sections, 435 appendices, 27,649 observed versions), with 69,667 pattern-matched candidates. None of it is reviewed: no candidate, amendment link or effective date has been confirmed by a person.
+This is a research and decision-support tool. It is not legal advice, not a compliance determination, and nothing in it has been reviewed by counsel. The canonical layer holds 189 CFR parts from 28 titles, which is every part the industry catalog names (20,824 sections, 452 appendices, 32,876 observed versions), with 73,022 pattern-matched candidates. The text of 168 of them is in the owner's local store; the 21 added on 2026-12-07 were loaded in a separate store and only their records are committed. None of it is reviewed: no candidate, amendment link or effective date has been confirmed by a person.
 
 The v0.1 archive itself was not available when this repository was created. The seed layer was reconstructed from the supplied `explorer.html`; `docs/BASELINE_AUDIT.md` says exactly what matches the original and what does not.
 
@@ -97,9 +97,9 @@ python scripts/fetch_federal_register.py --start 2026-11-01 --end 2026-11-30 --m
 
 `var/` and `data/staged/` are ignored by Git. Legal text is never committed.
 
-### Corpus: 168 CFR parts
+### Corpus: 189 CFR parts
 
-Held parts: all 168 parts the industry catalog names, in 24 titles. The first 14 were 21 CFR 801, 803, 806, 807, 812, 820, 821 and 830 (medical devices), and 18 CFR 39, 31 CFR 1020, 40 CFR 141, 42 CFR 493, 45 CFR 164 and 49 CFR 395 (a cross-title pilot); the other 154 were loaded in the twenty-third session (ADR 0024). `data/corpus/` holds five files for each part: a manifest, link proposals, candidates, a retrieval baseline and Federal Register text records. They contain URLs, dates, hashes, offsets and version IDs, and no regulation text. The text itself lives in one git-ignored working directory, `var/all`. To rebuild the corpus locally and check it against the committed manifest:
+Held parts: all 189 parts the industry catalog names, in 28 titles. The first 14 were 21 CFR 801, 803, 806, 807, 812, 820, 821 and 830 (medical devices), and 18 CFR 39, 31 CFR 1020, 40 CFR 141, 42 CFR 493, 45 CFR 164 and 49 CFR 395 (a cross-title pilot); the next 154 were loaded in the twenty-third session (ADR 0024), and 21 more were added to the catalog and loaded on 2026-12-07 at the owner's request, in a separate working directory (see `data/corpus/README.md`). `data/corpus/` holds five files for each part: a manifest, link proposals, candidates, a retrieval baseline and Federal Register text records. They contain URLs, dates, hashes, offsets and version IDs, and no regulation text. The text itself lives in one git-ignored working directory, `var/all`. To rebuild the corpus locally and check it against the committed manifest:
 
 ```sh
 python -m regkg --workdir var/all build-corpus --title 21 --part 803 --live      # change log + every snapshot it implies
@@ -200,13 +200,13 @@ The tokens are shared secrets, not user accounts, and the server speaks plain HT
 ```sh
 python -m regkg list-industries                                   # validate config/ and list the 50 profiles
 python -m regkg industry-plan --dry-run --industry healthcare-it --industry cloud
-python -m regkg industry-plan --dry-run --all --out var/plan.json # 195 target references -> 168 jobs
+python -m regkg industry-plan --dry-run --all --out var/plan.json # 216 target references -> 189 jobs
 python -m regkg industry-coverage --all                           # what is selected, held and missing
 ```
 
 `config/` holds a taxonomy of 50 industry profiles (`regkg:industry-profile/us/<id>`), aliases for the 45 seed labels, 83 authorities and a registry of 32 sources, of which 4 have an adapter. A profile is a **discovery scope**: candidate CFR parts, authorities, themes and the facts an assessment would need. It does not say that a provision applies to anyone. Every target, alias and NAICS pairing is an unreviewed candidate typed from the expansion brief.
 
-All three commands read files only. `industry-plan` exists only as a dry run: a part named by several industries is one job (45 CFR 164 is named by five), and requests and storage are reported as unknown. Coverage counts the part-level targets a profile names and nothing else: today all 168 selected parts are held with every record on file, and none is reviewed. `check-targets --live` asks the eCFR's table of contents whether each named part exists (`data/corpus/catalog-target-check.json`: all 168 do); it says nothing about relevance.
+All three commands read files only. `industry-plan` exists only as a dry run: a part named by several industries is one job (45 CFR 164 is named by five), and requests and storage are reported as unknown. Coverage counts the part-level targets a profile names and nothing else: today all 189 selected parts have every record on file, and none is reviewed. `check-targets --live` asks the eCFR's table of contents whether each named part exists (`data/corpus/catalog-target-check.json`: all 189 do); it says nothing about relevance.
 
 Since parser 1.3.0 an image (a formula or figure) is marked in the text as `[image not reproduced: <file name>]` and appendices are provisions of their own kind with unstructured text (ADR 0021). A marked section is known to be incomplete: its image is not read. All held parts are in one store, `var/all`; the first 14 were rebuilt there from the raw artifacts (`adopt-raw`, `rebuild-store`, `rederive-part`; none uses the network). Ranges, statutes and state law in the brief are listed as unresolved and are outside the count. `build-explorer` adds an Industries view from the same report. Decisions: ADRs 0018–0021.
 
@@ -267,7 +267,7 @@ SQLite: `data/regulatory_kg.sqlite`, with `queries/examples.sql`. RDF/Turtle use
 - **eCFR is not an official legal edition**, and the date it shows a change can differ from the Federal Register effective date. See `docs/adr/0003-temporal-model.md`.
 - **Only the eCFR XML shape is parsed.** The annual CFR edition on GovInfo uses another schema.
 - **Federal Register staging is metadata only.** It has been run live once per held part, narrowed to that part; a broad date-range run has only been tested against a simulated API.
-- **Federal Register text is located, not interpreted.** 4,559 document records are held for the 168 parts (3,622 distinct documents; a document that amends several parts is recorded under each). The locator finds no amendatory instruction in 1,633 of those records; in the cross-title pilot, where this was looked at, 28 of 75 printed no instruction mark at all, being notifications, waivers, determinations and the like that the API types "Rule". It finds passages and does not say what they do. Proposed rules are not fetched.
+- **Federal Register text is located, not interpreted.** 6,095 document records are held for the 189 parts (5,078 distinct documents; a document that amends several parts is recorded under each). The locator finds no amendatory instruction in 1,782 of those records; in the cross-title pilot, where this was looked at, 28 of 75 printed no instruction mark at all, being notifications, waivers, determinations and the like that the API types "Rule". It finds passages and does not say what they do. Proposed rules are not fetched.
 - **Follow-up warnings are keyword and identifier matches.** A later document is listed because it shares a docket or RIN, not because anyone confirmed it modifies the rule. Only staged documents can be found (rules and proposed rules listed under the same CFR part), so no warning does not mean no follow-up. Notices are not staged.
 - **Links between rules and codified text are proposals.** `propose-links` lists candidates from dates and from the eCFR's own amendment pointers. The means to record a confirmed link and a date exist since the fourteenth session; none has been recorded, so no link has been reviewed and no legal effective date is held. An approved link or date would appear in `as-of` answers, with a caveat where it disagrees with a snapshot; with none approved, the answer says so. Removals, corrections, delays and stays have no record of their own.
 - **The device corpus starts in 2020.** The eCFR change log begins at 2016-12-30 but the eCFR did not serve that date or the day before, so the earliest text held is the 2020-04-01 snapshot.
