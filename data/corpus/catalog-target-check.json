@@ -2,15 +2,27 @@
  "check": "ecfr_structure_existence",
  "complete": true,
  "counts": {
-  "found": 168,
+  "found": 189,
   "not_checked": 0,
   "not_found": 0,
   "reserved": 0,
-  "targets": 168
+  "targets": 189
  },
  "note": "Existence in the eCFR's table of contents on the date given, nothing more. It does not show that a part is relevant to an industry, and no target's status was changed. 'size' is copied from the source; what it measures has not been verified.",
  "problems": [],
  "targets": [
+  {
+   "citation": "6 CFR part 27",
+   "heading_as_published": "Chemical Facility Anti-Terrorism Standards",
+   "requested_by": [
+    "chemicals"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 33,
+   "size_as_reported": 95001,
+   "target_id": "/us/cfr/t6/pt27"
+  },
   {
    "citation": "7 CFR part 205",
    "heading_as_published": "National Organic Program",
@@ -92,7 +104,7 @@
    "reserved": false,
    "result": "found",
    "sections_listed": 96,
-   "size_as_reported": 490362,
+   "size_as_reported": 490137,
    "target_id": "/us/cfr/t10/pt52"
   },
   {
@@ -361,6 +373,18 @@
    "target_id": "/us/cfr/t14/pt135"
   },
   {
+   "citation": "14 CFR part 139",
+   "heading_as_published": "Certification of Airports",
+   "requested_by": [
+    "aviation"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 40,
+   "size_as_reported": 115581,
+   "target_id": "/us/cfr/t14/pt139"
+  },
+  {
    "citation": "14 CFR part 450",
    "heading_as_published": "Launch and Reentry License Requirements",
    "requested_by": [
@@ -383,6 +407,30 @@
    "sections_listed": 37,
    "size_as_reported": 43591,
    "target_id": "/us/cfr/t15/pt231"
+  },
+  {
+   "citation": "15 CFR part 774",
+   "heading_as_published": "The Commerce Control List",
+   "requested_by": [
+    "semiconductors"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 2,
+   "size_as_reported": 2059781,
+   "target_id": "/us/cfr/t15/pt774"
+  },
+  {
+   "citation": "15 CFR part 791",
+   "heading_as_published": "Securing the Information and Communications Technology and Services Supply Chain",
+   "requested_by": [
+    "cybersecurity"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 41,
+   "size_as_reported": 129663,
+   "target_id": "/us/cfr/t15/pt791"
   },
   {
    "citation": "15 CFR part 960",
@@ -522,6 +570,18 @@
    "target_id": "/us/cfr/t17/pt275"
   },
   {
+   "citation": "18 CFR part 12",
+   "heading_as_published": "Safety of Water Power Projects and Project Works",
+   "requested_by": [
+    "electricity"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 40,
+   "size_as_reported": 83685,
+   "target_id": "/us/cfr/t18/pt12"
+  },
+  {
    "citation": "18 CFR part 35",
    "heading_as_published": "Filing of Rate Schedules and Tariffs",
    "requested_by": [
@@ -556,6 +616,18 @@
    "sections_listed": 13,
    "size_as_reported": 39396,
    "target_id": "/us/cfr/t18/pt39"
+  },
+  {
+   "citation": "18 CFR part 40",
+   "heading_as_published": "Mandatory Reliability Standards for the Bulk-Power System",
+   "requested_by": [
+    "electricity"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 3,
+   "size_as_reported": 1739,
+   "target_id": "/us/cfr/t18/pt40"
   },
   {
    "citation": "21 CFR part 1",
@@ -959,6 +1031,18 @@
    "target_id": "/us/cfr/t21/pt1308"
   },
   {
+   "citation": "22 CFR part 120",
+   "heading_as_published": "Purpose and Definitions",
+   "requested_by": [
+    "defense"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 60,
+   "size_as_reported": 97455,
+   "target_id": "/us/cfr/t22/pt120"
+  },
+  {
    "citation": "24 CFR part 100",
    "heading_as_published": "Discriminatory Conduct Under the Fair Housing Act",
    "requested_by": [
@@ -1089,6 +1173,18 @@
    "sections_listed": 88,
    "size_as_reported": 152595,
    "target_id": "/us/cfr/t27/pt479"
+  },
+  {
+   "citation": "28 CFR part 36",
+   "heading_as_published": "Nondiscrimination on the Basis of Disability by Public Accommodations and in Commercial Facilities",
+   "requested_by": [
+    "construction"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 55,
+   "size_as_reported": 1369572,
+   "target_id": "/us/cfr/t28/pt36"
   },
   {
    "citation": "29 CFR part 1607",
@@ -1337,6 +1433,18 @@
    "target_id": "/us/cfr/t33/pt104"
   },
   {
+   "citation": "33 CFR part 105",
+   "heading_as_published": "Maritime Security: Facilities",
+   "requested_by": [
+    "maritime"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 54,
+   "size_as_reported": 119608,
+   "target_id": "/us/cfr/t33/pt105"
+  },
+  {
    "citation": "33 CFR part 151",
    "heading_as_published": "Vessels Carrying Oil, Noxious Liquid Substances, Garbage, Municipal or Commercial Waste, and Ballast Water",
    "requested_by": [
@@ -1347,6 +1455,18 @@
    "sections_listed": 91,
    "size_as_reported": 250780,
    "target_id": "/us/cfr/t33/pt151"
+  },
+  {
+   "citation": "33 CFR part 222",
+   "heading_as_published": "Engineering and Design",
+   "requested_by": [
+    "construction"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 5,
+   "size_as_reported": 706372,
+   "target_id": "/us/cfr/t33/pt222"
   },
   {
    "citation": "34 CFR part 99",
@@ -1458,6 +1578,18 @@
    "target_id": "/us/cfr/t40/pt141"
   },
   {
+   "citation": "40 CFR part 142",
+   "heading_as_published": "National Primary Drinking Water Regulations Implementation",
+   "requested_by": [
+    "water"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 63,
+   "size_as_reported": 288658,
+   "target_id": "/us/cfr/t40/pt142"
+  },
+  {
    "citation": "40 CFR part 143",
    "heading_as_published": "Other Safe Drinking Water Act Regulations",
    "requested_by": [
@@ -1482,6 +1614,18 @@
    "target_id": "/us/cfr/t40/pt170"
   },
   {
+   "citation": "40 CFR part 180",
+   "heading_as_published": "Tolerances and Exemptions for Pesticide Chemical Residues in Food",
+   "requested_by": [
+    "agriculture"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 760,
+   "size_as_reported": 3687927,
+   "target_id": "/us/cfr/t40/pt180"
+  },
+  {
    "citation": "40 CFR part 300",
    "heading_as_published": "National Oil and Hazardous Substances Pollution Contingency Plan",
    "requested_by": [
@@ -1492,6 +1636,30 @@
    "sections_listed": 79,
    "size_as_reported": 1644688,
    "target_id": "/us/cfr/t40/pt300"
+  },
+  {
+   "citation": "40 CFR part 355",
+   "heading_as_published": "Emergency Planning and Notification",
+   "requested_by": [
+    "chemicals"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 22,
+   "size_as_reported": 213509,
+   "target_id": "/us/cfr/t40/pt355"
+  },
+  {
+   "citation": "40 CFR part 372",
+   "heading_as_published": "Toxic Chemical Release Reporting: Community Right-to-Know",
+   "requested_by": [
+    "chemicals"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 17,
+   "size_as_reported": 389324,
+   "target_id": "/us/cfr/t40/pt372"
   },
   {
    "citation": "40 CFR part 403",
@@ -1540,6 +1708,18 @@
    "sections_listed": 96,
    "size_as_reported": 440766,
    "target_id": "/us/cfr/t42/pt410"
+  },
+  {
+   "citation": "42 CFR part 414",
+   "heading_as_published": "Payment for Part B Medical and Other Health Services",
+   "requested_by": [
+    "healthcare"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 198,
+   "size_as_reported": 1111086,
+   "target_id": "/us/cfr/t42/pt414"
   },
   {
    "citation": "42 CFR part 482",
@@ -1764,6 +1944,30 @@
    "target_id": "/us/cfr/t47/pt2"
   },
   {
+   "citation": "47 CFR part 4",
+   "heading_as_published": "Disruptions to Communications",
+   "requested_by": [
+    "telecom"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 11,
+   "size_as_reported": 53601,
+   "target_id": "/us/cfr/t47/pt4"
+  },
+  {
+   "citation": "47 CFR part 9",
+   "heading_as_published": "911 Requirements",
+   "requested_by": [
+    "telecom"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 34,
+   "size_as_reported": 187691,
+   "target_id": "/us/cfr/t47/pt9"
+  },
+  {
    "citation": "47 CFR part 15",
    "heading_as_published": "Radio Frequency Devices",
    "requested_by": [
@@ -1836,6 +2040,42 @@
    "sections_listed": 263,
    "size_as_reported": 2254635,
    "target_id": "/us/cfr/t47/pt90"
+  },
+  {
+   "citation": "48 CFR part 52",
+   "heading_as_published": "Solicitation Provisions and Contract Clauses",
+   "requested_by": [
+    "defense"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 680,
+   "size_as_reported": 2621842,
+   "target_id": "/us/cfr/t48/pt52"
+  },
+  {
+   "citation": "48 CFR part 252",
+   "heading_as_published": "Solicitation Provisions and Contract Clauses",
+   "requested_by": [
+    "defense"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 405,
+   "size_as_reported": 1810506,
+   "target_id": "/us/cfr/t48/pt252"
+  },
+  {
+   "citation": "49 CFR part 172",
+   "heading_as_published": "Hazardous Materials Table, Special Provisions, Hazardous Materials Communications, Emergency Response Information, Training Requirements, and Security Plans",
+   "requested_by": [
+    "chemicals"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 121,
+   "size_as_reported": 3171454,
+   "target_id": "/us/cfr/t49/pt172"
   },
   {
    "citation": "49 CFR part 192",
@@ -2053,177 +2293,217 @@
    "sections_listed": 37,
    "size_as_reported": 114166,
    "target_id": "/us/cfr/t49/pt1544"
+  },
+  {
+   "citation": "49 CFR part 1580",
+   "heading_as_published": "Freight Rail Transportation Security",
+   "requested_by": [
+    "rail"
+   ],
+   "reserved": false,
+   "result": "found",
+   "sections_listed": 15,
+   "size_as_reported": 43960,
+   "target_id": "/us/cfr/t49/pt1580"
   }
  ],
  "taxonomy_version": "2.0.0",
  "titles": {
   "10": {
-   "artifact_sha256": "3e433ecb50fdf96bb9f37aa514102e8adfdff34e22e8c6310ab7843ef76a0a4c",
-   "as_of": "2026-12-02",
+   "artifact_sha256": "1dc8927164f94356cf16022d84d29a503bc1aca3b51456719c0394929f252ed6",
+   "as_of": "2026-12-03",
    "parts_listed": 200,
-   "retrieved_at": "2026-12-04T08:54:16Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-10.json"
+   "retrieved_at": "2026-12-07T01:39:54Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-10.json"
   },
   "12": {
    "artifact_sha256": "26041eacb41b99b0e6f5bb929eb0620ac57ece21165c61d4655bd81e10c108b8",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 451,
-   "retrieved_at": "2026-12-04T08:54:18Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-12.json"
+   "retrieved_at": "2026-12-07T01:39:56Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-12.json"
   },
   "14": {
    "artifact_sha256": "044f69e5fb30100c7d6b1570dd716a5be334f136140ca818d62990e7be5e2ab1",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 226,
-   "retrieved_at": "2026-12-04T08:54:19Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-14.json"
+   "retrieved_at": "2026-12-07T01:39:57Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-14.json"
   },
   "15": {
-   "artifact_sha256": "463284e0f8cec3b9888cbce9b866f5147d965644368c054de412934358a20bb4",
-   "as_of": "2026-12-02",
+   "artifact_sha256": "0c6e842d34a0486460403acb1dca04beaf45197969b5cde31e8d3fb79880ed84",
+   "as_of": "2026-12-03",
    "parts_listed": 180,
-   "retrieved_at": "2026-12-04T08:54:20Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-15.json"
+   "retrieved_at": "2026-12-07T01:39:59Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-15.json"
   },
   "16": {
    "artifact_sha256": "0505e76df381d8d6ce4ee709d635027bf951a2b9358cefd61877ff400f988114",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 228,
-   "retrieved_at": "2026-12-04T08:54:22Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-16.json"
+   "retrieved_at": "2026-12-07T01:40:00Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-16.json"
   },
   "17": {
    "artifact_sha256": "cadd2c4960620ac2ebf0e590aa46330b0fef7456750709dcc2dd24176753a189",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 130,
-   "retrieved_at": "2026-12-04T08:54:23Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-17.json"
+   "retrieved_at": "2026-12-07T01:40:02Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-17.json"
   },
   "18": {
    "artifact_sha256": "1716b5a71ca0eb42e9f920ccfb314ea2818376e86f075a3a64be30b511bc127f",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 137,
-   "retrieved_at": "2026-12-04T08:54:25Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-18.json"
+   "retrieved_at": "2026-12-07T01:40:03Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-18.json"
   },
   "21": {
-   "artifact_sha256": "427185afa5470a7656503741b6df7bb61d3a41129e0647c60cffe126c44283f6",
-   "as_of": "2026-12-02",
+   "artifact_sha256": "3c8fa177fd2bcf5caa670ec9133b2072b407f6a7582d505adbc31a8e598dec16",
+   "as_of": "2026-12-03",
    "parts_listed": 275,
-   "retrieved_at": "2026-12-04T08:54:26Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-21.json"
+   "retrieved_at": "2026-12-07T01:40:05Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-21.json"
+  },
+  "22": {
+   "artifact_sha256": "cdce5e189660da61b26e8d59c4e0363fcff9a09d06d5e8344824d6cfb2a47e25",
+   "as_of": "2026-12-03",
+   "parts_listed": 243,
+   "retrieved_at": "2026-12-07T01:40:06Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-22.json"
   },
   "24": {
    "artifact_sha256": "7a569b62c85235aa17f9221d660011e3eb79944e940935c399e211b580ba3fd3",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 177,
-   "retrieved_at": "2026-12-04T08:54:28Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-24.json"
+   "retrieved_at": "2026-12-07T01:40:08Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-24.json"
   },
   "27": {
    "artifact_sha256": "a18f2b130c1d0edb7f2b144d839d5dd83a307f11f7b1c7dcd00e960ddeef2e39",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 48,
-   "retrieved_at": "2026-12-04T08:54:29Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-27.json"
+   "retrieved_at": "2026-12-07T01:40:09Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-27.json"
+  },
+  "28": {
+   "artifact_sha256": "669586b5b5e5ac8ddaae4e2ff80e55208b71899b69c69d71d710eb0d31ff536c",
+   "as_of": "2026-12-03",
+   "parts_listed": 158,
+   "retrieved_at": "2026-12-07T01:40:11Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-28.json"
   },
   "29": {
    "artifact_sha256": "00cac2fb1184f143c0a793c1e71097f1ee423441633d3d240daa52d79aba345e",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 328,
-   "retrieved_at": "2026-12-04T08:54:31Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-29.json"
+   "retrieved_at": "2026-12-07T01:40:13Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-29.json"
   },
   "30": {
    "artifact_sha256": "3fcb24986b247012b68024f0ec76cff1acc8ba084169135a07436a163f2ba56a",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 220,
-   "retrieved_at": "2026-12-04T08:54:32Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-30.json"
+   "retrieved_at": "2026-12-07T01:40:14Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-30.json"
   },
   "31": {
    "artifact_sha256": "eada988253b29a952e3d2b772891cc47dfcce4efb8c580849e4306b008591711",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 213,
-   "retrieved_at": "2026-12-04T08:54:34Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-31.json"
+   "retrieved_at": "2026-12-07T01:40:15Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-31.json"
   },
   "32": {
    "artifact_sha256": "20440571cf528e7d8fdf9f9781bd85a7710f049f48dea0bcfa40b5f5efe06026",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 269,
-   "retrieved_at": "2026-12-04T08:54:35Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-32.json"
+   "retrieved_at": "2026-12-07T01:40:17Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-32.json"
   },
   "33": {
    "artifact_sha256": "c7cf5401bc9fd7ed81bad1e96d2ab67c6a3f31bcf36a48f89cf683afd095b47a",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 151,
-   "retrieved_at": "2026-12-04T08:54:37Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-33.json"
+   "retrieved_at": "2026-12-07T01:40:18Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-33.json"
   },
   "34": {
    "artifact_sha256": "57a2f275bdc6aff27de89c94cc8e47a4a299b0893fcbf0935599476e4a1053d0",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 141,
-   "retrieved_at": "2026-12-04T08:54:38Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-34.json"
+   "retrieved_at": "2026-12-07T01:40:20Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-34.json"
   },
   "40": {
    "artifact_sha256": "9d0f307028858d0c832c3abe58754b41e0e1e8d9c5b953d9c5b59da2b96b00ed",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 379,
-   "retrieved_at": "2026-12-04T08:54:40Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-40.json"
+   "retrieved_at": "2026-12-07T01:40:22Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-40.json"
   },
   "42": {
    "artifact_sha256": "5dff5f87500953caf2dff05068a961cd4fe6fa792a30fd48a93b3b4e89a8c7a2",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 162,
-   "retrieved_at": "2026-12-04T08:54:41Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-42.json"
+   "retrieved_at": "2026-12-07T01:40:23Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-42.json"
   },
   "45": {
    "artifact_sha256": "3c7a341f5ffae3991923012f1d021f42bff46c5e9db4df72f5facc04698ab8c5",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 372,
-   "retrieved_at": "2026-12-04T08:54:43Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-45.json"
+   "retrieved_at": "2026-12-07T01:40:24Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-45.json"
   },
   "46": {
    "artifact_sha256": "69e0e1f00429891351a687c1a1d91b98e193ab1b0f12def32b217cc6d00eaf0c",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 242,
-   "retrieved_at": "2026-12-04T08:54:45Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-46.json"
+   "retrieved_at": "2026-12-07T01:40:26Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-46.json"
   },
   "47": {
-   "artifact_sha256": "f08fcebc880ec916974f6632a13838b7f25962b4d8e1761d0e8f176313f0c227",
-   "as_of": "2026-12-02",
+   "artifact_sha256": "3985b70d870b65807d35bea69b1812ceb1b6045d7f9b315668e58728c5b84e89",
+   "as_of": "2026-12-03",
    "parts_listed": 77,
-   "retrieved_at": "2026-12-04T08:54:46Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-47.json"
+   "retrieved_at": "2026-12-07T01:40:27Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-47.json"
+  },
+  "48": {
+   "artifact_sha256": "7ed67f70310133783d994df285a621b3c07af60d29b7dfeda0a15166dd30319f",
+   "as_of": "2026-12-03",
+   "parts_listed": 973,
+   "retrieved_at": "2026-12-07T01:40:29Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-48.json"
   },
   "49": {
    "artifact_sha256": "f8b0a13c148bbfa1b1c74d17f915b8dd53ccc108ee3b94707f05cb66985d80ec",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 420,
-   "retrieved_at": "2026-12-04T08:54:48Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-49.json"
+   "retrieved_at": "2026-12-07T01:40:31Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-49.json"
+  },
+  "6": {
+   "artifact_sha256": "62b09fc638110c67200f8dfe23853ead4bb51ec89f0308e1f374e2be77cda228",
+   "as_of": "2026-12-03",
+   "parts_listed": 29,
+   "retrieved_at": "2026-12-07T01:39:50Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-6.json"
   },
   "7": {
    "artifact_sha256": "3d3e1a6a65b9bf29af09d05394cdf95681e7ee1f8ab1392d9afa187c26a45b31",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 547,
-   "retrieved_at": "2026-12-04T08:54:13Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-7.json"
+   "retrieved_at": "2026-12-07T01:39:52Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-7.json"
   },
   "9": {
    "artifact_sha256": "a369403ff13b5629bae7e170b2ce8afe25f30eaed8e0feef7acd4690daef3e9f",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "parts_listed": 153,
-   "retrieved_at": "2026-12-04T08:54:14Z",
-   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-02/title-9.json"
+   "retrieved_at": "2026-12-07T01:39:53Z",
+   "source_url": "https://www.ecfr.gov/api/versioner/v1/structure/2026-12-03/title-9.json"
   }
  }
 }
