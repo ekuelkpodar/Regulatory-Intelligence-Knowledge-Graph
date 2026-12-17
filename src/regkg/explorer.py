@@ -67,7 +67,17 @@ def _assertion_maps(workflow):
 
 
 def part_rows(store):
-    return store.con.execute("SELECT id, citation FROM provisions WHERE kind='part' ORDER BY id").fetchall()
+    return store.con.execute("SELECT id, citation, title FROM provisions WHERE kind='part' ORDER BY id").fetchall()
+
+
+def title_names(store, rows) -> dict:
+    """The name of each title that has a part here, as the source's list of titles gives it. A title no list names is left out."""
+    out = {}
+    for number in sorted({row["title"] for row in rows}, key=int):
+        name = store.title_name(number)
+        if name:
+            out[number] = name
+    return out
 
 
 def part_record(store, part, known, approved, pending) -> dict:
@@ -110,7 +120,7 @@ def part_record(store, part, known, approved, pending) -> dict:
             "history": [{k: e[k] for k in ("state", "version_id", "first_observed", "last_observed")} for e in history],
             "versions": versions, "cites": cites, "approved_assertions": approved.get(sec["id"], []),
             "unapproved_assertion_count": pending.get(sec["id"], 0)})
-    return {"id": part["id"], "citation": part["citation"], "snapshots": snapshots,
+    return {"id": part["id"], "citation": part["citation"], "heading": store.part_heading(part["id"]), "snapshots": snapshots,
             "change_events": events, "sections": sections}
 
 
@@ -122,8 +132,9 @@ def collect(store, workflow) -> dict:
     """Everything the page shows, as plain data in a stable order."""
     approved, pending, approved_total, queued_total = _assertion_maps(workflow)
     known = known_citations(store)
-    parts = [part_record(store, part, known, approved, pending) for part in part_rows(store)]
-    return {"notice": NOTICE, "parts": parts,
+    rows = part_rows(store)
+    parts = [part_record(store, part, known, approved, pending) for part in rows]
+    return {"notice": NOTICE, "parts": parts, "titles": title_names(store, rows),
             "counts": {"parts": len(parts), "sections": sum(len(p["sections"]) for p in parts),
                        "versions": len({v["id"] for p in parts for s in p["sections"] for v in s["versions"]}),
                        "approved_assertions": approved_total, "unapproved_assertions": queued_total}}
@@ -297,6 +308,8 @@ h2 { font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:upper
 .part { padding:14px 16px; text-align:left; display:grid; gap:8px; align-content:start; transition:box-shadow .15s, border-color .15s, transform .15s; }
 .part:hover { border-color:var(--accent); box-shadow:var(--shadow-lg); transform:translateY(-1px); }
 .part .t { font-weight:650; font-size:15.5px; } .part .d { font-size:12.5px; color:var(--muted); }
+.part .nm { font-size:12px; color:var(--ink-2); letter-spacing:.02em; line-height:1.4; margin:2px 0 3px; } .sub { font-size:14px; color:var(--ink-2); letter-spacing:.02em; margin:-2px 0 10px; }
+.nmcell { display:block; font-size:11.5px; color:var(--muted); letter-spacing:.02em; font-weight:400; }
 .kv { display:flex; flex-wrap:wrap; gap:4px 14px; padding-top:8px; border-top:1px solid var(--line); }
 .kv div { display:flex; gap:5px; align-items:baseline; white-space:nowrap; } .kv div b { font-size:13.5px; font-variant-numeric:tabular-nums; } .kv div span { font-size:12px; color:var(--muted); }
 .rows { overflow:hidden; }
@@ -527,7 +540,7 @@ function industryPage(i) {
   wrap.append(el("h2", {}, "Selected federal parts"));
   if (i.slices.length) wrap.append(table(["Part", "Held", "Stage", "Sections", "Approved assertions", "Not approved", "Also selected by"], i.slices.map(s => {
     const inPage = partIndex.has(s.target_id);                                // on a site, a held part is another page
-    return [inPage ? el("button", { type: "button", class: "linkish", title: "Open this part", onclick: () => goPart(s.target_id) }, s.citation) : sitePart.has(s.target_id) ? pageLink("linkish", sitePart.get(s.target_id).page, "", s.citation) : s.citation,
+    return [inPage ? [el("button", { type: "button", class: "linkish", title: "Open this part", onclick: () => goPart(s.target_id) }, s.citation), nameOf(s.target_id) && el("span", { class: "nmcell" }, nameOf(s.target_id))] : sitePart.has(s.target_id) ? [pageLink("linkish", sitePart.get(s.target_id).page, "", s.citation), nameOf(s.target_id) && el("span", { class: "nmcell" }, nameOf(s.target_id))] : s.citation,
       el("span", { class: "pill" + (s.state === "complete" ? " accent" : s.state === "partial" ? " warn" : "") }, STATE_LABEL[s.state] || s.state),
       s.level, s.sections === null ? NOT_LOADED : s.sections, s.approved_assertions === null ? NOT_LOADED : s.approved_assertions,
       s.unapproved_assertions === null ? NOT_LOADED : s.unapproved_assertions + ", not shown",
@@ -656,7 +669,8 @@ function partPage(p) {
   const shown = p.sections.filter(s => s.shown_in_latest_snapshot).length, changed = p.sections.filter(s => s.versions.length > 1).length;
   const approved = p.sections.reduce((n, s) => n + s.approved_assertions.length, 0), pending = p.sections.reduce((n, s) => n + s.unapproved_assertion_count, 0);
   wrap.append(HERE ? pageLink("linkish", SITE.home, "", "← All parts") : el("button", { type: "button", class: "linkish", onclick: () => go(null) }, "← All parts"),
-    el("div", { class: "eyebrow", style: "margin-top:14px" }, "Part"), el("h1", {}, p.citation),
+    el("div", { class: "eyebrow", style: "margin-top:14px" }, "Part" + (TITLES[p.citation.split(" ")[0]] ? " \u00b7 Title " + p.citation.split(" ")[0] + ", " + TITLES[p.citation.split(" ")[0]] : "")), el("h1", {}, p.citation),
+    partName(p.heading) && el("p", { class: "sub" }, partName(p.heading)),
     el("p", { class: "lead" }, "Every section of this part as it was observed. Dates on this page say when a snapshot was taken, not when a rule took effect. Nothing here has been reviewed unless an approved assertion says so."),
     el("p", { class: "muted small" }, p.snapshots.length ? plural(p.snapshots.length, "snapshot") + ", " + p.snapshots[0] + " to " + p.snapshots[p.snapshots.length - 1] : "no snapshot"),
     el("div", { class: "stats" }, stat(shown, "Sections shown"), stat(changed, "With several versions"), stat(p.sections.length - shown, "No longer shown"),
@@ -678,18 +692,22 @@ function partPage(p) {
 }
 
 // -- overview -------------------------------------------------------------------
+// Names are shown as the source writes them. A part's heading repeats its number ("PART 820—…"): only that prefix is left off.
+const TITLES = DATA.titles || {};
+const partName = h => { const m = /^PART [0-9A-Za-z]+\s*[\u2014\u2013-]+\s*(.+)$/.exec(h || ""); return m ? m[1] : (h || ""); };
+const nameOf = id => { const p = partIndex.has(id) ? DATA.parts[partIndex.get(id)] : sitePart.get(id); return p ? partName(p.heading) : ""; };
 const titleOf = c => { const m = /^([0-9]+) CFR/.exec(c || ""); return m ? Number(m[1]) : 0; };
 const partNo = c => { const m = /part ([0-9]+)/.exec(c || ""); return m ? Number(m[1]) : 0; };
 // Parts in citation order, under their CFR title when there are several titles. A filter that names a part narrows them.
 function partGroups(items, card) {
-  const q = state.q, hit = q ? items.filter(p => p.citation.toLowerCase().includes(q)) : items, shown = hit.length ? hit : items;
+  const q = state.q, hit = q ? items.filter(p => (p.citation + " " + (p.heading || "")).toLowerCase().includes(q)) : items, shown = hit.length ? hit : items;
   const sorted = shown.slice().sort((a, b) => (titleOf(a.citation) - titleOf(b.citation)) || (partNo(a.citation) - partNo(b.citation)) || a.id.localeCompare(b.id));
   const groups = new Map();
   for (const p of sorted) { const k = titleOf(p.citation); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); }
   if (groups.size < 2) return [el("div", { class: "parts" }, sorted.map(card))];
   const out = [el("div", { class: "filters", role: "group", "aria-label": "Jump to a title" }, [...groups].map(([k, list]) =>
-    el("button", { type: "button", class: "ghost", onclick: () => { const to = $("title-" + k); if (to) to.scrollIntoView({ block: "start" }); } }, "Title " + k + " ", el("span", { class: "muted" }, list.length))))];
-  for (const [k, list] of groups) out.push(el("h3", { class: "tgroup", id: "title-" + k }, "Title " + k + " CFR", el("span", {}, plural(list.length, "part"))), el("div", { class: "parts" }, list.map(card)));
+    el("button", { type: "button", class: "ghost", title: TITLES[k] || null, onclick: () => { const to = $("title-" + k); if (to) to.scrollIntoView({ block: "start" }); } }, "Title " + k + " ", el("span", { class: "muted" }, list.length))))];
+  for (const [k, list] of groups) out.push(el("h3", { class: "tgroup", id: "title-" + k }, "Title " + k + (TITLES[k] ? " \u00b7 " + TITLES[k] : " CFR"), el("span", {}, plural(list.length, "part"))), el("div", { class: "parts" }, list.map(card)));
   return out;
 }
 function footer() {
@@ -724,7 +742,7 @@ function overview() {
   if (SITE) {
     if (!SITE.parts.length) wrap.append(el("div", { class: "empty" }, "The store holds no part yet."));
     wrap.append(...partGroups(SITE.parts, p => pageLink("card part", p.page, "",
-      el("div", {}, el("div", { class: "t" }, p.citation),
+      el("div", {}, el("div", { class: "t" }, p.citation), partName(p.heading) && el("div", { class: "nm" }, partName(p.heading)),
         el("div", { class: "d" }, p.snapshots ? plural(p.snapshots, "snapshot") + ", " + p.first_snapshot + " to " + p.last_snapshot : "no snapshot")),
       el("div", { class: "kv" },
         el("div", {}, el("b", {}, p.shown), el("span", {}, "sections shown")),
@@ -737,7 +755,7 @@ function overview() {
   wrap.append(...partGroups(DATA.parts, p => {
     const shown = p.sections.filter(s => s.shown_in_latest_snapshot).length, changed = p.sections.filter(s => s.versions.length > 1).length;
     return el("button", { type: "button", class: "card part", onclick: () => goPart(p.id) },
-      el("div", {}, el("div", { class: "t" }, p.citation),
+      el("div", {}, el("div", { class: "t" }, p.citation), partName(p.heading) && el("div", { class: "nm" }, partName(p.heading)),
         el("div", { class: "d" }, p.snapshots.length ? plural(p.snapshots.length, "snapshot") + ", " + p.snapshots[0] + " to " + p.snapshots[p.snapshots.length - 1] : "no snapshot")),
       el("div", { class: "kv" },
         el("div", {}, el("b", {}, shown), el("span", {}, "sections shown")),

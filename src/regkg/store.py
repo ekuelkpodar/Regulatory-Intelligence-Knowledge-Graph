@@ -110,13 +110,16 @@ class CanonicalStore:
             "SELECT id FROM parse_runs WHERE artifact_sha256=? AND snapshot_date=? AND parser_version=?",
             (artifact_sha256, snapshot_date, parser["version"])).fetchone()
         if existing:
-            # A run recorded before observation notes were kept has none: add them, and nothing else.
-            added = 0
+            # A run recorded before observation notes or part headings were kept has none: add them, and nothing else.
+            added = headings = 0
             if not cur.execute("SELECT 1 FROM observation_notes WHERE parse_run_id=?", (existing["id"],)).fetchone():
                 added = self._record_notes(cur, parsed, snapshot_date, artifact_sha256, existing["id"], recorded_at)
+            if not cur.execute("SELECT 1 FROM part_headings WHERE parse_run_id=?", (existing["id"],)).fetchone():
+                headings = self._record_part_headings(cur, parsed, snapshot_date, artifact_sha256, existing["id"], recorded_at)
+            if added or headings:
                 self.con.commit()
             return {"parse_run_id": existing["id"], "already_recorded": True, "new_provisions": 0,
-                    "new_versions": 0, "observations": 0, "notes_backfilled": added}
+                    "new_versions": 0, "observations": 0, "notes_backfilled": added, "headings_backfilled": headings}
         earlier = cur.execute(
             "SELECT id, parser_version FROM parse_runs WHERE artifact_sha256=? AND snapshot_date=? ORDER BY id",
             (artifact_sha256, snapshot_date)).fetchall()
@@ -159,6 +162,7 @@ class CanonicalStore:
                             (rec["id"], snapshot_date, artifact_sha256, run_id, note["text"],
                              json.dumps(note.get("ref", {}), sort_keys=True), recorded_at))
             self._record_notes(cur, parsed, snapshot_date, artifact_sha256, run_id, recorded_at)
+            self._record_part_headings(cur, parsed, snapshot_date, artifact_sha256, run_id, recorded_at)
             self.con.commit()
         except BaseException:
             self.con.rollback()
@@ -250,6 +254,67 @@ class CanonicalStore:
                     (rec["id"], snapshot_date, artifact_sha256, run_id, position, note["kind"], note["text"], recorded_at))
                 count += 1
         return count
+
+    @staticmethod
+    def _record_part_headings(cur, parsed: dict, snapshot_date: str, artifact_sha256: str, run_id: int, recorded_at: str) -> int:
+        """Keep each part's heading as this observation showed it, verbatim. A part without one gets no row."""
+        count = 0
+        for part in parsed["parts"]:
+            if part.get("heading"):
+                cur.execute("INSERT INTO part_headings (part_id, snapshot_date, artifact_sha256, parse_run_id, heading, "
+                            "recorded_at) VALUES (?,?,?,?,?,?)",
+                            (part["id"], snapshot_date, artifact_sha256, run_id, part["heading"], recorded_at))
+                count += 1
+        return count
+
+    def part_heading(self, part_id: str, snapshot_date: str = None):
+        """A part's heading as the newest observation showed it (or the one of ``snapshot_date``). None if none is kept."""
+        if snapshot_date is None:
+            row = self.con.execute("SELECT heading FROM part_headings WHERE part_id=? ORDER BY snapshot_date DESC, "
+                                   "parse_run_id DESC LIMIT 1", (part_id,)).fetchone()
+        else:
+            row = self.con.execute("SELECT heading FROM part_headings WHERE part_id=? AND snapshot_date=? "
+                                   "ORDER BY parse_run_id DESC LIMIT 1", (part_id, snapshot_date)).fetchone()
+        return row[0] if row else None
+
+    def part_heading_history(self, part_id: str) -> list:
+        """The part's headings in order of observation, one entry per run of equal headings."""
+        out = []
+        for day, heading in self.con.execute(
+                "SELECT snapshot_date, heading FROM part_headings WHERE part_id=? ORDER BY snapshot_date, parse_run_id", (part_id,)):
+            if out and out[-1]["heading"] == heading:
+                out[-1]["last_observed"] = day
+            else:
+                out.append({"heading": heading, "first_observed": day, "last_observed": day})
+        return out
+
+    def record_title_names(self, rows: list, *, artifact_sha256: str, source_id: str, list_date: str = None,
+                           recorded_at: str = None) -> int:
+        """Record the names a list of titles gives, verbatim: ``rows`` of ``{"number", "name"}``. Idempotent per artifact."""
+        if list_date is not None:
+            _check_date(list_date)
+        recorded_at, cur, count = recorded_at or utc_now(), self.con.cursor(), 0
+        try:
+            for row in rows:
+                number, name = str(int(row["number"])), row.get("name")
+                if not isinstance(name, str) or not name.strip():
+                    continue
+                if cur.execute("SELECT 1 FROM title_names WHERE title=? AND artifact_sha256=?", (number, artifact_sha256)).fetchone():
+                    continue
+                cur.execute("INSERT INTO title_names (title, name, list_date, artifact_sha256, source_id, recorded_at) "
+                            "VALUES (?,?,?,?,?,?)", (number, name, list_date, artifact_sha256, source_id, recorded_at))
+                count += 1
+            self.con.commit()
+        except BaseException:
+            self.con.rollback()
+            raise
+        return count
+
+    def title_name(self, title):
+        """A title's name from the newest list recorded. None if no list names it."""
+        row = self.con.execute("SELECT name FROM title_names WHERE title=? ORDER BY list_date DESC, id DESC LIMIT 1",
+                               (str(int(title)),)).fetchone()
+        return row[0] if row else None
 
     def notes_at(self, provision_id: str, snapshot_date: str) -> list:
         """The source notes one observation showed, in order. Empty also when none were kept for it."""
