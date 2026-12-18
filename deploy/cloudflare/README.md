@@ -2,7 +2,7 @@
 
 The canonical explorer is published at `regulatoryontology.com` by one Cloudflare Worker (`regulatory-ontology`). The owner asked for this on 2026-12-05 and chose: the canonical explorer, public, not indexed. On 2026-12-07 the owner asked for it to be indexable by search engines. Later the same day the owner asked for every part in the industry catalog to be loaded, which made one page too large; the site is now a home page and one page per part.
 
-**State on 2026-12-06:** the several-page site is live with all 168 parts of the catalog (169 pages, 525 MB of pages, about 60 MB compressed; the largest page, 40 CFR part 60, is 63 MB and 12 MB compressed). `var/site/build.json` of the last build says what a publish held.
+**State on 2026-12-06:** the several-page site is live with all 168 parts of the catalog (169 pages, 525 MB of pages, about 60 MB compressed; the largest page, 40 CFR part 60, is 63 MB and 12 MB compressed). `var/site/build.json` of the last build says what a publish held. **Since 2026-12-18** it holds 189 parts (191 stored objects: 189 part pages, the home page and the sitemap; about 111 MB compressed).
 
 Cloudflare's own analytics script is added to pages by the zone and is blocked by each page's content policy (a console message, nothing else). Turning it off is a zone setting, left to the owner.
 
