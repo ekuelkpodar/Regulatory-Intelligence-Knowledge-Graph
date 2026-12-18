@@ -91,7 +91,7 @@ def test_the_widening_migration_keeps_every_row_and_every_guard_of_an_existing_s
     old = tmp_path / "migrations"
     old.mkdir()
     for script in sorted((ROOT / "migrations").glob("*.sql")):
-        if script.name < "0006":
+        if not script.name.startswith("0006"):               # every other table as it is today, the later ones included
             shutil.copy(script, old / script.name)
     path = tmp_path / "old.sqlite"
     sections_only = SYNTHETIC_13.replace(b'TYPE="APPENDIX"', b'TYPE="SYNTHETICOTHER"')

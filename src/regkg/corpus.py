@@ -209,6 +209,14 @@ _FULL_URL = re.compile(r"/full/(\d{4}-\d{2}-\d{2})/title-(\d+)\.xml\?part=([0-9A
 _LOG_URL = re.compile(r"/versions/title-(\d+)\.json\?part=([0-9A-Za-z]+)$")
 
 
+def record_title_names(store, data: bytes, *, artifact_sha256: str, recorded_at: str = None) -> int:
+    """Record the title names in one copy of the source's list of titles. The names are kept as written."""
+    listing = json.loads(data.decode("utf-8"))
+    day = (listing.get("meta") or {}).get("date")
+    return store.record_title_names(listing["titles"], artifact_sha256=artifact_sha256, source_id=ecfr.SOURCE_ID,
+                                    list_date=day if isinstance(day, str) else None, recorded_at=recorded_at)
+
+
 def rebuild_from_raw(raw, store) -> dict:
     """Replay every eCFR artifact in the raw store into ``store``. No network.
 
@@ -224,7 +232,7 @@ def rebuild_from_raw(raw, store) -> dict:
     artifact is reported as a problem and left alone.
     """
     out = {"snapshots": 0, "change_logs": 0, "new_versions": 0, "new_events": 0, "skipped": 0, "problems": [],
-           "reparsed_snapshots": 0, "versions_restructured": []}
+           "reparsed_snapshots": 0, "versions_restructured": [], "part_headings_added": 0, "title_names_added": 0}
     for record in raw.manifest():
         sha, url = record.get("artifact_sha256"), record.get("source_url") or ""
         if not sha or record.get("source_id") != ecfr.SOURCE_ID:
@@ -243,6 +251,7 @@ def rebuild_from_raw(raw, store) -> dict:
                 out["new_versions"] += stats["new_versions"]
                 out["reparsed_snapshots"] += bool(stats.get("reparsed"))
                 out["versions_restructured"] += stats.get("structures_changed", [])
+                out["part_headings_added"] += stats.get("headings_backfilled", 0)
             elif log:
                 rows = json.loads(data.decode("utf-8"))["content_versions"]
                 stats = reconcile.record_change_events(store, rows, title=log.group(1), part=log.group(2),
@@ -250,6 +259,8 @@ def rebuild_from_raw(raw, store) -> dict:
                                                        recorded_at=record["retrieved_at"])
                 out["change_logs"] += 1
                 out["new_events"] += stats["new_events"]
+            elif url == ecfr.titles_url():
+                out["title_names_added"] += record_title_names(store, data, artifact_sha256=sha, recorded_at=record["retrieved_at"])
             else:
                 out["skipped"] += 1
         except Exception as exc:  # report and continue: one bad artifact must not hide the rest

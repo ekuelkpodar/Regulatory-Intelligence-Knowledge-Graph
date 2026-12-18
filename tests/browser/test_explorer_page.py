@@ -242,12 +242,13 @@ def test_a_part_opens_from_the_overview_a_profile_and_the_part_list(browser, sel
         assert view["hash"].startswith("#p=") and view["chosen"] == "0", way
         assert view["title"].startswith("99 CFR part 900") and "99 CFR 900.3" in view["links"] and len(view["links"]) == 6, way
         for statement in ("say when a snapshot was taken, not when a rule took effect", "counted, never shown",
-                          "does not mean this part applies"):
+                          "does not mean this part applies", "SYNTHETIC WIDGET QUALITY RULES"):
             assert statement in view["detail"], (way, statement)
     assert seen["from_overview"]["hash"] == seen["from_profile"]["hash"] == seen["from_list"]["hash"]
     assert seen["section"]["hash"] == "#s=" + SECTION.replace("/", "%2F")       # a section opens from the part's table
     held, absent = seen["profile"]["rows"]
-    assert held[0] == "99 CFR part 900" and held[1] == "held" and "\u2014" not in "".join(held[:6])
+    # the part's name stands under its citation, as the source writes it and without the repeated "PART 900—"
+    assert held[0] == "99 CFR part 900SYNTHETIC WIDGET QUALITY RULES" and held[1] == "held" and "\u2014" not in "".join(held[:6])
     assert absent[0] == "99 CFR part 901" and absent[1] == "not loaded" and absent[3:6] == ["not loaded"] * 3
     assert seen["profile"]["buttons"] == ["99 CFR part 900"]                  # only a part the page holds can be opened
     assert "says nothing about what the part contains" in seen["profile"]["detail"]
