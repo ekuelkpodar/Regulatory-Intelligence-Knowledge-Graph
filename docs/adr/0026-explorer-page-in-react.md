@@ -32,7 +32,7 @@ the page stays one file that loads nothing, and the site stays a home page and o
 
 ## Consequences
 
-- Each page is about 235 KB larger (about 70 KB compressed).
+- Each page is about 235 KB larger (about 72 KB compressed).
 - Two bugs went with the old script, both visible on the published site until it is republished. With a search
   typed, a paragraph that opens with a designator ("(a) ...") was drawn with its marked hits replaced by the text
   "[object HTMLElement]" and commas. And a section with one observed version showed the word "false" above its text,
