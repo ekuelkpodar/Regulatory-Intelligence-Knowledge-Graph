@@ -4,6 +4,7 @@ import sqlite3
 
 import pytest
 
+from conftest import UI_SOURCE
 from regkg import corpus, explorer, pilot, site
 from regkg.ingest import ecfr
 from regkg.normalize import ecfr_xml
@@ -113,7 +114,7 @@ def test_the_pages_carry_the_names_the_store_holds_and_no_others(work, tmp_path)
 
 
 def test_the_template_shows_a_name_as_written_and_only_drops_the_repeated_part_number():
-    page = explorer.TEMPLATE
+    page = UI_SOURCE
     assert 'const TITLES = DATA.titles || {};' in page
     assert r'const partName = h => { const m = /^PART [0-9A-Za-z]+\s*[\u2014\u2013-]+\s*(.+)$/.exec(h || ""); return m ? m[1] : (h || ""); };' in page
     assert "toLowerCase()" not in page.split("const partName", 1)[1].split("\n", 1)[0]       # the case is the source's

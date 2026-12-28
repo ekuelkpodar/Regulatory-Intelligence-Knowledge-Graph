@@ -17,7 +17,7 @@ dev = ["pytest>=7", "jsonschema>=4", "rdflib>=7", "pyshacl>=0.26"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-regkg = ["schemas/*.json"]
+regkg = ["schemas/*.json", "explorer_app.js"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

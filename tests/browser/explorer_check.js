@@ -57,6 +57,7 @@ const modes = {
     out.frame.after_step = await page.evaluate(() => decodeURIComponent(location.hash));
     await visit(page, '#s=' + section);
     out.filter_hit = await filter(page, 'quality records');
+    out.filter_hit.paragraphs = await page.evaluate(() => [...document.querySelectorAll('#detail .legal p')].map(e => e.textContent));
     out.filter_miss = await filter(page, 'zzzz no such words');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(250);

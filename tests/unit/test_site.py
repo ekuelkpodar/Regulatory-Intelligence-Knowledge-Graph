@@ -4,7 +4,7 @@ import re
 
 import pytest
 
-from conftest import T0
+from conftest import T0, UI_SOURCE
 from regkg import explorer, pilot, site
 from regkg.__main__ import main
 from regkg.ingest import ecfr
@@ -76,7 +76,8 @@ def test_a_site_is_a_home_page_without_text_and_one_page_per_part(two_parts, tmp
     for name in ("index.html", P900, P901):                             # every page keeps the one-page explorer's guarantees
         text = (tmp_path / "a" / name).read_text(encoding="utf-8")
         assert '<meta name="robots" content="noindex, nofollow">' in text and "default-src 'none'" in text
-        assert "http://" not in text and "https://" not in text and "not effective dates" in text
+        ours = explorer.without_app(text)                         # the page without the bundled script
+        assert len(ours) < len(text) and "http://" not in ours and "https://" not in ours and "not effective dates" in ours
         for item in queued:                                             # counted, never shown
             assert item["id"] not in text and json.dumps(item["object"])[1:-1] not in text
     assert all(a["id"] in (tmp_path / "a" / P900).read_text(encoding="utf-8") for a in approved)
@@ -92,7 +93,7 @@ def test_a_page_name_is_a_plain_file_name_or_nothing():
 
 
 def test_the_template_follows_only_plain_page_names():
-    pattern = re.search(r"const PAGE_NAME = /(.*?)/;", explorer.TEMPLATE).group(1)
+    pattern = re.search(r"const PAGE_NAME = /(.*?)/;", UI_SOURCE).group(1)
     for good in ("index.html", "../index.html", "part/us-cfr-t21-pt820.html", "us-cfr-t21-pt820.html"):
         assert re.match(pattern, good), good
     for bad in ("//example.org/x.html", "javascript:alert(1)", "../../x.html", "part/../x.html", "x.html?y", "a/b/c.html",
@@ -186,7 +187,7 @@ def test_pages_ask_not_to_be_indexed_unless_the_build_is_told_otherwise(two_part
         assert site.INDEX in wide and "noindex" not in wide
         assert data_of(tmp_path / "closed" / name) == data_of(tmp_path / "open" / name)      # the same page otherwise
         assert "not legal advice" in re.search(r'<meta name="description" content="([^"]*)">', wide).group(1)
-        assert "http://" not in wide and "https://" not in wide                              # the address is in the sitemap only
+        assert "http://" not in explorer.without_app(wide) and "https://" not in explorer.without_app(wide)                              # the address is in the sitemap only
     assert "<title>99 CFR part 901 · RegKG canonical explorer</title>" in (tmp_path / "open" / P901).read_text(encoding="utf-8")
     assert "<title>RegKG canonical explorer</title>" in (tmp_path / "open" / "index.html").read_text(encoding="utf-8")
     sitemap = (tmp_path / "open" / "sitemap.xml").read_text(encoding="utf-8")

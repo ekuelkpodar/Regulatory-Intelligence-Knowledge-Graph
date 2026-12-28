@@ -27,5 +27,6 @@
 | [0023](0023-seed-explorer-title.md) | The seed explorer's page title renamed; the supplied files stay untouched and the test proves the title is the only difference |
 | [0024](0024-site-of-pages-and-current-text.md) | The public explorer is a home page and one page per part, served from a key-value store; a part whose whole change log predates the source's history is taken at the title's current date |
 | [0025](0025-part-headings-and-title-names.md) | A part's heading is kept verbatim per observation and a title's name comes from the held list of titles; both are shown as written and neither makes a version |
+| [0026](0026-explorer-page-in-react.md) | The explorer page's script is React components bundled with React into the one self-contained file; the bundle is committed and checked against its source |
 
 Each record states its status and the session that accepted it. All are meant to be revisited at each roadmap gate.

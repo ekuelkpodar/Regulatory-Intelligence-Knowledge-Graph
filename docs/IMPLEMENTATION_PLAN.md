@@ -246,6 +246,7 @@ Tests: 567 pytest tests and 3 baseline tests pass. Report: `docs/sessions/2026-1
 | Load every catalog part and make the site hold them (owner's request, twenty-third session) | 154 parts loaded one at a time, 168 held in all, each with its Federal Register text records; a part view in the explorer; `build-site` and a KV-backed Worker; the current-text snapshot for parts whose log predates the source's history (ADR 0024) | Worksheets for the new parts, re-measured baselines, a person looking at any of it |
 | Make the explorer look professional (owner's request, twenty-fourth session) | Template restyled and restructured with no data change: parts grouped by CFR title, breadcrumb and neighbours on a section, a folded section list at one column, closing statements; screenshots retaken; site republished | Part and title names (the store holds none); text search across parts on the home page |
 | Show part and title names (owner's request, twenty-fifth session) | Migration 0007 (`part_headings`, `title_names`), filled by `rebuild-store` from the raw store; names on the pages as the source writes them (ADR 0025) | Names in the search index, graph, RDF and API; a part's earlier headings on its page |
+| Explorer page in React (owner's request, twenty-seventh session) | `ui/src/app.jsx` bundled into `src/regkg/explorer_app.js` and put inline by `explorer.page_template()`; one self-contained file per page as before; bundle checked against its source in CI (ADR 0026) | done; not published |
 
 ## Next tasks, in order
 

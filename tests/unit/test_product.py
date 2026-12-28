@@ -4,12 +4,14 @@ Synthetic "Title 99" data only; the API tests talk to a server on localhost only
 """
 import json
 import os
+import re
 import threading
 import urllib.error
 import urllib.request
 
 import pytest
 
+from conftest import UI_SOURCE
 from regkg import api, citations, explorer, pilot, search
 from regkg.__main__ import main
 from regkg.review import ReviewWorkflow
@@ -239,8 +241,10 @@ def test_explorer_is_deterministic_and_shows_approved_assertions_only(served, tm
     sections = {s["id"]: s for p in data["parts"] for s in p["sections"]}
     assert sections[S + "1"]["unapproved_assertion_count"] == 1 and len(sections[S + "1"]["approved_assertions"]) == 1
     assert any(a["stale_grounding"] for a in sections[S + "3"]["approved_assertions"])
-    assert "not effective dates" in page and "http://" not in page and "https://" not in page
-    assert "default-src 'none'" in page and "innerHTML" not in page
+    ours = explorer.without_app(page)                         # the page without the bundled script (React and our components)
+    assert len(ours) < len(page) and "__APP__" not in page
+    assert "not effective dates" in ours and "http://" not in ours and "https://" not in ours
+    assert "default-src 'none'" in page and "innerHTML" not in ours
 
 
 def test_explorer_follows_the_observed_history(loaded, workflow):
@@ -268,16 +272,23 @@ def test_hostile_text_cannot_leave_the_data_block():
 
 
 def test_the_page_keeps_its_safety_properties_and_its_standing_statements():
-    page = explorer.TEMPLATE
+    # what this project writes: the shell and the components. React itself is bundled beside them; the page's
+    # policy (default-src 'none') is what keeps the whole script from loading anything.
+    page = explorer.TEMPLATE + UI_SOURCE
     for forbidden in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval(", "http://", "https://",
-                      "<link", "<img", "<iframe", "@import", "url(", "fetch(", "XMLHttpRequest"):
+                      "<link", "<img", "<iframe", "@import", "url(", "fetch(", "XMLHttpRequest", "dangerouslySetInnerHTML",
+                      "WebSocket", "sendBeacon", "import("):
         assert forbidden not in page, forbidden
-    assert page.count("<script") == 2 and "default-src 'none'" in page          # the data block and one script
+    imports = re.findall(r'^import .* from "([^"]+)";$', UI_SOURCE, re.M)
+    assert sorted(imports) == ["react", "react-dom", "react-dom/client"]          # nothing else is bundled
+    assert explorer.TEMPLATE.count("<script") == 2 and "default-src 'none'" in page          # the data block and one script
+    assert "<script" not in UI_SOURCE
     for statement in ("These are observation dates, not effective dates.", "Effective date: unknown (not sourced)",
                       "Unreviewed candidates are not shown on this page.", "It loads nothing from the network."):
         assert statement in page, statement
     # a version is addressed by its position: the same text can be observed again, so an ID can occur twice in a section
     assert "v.id === state.version" not in page and 'go(s.id, i + 1, state.tab)' in page
+    assert "It loads nothing from the network." in UI_SOURCE and "needs JavaScript" in explorer.TEMPLATE
 
 
 def test_commands_build_the_explorer_and_check_references(served, capsys):
@@ -289,7 +300,7 @@ def test_commands_build_the_explorer_and_check_references(served, capsys):
 
 
 def test_the_parts_are_grouped_by_title_from_the_citation_alone():
-    page = explorer.TEMPLATE
+    page = explorer.TEMPLATE + UI_SOURCE
     assert 'const titleOf = c => { const m = /^([0-9]+) CFR/.exec(c || "");' in page      # no title name is invented
     assert "aside:not(.open) > :not(.listtoggle) { display:none; }" in page.split("@media (max-width: 860px)", 1)[1]
     for statement in ("not an official edition of the Code of Federal Regulations", "Nothing reviewed yet",
@@ -303,13 +314,13 @@ def test_on_a_narrow_screen_the_search_box_takes_its_own_row():
 
 
 def test_the_page_filter_is_widened_across_script_marks_and_leaves_the_text_alone():
-    script = explorer.TEMPLATE.split("function widened(q)", 1)[1].split("function matches()", 1)[0]
+    script = UI_SOURCE.split("function widened(q)", 1)[1].split("function matches(state)", 1)[0]
     # only where a letter meets a digit, and only by allowing the marks the parser writes
     assert "(LETTER.test(a) && DIGIT.test(b)) || (DIGIT.test(a) && LETTER.test(b))" in script
     assert r'source += "\\}?[_^]?\\{?"' in script
     assert "joins ? new RegExp(source" in script                  # a plain query stays a plain substring match
     assert "text.slice(hit[0], hit[1])" in script                 # what is shown is the stored text, marks included
-    assert ".replace(/[_^{}]" not in explorer.TEMPLATE            # nothing strips the marks from the text
+    assert ".replace(/[_^{}]" not in UI_SOURCE            # nothing strips the marks from the text
 
 
 def test_the_page_asks_not_to_be_indexed():

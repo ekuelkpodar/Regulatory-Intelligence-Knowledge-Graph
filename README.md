@@ -195,6 +195,8 @@ The tokens are shared secrets, not user accounts, and the server speaks plain HT
 
 `build-explorer` writes one self-contained HTML page over the canonical store: text as observed, version history with differences, change-log rows, cross-references and approved assertions. Unapproved assertions appear as a count only. The page contains provision text, so it stays in the git-ignored working directory. The original `explorer.html` (seed data) is unchanged.
 
+The page's script is written as React components (`ui/src/app.jsx`) and bundled with React into `src/regkg/explorer_app.js`, which is committed, so the commands above need Python only. To change the page: `cd ui && npm ci && npm run build`, then commit the source and the bundle together; a test rebuilds the bundle and compares (ADR 0026). The page is still one file that loads nothing.
+
 ### Industry catalog: 50 profiles, a dry-run plan and coverage
 
 ```sh

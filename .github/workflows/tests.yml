@@ -40,6 +40,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Install the page script's build tools
+        working-directory: ui
+        run: npm ci --no-audit --no-fund
+      - name: The committed page script is what the source builds to
+        env:
+          REGKG_REQUIRE_UI_BUILD: "1"   # a missing build tool fails the job instead of skipping the test
+        run: |
+          python -m pip install '.[dev]'
+          python -m pytest tests/unit/test_explorer_app.py -rs
       - name: Install the browsers
         working-directory: tests/browser
         run: |
