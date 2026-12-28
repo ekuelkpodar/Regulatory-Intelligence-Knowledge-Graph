@@ -1,0 +1,8 @@
+{
+  "name": "regkg-explorer-ui",
+  "private": true,
+  "description": "Source of the explorer page's script. `npm run build` writes src/regkg/explorer_app.js, which is committed, so building a page needs Python only.",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "react": "19.2.0", "react-dom": "19.2.0" },
+  "devDependencies": { "esbuild": "0.25.10" }
+}

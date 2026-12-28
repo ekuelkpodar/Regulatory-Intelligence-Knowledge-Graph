@@ -165,7 +165,12 @@ def test_the_page_runs_routes_and_keeps_its_standing_statements(browser, pilot_p
     assert seen["tabs"]["text"]["detail"] != seen["tabs"]["changes"]["detail"] != seen["tabs"]["timeline"]["detail"]
     assert "effective date" in seen["tabs"]["timeline"]["detail"].lower()
     hit = seen["filter_hit"]
-    assert "99 CFR 900.3" in hit["cites"] and [m.lower() for m in hit["marks"]] == ["quality records"]
+    # the hit is marked in the list and in the open section's text, each as the store wrote it
+    assert "99 CFR 900.3" in hit["cites"] and {m.lower() for m in hit["marks"]} == {"quality records"}
+    assert "Quality records" in hit["marks"] and "quality records" in hit["marks"]
+    # marking a hit changes no character of a paragraph, also one that opens with a designator
+    assert hit["paragraphs"] and all("[object" not in p and "," + "," not in p for p in hit["paragraphs"])
+    assert any(p.startswith("(a)") for p in hit["paragraphs"]) and any("quality records" in p for p in hit["paragraphs"])
     assert seen["filter_miss"]["cites"] == [] and seen["filter_miss"]["meta"].startswith("0 sections")
     assert seen["after_escape"]["cites"] == seen["overview"]["cites"]         # Escape clears the filter
     assert seen["theme_after_click"] == ["dark", "Light mode"]
@@ -185,6 +190,8 @@ def test_text_is_shown_as_text_and_the_filter_reaches_across_script_marks(browse
     assert '<img src=x onerror="window.__regkg_hit=1">' in seen["detail"] and "<script>window.__regkg_hit=2</script>" in seen["detail"]
     assert seen["injected"] == {"flag": None, "elements": 0}
     assert "10^3 units of Sy_{2}O and CT_99.9" in seen["detail"]              # the stored text, marks included
+    # a section with one observed version has no version picker, and nothing is written in its place
+    assert "false" not in seen["detail"] and "undefined" not in seen["detail"] and "null" not in seen["detail"]
     found = seen["filters"]
     assert found["sy2o"]["cites"] == ["99 CFR 900.60"] and found["sy2o"]["marks"] == ["Sy_{2}O"]
     assert found["ct99.9"]["marks"] == ["CT_99.9"] and found["Sy_{2}O"]["marks"] == ["Sy_{2}O"]

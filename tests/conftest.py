@@ -7,6 +7,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "tests" / "fixtures"
+UI = ROOT / "ui"
+UI_SOURCE = (UI / "src" / "app.jsx").read_text(encoding="utf-8")      # the explorer page's components
 for extra in (ROOT / "src", ROOT / "scripts"):
     if str(extra) not in sys.path:
         sys.path.insert(0, str(extra))

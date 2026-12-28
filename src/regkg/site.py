@@ -48,7 +48,7 @@ def _shell(indexable: bool, title: str = None, description: str = None) -> str:
     head = PLAIN_TITLE if not title else f"<title>{html.escape(title)} · RegKG canonical explorer</title>"
     if description:
         head += f'\n<meta name="description" content="{html.escape(description, quote=True)}">'
-    return shell.replace(PLAIN_TITLE, head, 1)
+    return explorer.page_template(shell.replace(PLAIN_TITLE, head, 1))
 
 
 DESCRIPTION = ("as observed in eCFR snapshots, with each observed version of every section. A research prototype: "

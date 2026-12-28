@@ -18,7 +18,7 @@ from regkg.__main__ import main
 from regkg.industries import catalog as catalog_module, coverage, plan
 from regkg.review import ReviewWorkflow, locate_quote
 
-from conftest import ROOT
+from conftest import ROOT, UI_SOURCE
 
 CONFIG, REFERENCE, CORPUS = ROOT / "config", ROOT / "data" / "reference", ROOT / "data" / "corpus"
 EXPECTED_IDS = """nuclear-energy banking pharmaceuticals healthcare aviation defense medical-devices insurance securities
@@ -564,7 +564,7 @@ def test_the_explorer_carries_the_industry_view_with_counts_only(real, loaded, t
 
 
 def test_the_industry_view_keeps_its_standing_statements():
-    template = explorer.TEMPLATE
+    template = explorer.TEMPLATE + UI_SOURCE
     for statement in ("unreviewed profile", "mostly state law, not covered", "has not been reviewed",
                       "No code, label or profile on this page establishes that a provision applies",
                       "not of the law that governs the industry", "Named but not resolved to a part"):

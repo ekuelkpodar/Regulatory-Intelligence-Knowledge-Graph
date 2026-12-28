@@ -8,8 +8,12 @@ only as a count per section, never with their content.
 
 The page embeds provision text, so it is written to the working directory and
 is not committed. Text from sources is untrusted: it travels as JSON inside a
-script element (with ``<`` escaped) and reaches the page through ``textContent``
-only. The page loads nothing from the network and its policy forbids it.
+script element (with ``<`` escaped) and reaches the page as text nodes only. The
+page loads nothing from the network and its policy forbids it.
+
+The page's script is React components (``ui/src/app.jsx``) bundled with React
+into ``explorer_app.js`` beside this file (ADR 0026). The bundle is committed, so
+building a page needs Python only.
 """
 from __future__ import annotations
 
@@ -177,12 +181,42 @@ def build(store, workflow, out_path, industries: dict = None) -> dict:
     data = collect(store, workflow)
     data["industries"] = industry_view(industries) if industries else None
     data["counts"]["industries"] = len(industries["industries"]) if industries else None
-    html = TEMPLATE.replace("__DATA__", embed(data), 1)
+    html = page_template().replace("__DATA__", embed(data), 1)
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", encoding="utf-8", newline="") as handle:
         handle.write(html)
     return dict(data["counts"], path=str(out_path), characters=len(html), contains_provision_text=True)
+
+
+APP = Path(__file__).with_name("explorer_app.js")
+_INLINE_UNSAFE = ("</script", "<!--", "__DATA__", "__APP__")
+
+
+def app_script() -> str:
+    """The page's script: ``ui/src/app.jsx`` bundled with React by ``ui/build.mjs`` and committed beside this file.
+
+    It goes inside a script element, so it may not close that element or open a comment; the bundler checks the
+    same and this refuses a file that was edited by hand into something else."""
+    text = APP.read_text(encoding="utf-8").strip()
+    lowered = text.lower()
+    for bad in _INLINE_UNSAFE:
+        if bad.lower() in lowered:
+            raise ValueError(f"{APP.name} contains {bad!r} and cannot be put inline")
+    return text
+
+
+def page_template(shell: str = None) -> str:
+    """The shell with the script in place. The data marker is left for the caller and still occurs once."""
+    shell = TEMPLATE if shell is None else shell
+    if shell.count("__APP__") != 1 or shell.count("__DATA__") != 1:
+        raise ValueError("the shell must hold the script marker and the data marker once each")
+    return shell.replace("__APP__", app_script(), 1)
+
+
+def without_app(page: str) -> str:
+    """A built page without the bundled script: what this project wrote into it, for checks on our own text."""
+    return page.replace(app_script(), "", 1)
 
 
 TEMPLATE = r"""<!doctype html>
@@ -211,6 +245,7 @@ TEMPLATE = r"""<!doctype html>
   --shadow:0 1px 2px rgba(0,0,0,.4); --shadow-lg:0 8px 24px rgba(0,0,0,.45);
 }
 * { box-sizing:border-box; }
+#root { display:contents; }
 html, body { height:100%; }
 body { margin:0; font:14.5px/1.55 var(--sans); text-rendering:optimizeLegibility; color:var(--ink); background:var(--bg); display:flex; flex-direction:column; -webkit-font-smoothing:antialiased; }
 button, input, select { font:inherit; color:inherit; }
@@ -397,593 +432,10 @@ td.mono { font-size:12px; }
 </style>
 </head>
 <body>
-<a class="skip" href="#detail">Skip to content</a>
-<header class="top">
-  <button class="brand" id="home" type="button" title="Overview"><i class="logo" aria-hidden="true"></i><div><b>RegKG</b><span>Regulatory text, as observed</span></div></button>
-  <nav class="nav" aria-label="Views"><button id="nav-sections" type="button">Sections</button><button id="nav-industries" type="button" hidden>Industries</button></nav>
-  <div class="search"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search citations, headings and text" aria-label="Search sections"><kbd aria-hidden="true">/</kbd></div>
-  <button class="ghost" id="theme" type="button" aria-label="Switch between light and dark"></button>
-</header>
-<div class="notice" role="note"><span id="notice"></span></div>
-<div class="shell">
-  <aside aria-label="Sections" id="side">
-    <button class="listtoggle" id="listtoggle" type="button" aria-expanded="false">Browse sections</button>
-    <div class="controls">
-      <label class="field">Part<select id="part"></select></label>
-      <label class="check"><input id="gone" type="checkbox">Include sections the latest snapshot no longer shows</label>
-    </div>
-    <div class="listmeta" id="listmeta" aria-live="polite"></div>
-    <div id="list"></div>
-    <div class="foot">Self-contained page. It loads nothing from the network.</div>
-  </aside>
-  <main id="detail" tabindex="-1"></main>
-</div>
+<div id="root"></div>
+<noscript><div class="notice" role="note">This page needs JavaScript to show the text it holds.</div></noscript>
 <script id="data" type="application/json">__DATA__</script>
-<script>
-"use strict";
-const DATA = JSON.parse(document.getElementById("data").textContent);
-const $ = id => document.getElementById(id);
-// Every string from the store goes through text nodes. Nothing is ever parsed as markup.
-function el(tag, attrs, ...kids) {
-  const node = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs || {})) {
-    if (v === null || v === undefined || v === false) continue;
-    if (k === "class") node.className = v; else if (k.startsWith("on")) node.addEventListener(k.slice(2), v); else node.setAttribute(k, v === true ? "" : v);
-  }
-  for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) node.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
-  return node;
-}
-const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
-const flag = v => v === null || v === undefined ? "not stated" : (v ? "yes" : "no");
-const byId = new Map();
-DATA.parts.forEach(p => p.sections.forEach(s => byId.set(s.id, [p, s])));
-const TABS = ["text", "changes", "timeline", "references", "assertions", "log"];
-const IND = DATA.industries, indById = new Map();
-if (IND) IND.industries.forEach(i => indById.set(i.industry_id, i));
-const partIndex = new Map(DATA.parts.map((p, i) => [p.id, i]));
-// A page of a several-page site knows the other pages by relative file name. Only a plain name is ever followed.
-const SITE = DATA.site || null, HERE = SITE && SITE.here ? DATA.parts[0] : null;
-const PAGE_NAME = /^(?:\.\.\/index\.html|index\.html|(?:part\/)?[a-z0-9]+(?:-[a-z0-9]+)*\.html)$/;
-const pageHref = (page, hash) => PAGE_NAME.test(page || "") ? page + (hash || "") : null;
-const sitePart = new Map(SITE ? SITE.parts.map(p => [p.id, p]) : []);
-function pageLink(cls, page, hash, ...kids) { const href = pageHref(page, hash); return href ? el("a", { class: cls, href }, ...kids) : el("span", { class: cls }, ...kids); }
-function leave(page, hash) { const href = pageHref(page, hash); if (href) location.assign(href); }
-const state = { partPage: null, part: -1, q: "", gone: false, id: null, version: null, tab: "text", changedOnly: false, industry: null, eco: null, heldOnly: false };
-
-// -- theme -----------------------------------------------------------------
-function setTheme(name) {
-  document.documentElement.setAttribute("data-theme", name);
-  $("theme").textContent = name === "dark" ? "Light mode" : "Dark mode";
-  try { localStorage.setItem("regkg-theme", name); } catch (e) { /* storage may be unavailable for a local file */ }
-}
-(function () {
-  let saved = null;
-  try { saved = localStorage.getItem("regkg-theme"); } catch (e) { saved = null; }
-  setTheme(saved === "dark" || saved === "light" ? saved : (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-})();
-$("theme").addEventListener("click", () => setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
-
-// -- address: the selected section, version and tab live in the fragment, so back and forward work ------------
-function readAddress() {
-  const params = new URLSearchParams(location.hash.slice(1));
-  const id = params.get("s"), industry = params.get("i");
-  state.id = id && byId.has(id) ? id : null;
-  const part = params.get("p");
-  state.partPage = !state.id && part && partIndex.has(part) ? part : null;
-  state.industry = !state.id && !state.partPage && IND && industry ? (indById.has(industry) ? industry : "all") : null;
-  state.version = /^[0-9]+$/.test(params.get("v") || "") ? Number(params.get("v")) : null;   // position: an ID can recur when text returns
-  state.tab = TABS.includes(params.get("t")) ? params.get("t") : "text";
-}
-function go(id, version, tab) {
-  const params = new URLSearchParams();
-  if (id) params.set("s", id);
-  if (id && version) params.set("v", String(version));
-  if (id && tab && tab !== "text") params.set("t", tab);
-  const next = "#" + params.toString();
-  if (next === (location.hash || "#")) render(); else location.hash = next;
-}
-
-function goPart(id) { const next = "#p=" + encodeURIComponent(id); if (next === location.hash) render(); else location.hash = next; }
-function goIndustry(id) { const next = "#i=" + encodeURIComponent(id || "all"); if (next === location.hash) render(); else location.hash = next; }
-
-// -- industries: discovery scopes and what is held for them. Never a statement that a provision applies -------------
-const STATE_LABEL = { complete: "held", partial: "partly held", not_attempted: "not loaded" };
-const NOT_LOADED = "not loaded";
-// "partly" = text loaded, some committed record missing (the table names the state per part)
-const heldLine = t => t.complete + " of " + plural(t.expected, "selected part") + " held" + (t.partial ? ", " + t.partial + " partly" : "");
-const words = s => String(s).replace(/[-_]/g, " ");
-function meter(t) {
-  const share = t.expected ? t.complete / t.expected : 0;
-  return el("div", { class: "meter", role: "img", "aria-label": t.complete + " of " + t.expected + " selected parts held" }, el("i", { style: "width:" + Math.round(share * 100) + "%" }));
-}
-function industryIndex() {
-  const t = IND.totals, wrap = el("div", { class: "wrap" });
-  wrap.append(el("div", { class: "eyebrow" }, "Industries · taxonomy " + IND.taxonomy_version), el("h1", {}, "Where to look, by industry"),
-    el("p", { class: "lead" }, IND.notice));
-  wrap.append(el("div", { class: "stats" },
-    stat(t.industries, "Industry profiles"), stat(t.unique_targets, "Selected parts", "each counted once"),
-    stat(t.unique_targets_complete, "Parts held", "ingested, not reviewed"),
-    stat(t.unique_targets - t.unique_targets_complete - t.unique_targets_partial, "Parts not loaded"),
-    stat(t.unresolved_targets, "Unresolved targets", "named only in words")));
-  const ecosystems = [...new Set(IND.industries.flatMap(i => i.ecosystems))].sort();
-  const press = (label, on, act) => el("button", { type: "button", class: "ghost", "aria-pressed": on ? "true" : "false", onclick: act }, label);
-  wrap.append(el("div", { class: "filters" },
-    press("All", !state.eco && !state.heldOnly, () => { state.eco = null; state.heldOnly = false; render(); }),
-    press("With a held part", state.heldOnly, () => { state.heldOnly = !state.heldOnly; render(); }),
-    ecosystems.map(e => press(words(e), state.eco === e, () => { state.eco = state.eco === e ? null : e; render(); }))));
-  const shown = IND.industries.filter(i => (!state.eco || i.ecosystems.includes(state.eco)) && (!state.heldOnly || i.targets.attempted > 0)
-    && (!state.q || (i.name + " " + i.legacy_aliases.join(" ") + " " + i.authorities.join(" ")).toLowerCase().includes(state.q)));
-  if (!shown.length) wrap.append(el("div", { class: "empty" }, "No industry profile matches."));
-  wrap.append(el("div", { class: "parts" }, shown.map(i => el("button", { type: "button", class: "card part ind", onclick: () => goIndustry(i.industry_id) },
-    el("div", {}, el("div", { class: "t" }, el("span", {}, i.name), el("span", { class: "rank" }, "#" + i.rank)),
-      el("div", { class: "d" }, i.authorities.slice(0, 4).join(", ") + (i.authorities.length > 4 ? ", +" + (i.authorities.length - 4) : ""))),
-    i.targets.expected ? meter(i.targets) : null,
-    el("div", { class: "d" }, i.targets.expected ? heldLine(i.targets) : "No part-level target selected yet"),
-    el("div", { class: "chips", style: "margin:0" },
-      i.state_primary && el("span", { class: "pill warn" }, "mostly state law, not covered"),
-      i.unresolved_targets.length > 0 && el("span", { class: "pill" }, i.unresolved_targets.length + " unresolved"),
-      el("span", { class: "pill" }, "unreviewed profile"))))));
-  wrap.append(el("p", { class: "muted small" }, "The grouping into ecosystems and every list on these pages is a proposal that no legal reviewer has checked. The share shown is of the parts a profile names, not of the law that governs the industry."));
-  return wrap;
-}
-function industryPage(i) {
-  const wrap = el("div", { class: "wrap" }), t = i.targets;
-  wrap.append(el("button", { type: "button", class: "linkish", onclick: () => goIndustry("all") }, "← All industries"),
-    el("div", { class: "eyebrow", style: "margin-top:14px" }, "Industry profile #" + i.rank + " · " + i.ecosystems.map(words).join(", ")), el("h1", {}, i.name),
-    el("p", { class: "lead" }, IND.notice),
-    el("div", { class: "chips" },
-      el("span", { class: "pill" }, "unreviewed profile"),
-      el("span", { class: "pill accent" }, t.expected ? heldLine(t) : "no part-level target selected"),
-      el("span", { class: "pill" }, "stage " + i.maturity.lowest_slice + (i.maturity.highest_slice !== i.maturity.lowest_slice ? " to " + i.maturity.highest_slice : "")),
-      i.state_primary && el("span", { class: "pill warn" }, "mostly state law, not covered")),
-    el("p", { class: "muted small mono" }, i.canonical_id));
-  wrap.append(el("h2", {}, "Selected federal parts"));
-  if (i.slices.length) wrap.append(table(["Part", "Held", "Stage", "Sections", "Approved assertions", "Not approved", "Also selected by"], i.slices.map(s => {
-    const inPage = partIndex.has(s.target_id);                                // on a site, a held part is another page
-    return [inPage ? [el("button", { type: "button", class: "linkish", title: "Open this part", onclick: () => goPart(s.target_id) }, s.citation), nameOf(s.target_id) && el("span", { class: "nmcell" }, nameOf(s.target_id))] : sitePart.has(s.target_id) ? [pageLink("linkish", sitePart.get(s.target_id).page, "", s.citation), nameOf(s.target_id) && el("span", { class: "nmcell" }, nameOf(s.target_id))] : s.citation,
-      el("span", { class: "pill" + (s.state === "complete" ? " accent" : s.state === "partial" ? " warn" : "") }, STATE_LABEL[s.state] || s.state),
-      s.level, s.sections === null ? NOT_LOADED : s.sections, s.approved_assertions === null ? NOT_LOADED : s.approved_assertions,
-      s.unapproved_assertions === null ? NOT_LOADED : s.unapproved_assertions + ", not shown",
-      s.shared_with.length ? s.shared_with.map(o => indById.has(o) ? indById.get(o).name : o).join(", ") : "—"];
-  })), el("p", { class: "muted small" }, "Every target is a candidate nobody has checked against the industry. \"Held\" means the part's text was loaded and its records committed; it has not been reviewed. A held or partly held part opens when you select its name. \"Partly held\" means the text was loaded but one of the part's committed records is missing. \"Not loaded\" means this page has no text for the part: it says nothing about what the part contains. A part selected by several industries is stored once. Stages: " +
-      Object.entries(IND.levels).map(([k, v]) => k + " " + v).join("; ") + "."));
-  else wrap.append(el("div", { class: "empty" }, "This profile names no single CFR part yet, so nothing can be planned or counted for it."));
-  if (i.unresolved_targets.length) wrap.append(el("h2", {}, "Named but not resolved to a part"),
-    table(["As written in the brief", "Kind"], i.unresolved_targets.map(u => [u.text, words(u.kind)])),
-    el("p", { class: "muted small" }, "Ranges, chapters, statutes and non-federal sources are outside the count above until a person resolves them."));
-  const listCard = (title, items, mono) => el("div", { class: "card" }, el("h3", {}, title), items.length ? el("ul", { class: mono ? "mono small" : null }, items.map(x => el("li", {}, x))) : el("span", { class: "muted" }, "none listed"));
-  wrap.append(el("h2", {}, "Profile"), el("div", { class: "cols" },
-    listCard("Authorities named", i.authorities),
-    listCard("Themes", i.regulatory_themes),
-    listCard("Facts an assessment would need", i.required_facts.map(words)),
-    listCard("NAICS candidates, fit unreviewed", i.naics_candidates.map(n => n.code + " (NAICS " + n.vintage + ")"), true),
-    listCard("Jurisdiction layers", Object.entries(i.jurisdiction).map(([k, v]) => k + ": " + v)),
-    listCard("Seed labels that resolve here", i.legacy_aliases)));
-  wrap.append(el("p", { class: "muted small" }, "A NAICS code describes an establishment at most. No code, label or profile on this page establishes that a provision applies."));
-  return wrap;
-}
-
-// -- search ------------------------------------------------------------------
-// The stored text keeps raised and lowered characters apart ("Cl_2", "H_{2}O"). A filter typed without the
-// marks ("cl2") is widened where a letter meets a digit; the text is never changed, and a number typed whole
-// ("103") is not split, because nothing says where a mark would fall.
-const LETTER = /[a-z\u00c0-\u024f]/, DIGIT = /[0-9]/;
-let lastQ = null, lastRe = null;
-function widened(q) {
-  if (q === lastQ) return lastRe;
-  let source = "", joins = 0;
-  for (let i = 0; i < q.length; i++) {
-    const a = q[i - 1], b = q[i];
-    if (i && ((LETTER.test(a) && DIGIT.test(b)) || (DIGIT.test(a) && LETTER.test(b)))) { source += "\\}?[_^]?\\{?"; joins++; }
-    source += b.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  }
-  lastQ = q; lastRe = joins ? new RegExp(source, "g") : null;
-  return lastRe;
-}
-// [start, end) of the first match of q in lower-case text at or after from, or null
-function hitAt(lower, q, from) {
-  const re = widened(q);
-  if (!re) { const at = lower.indexOf(q, from); return at === -1 ? null : [at, at + q.length]; }
-  re.lastIndex = from;
-  const found = re.exec(lower);
-  return found ? [found.index, found.index + found[0].length] : null;
-}
-function marked(text, q) {
-  if (!q) return [text];
-  const out = [], lower = text.toLowerCase();
-  let at = 0, hit;
-  while ((hit = hitAt(lower, q, at)) !== null) {
-    if (hit[0] > at) out.push(text.slice(at, hit[0]));
-    out.push(el("mark", {}, text.slice(hit[0], hit[1])));
-    at = hit[1];
-  }
-  if (at < text.length) out.push(text.slice(at));
-  return out;
-}
-function snippet(text, q) {
-  const hit = hitAt(text.toLowerCase(), q, 0);
-  if (hit === null) return null;
-  const from = Math.max(0, hit[0] - 40), to = Math.min(text.length, hit[1] + 60);
-  return (from ? "… " : "") + text.slice(from, to).replace(/\s+/g, " ") + (to < text.length ? " …" : "");
-}
-function matches() {
-  const q = state.q, out = [];
-  DATA.parts.forEach((part, index) => {
-    if (state.part !== -1 && state.part !== index) return;
-    for (const s of part.sections) {
-      if (!state.gone && !s.shown_in_latest_snapshot && s.id !== state.id) continue;
-      const last = s.versions[s.versions.length - 1], text = last ? last.text : "";
-      let snip = null;
-      if (q) {
-        const inTitle = hitAt((s.citation + " " + s.heading).toLowerCase(), q, 0) !== null;
-        if (!inTitle) { snip = snippet(text, q); if (snip === null) continue; }
-      }
-      out.push({ part, s, snip });
-    }
-  });
-  return out;
-}
-const LIMIT = 400;
-// The home page of a site holds no text: its list is every section's citation and heading, each a link to its part's page.
-function renderIndex() {
-  const q = state.q, list = $("list"), rows = SITE.index.filter(r => !q || hitAt((r[1] + " " + r[2]).toLowerCase(), q, 0) !== null);
-  list.replaceChildren();
-  let group = null;
-  for (const [id, citation, heading, at] of rows.slice(0, LIMIT)) {
-    const part = SITE.parts[at];
-    if (at !== group) { group = at; list.append(el("div", { class: "group" }, part.citation)); }
-    list.append(pageLink("sec", part.page, "#s=" + encodeURIComponent(id),
-      el("span", { class: "cite" }, marked(citation, q)), el("span", { class: "head" }, marked(heading || "(no heading)", q))));
-  }
-  if (!rows.length) list.append(el("div", { class: "empty", style: "margin:12px 6px" }, q ? "No citation or heading matches. The text of a part is searched on that part's page." : "No sections to list."));
-  $("listmeta").textContent = plural(rows.length, "section") + (q ? " with “" + state.q + "” in the citation or heading" : "") +
-    (rows.length > LIMIT ? ". Showing the first " + LIMIT + "; narrow the search to see the rest." : "") + (q ? ". Text is searched on each part's page." : "");
-}
-function renderList() {
-  if (SITE && SITE.index) return renderIndex();
-  const found = matches(), list = $("list");
-  list.replaceChildren();
-  let group = null;
-  for (const { part, s, snip } of found.slice(0, LIMIT)) {
-    if (part !== group && state.part === -1 && DATA.parts.length > 1) { group = part; list.append(el("div", { class: "group" }, part.citation)); }
-    list.append(el("button", { type: "button", class: "sec" + (s.shown_in_latest_snapshot ? "" : " gone") + (state.id === s.id ? " on" : ""),
-        "aria-current": state.id === s.id ? "true" : null, "data-id": s.id, onclick: () => go(s.id) },
-      el("span", { class: "cite" }, marked(s.citation, state.q)),
-      el("span", { class: "badges" },
-        s.versions.length > 1 && el("span", { class: "pill accent", title: "Observed versions" }, s.versions.length + " versions"),
-        s.approved_assertions.length > 0 && el("span", { class: "pill ok", title: "Approved assertions" }, s.approved_assertions.length + " approved"),
-        !s.shown_in_latest_snapshot && el("span", { class: "pill bad" }, "not shown")),
-      el("span", { class: "head" }, marked(s.heading || "(no heading)", state.q)),
-      snip && el("span", { class: "snip" }, marked(snip, state.q))));
-  }
-  if (!found.length) list.append(el("div", { class: "empty", style: "margin:12px 6px" }, state.q ? "No section matches this search." : "No sections to list."));
-  $("listmeta").textContent = plural(found.length, "section") + (state.q ? " matching “" + state.q + "”" : "") +
-    (found.length > LIMIT ? ". Showing the first " + LIMIT + "; narrow the search to see the rest." : "");
-  const on = list.querySelector(".sec.on");
-  if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest" });
-}
-
-// -- one part ------------------------------------------------------------------
-function partPage(p) {
-  const wrap = el("div", { class: "wrap" });
-  const shown = p.sections.filter(s => s.shown_in_latest_snapshot).length, changed = p.sections.filter(s => s.versions.length > 1).length;
-  const approved = p.sections.reduce((n, s) => n + s.approved_assertions.length, 0), pending = p.sections.reduce((n, s) => n + s.unapproved_assertion_count, 0);
-  wrap.append(HERE ? pageLink("linkish", SITE.home, "", "← All parts") : el("button", { type: "button", class: "linkish", onclick: () => go(null) }, "← All parts"),
-    el("div", { class: "eyebrow", style: "margin-top:14px" }, "Part" + (TITLES[p.citation.split(" ")[0]] ? " \u00b7 Title " + p.citation.split(" ")[0] + ", " + TITLES[p.citation.split(" ")[0]] : "")), el("h1", {}, p.citation),
-    partName(p.heading) && el("p", { class: "sub" }, partName(p.heading)),
-    el("p", { class: "lead" }, "Every section of this part as it was observed. Dates on this page say when a snapshot was taken, not when a rule took effect. Nothing here has been reviewed unless an approved assertion says so."),
-    el("p", { class: "muted small" }, p.snapshots.length ? plural(p.snapshots.length, "snapshot") + ", " + p.snapshots[0] + " to " + p.snapshots[p.snapshots.length - 1] : "no snapshot"),
-    el("div", { class: "stats" }, stat(shown, "Sections shown"), stat(changed, "With several versions"), stat(p.sections.length - shown, "No longer shown"),
-      stat(approved, "Approved assertions", "approved by people"), stat(pending, "Unreviewed candidates", "counted, never shown")));
-  const by = IND ? IND.industries.filter(i => i.slices.some(s => s.target_id === p.id)) : HERE ? SITE.selected_by : [];
-  if (by.length) {
-    wrap.append(el("h2", {}, "Selected by"),
-      el("div", { class: "chips" }, by.map(i => IND ? el("button", { type: "button", class: "ref", onclick: () => goIndustry(i.industry_id) }, i.name)
-        : pageLink("ref", SITE.home, "#i=" + encodeURIComponent(i.industry_id), i.name))),
-      el("p", { class: "muted small" }, "An industry profile lists places to look. Being selected by a profile does not mean this part applies to a company in that industry."));
-  }
-  wrap.append(el("h2", {}, "Sections"));
-  if (!p.sections.length) wrap.append(el("div", { class: "empty" }, "No section is recorded for this part."));
-  else wrap.append(table(["Section", "Heading", "Observed versions", "First observed", "In the latest snapshot"], p.sections.map(s => [
-    el("button", { type: "button", class: "linkish", onclick: () => go(s.id) }, s.citation), s.heading || "(no heading)", s.versions.length,
-    s.history.length ? s.history[0].first_observed : "not stated",
-    el("span", { class: "pill " + (s.shown_in_latest_snapshot ? "ok" : "bad") }, s.shown_in_latest_snapshot ? "yes" : "no")])));
-  return wrap;
-}
-
-// -- overview -------------------------------------------------------------------
-// Names are shown as the source writes them. A part's heading repeats its number ("PART 820—…"): only that prefix is left off.
-const TITLES = DATA.titles || {};
-const partName = h => { const m = /^PART [0-9A-Za-z]+\s*[\u2014\u2013-]+\s*(.+)$/.exec(h || ""); return m ? m[1] : (h || ""); };
-const nameOf = id => { const p = partIndex.has(id) ? DATA.parts[partIndex.get(id)] : sitePart.get(id); return p ? partName(p.heading) : ""; };
-const titleOf = c => { const m = /^([0-9]+) CFR/.exec(c || ""); return m ? Number(m[1]) : 0; };
-const partNo = c => { const m = /part ([0-9]+)/.exec(c || ""); return m ? Number(m[1]) : 0; };
-// Parts in citation order, under their CFR title when there are several titles. A filter that names a part narrows them.
-function partGroups(items, card) {
-  const q = state.q, hit = q ? items.filter(p => (p.citation + " " + (p.heading || "")).toLowerCase().includes(q)) : items, shown = hit.length ? hit : items;
-  const sorted = shown.slice().sort((a, b) => (titleOf(a.citation) - titleOf(b.citation)) || (partNo(a.citation) - partNo(b.citation)) || a.id.localeCompare(b.id));
-  const groups = new Map();
-  for (const p of sorted) { const k = titleOf(p.citation); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); }
-  if (groups.size < 2) return [el("div", { class: "parts" }, sorted.map(card))];
-  const out = [el("div", { class: "filters", role: "group", "aria-label": "Jump to a title" }, [...groups].map(([k, list]) =>
-    el("button", { type: "button", class: "ghost", title: TITLES[k] || null, onclick: () => { const to = $("title-" + k); if (to) to.scrollIntoView({ block: "start" }); } }, "Title " + k + " ", el("span", { class: "muted" }, list.length))))];
-  for (const [k, list] of groups) out.push(el("h3", { class: "tgroup", id: "title-" + k }, "Title " + k + (TITLES[k] ? " \u00b7 " + TITLES[k] : " CFR"), el("span", {}, plural(list.length, "part"))), el("div", { class: "parts" }, list.map(card)));
-  return out;
-}
-function footer() {
-  const col = (head, text) => el("div", {}, el("b", {}, head), el("p", {}, text));
-  return el("footer", { class: "about" },
-    col("What this is", "A research prototype that keeps each version of regulatory text with the dates on which it was observed."),
-    col("Source", "The text comes from eCFR snapshots. The eCFR is an editorial compilation, not an official edition of the Code of Federal Regulations."),
-    col("What it is not", "Not legal advice and not a statement of the law in force. Observation dates are not effective dates, and nothing is reviewed unless an approved assertion says so."));
-}
-function stat(n, label, sub) { return el("div", { class: "card stat" }, el("div", { class: "n" }, n.toLocaleString("en-US")), el("div", { class: "l" }, label), sub && el("div", { class: "s" }, sub)); }
-function overview() {
-  const c = DATA.counts, wrap = el("div", { class: "wrap" });
-  const span = SITE ? SITE.parts.map(p => [p.citation, p.first_snapshot, p.last_snapshot]) : DATA.parts.map(p => [p.citation, p.snapshots[0], p.snapshots[p.snapshots.length - 1]]);
-  const titles = new Set(span.map(r => titleOf(r[0]))).size, firsts = span.map(r => r[1]).filter(Boolean).sort(), lasts = span.map(r => r[2]).filter(Boolean).sort();
-  wrap.append(el("div", { class: "card hero" }, el("div", { class: "eyebrow" }, "Overview"), el("h1", {}, "Federal regulatory text, version by version"),
-    el("p", { class: "lead" }, "Browse each section as it was observed, compare its observed versions, and see which assertions a reviewer has approved. Dates on this page say when a snapshot was taken, not when a rule took effect."),
-    el("div", { class: "facts" },
-      el("span", { class: "pill accent" }, plural(c.parts, "part") + " in " + plural(titles, "CFR title")),
-      lasts.length > 0 && el("span", { class: "pill" }, "Snapshots observed " + firsts[0] + " to " + lasts[lasts.length - 1]),
-      el("span", { class: "pill" + (c.approved_assertions ? " ok" : " warn") }, c.approved_assertions ? plural(c.approved_assertions, "approved assertion") : "Nothing reviewed yet"))));
-  wrap.append(el("h2", {}, "What the ingested snapshots contain"), el("div", { class: "stats" },
-    stat(c.parts, "Parts"), stat(c.sections, "Sections"), stat(c.versions, "Observed versions"),
-    stat(c.approved_assertions, "Approved assertions", "approved by people"),
-    stat(c.unapproved_assertions, "Unreviewed candidates", "counted, never shown")));
-
-  const how = (n, head, text) => el("div", { class: "card" }, el("span", { class: "num", "aria-hidden": "true" }, n), el("b", {}, head), el("p", {}, text));
-  wrap.append(el("h2", {}, "How to read it"), el("div", { class: "how" },
-    how(1, "Observed, not enacted", "Each section is kept as every snapshot showed it. A date says when the text was observed, never when a rule took effect."),
-    how(2, "Changes, line by line", "Where the observed text changed, the versions are compared line by line and set out on a timeline."),
-    how(3, "Reviewed claims only", "Only assertions a reviewer approved are shown. Unreviewed candidates are counted and never shown.")));
-  wrap.append(el("h2", {}, "Parts"));
-  if (SITE) {
-    if (!SITE.parts.length) wrap.append(el("div", { class: "empty" }, "The store holds no part yet."));
-    wrap.append(...partGroups(SITE.parts, p => pageLink("card part", p.page, "",
-      el("div", {}, el("div", { class: "t" }, p.citation), partName(p.heading) && el("div", { class: "nm" }, partName(p.heading)),
-        el("div", { class: "d" }, p.snapshots ? plural(p.snapshots, "snapshot") + ", " + p.first_snapshot + " to " + p.last_snapshot : "no snapshot")),
-      el("div", { class: "kv" },
-        el("div", {}, el("b", {}, p.shown), el("span", {}, "sections shown")),
-        el("div", {}, el("b", {}, p.several_versions), el("span", {}, "with several versions")),
-        el("div", {}, el("b", {}, p.sections - p.shown), el("span", {}, "no longer shown"))))),
-      el("p", { class: "muted small", style: "margin-top:18px" }, "Each part has its own page with the text of its sections. Search on this page looks at citations and headings; the text of a part is searched on its page."));
-    return wrap;
-  }
-  if (!DATA.parts.length) wrap.append(el("div", { class: "empty" }, "The store holds no part yet."));
-  wrap.append(...partGroups(DATA.parts, p => {
-    const shown = p.sections.filter(s => s.shown_in_latest_snapshot).length, changed = p.sections.filter(s => s.versions.length > 1).length;
-    return el("button", { type: "button", class: "card part", onclick: () => goPart(p.id) },
-      el("div", {}, el("div", { class: "t" }, p.citation), partName(p.heading) && el("div", { class: "nm" }, partName(p.heading)),
-        el("div", { class: "d" }, p.snapshots.length ? plural(p.snapshots.length, "snapshot") + ", " + p.snapshots[0] + " to " + p.snapshots[p.snapshots.length - 1] : "no snapshot")),
-      el("div", { class: "kv" },
-        el("div", {}, el("b", {}, shown), el("span", {}, "sections shown")),
-        el("div", {}, el("b", {}, changed), el("span", {}, "with several versions")),
-        el("div", {}, el("b", {}, p.sections.length - shown), el("span", {}, "no longer shown"))));
-  }));
-
-  const changedSections = [];
-  DATA.parts.forEach(p => p.sections.forEach(s => { if (s.versions.length > 1) changedSections.push(s); }));
-  changedSections.sort((a, b) => b.versions[b.versions.length - 1].first_observed.localeCompare(a.versions[a.versions.length - 1].first_observed) || a.id.localeCompare(b.id));
-  wrap.append(el("h2", {}, "Sections whose observed text changed"));
-  if (changedSections.length) wrap.append(el("div", { class: "card rows" }, changedSections.slice(0, 12).map(s => {
-    const last = s.versions[s.versions.length - 1];
-    return el("button", { type: "button", class: "rowbtn", onclick: () => go(s.id, s.versions.length, "changes") },
-      el("span", { class: "when" }, last.first_observed),
-      el("span", { class: "what" }, el("b", {}, s.citation), " ", el("span", {}, s.heading)),
-      el("span", { class: "pill accent" }, s.versions.length + " versions"));
-  })), el("p", { class: "muted small" }, "The date is the first snapshot in which the newest observed text appears. " +
-      (changedSections.length > 12 ? "Showing 12 of " + changedSections.length + "." : "")));
-  else wrap.append(el("div", { class: "empty" }, "No section has more than one observed version."));
-
-  const events = [];
-  DATA.parts.forEach(p => p.change_events.forEach(e => events.push([p, e])));
-  events.sort((a, b) => String(b[1].amendment_date).localeCompare(String(a[1].amendment_date)));
-  wrap.append(el("h2", {}, "Latest rows in the source's change log"));
-  if (events.length) wrap.append(el("div", { class: "card rows" }, events.slice(0, 10).map(([p, e]) => {
-    const known = e.provision_id && byId.has(e.provision_id);
-    return el("button", { type: "button", class: "rowbtn", disabled: !known, onclick: () => known && go(e.provision_id, null, "log") },
-      el("span", { class: "when" }, e.amendment_date || "not stated"),
-      el("span", { class: "what" }, el("b", {}, (e.unit_type || "unit") + " " + (e.identifier || "")), " ", el("span", {}, e.name || "")),
-      e.removed ? el("span", { class: "pill bad" }, "removed") : e.substantive ? el("span", { class: "pill warn" }, "substantive") : el("span", { class: "pill" }, "not substantive"));
-  })), el("p", { class: "muted small" }, "As the eCFR reports them. An amendment date in this log is the source's own label and has not been checked against the Federal Register."));
-  else wrap.append(el("div", { class: "empty" }, "No change-log row is recorded."));
-  return wrap;
-}
-
-// -- one section ------------------------------------------------------------------
-function legalText(text, q) {
-  const box = el("div", { class: "card legal" });
-  for (const line of (text || "(no text)").split("\n")) {
-    const found = /^((?:\([A-Za-z0-9]+\))+)/.exec(line);          // a leading designator is set apart; the characters are unchanged
-    box.append(el("p", {}, found ? [el("span", { class: "dg" }, found[1]), marked(line.slice(found[1].length), q)] : marked(line, q)));
-  }
-  return box;
-}
-function diffView(rows) {
-  const box = el("div", { class: "card diff" });
-  let skipped = 0;
-  const flush = () => { if (skipped) box.append(el("div", { class: "gap" }, plural(skipped, "unchanged line") + " hidden")); skipped = 0; };
-  for (const [tag, line] of rows) {
-    if (tag === " " && state.changedOnly) { skipped++; continue; }
-    flush();
-    box.append(el("div", { class: "ln " + (tag === "+" ? "a" : tag === "-" ? "d" : "same") }, el("i", {}, tag === " " ? "" : tag), el("span", {}, line || " ")));
-  }
-  flush();
-  return box;
-}
-function table(headers, rows, mono) {
-  return el("div", { class: "card", style: "overflow:auto" }, el("table", {}, el("thead", {}, el("tr", {}, headers.map(h => el("th", { scope: "col" }, h)))),
-    el("tbody", {}, rows.map(r => el("tr", {}, r.map((c, i) => el("td", { class: mono && mono.includes(i) ? "mono" : null }, c === null || c === undefined ? "not stated" : c)))))));
-}
-function copyButton(text) {
-  const button = el("button", { type: "button", class: "mini", onclick: () => {
-    const done = ok => { button.textContent = ok ? "Copied" : "Select and copy"; setTimeout(() => { button.textContent = "Copy"; }, 1600); };
-    try { navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); } catch (e) { done(false); }
-  } }, "Copy");
-  return button;
-}
-function objectView(value) {
-  // an object recorded as structured data is laid out as fields; anything else is shown as written
-  let parsed = null;
-  try { parsed = JSON.parse(value); } catch (e) { parsed = null; }
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return el("div", { class: "o" }, value);
-  return el("dl", { class: "fields" }, Object.keys(parsed).sort().map(k =>
-    el("div", {}, el("dt", {}, k), el("dd", {}, typeof parsed[k] === "string" ? parsed[k] : JSON.stringify(parsed[k])))));
-}
-function section(part, s) {
-  const index = state.version && state.version <= s.versions.length ? state.version - 1 : s.versions.length - 1;
-  const version = index >= 0 ? s.versions[index] : null;
-  const latest = part.snapshots[part.snapshots.length - 1] || "none";
-  const events = part.change_events.filter(e => e.provision_id === s.id);
-  const stale = s.approved_assertions.filter(a => a.stale_grounding).length;
-  const wrap = el("div", { class: "wrap" });
-  const sep = () => el("span", { class: "sep", "aria-hidden": "true" }, "/");
-  wrap.append(el("nav", { class: "crumbs", "aria-label": "Where this section is" },
-      HERE ? pageLink("linkish", SITE.home, "", "All parts") : el("button", { type: "button", class: "linkish", onclick: () => go(null) }, "All parts"), sep(),
-      el("button", { type: "button", class: "linkish", onclick: () => goPart(part.id) }, part.citation), sep(), el("span", {}, s.citation)),
-    el("h1", {}, s.citation + (s.heading ? " — " + s.heading : "")),
-    el("div", { class: "chips" },
-      s.shown_in_latest_snapshot ? el("span", { class: "pill ok dot" }, "Shown in the latest snapshot, " + latest) : el("span", { class: "pill bad dot" }, "Not shown in the latest snapshot, " + latest),
-      el("span", { class: "pill" }, plural(s.versions.length, "observed version")),
-      el("span", { class: "pill" + (s.approved_assertions.length ? " ok" : "") }, plural(s.approved_assertions.length, "approved assertion")),
-      stale > 0 && el("span", { class: "pill warn" }, stale + " need re-review"),
-      el("span", { class: "pill", title: "Unreviewed candidates are counted and never shown on this page" }, plural(s.unapproved_assertion_count, "unreviewed candidate") + ", not shown")),
-    el("div", { class: "idline small" }, "Provision", el("code", {}, s.id), copyButton(s.id)));
-
-  const counts = { text: null, changes: Math.max(0, s.versions.length - 1), timeline: s.history.length, references: s.cites.length, assertions: s.approved_assertions.length, log: events.length };
-  const labels = { text: "Text", changes: "Changes", timeline: "Timeline", references: "References", assertions: "Assertions", log: "Change log" };
-  wrap.append(el("div", { class: "tabs", role: "tablist", "aria-label": "Section views" }, TABS.map(t =>
-    el("button", { type: "button", class: "tab", role: "tab", "aria-selected": String(state.tab === t), onclick: () => go(s.id, index + 1, t) },
-      labels[t], counts[t] !== null && el("span", { class: "c" }, counts[t])))));
-
-  const pane = el("div", { role: "tabpanel" });
-  wrap.append(pane);
-  const picker = () => s.versions.length > 1 && el("div", { class: "versions", role: "group", "aria-label": "Observed versions" }, s.versions.map((v, i) =>
-    el("button", { type: "button", class: "ver" + (i === index ? " on" : ""), "aria-pressed": String(i === index), onclick: () => go(s.id, i + 1, state.tab) },
-      el("b", {}, "Version " + (i + 1) + (i === s.versions.length - 1 ? " · newest" : "")), el("span", {}, v.first_observed + " → " + v.last_observed))));
-
-  if (state.tab === "text") {
-    if (!version) pane.append(el("div", { class: "empty" }, "No text was observed for this section."));
-    else {
-      pane.append(picker(), el("div", { class: "callout" }, "First seen in the snapshot of " + version.first_observed + ", last seen in " + version.last_observed +
-        ". These are observation dates, not effective dates."));
-      if (!version.hierarchy_reliable) pane.append(el("div", { class: "callout warn" }, "The paragraph structure of this version could not be parsed reliably. The text is shown as received."));
-      pane.append(legalText(version.text, state.q), el("div", { class: "under" }, "Version ", el("code", {}, version.id)));
-    }
-  } else if (state.tab === "changes") {
-    if (s.versions.length < 2) pane.append(el("div", { class: "empty" }, "Only one version of this section has been observed, so there is nothing to compare."));
-    else {
-      pane.append(picker());
-      if (!version.diff_from_previous) pane.append(el("div", { class: "empty" }, "This is the first observed version. Choose a later one to see what changed from the version before it."));
-      else pane.append(el("div", { class: "toolbar" },
-          el("div", { class: "small muted" }, "Version " + (index + 1) + " compared with the version observed before it. Green lines were added, red lines removed."),
-          el("label", { class: "check" }, el("input", { type: "checkbox", checked: state.changedOnly, onchange: e => { state.changedOnly = e.target.checked; render(); } }), "Changed lines only")),
-        diffView(version.diff_from_previous));
-    }
-  } else if (state.tab === "timeline") {
-    pane.append(el("div", { class: "callout" }, "What each snapshot showed, in order. No effective date is recorded for any entry: none has been sourced."));
-    let seen = 0;                                  // history entries with text are the versions, in the same order
-    pane.append(el("ol", { class: "timeline" }, s.history.map(h => {
-      const n = h.version_id ? seen++ : -1;
-      return el("li", { class: h.state === "present" ? "" : "absent" },
-        el("div", { class: "tt" }, h.state === "present" ? "Present" + (n !== -1 ? ", version " + (n + 1) : "") : h.state === "absent" ? "Absent from the snapshots" : h.state),
-        el("div", { class: "td" }, "Observed " + h.first_observed + " to " + h.last_observed + " · Effective date: unknown (not sourced)"),
-        n !== -1 && el("button", { type: "button", class: "mini", style: "margin-top:6px", onclick: () => go(s.id, n + 1, "text") }, "Read this version"));
-    })));
-  } else if (state.tab === "references") {
-    if (s.cites.length) pane.append(el("p", { class: "muted small" }, "Provisions named in the newest observed text, in the standard written forms only."),
-      el("div", { class: "refs" }, s.cites.map(c => c.in_corpus && byId.has(c.target_id)
-        ? el("button", { type: "button", class: "ref", onclick: () => go(c.target_id) }, c.citation || c.target_id)
-        : c.in_corpus && c.page && pageHref(c.page) ? pageLink("ref", c.page, "#s=" + encodeURIComponent(c.target_id), c.citation || c.target_id)
-        : el("span", { class: "ref" }, c.target_id + (c.in_corpus ? "" : " (not in the ingested corpus)")))));
-    else pane.append(el("div", { class: "empty" }, s.shown_in_latest_snapshot ? "No reference was found in the standard written forms." : "References are not computed for text the latest snapshot does not show."));
-  } else if (state.tab === "assertions") {
-    if (!s.approved_assertions.length) pane.append(el("div", { class: "empty" }, "None. Nothing has been reviewed and approved for this section."));
-    for (const a of s.approved_assertions) pane.append(el("div", { class: "card asrt" },
-      el("div", { class: "chips", style: "margin:0" }, el("span", { class: "pill accent" }, a.predicate), el("span", { class: "pill ok dot" }, "Approved"),
-        el("span", { class: "pill" }, "Source: " + a.source_legal_status),
-        a.stale_grounding === null ? el("span", { class: "pill" }, "Re-review: unknown") : a.stale_grounding && el("span", { class: "pill warn" }, "Needs re-review")),
-      objectView(a.object),
-      a.quote ? el("blockquote", {}, a.quote) : el("p", { class: "muted small" }, "No quoted text."),
-      a.stale_grounding && el("div", { class: "callout warn", style: "margin:12px 0 0" }, "The quoted text is no longer what the latest snapshot shows."),
-      el("div", { class: "under" }, "Assertion ", el("code", {}, a.id))));
-    pane.append(el("p", { class: "muted small" }, plural(s.unapproved_assertion_count, "unreviewed candidate") + " for this section. Unreviewed candidates are not shown on this page."));
-  } else {
-    if (events.length) pane.append(table(["Amendment date", "Issue date", "Substantive", "Removed"], events.map(e => [e.amendment_date, e.issue_date, flag(e.substantive), flag(e.removed)]), [0, 1]),
-      el("p", { class: "muted small" }, "As the eCFR reports them. These dates are the source's labels, not confirmed effective dates."));
-    else pane.append(el("div", { class: "empty" }, "No change-log row is recorded for this section."));
-  }
-  const order = part.sections.filter(x => x.shown_in_latest_snapshot || x.id === s.id), at = order.indexOf(s);
-  const step = (x, cls, label) => x && el("button", { type: "button", class: "card " + cls, onclick: () => go(x.id) }, el("small", {}, label), el("b", {}, x.citation), el("span", {}, x.heading || "(no heading)"));
-  if (order.length > 1) wrap.append(el("nav", { class: "pager", "aria-label": "Neighbouring sections" }, step(order[at - 1], "prev", "Previous section"), step(order[at + 1], "next", "Next section")));
-  return wrap;
-}
-
-// -- drawing --------------------------------------------------------------------
-function render() {
-  readAddress();
-  const found = state.id ? byId.get(state.id) : null, d = $("detail");
-  if (found && state.part !== -1 && DATA.parts[state.part] !== found[0]) { state.part = DATA.parts.indexOf(found[0]); $("part").value = String(state.part); }
-  const industry = state.industry && state.industry !== "all" ? indById.get(state.industry) : null;
-  const part = state.partPage ? DATA.parts[partIndex.get(state.partPage)] : (!found && HERE) || null;
-  if (part && DATA.parts[state.part] !== part) { state.part = partIndex.get(part.id); $("part").value = String(state.part); }
-  d.replaceChildren(found ? section(found[0], found[1]) : part ? partPage(part) : industry ? industryPage(industry) : state.industry ? industryIndex() : overview());
-  d.firstChild.append(footer());
-  document.title = (found ? found[1].citation + " · " : part ? part.citation + " · " : industry ? industry.name + " · " : state.industry ? "Industries · " : "") + "RegKG canonical explorer";
-  if (state.industry) $("nav-industries").setAttribute("aria-current", "page"); else $("nav-industries").removeAttribute("aria-current");
-  if (state.industry) $("nav-sections").removeAttribute("aria-current"); else $("nav-sections").setAttribute("aria-current", "page");
-  renderList();
-}
-$("notice").textContent = DATA.notice;
-if (SITE) $("part").append(el("option", { value: "-1" }, HERE ? "All parts (home page)" : "All parts (" + DATA.counts.sections + " sections)"),
-  ...SITE.parts.map((p, i) => el("option", { value: partIndex.has(p.id) ? String(partIndex.get(p.id)) : "page" + i }, p.citation + " (" + p.sections + ")")));
-else $("part").append(el("option", { value: "-1" }, "All parts (" + DATA.counts.sections + " sections)"),
-  ...DATA.parts.map((p, i) => el("option", { value: String(i) }, p.citation + " (" + p.sections.length + ")")));
-if (HERE) { state.part = 0; $("part").value = "0"; }
-if (SITE && SITE.index) { $("gone").closest("label").hidden = true; $("q").placeholder = "Search citations and headings"; }
-$("part").addEventListener("change", e => {
-  if (SITE && (e.target.value.startsWith("page") || (HERE && e.target.value === "-1"))) {     // another page of the site
-    const to = e.target.value === "-1" ? SITE.home : SITE.parts[Number(e.target.value.slice(4))].page;
-    e.target.value = String(state.part);
-    return leave(to, "");
-  }
-  state.part = Number(e.target.value);
-  if (state.part !== -1) goPart(DATA.parts[state.part].id); else if (state.partPage) go(null); else renderList();
-});
-$("gone").addEventListener("change", e => { state.gone = e.target.checked; renderList(); });
-$("home").addEventListener("click", () => { if (HERE) return leave(SITE.home, ""); go(null); $("detail").scrollTop = 0; });
-$("nav-sections").addEventListener("click", () => { go(null); $("detail").scrollTop = 0; });
-if (HERE && SITE.has_industries) { $("nav-industries").hidden = false; $("nav-industries").addEventListener("click", () => leave(SITE.home, "#i=all")); }
-if (IND) { $("nav-industries").hidden = false; $("nav-industries").addEventListener("click", () => { goIndustry("all"); $("detail").scrollTop = 0; }); }
-// on a narrow screen the list of sections is folded away until it is asked for or a search is typed
-function fold(open) { $("side").classList.toggle("open", open); $("listtoggle").setAttribute("aria-expanded", String(open)); }
-$("listtoggle").addEventListener("click", () => fold(!$("side").classList.contains("open")));
-let timer = null;
-$("q").addEventListener("input", e => { clearTimeout(timer); timer = setTimeout(() => { state.q = e.target.value.trim().toLowerCase(); if (state.q) fold(true); render(); }, 120); });
-$("q").addEventListener("keydown", e => {
-  if (e.key === "Enter" || e.key === "ArrowDown") { const first = $("list").querySelector(".sec"); if (first) { e.preventDefault(); if (e.key === "Enter") first.click(); else first.focus(); } }
-  if (e.key === "Escape") { e.target.value = ""; state.q = ""; render(); }
-});
-$("list").addEventListener("keydown", e => {
-  if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-  const items = [...$("list").querySelectorAll(".sec")], at = items.indexOf(document.activeElement);
-  if (at === -1) return;
-  e.preventDefault();
-  const next = items[at + (e.key === "ArrowDown" ? 1 : -1)];
-  if (next) next.focus(); else if (e.key === "ArrowUp") $("q").focus();
-});
-document.addEventListener("keydown", e => {
-  const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);
-  if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey) { e.preventDefault(); $("q").focus(); $("q").select(); }
-});
-window.addEventListener("hashchange", () => {
-  render(); $("detail").scrollTop = 0;
-  if (state.id && window.matchMedia && matchMedia("(max-width: 860px)").matches) { fold(false); $("detail").scrollIntoView(); }   // one column: bring the section into view
-});
-render();
-</script>
+<script>__APP__</script>
 </body>
 </html>
 """
