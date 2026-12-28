@@ -1,0 +1,451 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ekuelkpodar/Regulatory-Intelligence-Knowledge-Graph/src/regkg/schemas/agent_governance_profile.schema.json",
+  "title": "Industry AI Agent Governance Profile",
+  "description": "A design scope for AI agents working in one US industry: which agent capabilities this repository's catalog suggests are safe to automate, which need a named person's approval, which stay closed, and which controls must be on. Derived from config/industries/<id>.json. A profile is a design scope, not applicability: nothing here says a provision applies to a company, and nothing here is a compliance determination or legal advice.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "industry_id",
+    "name",
+    "jurisdiction",
+    "provenance",
+    "regulatory_basis",
+    "intake_facts",
+    "risk_flags",
+    "capabilities",
+    "controls",
+    "review_policy",
+    "note"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "industry_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "ecosystems": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "jurisdiction": {
+      "const": "US"
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "derived_from",
+        "taxonomy_version",
+        "taxonomy_issued",
+        "generator_version",
+        "verified_by_person"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "derived_from": {
+          "type": "string",
+          "description": "Source profile path in this repository."
+        },
+        "taxonomy_version": {
+          "type": "string"
+        },
+        "taxonomy_issued": {
+          "type": "string",
+          "format": "date",
+          "description": "The catalog's own issue date. Used instead of a generation timestamp so regeneration is byte-identical."
+        },
+        "generator_version": {
+          "type": "string",
+          "description": "Version of the derivation rules in regkg.agents.profiles."
+        },
+        "verified_by_person": {
+          "type": "boolean",
+          "description": "False until a named person reviews this profile. Tier 4 stays closed while false."
+        },
+        "verified_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "counsel_reviewed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "regulatory_basis": {
+      "type": "object",
+      "required": [
+        "authorities",
+        "cfr_targets",
+        "regulatory_themes",
+        "state_primary",
+        "jurisdiction_layers_not_covered"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "authorities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cfr_targets": {
+          "type": "array",
+          "description": "Candidate CFR parts this industry's agents touch. Status mirrors the knowledge graph: candidate until verified.",
+          "items": {
+            "type": "object",
+            "required": [
+              "title",
+              "part",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "type": "integer"
+              },
+              "part": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "candidate",
+                  "verified"
+                ]
+              },
+              "citation": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "unresolved_targets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "regulatory_themes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "state_primary": {
+          "type": "boolean",
+          "description": "True when the main rules are state rules, which this federal-only basis does not cover."
+        },
+        "jurisdiction_layers_not_covered": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "state",
+              "tribal",
+              "territorial",
+              "local",
+              "foreign"
+            ]
+          }
+        }
+      }
+    },
+    "intake_facts": {
+      "type": "array",
+      "description": "Facts the agent must have on record before it acts. Missing facts gate the action rather than being guessed.",
+      "items": {
+        "type": "object",
+        "required": [
+          "fact",
+          "required_before"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "fact": {
+            "type": "string"
+          },
+          "required_before": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source": {
+            "enum": [
+              "customer_attested",
+              "system_of_record",
+              "primary_source",
+              "unknown"
+            ]
+          }
+        }
+      }
+    },
+    "risk_flags": {
+      "type": "object",
+      "description": "Cross-cutting conditions derived from this industry's catalog entry. They set how conservative the agent design is. A true flag is not a statement that a rule applies to any company.",
+      "additionalProperties": false,
+      "required": [
+        "phi",
+        "pii_sensitive",
+        "aml_sanctions",
+        "export_controlled",
+        "cui_classified",
+        "safety_critical",
+        "consequential_decisions",
+        "financial_transactions",
+        "clinical_judgment",
+        "licensed_profession",
+        "minors_data"
+      ],
+      "properties": {
+        "phi": {
+          "type": "boolean"
+        },
+        "pii_sensitive": {
+          "type": "boolean"
+        },
+        "aml_sanctions": {
+          "type": "boolean"
+        },
+        "export_controlled": {
+          "type": "boolean"
+        },
+        "cui_classified": {
+          "type": "boolean"
+        },
+        "safety_critical": {
+          "type": "boolean"
+        },
+        "consequential_decisions": {
+          "type": "boolean",
+          "description": "Decisions about a person's access to education, employment, housing, credit, insurance, health care or essential government services."
+        },
+        "financial_transactions": {
+          "type": "boolean"
+        },
+        "clinical_judgment": {
+          "type": "boolean"
+        },
+        "licensed_profession": {
+          "type": "boolean"
+        },
+        "minors_data": {
+          "type": "boolean"
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "capability",
+          "disposition",
+          "tier",
+          "basis"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "capability": {
+            "type": "string"
+          },
+          "disposition": {
+            "enum": [
+              "allow",
+              "allow_with_controls",
+              "human_approval",
+              "prohibited"
+            ]
+          },
+          "tier": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "description": "1 read-only, 2 drafting, 3 external or record-changing, 4 binding or physical."
+          },
+          "basis": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Why this disposition: citations, authorities or the risk flag that drove it."
+          },
+          "approver_role": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Role that must approve, for human_approval."
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "controls": {
+      "type": "object",
+      "required": [
+        "audit_log",
+        "record_retention_years",
+        "primary_source_citation",
+        "pii_minimization",
+        "evaluation_gates"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "audit_log": {
+          "type": "object",
+          "required": [
+            "required",
+            "fields",
+            "tamper_evident"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "required": {
+              "type": "boolean"
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tamper_evident": {
+              "type": "boolean"
+            }
+          }
+        },
+        "record_retention_years": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Null where the governing retention period is unverified for this industry."
+        },
+        "retention_basis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "primary_source_citation": {
+          "type": "boolean",
+          "description": "Every regulatory claim must carry a citation to stored primary text, not to model memory."
+        },
+        "pii_minimization": {
+          "type": "boolean"
+        },
+        "disclosure": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ai_interaction_notice": {
+              "type": "boolean"
+            },
+            "adverse_decision_explanation": {
+              "type": "boolean"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "evaluation_gates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "gate",
+              "threshold"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "gate": {
+                "type": "string"
+              },
+              "threshold": {
+                "type": "string"
+              },
+              "blocking": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "data_residency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_change_control": {
+          "type": "boolean"
+        }
+      }
+    },
+    "escalation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "on_low_confidence": {
+          "type": "string"
+        },
+        "on_conflicting_sources": {
+          "type": "string"
+        },
+        "on_stale_primary_text": {
+          "type": "string"
+        },
+        "incident_reporting": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "review_policy": {
+      "type": "object",
+      "required": [
+        "human_approval",
+        "primary_source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "human_approval": {
+          "type": "boolean"
+        },
+        "primary_source": {
+          "type": "boolean"
+        },
+        "reassess_after_days": {
+          "type": "integer"
+        }
+      }
+    },
+    "known_limits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}
