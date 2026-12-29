@@ -3,7 +3,7 @@
  "benchmark": "heading_to_text",
  "cases": 667,
  "index": {
-  "paragraphs": 928502,
+  "paragraphs": 934953,
   "parts": [
    "/us/cfr/t10/pt20",
    "/us/cfr/t10/pt205",
@@ -172,6 +172,8 @@
    "/us/cfr/t48/pt52",
    "/us/cfr/t49/pt1542",
    "/us/cfr/t49/pt1544",
+   "/us/cfr/t49/pt1580",
+   "/us/cfr/t49/pt172",
    "/us/cfr/t49/pt192",
    "/us/cfr/t49/pt195",
    "/us/cfr/t49/pt213",
@@ -188,27 +190,28 @@
    "/us/cfr/t49/pt567",
    "/us/cfr/t49/pt571",
    "/us/cfr/t49/pt573",
+   "/us/cfr/t6/pt27",
    "/us/cfr/t7/pt205",
    "/us/cfr/t7/pt340",
    "/us/cfr/t9/pt416",
    "/us/cfr/t9/pt417"
   ],
-  "versions": 32556
+  "versions": 32877
  },
  "k": 5,
  "lexical": {
-  "mrr": 0.673,
+  "mrr": 0.676,
   "not_found": 111,
-  "recall_at_1": 0.592,
-  "recall_at_3": 0.744,
-  "recall_at_5": 0.793
+  "recall_at_1": 0.595,
+  "recall_at_3": 0.745,
+  "recall_at_5": 0.796
  },
  "lexical_plus_citations": {
-  "mrr": 0.673,
+  "mrr": 0.676,
   "not_found": 111,
-  "recall_at_1": 0.592,
-  "recall_at_3": 0.744,
-  "recall_at_5": 0.793
+  "recall_at_1": 0.595,
+  "recall_at_3": 0.745,
+  "recall_at_5": 0.796
  },
  "note": "heading_to_text asks whether a section's own text is found from its heading. It is not a relevance judgement by a person and says nothing about legal questions.",
  "part_id": "/us/cfr/t48/pt52",
@@ -236,8 +239,8 @@
     "/us/cfr/t48/s52.101"
    ],
    "rank": {
-    "lexical": 6,
-    "lexical_plus_citations": 6
+    "lexical": 5,
+    "lexical_plus_citations": 5
    }
   },
   {
@@ -2198,8 +2201,8 @@
     "/us/cfr/t48/s52.219-2"
    ],
    "rank": {
-    "lexical": 2,
-    "lexical_plus_citations": 2
+    "lexical": 1,
+    "lexical_plus_citations": 1
    }
   },
   {
@@ -2216,8 +2219,8 @@
     "/us/cfr/t48/s52.219-28"
    ],
    "rank": {
-    "lexical": 9,
-    "lexical_plus_citations": 9
+    "lexical": 8,
+    "lexical_plus_citations": 8
    }
   },
   {
@@ -2396,8 +2399,8 @@
     "/us/cfr/t48/s52.222-15"
    ],
    "rank": {
-    "lexical": 5,
-    "lexical_plus_citations": 5
+    "lexical": 4,
+    "lexical_plus_citations": 4
    }
   },
   {
@@ -2450,8 +2453,8 @@
     "/us/cfr/t48/s52.222-20"
    ],
    "rank": {
-    "lexical": 2,
-    "lexical_plus_citations": 2
+    "lexical": 1,
+    "lexical_plus_citations": 1
    }
   },
   {
@@ -2828,8 +2831,8 @@
     "/us/cfr/t48/s52.222-7"
    ],
    "rank": {
-    "lexical": 5,
-    "lexical_plus_citations": 5
+    "lexical": 4,
+    "lexical_plus_citations": 4
    }
   },
   {
@@ -3413,8 +3416,8 @@
     "/us/cfr/t48/s52.227-18"
    ],
    "rank": {
-    "lexical": 4,
-    "lexical_plus_citations": 4
+    "lexical": 3,
+    "lexical_plus_citations": 3
    }
   },
   {
@@ -3674,8 +3677,8 @@
     "/us/cfr/t48/s52.228-8"
    ],
    "rank": {
-    "lexical": 6,
-    "lexical_plus_citations": 6
+    "lexical": 5,
+    "lexical_plus_citations": 5
    }
   },
   {
@@ -3719,8 +3722,8 @@
     "/us/cfr/t48/s52.229-12"
    ],
    "rank": {
-    "lexical": 3,
-    "lexical_plus_citations": 3
+    "lexical": 2,
+    "lexical_plus_citations": 2
    }
   },
   {
@@ -3791,8 +3794,8 @@
     "/us/cfr/t48/s52.229-7"
    ],
    "rank": {
-    "lexical": 3,
-    "lexical_plus_citations": 3
+    "lexical": 2,
+    "lexical_plus_citations": 2
    }
   },
   {
@@ -4619,8 +4622,8 @@
     "/us/cfr/t48/s52.237-4"
    ],
    "rank": {
-    "lexical": 10,
-    "lexical_plus_citations": 10
+    "lexical": 9,
+    "lexical_plus_citations": 9
    }
   },
   {
@@ -5222,8 +5225,8 @@
     "/us/cfr/t48/s52.246-25"
    ],
    "rank": {
-    "lexical": 3,
-    "lexical_plus_citations": 3
+    "lexical": 2,
+    "lexical_plus_citations": 2
    }
   },
   {
@@ -5249,8 +5252,8 @@
     "/us/cfr/t48/s52.246-4"
    ],
    "rank": {
-    "lexical": 5,
-    "lexical_plus_citations": 5
+    "lexical": 4,
+    "lexical_plus_citations": 4
    }
   },
   {

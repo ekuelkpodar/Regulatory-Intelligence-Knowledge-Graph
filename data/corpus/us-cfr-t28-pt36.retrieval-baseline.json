@@ -3,7 +3,7 @@
  "benchmark": "heading_to_text",
  "cases": 56,
  "index": {
-  "paragraphs": 884865,
+  "paragraphs": 934953,
   "parts": [
    "/us/cfr/t10/pt20",
    "/us/cfr/t10/pt205",
@@ -117,7 +117,9 @@
    "/us/cfr/t32/pt117",
    "/us/cfr/t32/pt170",
    "/us/cfr/t33/pt104",
+   "/us/cfr/t33/pt105",
    "/us/cfr/t33/pt151",
+   "/us/cfr/t33/pt222",
    "/us/cfr/t34/pt106",
    "/us/cfr/t34/pt600",
    "/us/cfr/t34/pt668",
@@ -125,9 +127,13 @@
    "/us/cfr/t40/pt1037",
    "/us/cfr/t40/pt122",
    "/us/cfr/t40/pt141",
+   "/us/cfr/t40/pt142",
    "/us/cfr/t40/pt143",
    "/us/cfr/t40/pt170",
+   "/us/cfr/t40/pt180",
    "/us/cfr/t40/pt300",
+   "/us/cfr/t40/pt355",
+   "/us/cfr/t40/pt372",
    "/us/cfr/t40/pt403",
    "/us/cfr/t40/pt60",
    "/us/cfr/t40/pt68",
@@ -135,6 +141,7 @@
    "/us/cfr/t40/pt86",
    "/us/cfr/t42/pt1001",
    "/us/cfr/t42/pt410",
+   "/us/cfr/t42/pt414",
    "/us/cfr/t42/pt482",
    "/us/cfr/t42/pt483",
    "/us/cfr/t42/pt488",
@@ -156,11 +163,17 @@
    "/us/cfr/t47/pt2",
    "/us/cfr/t47/pt20",
    "/us/cfr/t47/pt25",
+   "/us/cfr/t47/pt4",
    "/us/cfr/t47/pt52",
    "/us/cfr/t47/pt64",
+   "/us/cfr/t47/pt9",
    "/us/cfr/t47/pt90",
+   "/us/cfr/t48/pt252",
+   "/us/cfr/t48/pt52",
    "/us/cfr/t49/pt1542",
    "/us/cfr/t49/pt1544",
+   "/us/cfr/t49/pt1580",
+   "/us/cfr/t49/pt172",
    "/us/cfr/t49/pt192",
    "/us/cfr/t49/pt195",
    "/us/cfr/t49/pt213",
@@ -177,27 +190,28 @@
    "/us/cfr/t49/pt567",
    "/us/cfr/t49/pt571",
    "/us/cfr/t49/pt573",
+   "/us/cfr/t6/pt27",
    "/us/cfr/t7/pt205",
    "/us/cfr/t7/pt340",
    "/us/cfr/t9/pt416",
    "/us/cfr/t9/pt417"
   ],
-  "versions": 28019
+  "versions": 32877
  },
  "k": 5,
  "lexical": {
-  "mrr": 0.323,
-  "not_found": 18,
+  "mrr": 0.32,
+  "not_found": 20,
   "recall_at_1": 0.107,
   "recall_at_3": 0.536,
   "recall_at_5": 0.643
  },
  "lexical_plus_citations": {
-  "mrr": 0.345,
-  "not_found": 12,
+  "mrr": 0.346,
+  "not_found": 13,
   "recall_at_1": 0.107,
   "recall_at_3": 0.554,
-  "recall_at_5": 0.714
+  "recall_at_5": 0.732
  },
  "note": "heading_to_text asks whether a section's own text is found from its heading. It is not a relevance judgement by a person and says nothing about legal questions.",
  "part_id": "/us/cfr/t28/pt36",
@@ -504,7 +518,7 @@
     "/us/cfr/t28/s36.310"
    ],
    "rank": {
-    "lexical": 5,
+    "lexical": null,
     "lexical_plus_citations": 5
    }
   },
@@ -549,8 +563,8 @@
     "/us/cfr/t28/s36.404"
    ],
    "rank": {
-    "lexical": 3,
-    "lexical_plus_citations": 3
+    "lexical": 2,
+    "lexical_plus_citations": 2
    }
   },
   {
@@ -585,8 +599,8 @@
     "/us/cfr/t28/s36.502"
    ],
    "rank": {
-    "lexical": 6,
-    "lexical_plus_citations": 6
+    "lexical": null,
+    "lexical_plus_citations": null
    }
   },
   {
@@ -594,8 +608,8 @@
     "/us/cfr/t28/s36.503"
    ],
    "rank": {
-    "lexical": 6,
-    "lexical_plus_citations": 6
+    "lexical": 5,
+    "lexical_plus_citations": 5
    }
   },
   {
