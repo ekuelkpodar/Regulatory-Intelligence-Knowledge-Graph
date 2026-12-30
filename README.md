@@ -255,6 +255,39 @@ docs/               BASELINE_AUDIT, IMPLEMENTATION_PLAN, adr/, RECONCILIATION_DE
 reports/            research report behind the design choices; research_notes/ holds the underlying notes
 ```
 
+### Agent governance profiles: a design scope for AI agents in each industry
+
+```
+PYTHONPATH=src python -m regkg agent-profiles                    # validate and report (files only)
+PYTHONPATH=src python -m regkg agent-profiles --write            # regenerate data/agents/ (50 files)
+```
+
+`src/regkg/agents/` derives one profile per industry from the catalog: which agent capabilities to open,
+which need a named person's approval, which stay closed, and which controls must be on. The schema is
+`src/regkg/schemas/agent_governance_profile.schema.json`; the output is `data/agents/*.json`, generated and
+diffed in CI, so regenerate it rather than editing it (ADR 0027).
+
+A profile is a **design scope for agents**, the way an industry profile is a discovery scope. It states no
+applicability, makes no compliance determination and is not legal advice. The CFR parts in it are the
+catalog's unreviewed candidates.
+
+Each profile carries eleven risk flags read off that industry's own authorities and parts (PHI, sensitive
+PII, AML and sanctions, export control, CUI, safety-critical, consequential decisions, financial
+transactions, clinical judgment, licensed profession, minors' data), 12 to 14 capabilities with a
+disposition and a tier, intake facts that must be on record before a gated action, an audit-log and
+citation requirement, and blocking evaluation gates.
+
+`src/regkg/agents/decide.py` turns a profile plus a request into `allow`, `allow_with_controls`,
+`require_approval` or `deny` with the rule IDs behind it. Agent control of a physical or safety system is
+prohibited in all 50; only the 8 industries flagged for financial transactions can move value; a
+prohibition cannot be lifted by an approval; an approval must name a person, not a flag; and because
+`verified_by_person` is false in all 50, tier 4 capabilities (filings, money movement, binding decisions)
+are closed until a person reviews the profile. `record_retention_years` is null in all 50 by design: the
+basis names the candidate recordkeeping parts instead of inventing a number.
+
+`policy/industry_agent.rego` mirrors those rules for OPA. It has never been executed here and no test
+covers it; see `policy/README.md`.
+
 ## Seed layer: provenance and limitations
 
 SQLite: `data/regulatory_kg.sqlite`, with `queries/examples.sql`. RDF/Turtle uses reified statements only, with `queries/examples.rq`. Neo4j: copy `data/nodes.csv` and `data/edges.csv` to the import directory and use `queries/neo4j.cypher`; this import has never been run against a live Neo4j instance. The namespace `https://example.org/regkg/` is a placeholder; replace it before publishing linked data. `POTENTIALLY_SUBJECT_TO` deliberately does not assert unconditional applicability.

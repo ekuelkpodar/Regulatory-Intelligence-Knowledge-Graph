@@ -23,6 +23,10 @@ jobs:
         run: |
           python -m pip install '.[dev]'
           python -m pytest
+      - name: Agent governance profiles are reproducible
+        run: |
+          python -m regkg agent-profiles --write data/agents
+          git diff --exit-code -- data/agents
       - name: Seed exports are reproducible
         run: |
           python scripts/build.py

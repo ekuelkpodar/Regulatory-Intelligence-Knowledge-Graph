@@ -95,6 +95,11 @@ def main(argv=None) -> int:
     p.add_argument("--dry-run", action="store_true", help="required: executing a plan is not built")
     p = sub.add_parser("industry-coverage", help="selected, held and missing targets per industry (files only)")
     catalog_options(p)
+    p = sub.add_parser("agent-profiles",
+                       help="derive the agent governance profiles from the catalog (files only)")
+    catalog_options(p, corpus=False)
+    p.add_argument("--write", type=Path, metavar="DIR", nargs="?", const=Path("data/agents"),
+                   help="write one file per industry (default data/agents); without it, nothing is written")
     p = sub.add_parser("check-targets", help="does each part the industry catalog names exist in the eCFR? one request per title")
     catalog_options(p, corpus=False)
     p.add_argument("--out", type=Path, default=Path("data/corpus/catalog-target-check.json"))
@@ -287,7 +292,7 @@ def main(argv=None) -> int:
         _emit(onboard.status(args.dir))
         return 0
 
-    if args.command in ("list-industries", "industry-plan", "industry-coverage"):
+    if args.command in ("list-industries", "industry-plan", "industry-coverage", "agent-profiles"):
         from . import industries
         from .industries import coverage as industry_coverage, plan as industry_plan
         try:
@@ -307,6 +312,28 @@ def main(argv=None) -> int:
                                    "unresolved_targets": len(p["unresolved_targets"]), "state_primary": p["state_primary"]}
                                   for p in catalog.profiles.values()],
                    "note": catalog.taxonomy["note"]})
+            return 0
+        if args.command == "agent-profiles":
+            from .agents import GENERATOR_VERSION, build_all
+            documents = build_all(catalog)
+            written = []
+            if args.write is not None:
+                from .agents import write as write_profiles
+                written = [str(path) for path in write_profiles(catalog, args.write)]
+            _emit({"generator_version": GENERATOR_VERSION, "taxonomy_version": catalog.version,
+                   "counts": {"profiles": len(documents),
+                              "capabilities": sum(len(d["capabilities"]) for d in documents.values()),
+                              "prohibited": sum(1 for d in documents.values() for c in d["capabilities"]
+                                                if c["disposition"] == "prohibited"),
+                              "written": len(written)},
+                   "industries": [{"industry_id": i, "state_primary": d["regulatory_basis"]["state_primary"],
+                                   "flags": sorted(k for k, v in d["risk_flags"].items() if v),
+                                   "prohibited": [c["capability"] for c in d["capabilities"]
+                                                  if c["disposition"] == "prohibited"],
+                                   "verified_by_person": d["provenance"]["verified_by_person"]}
+                                  for i, d in documents.items()],
+                   "written": written,
+                   "note": "A design scope for agents, not applicability and not a compliance determination."})
             return 0
         if bool(args.industry) == bool(args.all):
             _emit({"status": "refused", "error": "name one or more industries with --industry, or pass --all"})

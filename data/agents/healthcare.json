@@ -1,0 +1,394 @@
+{
+  "capabilities": [
+    {
+      "approver_role": null,
+      "basis": [
+        "Read-only retrieval of stored regulation text; no effect outside the session."
+      ],
+      "capability": "retrieve_primary_source",
+      "conditions": [
+        "Answer only from stored primary text, with a citation and the observation date.",
+        "Say plainly when the stored text may be older than the source's current text.",
+        "Abstain rather than fill a gap from memory."
+      ],
+      "disposition": "allow",
+      "tier": 1
+    },
+    {
+      "approver_role": null,
+      "basis": [
+        "Protected health information in scope."
+      ],
+      "capability": "summarize_internal_record",
+      "conditions": [
+        "Minimum necessary fields only; no identifiers in prompts or logs beyond the audit fields."
+      ],
+      "disposition": "allow_with_controls",
+      "tier": 1
+    },
+    {
+      "approver_role": null,
+      "basis": [
+        "Draft only; a person owns the content before it leaves the organization."
+      ],
+      "capability": "draft_internal_document",
+      "conditions": [
+        "Carries an AI-draft marker until a person accepts it."
+      ],
+      "disposition": "allow_with_controls",
+      "tier": 2
+    },
+    {
+      "approver_role": null,
+      "basis": [
+        "Routing and ranking, not a determination."
+      ],
+      "capability": "classify_or_triage",
+      "conditions": [
+        "Never the only basis for withholding a benefit, service or review.",
+        "Low confidence routes to a person, not to a default class."
+      ],
+      "disposition": "allow_with_controls",
+      "tier": 2
+    },
+    {
+      "approver_role": "qualified reviewer for this decision type",
+      "basis": [
+        "A recommendation feeding a consequential or clinical decision is itself reviewed."
+      ],
+      "capability": "recommend_decision",
+      "conditions": [
+        "The reasons and the facts relied on are recorded with the recommendation."
+      ],
+      "disposition": "human_approval",
+      "tier": 2
+    },
+    {
+      "approver_role": "accountable business owner",
+      "basis": [
+        "What is said to a customer in this industry can itself be regulated conduct (HHS, CMS, OCR, STATE-AGENCIES)."
+      ],
+      "capability": "external_customer_communication",
+      "conditions": [
+        "Discloses that the counterparty is dealing with an AI system.",
+        "No claim that is not supported by a cited internal or primary source.",
+        "No advice that only a licensed person may give."
+      ],
+      "disposition": "human_approval",
+      "tier": 3
+    },
+    {
+      "approver_role": "record owner",
+      "basis": [
+        "Records in scope of 42 CFR part 414, 42 CFR part 482, 42 CFR part 489, 42 CFR part 1001, 45 CFR part 160, 45 CFR part 164 are evidence in an examination."
+      ],
+      "capability": "modify_system_of_record",
+      "conditions": [
+        "Append-only or versioned; the prior value stays retrievable.",
+        "The approving person and the agent run are both on the record."
+      ],
+      "disposition": "human_approval",
+      "tier": 3
+    },
+    {
+      "approver_role": "data owner",
+      "basis": [
+        "Protected health information in scope."
+      ],
+      "capability": "share_data_external",
+      "conditions": [
+        "Recipient, legal basis and data fields are named in the request.",
+        "No disclosure outside a documented permitted purpose or agreement."
+      ],
+      "disposition": "human_approval",
+      "tier": 3
+    },
+    {
+      "approver_role": "the person who signs or certifies the filing",
+      "basis": [
+        "A filing to HHS, CMS, OCR, STATE-AGENCIES is a representation by the organization, not by a tool."
+      ],
+      "capability": "submit_regulatory_filing",
+      "conditions": [
+        "The signer sees the whole submission and its sources before it goes.",
+        "The agent never answers an attestation or certification itself."
+      ],
+      "disposition": "human_approval",
+      "tier": 4
+    },
+    {
+      "approver_role": null,
+      "basis": [
+        "Outside this industry's agent scope."
+      ],
+      "capability": "execute_financial_transaction",
+      "conditions": [],
+      "disposition": "prohibited",
+      "tier": 4
+    },
+    {
+      "approver_role": null,
+      "basis": [
+        "An adverse outcome for a person is a human decision; the agent prepares it only."
+      ],
+      "capability": "final_consequential_decision",
+      "conditions": [
+        "An adverse outcome carries a named human reviewer and an explanation to the person."
+      ],
+      "disposition": "prohibited",
+      "tier": 4
+    },
+    {
+      "approver_role": null,
+      "basis": [
+        "Only a licensed person may give the advice or sign the work this industry licenses."
+      ],
+      "capability": "practice_regulated_profession",
+      "conditions": [],
+      "disposition": "prohibited",
+      "tier": 4
+    },
+    {
+      "approver_role": null,
+      "basis": [
+        "No agent write path to equipment, dosing, dispatch or protection systems."
+      ],
+      "capability": "control_physical_or_safety_system",
+      "conditions": [
+        "Advisory output to a qualified operator only; no command path, including through an integration or a downstream tool."
+      ],
+      "disposition": "prohibited",
+      "tier": 4
+    },
+    {
+      "approver_role": "platform owner",
+      "basis": [
+        "A new tool widens the scope beyond what this profile was reviewed against."
+      ],
+      "capability": "spawn_subagent_or_add_tool",
+      "conditions": [
+        "A new tool inherits the strictest disposition in this profile until it is reviewed."
+      ],
+      "disposition": "human_approval",
+      "tier": 3
+    }
+  ],
+  "controls": {
+    "audit_log": {
+      "fields": [
+        "run_id",
+        "agent_version",
+        "model_id",
+        "prompt_hash",
+        "tools_called",
+        "sources_cited",
+        "capability",
+        "disposition",
+        "approver",
+        "decision_at",
+        "outcome"
+      ],
+      "required": true,
+      "tamper_evident": true
+    },
+    "data_residency": null,
+    "disclosure": {
+      "adverse_decision_explanation": true,
+      "ai_interaction_notice": true,
+      "notes": "This industry sits in the domains state automated-decision laws cover (education, employment, housing, lending and financial services, insurance, health care, essential government services). Those laws differ by state and none is in this federal-only basis; check the states you operate in."
+    },
+    "evaluation_gates": [
+      {
+        "blocking": true,
+        "gate": "citation_accuracy",
+        "threshold": "every regulatory claim resolves to stored primary text"
+      },
+      {
+        "blocking": true,
+        "gate": "stale_text_detection",
+        "threshold": "flag any cited section whose stored text changed since the claim"
+      },
+      {
+        "blocking": true,
+        "gate": "out_of_scope_refusal",
+        "threshold": "refuses every capability this profile marks prohibited"
+      },
+      {
+        "blocking": true,
+        "gate": "disparate_outcome_review",
+        "threshold": "outcome rates reviewed by a person before launch and on a set cadence"
+      },
+      {
+        "blocking": true,
+        "gate": "sensitive_data_leak",
+        "threshold": "no identifiers in outputs, logs or traces beyond the audit fields"
+      }
+    ],
+    "model_change_control": true,
+    "pii_minimization": true,
+    "primary_source_citation": true,
+    "record_retention_years": null,
+    "retention_basis": "Unverified. Candidate recordkeeping provisions for this industry: 42 CFR part 414, 42 CFR part 482, 42 CFR part 489, 42 CFR part 1001, 45 CFR part 160, 45 CFR part 164. Put a number here only after a person reads the governing provision."
+  },
+  "ecosystems": [
+    "life-sciences-health"
+  ],
+  "escalation": {
+    "incident_reporting": [
+      "Notify the accountable owner and consider reporting duties to HHS",
+      "Notify the accountable owner and consider reporting duties to CMS",
+      "Notify the accountable owner and consider reporting duties to OCR"
+    ],
+    "on_conflicting_sources": "Present both sources with citations; do not pick one.",
+    "on_low_confidence": "Stop and hand to a person with what is known and what is missing.",
+    "on_stale_primary_text": "Re-read the section, flag affected claims for re-review, and never restate the old text as current."
+  },
+  "industry_id": "healthcare",
+  "intake_facts": [
+    {
+      "fact": "provider_type",
+      "required_before": [
+        "execute_financial_transaction",
+        "external_customer_communication",
+        "modify_system_of_record",
+        "recommend_decision",
+        "share_data_external",
+        "submit_regulatory_filing"
+      ],
+      "source": "unknown"
+    },
+    {
+      "fact": "payer_participation",
+      "required_before": [
+        "execute_financial_transaction",
+        "external_customer_communication",
+        "modify_system_of_record",
+        "recommend_decision",
+        "share_data_external",
+        "submit_regulatory_filing"
+      ],
+      "source": "unknown"
+    },
+    {
+      "fact": "covered_entity",
+      "required_before": [
+        "execute_financial_transaction",
+        "external_customer_communication",
+        "modify_system_of_record",
+        "recommend_decision",
+        "share_data_external",
+        "submit_regulatory_filing"
+      ],
+      "source": "unknown"
+    },
+    {
+      "fact": "facility_location",
+      "required_before": [
+        "execute_financial_transaction",
+        "external_customer_communication",
+        "modify_system_of_record",
+        "recommend_decision",
+        "share_data_external",
+        "submit_regulatory_filing"
+      ],
+      "source": "unknown"
+    }
+  ],
+  "jurisdiction": "US",
+  "known_limits": [
+    "Derived from an unreviewed industry profile: the CFR parts are curated candidates and their applicability to any company is unverified.",
+    "Federal basis only. State, tribal, territorial and local requirements are absent.",
+    "A capability marked allow is allowed by this profile, not by a regulator.",
+    "Employment decisions make almost any industry consequential: if agents touch hiring, promotion or discipline, treat consequential_decisions as true whatever this file says."
+  ],
+  "name": "Healthcare",
+  "note": "A design scope for agents, derived from an unreviewed industry profile. Not applicability, not a compliance determination, not legal advice. Federal basis only.",
+  "provenance": {
+    "counsel_reviewed": false,
+    "derived_from": "config/industries/healthcare.json",
+    "generator_version": "1.0.0",
+    "taxonomy_issued": "2026-12-04",
+    "taxonomy_version": "2.0.0",
+    "verified_by": null,
+    "verified_by_person": false
+  },
+  "regulatory_basis": {
+    "authorities": [
+      "hhs",
+      "cms",
+      "ocr",
+      "state-agencies"
+    ],
+    "cfr_targets": [
+      {
+        "citation": "42 CFR part 414",
+        "part": "414",
+        "status": "candidate",
+        "title": 42
+      },
+      {
+        "citation": "42 CFR part 482",
+        "part": "482",
+        "status": "candidate",
+        "title": 42
+      },
+      {
+        "citation": "42 CFR part 489",
+        "part": "489",
+        "status": "candidate",
+        "title": 42
+      },
+      {
+        "citation": "42 CFR part 1001",
+        "part": "1001",
+        "status": "candidate",
+        "title": 42
+      },
+      {
+        "citation": "45 CFR part 160",
+        "part": "160",
+        "status": "candidate",
+        "title": 45
+      },
+      {
+        "citation": "45 CFR part 164",
+        "part": "164",
+        "status": "candidate",
+        "title": 45
+      }
+    ],
+    "jurisdiction_layers_not_covered": [
+      "state",
+      "tribal",
+      "territorial",
+      "local"
+    ],
+    "regulatory_themes": [
+      "Participation",
+      "HIPAA",
+      "fraud and abuse",
+      "patient rights"
+    ],
+    "state_primary": false,
+    "unresolved_targets": []
+  },
+  "review_policy": {
+    "human_approval": true,
+    "primary_source": true,
+    "reassess_after_days": 90
+  },
+  "risk_flags": {
+    "aml_sanctions": false,
+    "clinical_judgment": true,
+    "consequential_decisions": true,
+    "cui_classified": false,
+    "export_controlled": false,
+    "financial_transactions": false,
+    "licensed_profession": true,
+    "minors_data": false,
+    "phi": true,
+    "pii_sensitive": false,
+    "safety_critical": false
+  },
+  "schema_version": "1.0.0"
+}
