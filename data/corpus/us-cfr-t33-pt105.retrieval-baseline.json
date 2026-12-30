@@ -3,7 +3,7 @@
  "benchmark": "heading_to_text",
  "cases": 54,
  "index": {
-  "paragraphs": 885991,
+  "paragraphs": 934953,
   "parts": [
    "/us/cfr/t10/pt20",
    "/us/cfr/t10/pt205",
@@ -119,6 +119,7 @@
    "/us/cfr/t33/pt104",
    "/us/cfr/t33/pt105",
    "/us/cfr/t33/pt151",
+   "/us/cfr/t33/pt222",
    "/us/cfr/t34/pt106",
    "/us/cfr/t34/pt600",
    "/us/cfr/t34/pt668",
@@ -126,9 +127,13 @@
    "/us/cfr/t40/pt1037",
    "/us/cfr/t40/pt122",
    "/us/cfr/t40/pt141",
+   "/us/cfr/t40/pt142",
    "/us/cfr/t40/pt143",
    "/us/cfr/t40/pt170",
+   "/us/cfr/t40/pt180",
    "/us/cfr/t40/pt300",
+   "/us/cfr/t40/pt355",
+   "/us/cfr/t40/pt372",
    "/us/cfr/t40/pt403",
    "/us/cfr/t40/pt60",
    "/us/cfr/t40/pt68",
@@ -136,6 +141,7 @@
    "/us/cfr/t40/pt86",
    "/us/cfr/t42/pt1001",
    "/us/cfr/t42/pt410",
+   "/us/cfr/t42/pt414",
    "/us/cfr/t42/pt482",
    "/us/cfr/t42/pt483",
    "/us/cfr/t42/pt488",
@@ -157,11 +163,17 @@
    "/us/cfr/t47/pt2",
    "/us/cfr/t47/pt20",
    "/us/cfr/t47/pt25",
+   "/us/cfr/t47/pt4",
    "/us/cfr/t47/pt52",
    "/us/cfr/t47/pt64",
+   "/us/cfr/t47/pt9",
    "/us/cfr/t47/pt90",
+   "/us/cfr/t48/pt252",
+   "/us/cfr/t48/pt52",
    "/us/cfr/t49/pt1542",
    "/us/cfr/t49/pt1544",
+   "/us/cfr/t49/pt1580",
+   "/us/cfr/t49/pt172",
    "/us/cfr/t49/pt192",
    "/us/cfr/t49/pt195",
    "/us/cfr/t49/pt213",
@@ -178,23 +190,24 @@
    "/us/cfr/t49/pt567",
    "/us/cfr/t49/pt571",
    "/us/cfr/t49/pt573",
+   "/us/cfr/t6/pt27",
    "/us/cfr/t7/pt205",
    "/us/cfr/t7/pt340",
    "/us/cfr/t9/pt416",
    "/us/cfr/t9/pt417"
   ],
-  "versions": 28105
+  "versions": 32877
  },
  "k": 5,
  "lexical": {
-  "mrr": 0.296,
+  "mrr": 0.299,
   "not_found": 20,
   "recall_at_1": 0.148,
   "recall_at_3": 0.352,
   "recall_at_5": 0.519
  },
  "lexical_plus_citations": {
-  "mrr": 0.308,
+  "mrr": 0.31,
   "not_found": 16,
   "recall_at_1": 0.148,
   "recall_at_3": 0.352,
@@ -343,8 +356,8 @@
     "/us/cfr/t33/s105.215"
    ],
    "rank": {
-    "lexical": 3,
-    "lexical_plus_citations": 3
+    "lexical": 2,
+    "lexical_plus_citations": 2
    }
   },
   {
@@ -433,8 +446,8 @@
     "/us/cfr/t33/s105.255"
    ],
    "rank": {
-    "lexical": 6,
-    "lexical_plus_citations": 6
+    "lexical": 7,
+    "lexical_plus_citations": 7
    }
   },
   {

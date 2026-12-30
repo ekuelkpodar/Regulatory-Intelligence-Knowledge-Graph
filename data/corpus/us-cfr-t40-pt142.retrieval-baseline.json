@@ -3,7 +3,7 @@
  "benchmark": "heading_to_text",
  "cases": 63,
  "index": {
-  "paragraphs": 888767,
+  "paragraphs": 934953,
   "parts": [
    "/us/cfr/t10/pt20",
    "/us/cfr/t10/pt205",
@@ -130,7 +130,10 @@
    "/us/cfr/t40/pt142",
    "/us/cfr/t40/pt143",
    "/us/cfr/t40/pt170",
+   "/us/cfr/t40/pt180",
    "/us/cfr/t40/pt300",
+   "/us/cfr/t40/pt355",
+   "/us/cfr/t40/pt372",
    "/us/cfr/t40/pt403",
    "/us/cfr/t40/pt60",
    "/us/cfr/t40/pt68",
@@ -138,6 +141,7 @@
    "/us/cfr/t40/pt86",
    "/us/cfr/t42/pt1001",
    "/us/cfr/t42/pt410",
+   "/us/cfr/t42/pt414",
    "/us/cfr/t42/pt482",
    "/us/cfr/t42/pt483",
    "/us/cfr/t42/pt488",
@@ -159,11 +163,17 @@
    "/us/cfr/t47/pt2",
    "/us/cfr/t47/pt20",
    "/us/cfr/t47/pt25",
+   "/us/cfr/t47/pt4",
    "/us/cfr/t47/pt52",
    "/us/cfr/t47/pt64",
+   "/us/cfr/t47/pt9",
    "/us/cfr/t47/pt90",
+   "/us/cfr/t48/pt252",
+   "/us/cfr/t48/pt52",
    "/us/cfr/t49/pt1542",
    "/us/cfr/t49/pt1544",
+   "/us/cfr/t49/pt1580",
+   "/us/cfr/t49/pt172",
    "/us/cfr/t49/pt192",
    "/us/cfr/t49/pt195",
    "/us/cfr/t49/pt213",
@@ -180,27 +190,28 @@
    "/us/cfr/t49/pt567",
    "/us/cfr/t49/pt571",
    "/us/cfr/t49/pt573",
+   "/us/cfr/t6/pt27",
    "/us/cfr/t7/pt205",
    "/us/cfr/t7/pt340",
    "/us/cfr/t9/pt416",
    "/us/cfr/t9/pt417"
   ],
-  "versions": 28188
+  "versions": 32877
  },
  "k": 5,
  "lexical": {
-  "mrr": 0.417,
+  "mrr": 0.419,
   "not_found": 20,
   "recall_at_1": 0.27,
-  "recall_at_3": 0.524,
-  "recall_at_5": 0.619
+  "recall_at_3": 0.508,
+  "recall_at_5": 0.635
  },
  "lexical_plus_citations": {
-  "mrr": 0.421,
+  "mrr": 0.423,
   "not_found": 18,
   "recall_at_1": 0.27,
-  "recall_at_3": 0.524,
-  "recall_at_5": 0.619
+  "recall_at_3": 0.508,
+  "recall_at_5": 0.635
  },
  "note": "heading_to_text asks whether a section's own text is found from its heading. It is not a relevance judgement by a person and says nothing about legal questions.",
  "part_id": "/us/cfr/t40/pt142",
@@ -219,8 +230,8 @@
     "/us/cfr/t40/s142.10"
    ],
    "rank": {
-    "lexical": 3,
-    "lexical_plus_citations": 3
+    "lexical": 4,
+    "lexical_plus_citations": 4
    }
   },
   {
@@ -228,8 +239,8 @@
     "/us/cfr/t40/s142.11"
    ],
    "rank": {
-    "lexical": 6,
-    "lexical_plus_citations": 6
+    "lexical": 5,
+    "lexical_plus_citations": 5
    }
   },
   {
@@ -282,8 +293,8 @@
     "/us/cfr/t40/s142.17"
    ],
    "rank": {
-    "lexical": 3,
-    "lexical_plus_citations": 3
+    "lexical": 2,
+    "lexical_plus_citations": 2
    }
   },
   {
@@ -318,8 +329,8 @@
     "/us/cfr/t40/s142.20"
    ],
    "rank": {
-    "lexical": 5,
-    "lexical_plus_citations": 5
+    "lexical": 4,
+    "lexical_plus_citations": 4
    }
   },
   {
@@ -544,7 +555,7 @@
    ],
    "rank": {
     "lexical": null,
-    "lexical_plus_citations": 7
+    "lexical_plus_citations": 8
    }
   },
   {
